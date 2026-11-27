@@ -1,0 +1,20 @@
+{
+  "name": "jet-landing-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA reproducible para la landing de JET",
+  "scripts": {
+    "dev": "node tests/server.js",
+    "test": "playwright test",
+    "test:install": "playwright install chromium firefox webkit",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "axe-core": "4.11.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

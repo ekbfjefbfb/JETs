@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JET — Equipo, agentes de IA y terminal en una sola app</title>
+  <meta name="description" content="JET reúne tareas, chat, GitHub y terminal real para coordinar equipos de desarrollo y agentes de IA. Nativo en Rust para Windows, macOS y Linux." />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta property="og:title" content="JET — Tu equipo y tu IA, en una sola ventana" />
+  <meta property="og:description" content="Tareas, chat, GitHub y terminal real para tu equipo y tus agentes de IA. Sin registro ni servidor propio." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.install-tabs{display:none !important}.install-panel[hidden]{display:block !important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Definiciones SVG compartidas: Vitruvio -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="vitruvio-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5f6f8" stop-opacity="0.95" />
+        <stop offset="1" stop-color="#f5f6f8" stop-opacity="0.22" />
+      </linearGradient>
+      <linearGradient id="vitruvio-body" gradientUnits="userSpaceOnUse" x1="260" y1="70" x2="260" y2="460">
+        <stop offset="0" stop-color="#2b2e33" />
+        <stop offset="0.45" stop-color="#191b1f" />
+        <stop offset="1" stop-color="#0d0e11" />
+      </linearGradient>
+
+      <g id="vitruvio-figure">
+        <!-- Círculo y cuadrado vitruvianos -->
+        <circle cx="260" cy="260" r="192" fill="none" stroke="url(#vitruvio-ring)" stroke-width="1.4" />
+        <rect x="70" y="70" width="380" height="380" fill="none" stroke="#f5f6f8" stroke-opacity="0.4" stroke-width="1.4" />
+
+        <!-- Marcas de medida -->
+        <g stroke="#f5f6f8" stroke-opacity="0.18" stroke-width="1">
+          <path d="M260 68 V58" />
+          <path d="M452 260 H460" />
+          <path d="M260 452 V458" />
+          <path d="M68 260 H60" />
+        </g>
+
+        <!-- Pose B: círculo, brazos alzados y piernas abiertas, muy tenue -->
+        <g fill="none" stroke="#f5f6f8" stroke-opacity="0.26" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M224 150 C204 138 186 124 170 114 L146 104" />
+          <path d="M296 150 C316 138 334 124 350 114 L374 104" />
+          <path d="M244 272 C232 310 218 348 206 382 L188 436" />
+          <path d="M276 272 C288 310 302 348 314 382 L332 436" />
+        </g>
+
+        <!-- Pose A: cuadrado, figura principal -->
+        <g stroke="#f5f6f8" stroke-opacity="0.92" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Cabeza y cuello -->
+          <ellipse cx="260" cy="94" rx="17" ry="23" fill="url(#vitruvio-body)" stroke-width="1.8" />
+          <path d="M253 117 L253 138 M267 117 L267 138" fill="none" />
+
+          <!-- Piernas -->
+          <path d="M236 268 C231 298 233 328 238 358 C236 384 237 410 238 432 L238 440 L226 448 L230 450 L246 446 L248 440 L248 432 C250 410 252 384 250 358 C253 328 253 298 254 268" fill="url(#vitruvio-body)" />
+          <path d="M284 268 C289 298 287 328 282 358 C284 384 283 410 282 432 L282 440 L294 448 L290 450 L274 446 L272 440 L272 432 C270 410 268 384 270 358 C267 328 267 298 266 268" fill="url(#vitruvio-body)" />
+
+          <!-- Brazos: hombro, codo, muñeca y mano -->
+          <path d="M224 141 C208 140 190 142 174 145 C158 148 142 150 126 151 C114 152 104 152 96 153 C100 162 110 163 122 162 C138 161 154 159 170 157 C186 158 204 159 224 160 Z" fill="url(#vitruvio-body)" />
+          <path d="M296 141 C312 140 330 142 346 145 C362 148 378 150 394 151 C406 152 416 152 424 153 C420 162 410 163 398 162 C382 161 366 159 350 157 C334 158 316 159 296 160 Z" fill="url(#vitruvio-body)" />
+          <path d="M96 153 C90 151 83 152 81 156 C79 160 84 164 90 164 C94 164 97 162 98 160" fill="url(#vitruvio-body)" stroke-width="1.2" />
+          <path d="M424 153 C430 151 437 152 439 156 C441 160 436 164 430 164 C426 164 423 162 422 160" fill="url(#vitruvio-body)" stroke-width="1.2" />
+          <path d="M83 152 C79 150 75 149 70 150 M83 156 C77 155 73 155 70 156 M83 160 C79 161 75 162 70 163" fill="none" stroke-width="1.2" />
+          <path d="M437 152 C441 150 445 149 450 150 M437 156 C443 155 447 155 450 156 M437 160 C441 161 445 162 450 163" fill="none" stroke-width="1.2" />
+
+          <!-- Torso: cierra las uniones -->
+          <path d="M224 150 C230 144 244 140 260 140 C276 140 290 144 296 150 C300 176 296 200 290 222 C286 238 286 252 284 262 L284 268 C276 274 268 276 260 276 C252 276 244 274 236 268 L236 262 C234 252 234 238 230 222 C224 200 220 176 224 150 Z" fill="url(#vitruvio-body)" stroke-width="1.8" />
+          <path d="M232 160 C242 164 252 166 260 166 C268 166 278 164 288 160" fill="none" stroke-opacity="0.32" stroke-width="1.1" />
+          <path d="M260 166 L260 256" fill="none" stroke-opacity="0.14" stroke-width="1" />
+          <path d="M253 138 C244 142 236 144 228 146 M267 138 C276 142 284 144 292 146" fill="none" stroke-opacity="0.28" stroke-width="1" />
+          <path d="M236 262 C244 268 252 270 260 270 C268 270 276 268 284 262" fill="none" stroke-opacity="0.18" stroke-width="1" />
+          <path d="M172 148 V158 M348 148 V158 M104 155 V162 M416 155 V162" fill="none" stroke-opacity="0.2" stroke-width="1" />
+          <path d="M242 370 C244 390 244 410 242 428 M278 370 C276 390 276 410 278 428" fill="none" stroke-opacity="0.14" stroke-width="1" />
+
+          <!-- Rodillas -->
+          <path d="M238 358 L250 358 M270 358 L282 358" fill="none" stroke-opacity="0.22" stroke-width="1" />
+        </g>
+
+        <!-- Ombligo: centro del círculo y del cuadrado -->
+        <circle cx="260" cy="260" r="3.2" fill="#f5f6f8" />
+        <g fill="#f5f6f8" fill-opacity="0.9">
+          <circle cx="260" cy="68" r="2.4" />
+          <circle cx="452" cy="260" r="2.4" />
+          <circle cx="260" cy="452" r="2.4" />
+          <circle cx="68" cy="260" r="2.4" />
+        </g>
+
+        <text x="464" y="476" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="#f5f6f8" fill-opacity="0.32" letter-spacing="1.5">1,618</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Fondo vivo: geometría áurea + Vitruvio en movimiento (canvas, aria-oculto) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Proporción áurea: 1.618. Columna editorial de 13/8. -->
+  <div class="golden" aria-hidden="true"></div>
+
+  <header class="site-head" data-reveal>
+    <span class="scroll-progress" aria-hidden="true"></span>
+    <a class="brand" href="#main" aria-label="JET, inicio">
+      <img src="assets/jet.svg" width="28" height="28" alt="" />
+      <span>JET</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="#producto">Cómo funciona</a>
+      <a href="#instalar">Instalar</a>
+      <a class="nav-github" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a class="head-cta" href="#descargar">Descargar</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy" data-reveal data-stagger>
+          <p class="eyebrow hero-eyebrow">Para equipos que construyen con IA</p>
+          <h1 id="hero-title">Tu equipo y tu IA, en una sola ventana</h1>
+          <p class="lede">
+            Tareas, chat, GitHub y terminal real sin perder el contexto
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-download" href="downloads/jet-linux.sh" download="jet-linux.sh">Descargar JET</a>
+            <a class="btn btn-ghost" id="hero-demo" href="#producto" data-demo-trigger><span class="demo-play-icon" aria-hidden="true"></span>Ver demo</a>
+          </div>
+          <p class="hero-meta">
+            <span>Nativo en Rust</span>
+            <span>Windows macOS y Linux</span>
+            <span>Sin registro ni servidor propio</span>
+          </p>
+        </div>
+
+        <!-- Hombre de Vitruvio: proporción, geometría y precisión -->
+        <figure class="vitruvio" data-reveal>
+          <svg viewBox="0 0 520 520" role="img" aria-labelledby="vitruvio-title">
+            <title id="vitruvio-title">Hombre de Vitruvio con dos poses inscritas en un círculo y un cuadrado, con la proporción áurea</title>
+            <use href="#vitruvio-figure"></use>
+          </svg>
+          <figcaption>Diseño nativo · proporción 1.618</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── PRODUCTO ─────────────────────── -->
+    <section id="producto" class="product" aria-labelledby="product-title">
+      <header class="section-head product-head" data-reveal data-stagger>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Del plan al código</p>
+        <h2 id="product-title">De la tarea al terminal, sin perder el hilo</h2>
+        <p class="section-lede">Personas y agentes comparten el mismo contexto de trabajo</p>
+      </header>
+
+      <!-- Escena cinematográfica: Canvas + frames reales + GSAP scrub -->
+      <div class="cinema" data-cinema data-reveal>
+        <div class="cinema-stage">
+          <img class="cinema-fallback" src="screenshots/tasks.webp" alt="Tablero de tareas de JET" width="1440" height="900" loading="lazy" />
+          <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+          <p class="sr-only">Secuencia de cuatro vistas de JET: tablero, chat, detalle y GitHub</p>
+          <div class="cinema-light" aria-hidden="true"></div>
+          <div class="cinema-copy">
+            <span class="cinema-index" data-cinema-index>01 / 04</span>
+            <h3 data-cinema-title>Tablero</h3>
+            <p data-cinema-caption>Tareas, prioridades y responsables</p>
+          </div>
+          <div class="cinema-progress" aria-hidden="true"><span data-cinema-progress></span></div>
+          <button class="cinema-play" type="button" data-cinema-play aria-label="Reproducir demo" aria-controls="cinema-canvas">
+            <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" /></svg>
+            <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5h3v11H4zm5 0h3v11H9z" /></svg>
+            <span data-cinema-play-label>Demo</span>
+          </button>
+        </div>
+      </div>
+
+      <ul class="feature-list" data-reveal data-stagger>
+        <li><strong>Agentes sin fricción</strong><span>OpenCode y Claude Code en PTY</span></li>
+        <li><strong>Contexto compartido</strong><span>Tareas, chat y GitHub en un repo</span></li>
+        <li><strong>GitHub integrado</strong><span>Issues, PRs y colaboradores</span></li>
+        <li><strong>Código a la vista</strong><span>Visor Git y búsqueda rápida</span></li>
+        <li><strong>Siguiente paso claro</strong><span>Tareas accionables detectadas</span></li>
+        <li><strong>Acceso verificado</strong><span>Invitaciones reales</span></li>
+      </ul>
+    </section>
+
+    <!-- ─────────────────────── DESCARGAR ─────────────────────── -->
+    <section id="descargar" class="download" aria-labelledby="download-title">
+      <header class="section-head" data-reveal data-stagger>
+        <p class="eyebrow">Descargar</p>
+        <h2 id="download-title">Empieza con JET en tu sistema</h2>
+        <p class="section-lede">Windows, macOS y Linux. Sin registro ni runtime</p>
+      </header>
+
+      <!-- Descarga recomendada (se rellena según el sistema del visitante) -->
+      <div class="download-hero" data-reveal data-stagger>
+        <div class="download-reco">
+          <p class="download-reco-label" id="reco-label">Tu sistema</p>
+          <p class="download-reco-name" id="reco-name">JET para tu plataforma</p>
+          <p class="download-reco-hint" id="reco-hint">Descarga el paquete recomendado para tu equipo</p>
+          <a class="btn btn-primary" id="reco-download" href="downloads/jet-linux.sh" download="jet-linux.sh">
+            Descargar JET completo
+          </a>
+        </div>
+
+        <!-- Comando de instalación rápida copiable -->
+        <div class="download-command">
+          <p class="download-command-label" id="cmd-label">Instálalo desde el código</p>
+          <div class="copy-field">
+            <pre class="copy-field-code" aria-labelledby="cmd-label"><code id="install-command">git clone https://github.com/ekbfjefbfb/JETs &amp;&amp; cd JETs &amp;&amp; ./scripts/install.sh</code></pre>
+            <button class="copy-btn" type="button" data-copy-target="install-command" aria-label="Copiar comando de instalación">
+              <span class="copy-btn-text">Copiar</span>
+            </button>
+          </div>
+          <p class="copy-feedback" role="status" data-copy-feedback></p>
+          <p class="download-command-note">
+            Requiere Rust ≥ 1.85, Git y herramientas de compilación de tu sistema
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjetas por plataforma -->
+      <ul class="download-grid" data-reveal data-stagger>
+        <li class="download-card" data-platform-card="linux">
+          <div class="download-card-head">
+            <span class="download-card-os">Linux</span>
+            <span class="download-card-tag">.sh</span>
+          </div>
+          <p class="download-card-desc">Instalador <code>.sh</code> con Rust estable</p>
+          <a class="download-card-link" href="downloads/jet-linux.sh" download="jet-linux.sh">
+            Descargar para Linux
+          </a>
+        </li>
+        <li class="download-card" data-platform-card="macos">
+          <div class="download-card-head">
+            <span class="download-card-os">macOS</span>
+            <span class="download-card-tag">.sh</span>
+          </div>
+          <p class="download-card-desc">Script <code>.sh</code> para Apple Silicon e Intel</p>
+          <a class="download-card-link" href="downloads/jet-macos.sh" download="jet-macos.sh">
+            Descargar para macOS
+          </a>
+        </li>
+        <li class="download-card" data-platform-card="windows">
+          <div class="download-card-head">
+            <span class="download-card-os">Windows</span>
+            <span class="download-card-tag">.ps1 · .bat</span>
+          </div>
+          <p class="download-card-desc">Scripts <code>.ps1</code> y <code>.bat</code></p>
+          <a class="download-card-link" href="downloads/jet-windows.ps1" download="jet-windows.ps1">
+            Descargar para Windows
+          </a>
+          <a class="download-card-alt" href="downloads/jet-windows.bat" download="jet-windows.bat">Descargar .bat</a>
+        </li>
+      </ul>
+
+      <p class="install-cta" data-reveal>
+        <a href="https://github.com/ekbfjefbfb/JETs/releases" target="_blank" rel="noopener">Todas las versiones</a>
+        <a href="#instalar">Compilar desde código</a>
+      </p>
+    </section>
+
+    <!-- ─────────────────────── INSTALAR ─────────────────────── -->
+    <section id="instalar" class="install" aria-labelledby="install-title">
+      <header class="section-head" data-reveal data-stagger>
+        <p class="eyebrow">Instalar</p>
+        <h2 id="install-title">Compila JET en tu plataforma</h2>
+        <p class="section-lede">Rust ≥ 1.85, Git y herramientas de compilación. Sin WebView ni runtime</p>
+      </header>
+
+      <div class="install-tabs" role="tablist" aria-label="Plataforma">
+        <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-platform="linux" id="tab-linux" aria-controls="panel-linux">Linux</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" data-platform="macos" id="tab-macos" aria-controls="panel-macos" tabindex="-1">macOS</button>
+        <button type="button" class="install-tab" role="tab" aria-selected="false" data-platform="windows" id="tab-windows" aria-controls="panel-windows" tabindex="-1">Windows</button>
+      </div>
+
+      <div class="install-panels">
+        <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
+          <h3>Linux</h3>
+          <p>Rust ≥ 1.85, Git y dependencias nativas de X11 o Wayland</p>
+          <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
+cd JETs
+./scripts/install.sh</code></pre>
+          <p class="install-note">Instala en <code>~/.local/bin</code> sin privilegios</p>
+        </div>
+        <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0" data-panel="macos" hidden>
+          <h3>macOS</h3>
+          <p>Rust ≥ 1.85 y Xcode Command Line Tools</p>
+          <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
+cd JETs
+cargo build --release -p jet-app -p jet-cli
+mkdir -p "$HOME/.local/bin"
+cp target/release/jet target/release/team "$HOME/.local/bin/"</code></pre>
+          <p class="install-note">Binarios en <code>~/.local/bin</code></p>
+        </div>
+        <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
+          <h3>Windows</h3>
+          <p>Rust ≥ 1.85 y Visual Studio Build Tools</p>
+          <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
+cd JETs
+cargo build --release -p jet-app -p jet-cli</code></pre>
+          <p class="install-note">Binarios en <code>target\release</code></p>
+        </div>
+      </div>
+
+      <p class="install-cta" data-reveal>
+        <a href="https://github.com/ekbfjefbfb/JETs#requisitos" target="_blank" rel="noopener">Requisitos</a>
+        <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">Compilar a mano</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-foot" data-reveal>
+    <div class="foot-brand">
+      <img src="assets/jet.svg" width="22" height="22" alt="" />
+      <span>JET · Equipo, IA y terminal</span>
+    </div>
+    <p class="foot-note">Proyecto JET · Sin registro ni servidor propio</p>
+    <nav class="foot-nav" aria-label="Pie">
+      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      <a href="https://github.com/ekbfjefbfb/JETs/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a>
+    </nav>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="background.js"></script>
+  <script src="cinema.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

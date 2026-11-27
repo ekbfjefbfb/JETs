@@ -1,0 +1,251 @@
+/* JET — Landing interactions
+   Scrollytelling con IntersectionObserver · Tabs accesibles ·
+   Descarga con detección de SO · Copia de comando con feedback. Sin dependencias. */
+(function () {
+  "use strict";
+
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduceMotion = motionQuery.matches;
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", function () {
+      // Los motores Canvas/GSAP leen esta preferencia al arrancar. Recargar
+      // garantiza que un cambio en caliente también detenga sus animaciones.
+      window.location.reload();
+    });
+  }
+
+  /* ── Reveals escalonados: el índice lo consume CSS, sin releer layout ── */
+  document.querySelectorAll("[data-reveal][data-stagger]").forEach(function (group) {
+    Array.prototype.forEach.call(group.children, function (child, index) {
+      child.style.setProperty("--stagger-index", index);
+    });
+  });
+
+  /* ── Header y progreso de scroll: una sola pasada por frame ── */
+  var head = document.querySelector(".site-head");
+  var scrollBar = document.querySelector(".scroll-progress");
+  var scrollFrame = 0;
+
+  function syncScrollUI() {
+    scrollFrame = 0;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (head) { head.classList.toggle("is-scrolled", y > 24); }
+    if (scrollBar) {
+      var root = document.documentElement;
+      var max = Math.max(1, root.scrollHeight - window.innerHeight);
+      var p = Math.max(0, Math.min(1, y / max));
+      scrollBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+  }
+
+  function requestScrollUI() {
+    if (!scrollFrame) { scrollFrame = window.requestAnimationFrame(syncScrollUI); }
+  }
+
+  syncScrollUI();
+  window.addEventListener("scroll", requestScrollUI, { passive: true });
+  window.addEventListener("resize", requestScrollUI, { passive: true });
+
+  /* ── Reveal al hacer scroll (control milimétrico del usuario) ── */
+  var revealEls = document.querySelectorAll("[data-reveal]");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── Hero: parallax sutil del Vitruvio ── */
+  var heroFigure = document.querySelector(".vitruvio svg");
+  if (!reduceMotion && heroFigure && window.gsap && window.ScrollTrigger) {
+    window.gsap.to(heroFigure, {
+      y: -28,
+      ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
+    });
+  }
+
+  /* ── Tarjetas: luz que sigue al puntero, sin animar layout ── */
+  if (!reduceMotion) {
+    document.querySelectorAll(".download-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        var y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+        card.style.setProperty("--pointer-x", x.toFixed(1) + "%");
+        card.style.setProperty("--pointer-y", y.toFixed(1) + "%");
+      }, { passive: true });
+      card.addEventListener("pointerleave", function () {
+        card.style.removeProperty("--pointer-x");
+        card.style.removeProperty("--pointer-y");
+      }, { passive: true });
+    });
+  }
+
+  /* ── Tabs de instalación (patrón WAI-ARIA) ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".install-tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".install-panel"));
+
+  function activate(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute("data-panel") !== tab.getAttribute("data-platform");
+    });
+    if (focus) { tab.focus(); }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { activate(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") { next = tabs[(i + 1) % tabs.length]; }
+      else if (e.key === "ArrowLeft") { next = tabs[(i - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === "Home") { next = tabs[0]; }
+      else if (e.key === "End") { next = tabs[tabs.length - 1]; }
+      if (next) { e.preventDefault(); activate(next, true); }
+    });
+  });
+
+  /* ── Detección de sistema para la descarga recomendada ── */
+  var PLATFORMS = {
+    linux: {
+      name: "JET para Linux",
+      hint: "Paquete .deb o AppImage portable",
+      file: "jet-linux.sh",
+      command: "git clone https://github.com/ekbfjefbfb/JETs && cd JETs && ./scripts/install.sh",
+    },
+    macos: {
+      name: "JET para macOS",
+      hint: "Apple Silicon e Intel. Sin runtime",
+      file: "jet-macos.sh",
+      command: "git clone https://github.com/ekbfjefbfb/JETs\ncd JETs\ncargo build --release -p jet-app -p jet-cli\nmkdir -p \"$HOME/.local/bin\"\ncp target/release/jet target/release/team \"$HOME/.local/bin/\"",
+    },
+    windows: {
+      name: "JET para Windows",
+      hint: "jet.exe con terminal nativa",
+      file: "jet-windows.ps1",
+      command: "git clone https://github.com/ekbfjefbfb/JETs\ncd JETs\ncargo build --release -p jet-app -p jet-cli",
+    },
+  };
+
+  function detectPlatform() {
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform
+      ? navigator.userAgentData.platform
+      : navigator.platform || "").toLowerCase();
+    if (/android|iphone|ipad|ipod/.test(ua)) { return null; }
+    if (/win/.test(plat) || /windows/.test(ua)) { return "windows"; }
+    // iPadOS en modo escritorio usa UA y plataforma de macOS, pero conserva
+    // varios puntos táctiles. No recomendar un binario de escritorio.
+    if (navigator.maxTouchPoints > 1 && /macintosh|mac os x/.test(ua)) { return null; }
+    if (/mac/.test(plat) || /macintosh|mac os x/.test(ua)) { return "macos"; }
+    if (/linux/.test(plat) || /linux|x11|wayland/.test(ua)) { return "linux"; }
+    return null;
+  }
+
+  var recoName = document.getElementById("reco-name");
+  var recoHint = document.getElementById("reco-hint");
+  var recoLabel = document.getElementById("reco-label");
+  var recoDownload = document.getElementById("reco-download");
+  var heroDownload = document.getElementById("hero-download");
+  var installCommand = document.getElementById("install-command");
+  var platform = detectPlatform();
+  if (platform && PLATFORMS[platform]) {
+    var info = PLATFORMS[platform];
+    if (recoName) { recoName.textContent = info.name; }
+    if (recoHint) { recoHint.textContent = info.hint; }
+    if (recoLabel) { recoLabel.textContent = "Recomendado para ti"; }
+    if (installCommand) { installCommand.textContent = info.command; }
+    [recoDownload, heroDownload].forEach(function (el) {
+      if (!el) { return; }
+      el.setAttribute("href", "downloads/" + info.file);
+      el.setAttribute("download", info.file);
+    });
+    var card = document.querySelector('[data-platform-card="' + platform + '"]');
+    if (card) { card.classList.add("is-recommended"); }
+  } else {
+    if (recoLabel) { recoLabel.textContent = "Aplicación de escritorio"; }
+    if (recoName) { recoName.textContent = "JET para Windows, macOS y Linux"; }
+    if (recoHint) { recoHint.textContent = "Ábrela desde un equipo de escritorio"; }
+
+  }
+
+  /* ── Copiar comando con feedback y fallback ── */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showFeedback(el, ok) {
+    var feedback = document.querySelector("[data-copy-feedback]");
+    if (feedback) {
+      feedback.textContent = ok ? "Comando copiado al portapapeles" : "No se pudo copiar · Selecciona el comando y cópialo a mano";
+      feedback.classList.add("is-visible");
+      window.clearTimeout(feedback._t);
+      feedback._t = window.setTimeout(function () {
+        feedback.classList.remove("is-visible");
+      }, 2400);
+    }
+    if (el) {
+      var label = el.querySelector(".copy-btn-text");
+      el.classList.toggle("is-copied", ok);
+      if (label) { label.textContent = ok ? "Copiado" : "Reintenta"; }
+      el.setAttribute("aria-label", ok ? "Comando copiado" : "No se pudo copiar · Reintenta");
+      window.clearTimeout(el._t);
+      el._t = window.setTimeout(function () {
+        el.classList.remove("is-copied");
+        if (label) { label.textContent = "Copiar"; }
+        el.setAttribute("aria-label", "Copiar comando de instalación");
+      }, 1800);
+    }
+  }
+
+  var copyBtns = document.querySelectorAll("[data-copy-target]");
+  copyBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!target) { return; }
+      var text = target.textContent || "";
+      var done;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(btn, true);
+        }).catch(function () {
+          done = legacyCopy(text);
+          showFeedback(btn, done);
+        });
+      } else {
+        done = legacyCopy(text);
+        showFeedback(btn, done);
+      }
+    });
+  });
+
+  /* ── Enlaces externos: se anuncia que abren pestaña nueva ── */
+  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+    var label = (a.getAttribute("aria-label") || a.textContent || "").trim();
+    if (label) { a.setAttribute("aria-label", label + " abre en pestaña nueva"); }
+  });
+})();

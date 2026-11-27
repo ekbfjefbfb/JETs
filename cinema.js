@@ -1,0 +1,427 @@
+/* JET — Escena cinematográfica de producto
+   Canvas + frames reales + GSAP ScrollTrigger scrub
+   Luz de estudio / Crossfade / Scale sutil / Sin rebotes
+   Responsive / DPR-aware / prefers-reduced-motion / Fallback sin GSAP */
+(function () {
+  "use strict";
+
+  var cinema = document.querySelector("[data-cinema]");
+  var canvas = document.getElementById("cinema-canvas");
+  if (!cinema || !canvas) { return; }
+
+  var ctx = null;
+  try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+  if (!ctx) { return; }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var gsapReady = window.gsap && window.ScrollTrigger;
+  var stage = cinema.querySelector(".cinema-stage");
+  var indexEl = cinema.querySelector("[data-cinema-index]");
+  var titleEl = cinema.querySelector("[data-cinema-title]");
+  var captionEl = cinema.querySelector("[data-cinema-caption]");
+  var progressEl = cinema.querySelector("[data-cinema-progress]");
+  var playButton = cinema.querySelector("[data-cinema-play]");
+  var playLabel = cinema.querySelector("[data-cinema-play-label]");
+  var fallback = cinema.querySelector(".cinema-fallback");
+  if (fallback) {
+    fallback.addEventListener("error", function () {
+      if (/\.webp(?:$|\?)/.test(fallback.src)) { fallback.src = "screenshots/tasks.png"; }
+    }, { once: true });
+    if (fallback.complete && !fallback.naturalWidth) { fallback.src = "screenshots/tasks.png"; }
+  }
+
+  var frames = [
+    { src: "screenshots/tasks.webp",  title: "Tablero",  caption: "Bandeja enfocada" },
+    { src: "screenshots/chat.webp",   title: "Chat",     caption: "Presencia en directo" },
+    { src: "screenshots/detail.webp", title: "Detalle",  caption: "Inspector lateral" },
+    { src: "screenshots/github.webp", title: "GitHub",   caption: "Cuenta e incidencias" },
+  ];
+
+  var images = [];
+  var studioLayer = document.createElement("canvas");
+  var vignetteLayer = document.createElement("canvas");
+  var studioCtx = studioLayer.getContext("2d");
+  var vignetteCtx = vignetteLayer.getContext("2d");
+  var loaded = 0;
+  var failed = 0;
+  var progress = 0;
+  var W = 0, H = 0, dpr = 1;
+  var frameRect = { x: 0, y: 0, w: 0, h: 0 };
+  var lastLabel = -1;
+  var copyTimer = 0;
+  var resizeFrame = 0;
+  var scrollTween = null;
+  var scrollSuspended = false;
+  var demoTween = null;
+  var demoActive = false;
+  var pendingDemo = false;
+  var demoStartTimer = 0;
+
+  function resize() {
+    var rect = stage.getBoundingClientRect();
+    W = Math.max(1, rect.width);
+    H = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var side = Math.max(28, Math.min(W * 0.075, 100));
+    var top = Math.max(42, H * 0.09);
+    var bottom = Math.max(72, H * 0.15);
+    var maxW = W - side * 2;
+    var maxH = H - top - bottom;
+    var frameW = Math.min(maxW, maxH * 1.6);
+    var frameH = frameW / 1.6;
+    frameRect = {
+      x: (W - frameW) / 2,
+      y: top + (maxH - frameH) / 2,
+      w: frameW,
+      h: frameH,
+    };
+    buildLayers();
+    render(progress);
+  }
+
+  function cover(img, rect) {
+    var scale = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
+    var sw = rect.w / scale;
+    var sh = rect.h / scale;
+    var sx = (img.naturalWidth - sw) / 2;
+    var sy = (img.naturalHeight - sh) / 2;
+    return { sx: sx, sy: sy, sw: sw, sh: sh, dx: rect.x, dy: rect.y, dw: rect.w, dh: rect.h };
+  }
+
+  function roundedRect(context, r, radius) {
+    context.beginPath();
+    context.moveTo(r.x + radius, r.y);
+    context.arcTo(r.x + r.w, r.y, r.x + r.w, r.y + r.h, radius);
+    context.arcTo(r.x + r.w, r.y + r.h, r.x, r.y + r.h, radius);
+    context.arcTo(r.x, r.y + r.h, r.x, r.y, radius);
+    context.arcTo(r.x, r.y, r.x + r.w, r.y, radius);
+    context.closePath();
+  }
+
+  function sizeLayer(layer, context) {
+    layer.width = canvas.width;
+    layer.height = canvas.height;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, W, H);
+  }
+
+  function buildLayers() {
+    if (!studioCtx || !vignetteCtx) { return; }
+    sizeLayer(studioLayer, studioCtx);
+    sizeLayer(vignetteLayer, vignetteCtx);
+
+    // Fondo y halo: se calculan una vez por resize, no en cada frame.
+    var bg = studioCtx.createRadialGradient(W * 0.5, H * 0.15, 0, W * 0.5, H * 0.5, W * 0.75);
+    bg.addColorStop(0, "#202329");
+    bg.addColorStop(0.55, "#0f1115");
+    bg.addColorStop(1, "#08090b");
+    studioCtx.fillStyle = bg;
+    studioCtx.fillRect(0, 0, W, H);
+
+    var halo = studioCtx.createRadialGradient(W * 0.5, H * 0.18, 0, W * 0.5, H * 0.18, W * 0.6);
+    halo.addColorStop(0, "rgba(245,246,248,0.08)");
+    halo.addColorStop(1, "rgba(245,246,248,0)");
+    studioCtx.fillStyle = halo;
+    studioCtx.fillRect(0, 0, W, H);
+
+    // La sombra difusa es la operación más costosa del canvas: se precache
+    // junto al fondo para usar una sola capa de estudio.
+    studioCtx.shadowColor = "rgba(0,0,0,0.72)";
+    studioCtx.shadowBlur = 42;
+    studioCtx.shadowOffsetY = 22;
+    roundedRect(studioCtx, frameRect, 14);
+    studioCtx.fillStyle = "#000";
+    studioCtx.fill();
+
+    var vignette = vignetteCtx.createLinearGradient(0, 0, 0, H);
+    vignette.addColorStop(0, "rgba(0,0,0,0)");
+    vignette.addColorStop(0.75, "rgba(0,0,0,0)");
+    vignette.addColorStop(1, "rgba(0,0,0,0.55)");
+    vignetteCtx.fillStyle = vignette;
+    vignetteCtx.fillRect(0, 0, W, H);
+  }
+
+  function drawFrame(img, alpha, rect, scale, lightSweep, pan) {
+    if (!img || !img.complete || !img.naturalWidth) { return; }
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Marco con recorte redondeado
+    ctx.save();
+    roundedRect(ctx, rect, 14);
+    ctx.clip();
+    var c = cover(img, rect);
+
+    // Scale + pan sutil (sin rebotes)
+    ctx.translate(rect.x + rect.w / 2, rect.y + rect.h / 2);
+    ctx.scale(scale, scale);
+    if (pan) { ctx.translate(pan, 0); }
+    ctx.translate(-(rect.x + rect.w / 2), -(rect.y + rect.h / 2));
+    ctx.drawImage(img, c.sx, c.sy, c.sw, c.sh, c.dx, c.dy, c.dw, c.dh);
+
+    // Barrido de luz de estudio
+    var lx = rect.x + rect.w * (lightSweep * 1.8 - 0.4);
+    var lg = ctx.createLinearGradient(lx - rect.w * 0.25, 0, lx + rect.w * 0.25, 0);
+    lg.addColorStop(0, "rgba(255,255,255,0)");
+    lg.addColorStop(0.5, "rgba(255,255,255,0.055)");
+    lg.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = lg;
+    ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function setLabel(index) {
+    if (index === lastLabel || !frames[index]) { return; }
+    lastLabel = index;
+    if (indexEl) { indexEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(frames.length).padStart(2, "0"); }
+    if (titleEl) { titleEl.textContent = frames[index].title; }
+    if (captionEl) { captionEl.textContent = frames[index].caption; }
+    if (!reduceMotion && cinema.classList.contains("is-ready")) {
+      cinema.classList.remove("is-changing");
+      void cinema.offsetWidth; // reinicia la animación de entrada
+      cinema.classList.add("is-changing");
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(function () {
+        cinema.classList.remove("is-changing");
+      }, 520);
+    }
+  }
+
+  function render(p) {
+    if (!W || !H) { return; }
+    p = Math.max(0, Math.min(1, p));
+    var scaled = p * (frames.length - 1);
+    var a = Math.floor(scaled);
+    var b = Math.min(frames.length - 1, a + 1);
+    var blend = scaled - a;
+
+    // Capa de estudio precalculada: fondo, halo y sombra.
+    ctx.clearRect(0, 0, W, H);
+    if (studioCtx) { ctx.drawImage(studioLayer, 0, 0, W, H); }
+
+    var rect = frameRect;
+    var breath = Math.sin(scaled * Math.PI) * 0.006;
+    var scale = 1.025 - scaled * 0.025 + breath;
+    var pan = Math.sin(scaled * Math.PI) * 8;
+    var sweep = (scaled / Math.max(1, frames.length - 1)) * 1.4;
+    drawFrame(images[a], 1, rect, scale, sweep, pan);
+    if (b !== a) {
+      drawFrame(images[b], blend, rect, scale, sweep + 0.35, pan);
+    }
+
+    if (vignetteCtx) { ctx.drawImage(vignetteLayer, 0, 0, W, H); }
+
+    setLabel(Math.round(scaled));
+    if (progressEl) { progressEl.style.width = (p * 100).toFixed(2) + "%"; }
+  }
+
+  function setPlayUI(mode) {
+    if (!playButton) { return; }
+    var label = "Demo";
+    var aria = "Reproducir demo";
+    if (mode === "playing") {
+      label = "Pausa";
+      aria = "Pausar demo";
+    } else if (mode === "complete") {
+      label = "Repetir";
+      aria = "Repetir demo";
+    } else if (mode === "paused" || (progress > 0.02 && progress < 0.98)) {
+      label = "Continuar";
+      aria = "Continuar demo";
+    }
+    playButton.classList.toggle("is-playing", mode === "playing");
+    playButton.setAttribute("aria-label", aria);
+    playButton.setAttribute("aria-pressed", mode === "playing" ? "true" : "false");
+    if (playLabel) { playLabel.textContent = label; }
+  }
+
+  function disableDemo() {
+    cinema.classList.remove("can-play");
+    cinema.classList.add("demo-disabled");
+    pendingDemo = false;
+    window.clearTimeout(demoStartTimer);
+    if (scrollTween && scrollSuspended) {
+      scrollTween.resume();
+      scrollSuspended = false;
+    }
+    var trigger = document.querySelector("[data-demo-trigger]");
+    if (trigger) {
+      trigger.textContent = "Ver cómo funciona";
+      trigger.removeAttribute("data-demo-trigger");
+    }
+  }
+
+  function stopDemo(resumeScroll) {
+    if (demoTween) {
+      demoTween.kill();
+      demoTween = null;
+    }
+    demoActive = false;
+    cinema.classList.remove("is-demo-playing");
+    setPlayUI(resumeScroll ? "idle" : "paused");
+    if (resumeScroll && scrollTween) {
+      scrollTween.resume();
+      scrollSuspended = false;
+    }
+  }
+
+  function startDemo() {
+    if (!scrollTween || reduceMotion) { return; }
+    if (demoActive) {
+      stopDemo(false);
+      return;
+    }
+    if (progress >= 0.995) { progress = 0; }
+    scrollTween.pause();
+    scrollSuspended = true;
+    demoActive = true;
+    cinema.classList.add("is-demo-playing");
+    setPlayUI("playing");
+    var playState = { p: progress };
+    demoTween = window.gsap.to(playState, {
+      p: 1,
+      duration: Math.max(2.4, (1 - progress) * 5.6),
+      ease: "none",
+      onUpdate: function () {
+        progress = playState.p;
+        render(progress);
+      },
+      onComplete: function () {
+        demoTween = null;
+        demoActive = false;
+        cinema.classList.remove("is-demo-playing");
+        setPlayUI("complete");
+      },
+    });
+  }
+
+  function requestDemo() {
+    if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
+    cinema.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    window.clearTimeout(demoStartTimer);
+    if (cinema.classList.contains("is-ready")) {
+      demoStartTimer = window.setTimeout(startDemo, 700);
+    } else {
+      pendingDemo = true;
+    }
+  }
+
+  if (playButton) { playButton.addEventListener("click", startDemo); }
+  document.querySelectorAll("[data-demo-trigger]").forEach(function (trigger) {
+    trigger.addEventListener("click", function (event) {
+      if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
+      event.preventDefault();
+      requestDemo();
+    });
+  });
+  window.addEventListener("scroll", function () {
+    if (demoActive) {
+      stopDemo(true);
+    } else if (scrollSuspended && scrollTween) {
+      scrollTween.resume();
+      scrollSuspended = false;
+      setPlayUI("idle");
+    }
+  }, { passive: true });
+
+  function setup() {
+    // Ocultar fallback cuando el canvas está listo
+    cinema.classList.add("is-ready");
+    if (fallback) { fallback.setAttribute("aria-hidden", "true"); }
+    resize();
+
+    if (reduceMotion || !gsapReady) {
+      disableDemo();
+      render(0); // frame estático, sin pin ni scrub
+      return;
+    }
+
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    var state = { p: 0 };
+
+    // Secuencia nativa: la escena recorre el scroll sin fijarse ni robar
+    // el desplazamiento. Sin espaciador, sin salto y sin modo por breakpoint.
+    scrollTween = window.gsap.to(state, {
+      p: 1,
+      ease: "none", // scrub lineal: el scroll controla la secuencia
+      scrollTrigger: {
+        trigger: cinema,
+        start: "top top+=72",
+        end: function () {
+          // Sin pin, el frame final debe terminar antes de que el stage salga
+          // por arriba. Usamos su alto real, no el 100 % del viewport.
+          return "+=" + Math.max(320, stage.offsetHeight * 0.55);
+        },
+        scrub: 1.2,
+        invalidateOnRefresh: true,
+      },
+      onUpdate: function () {
+        progress = state.p;
+        render(progress);
+      },
+    });
+    cinema.classList.add("can-play");
+    setPlayUI("idle");
+    if (pendingDemo) {
+      pendingDemo = false;
+      demoStartTimer = window.setTimeout(startDemo, 700);
+    }
+  }
+
+  function scheduleResize() {
+    if (resizeFrame) { return; }
+    resizeFrame = window.requestAnimationFrame(function () {
+      resizeFrame = 0;
+      resize();
+      if (window.ScrollTrigger) { window.ScrollTrigger.refresh(); }
+    });
+  }
+
+  window.addEventListener("resize", scheduleResize, { passive: true });
+
+  // Precarga bajo demanda. Si alguno falla, conservamos la captura estática
+  // en lugar de ocultarla y dejar el canvas vacío.
+  var framesStarted = false;
+  function loadFrames() {
+    if (framesStarted) { return; }
+    framesStarted = true;
+    frames.forEach(function (frame) {
+      var img = new Image();
+      img.decoding = "async";
+      img.onload = function () {
+        images[frames.indexOf(frame)] = img;
+        loaded += 1;
+        if (loaded === frames.length && failed === 0) { setup(); }
+      };
+      img.onerror = function () {
+        failed += 1;
+        loaded += 1;
+        if (loaded === frames.length && failed > 0) {
+          cinema.classList.remove("is-ready");
+          disableDemo();
+        }
+      };
+      img.src = frame.src;
+      images[frames.indexOf(frame)] = img;
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var frameObserver = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+        loadFrames();
+        frameObserver.disconnect();
+      }
+    }, { rootMargin: "300px 0px" });
+    frameObserver.observe(cinema);
+  } else {
+    loadFrames();
+  }
+})();
