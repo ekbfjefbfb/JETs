@@ -15,7 +15,7 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var PHI = 1.6180339887;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   var W = 0, H = 0, cx = 0, cy = 0, base = 0;
 
   var scrollY = window.scrollY || 0;
@@ -23,7 +23,7 @@
   var smoothPX = 0, smoothPY = 0, smoothScroll = 0;
 
   // Campo de partículas que orbita lentamente
-  var N = 48;
+  var N = 32;
   var particles = [];
   for (var i = 0; i < N; i++) {
     particles.push({
@@ -145,7 +145,7 @@
   var running = false;
   var last = 0;
   var resizeFrame = 0;
-  var frameInterval = 1000 / 30;
+  var frameInterval = 1000 / 24;
 
   function frame(now) {
     if (!running) { return; }
@@ -186,8 +186,19 @@
     pointerX = (e.clientX / Math.max(W, 1)) * 2 - 1;
     pointerY = (e.clientY / Math.max(H, 1)) * 2 - 1;
   }, { passive: true });
+  var cinemaVisible = false;
+  var cinema = document.querySelector("[data-cinema]");
+  if (cinema && "IntersectionObserver" in window) {
+    var cinemaObserver = new IntersectionObserver(function (entries) {
+      cinemaVisible = entries[0].isIntersecting;
+      if (cinemaVisible) { stop(); }
+      else if (!document.hidden && !reduceMotion) { start(); }
+    }, { rootMargin: "80px 0px" });
+    cinemaObserver.observe(cinema);
+  }
+
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { stop(); } else { start(); }
+    if (document.hidden || cinemaVisible) { stop(); } else { start(); }
   });
 
   resize();

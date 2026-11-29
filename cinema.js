@@ -50,18 +50,22 @@
   var lastLabel = -1;
   var copyTimer = 0;
   var resizeFrame = 0;
+  var lastMotionRender = 0;
   var scrollTween = null;
+  var scrollState = { p: 0 };
   var scrollSuspended = false;
   var demoTween = null;
   var demoActive = false;
   var pendingDemo = false;
   var demoStartTimer = 0;
+  var demoStartedAt = 0;
+  var resumeScrollFrame = 0;
 
   function resize() {
     var rect = stage.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, W < 640 ? 1.25 : 1.75);
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     canvas.style.width = W + "px";
@@ -222,6 +226,14 @@
     if (progressEl) { progressEl.style.width = (p * 100).toFixed(2) + "%"; }
   }
 
+  function renderMotion(p) {
+    progress = p;
+    var now = performance.now();
+    if (now - lastMotionRender < 1000 / 30) { return; }
+    lastMotionRender = now;
+    render(progress);
+  }
+
   function setPlayUI(mode) {
     if (!playButton) { return; }
     var label = "Demo";
@@ -247,10 +259,7 @@
     cinema.classList.add("demo-disabled");
     pendingDemo = false;
     window.clearTimeout(demoStartTimer);
-    if (scrollTween && scrollSuspended) {
-      scrollTween.resume();
-      scrollSuspended = false;
-    }
+    if (scrollTween && scrollSuspended) { resumeScroll(); }
     var trigger = document.querySelector("[data-demo-trigger]");
     if (trigger) {
       trigger.textContent = "Ver cómo funciona";
@@ -258,22 +267,25 @@
     }
   }
 
-  function stopDemo(resumeScroll) {
+  function stopDemo(restoreScroll) {
     if (demoTween) {
       demoTween.kill();
       demoTween = null;
     }
     demoActive = false;
     cinema.classList.remove("is-demo-playing");
-    setPlayUI(resumeScroll ? "idle" : "paused");
-    if (resumeScroll && scrollTween) {
-      scrollTween.resume();
-      scrollSuspended = false;
-    }
+    setPlayUI(restoreScroll ? "idle" : "paused");
+    if (restoreScroll && scrollTween) { scheduleScrollResume(); }
   }
 
   function startDemo() {
     if (!scrollTween || reduceMotion) { return; }
+    pendingDemo = false;
+    window.clearTimeout(demoStartTimer);
+    if (resumeScrollFrame) {
+      window.cancelAnimationFrame(resumeScrollFrame);
+      resumeScrollFrame = 0;
+    }
     if (demoActive) {
       stopDemo(false);
       return;
@@ -282,6 +294,7 @@
     scrollTween.pause();
     scrollSuspended = true;
     demoActive = true;
+    demoStartedAt = performance.now();
     cinema.classList.add("is-demo-playing");
     setPlayUI("playing");
     var playState = { p: progress };
@@ -290,27 +303,75 @@
       duration: Math.max(2.4, (1 - progress) * 5.6),
       ease: "none",
       onUpdate: function () {
-        progress = playState.p;
-        render(progress);
+        renderMotion(playState.p);
       },
       onComplete: function () {
         demoTween = null;
         demoActive = false;
+        progress = 1;
+        render(1);
         cinema.classList.remove("is-demo-playing");
         setPlayUI("complete");
       },
     });
   }
 
+  function scheduleDemoStart(delay) {
+    window.clearTimeout(demoStartTimer);
+    demoStartTimer = window.setTimeout(function () {
+      if (!pendingDemo) { return; }
+      pendingDemo = false;
+      startDemo();
+    }, delay);
+  }
+
+  function createScrollTween() {
+    scrollState.p = progress;
+    return window.gsap.to(scrollState, {
+      p: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: cinema,
+        start: "top top+=72",
+        end: "+=100%",
+        scrub: 1.2,
+        invalidateOnRefresh: true,
+        onScrubComplete: function () {
+          progress = scrollState.p;
+          render(progress);
+        },
+      },
+      onUpdate: function () {
+        renderMotion(scrollState.p);
+      },
+    });
+  }
+
+  function resumeScroll() {
+    if (!scrollTween) { return; }
+    if (scrollTween.scrollTrigger) { scrollTween.scrollTrigger.kill(); }
+    scrollTween.kill();
+    scrollSuspended = false;
+    scrollTween = createScrollTween();
+    if (scrollTween.scrollTrigger) {
+      progress = scrollTween.scrollTrigger.progress;
+      render(progress);
+    }
+  }
+
+  function scheduleScrollResume() {
+    if (resumeScrollFrame || !scrollSuspended) { return; }
+    resumeScrollFrame = window.requestAnimationFrame(function () {
+      resumeScrollFrame = 0;
+      if (!demoActive) { resumeScroll(); }
+    });
+  }
+
   function requestDemo() {
     if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
     cinema.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    window.clearTimeout(demoStartTimer);
-    if (cinema.classList.contains("is-ready")) {
-      demoStartTimer = window.setTimeout(startDemo, 700);
-    } else {
-      pendingDemo = true;
-    }
+    pendingDemo = true;
+    scheduleDemoStart(700);
   }
 
   if (playButton) { playButton.addEventListener("click", startDemo); }
@@ -322,12 +383,15 @@
     });
   });
   window.addEventListener("scroll", function () {
+    if (pendingDemo) {
+      scheduleDemoStart(180);
+      return;
+    }
     if (demoActive) {
-      stopDemo(true);
+      if (performance.now() - demoStartedAt > 120) { stopDemo(true); }
     } else if (scrollSuspended && scrollTween) {
-      scrollTween.resume();
-      scrollSuspended = false;
       setPlayUI("idle");
+      scheduleScrollResume();
     }
   }, { passive: true });
 
@@ -344,35 +408,10 @@
     }
 
     window.gsap.registerPlugin(window.ScrollTrigger);
-    var state = { p: 0 };
-
-    // Secuencia nativa: la escena recorre el scroll sin fijarse ni robar
-    // el desplazamiento. Sin espaciador, sin salto y sin modo por breakpoint.
-    scrollTween = window.gsap.to(state, {
-      p: 1,
-      ease: "none", // scrub lineal: el scroll controla la secuencia
-      scrollTrigger: {
-        trigger: cinema,
-        start: "top top+=72",
-        end: function () {
-          // Sin pin, el frame final debe terminar antes de que el stage salga
-          // por arriba. Usamos su alto real, no el 100 % del viewport.
-          return "+=" + Math.max(320, stage.offsetHeight * 0.55);
-        },
-        scrub: 1.2,
-        invalidateOnRefresh: true,
-      },
-      onUpdate: function () {
-        progress = state.p;
-        render(progress);
-      },
-    });
+    scrollTween = createScrollTween();
     cinema.classList.add("can-play");
     setPlayUI("idle");
-    if (pendingDemo) {
-      pendingDemo = false;
-      demoStartTimer = window.setTimeout(startDemo, 700);
-    }
+    if (pendingDemo) { scheduleDemoStart(180); }
   }
 
   function scheduleResize() {
