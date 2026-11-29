@@ -129,7 +129,7 @@
             Un escritorio nativo en Rust con GitHub y terminal PTY
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-download" href="downloads/jet-linux.sh" download="jet-linux.sh">Descargar JET</a>
+            <a class="btn btn-primary" id="hero-download" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh" download="jet-linux.sh">Descargar JET</a>
             <a class="btn btn-ghost" id="hero-demo" href="#producto" data-demo-trigger><span class="demo-play-icon" aria-hidden="true"></span>Ver demo</a>
           </div>
           <p class="hero-meta">
@@ -203,23 +203,23 @@
           <p class="download-reco-label" id="reco-label">Tu sistema</p>
           <p class="download-reco-name" id="reco-name">JET para tu plataforma</p>
           <p class="download-reco-hint" id="reco-hint">Descarga el paquete recomendado para tu equipo</p>
-          <a class="btn btn-primary" id="reco-download" href="downloads/jet-linux.sh" download="jet-linux.sh">
+          <a class="btn btn-primary" id="reco-download" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh" download="jet-linux.sh">
             Descargar JET completo
           </a>
         </div>
 
         <!-- Comando de instalación rápida copiable -->
         <div class="download-command">
-          <p class="download-command-label" id="cmd-label">Instálalo desde el código</p>
+          <p class="download-command-label" id="cmd-label">Descarga y ejecuta</p>
           <div class="copy-field">
-            <pre class="copy-field-code" aria-labelledby="cmd-label"><code id="install-command">git clone https://github.com/ekbfjefbfb/JETs &amp;&amp; cd JETs &amp;&amp; ./scripts/install.sh</code></pre>
-            <button class="copy-btn" type="button" data-copy-target="install-command" aria-label="Copiar comando de instalación">
+            <pre class="copy-field-code" aria-labelledby="cmd-label"><code id="install-command">curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh &amp;&amp; sh jet-linux.sh</code></pre>
+            <button class="copy-btn" type="button" data-copy-target="install-command" aria-label="Copiar comando de descarga">
               <span class="copy-btn-text">Copiar</span>
             </button>
           </div>
           <p class="copy-feedback" role="status" data-copy-feedback></p>
           <p class="download-command-note">
-            Requiere Rust ≥ 1.85, Git y herramientas de compilación de tu sistema
+            Linux y macOS requieren Rust estable
           </p>
         </div>
       </div>
@@ -232,7 +232,7 @@
             <span class="download-card-tag">.sh</span>
           </div>
           <p class="download-card-desc">Instalador <code>.sh</code> con Rust estable</p>
-          <a class="download-card-link" href="downloads/jet-linux.sh" download="jet-linux.sh">
+          <a class="download-card-link" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh" download="jet-linux.sh">
             Descargar para Linux
           </a>
         </li>
@@ -242,7 +242,7 @@
             <span class="download-card-tag">.sh</span>
           </div>
           <p class="download-card-desc">Script <code>.sh</code> para Apple Silicon e Intel</p>
-          <a class="download-card-link" href="downloads/jet-macos.sh" download="jet-macos.sh">
+          <a class="download-card-link" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-macos.sh" download="jet-macos.sh">
             Descargar para macOS
           </a>
         </li>
@@ -252,10 +252,10 @@
             <span class="download-card-tag">.ps1 o .bat</span>
           </div>
           <p class="download-card-desc">Scripts <code>.ps1</code> y <code>.bat</code></p>
-          <a class="download-card-link" href="downloads/jet-windows.ps1" download="jet-windows.ps1">
+          <a class="download-card-link" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-windows.ps1" download="jet-windows.ps1">
             Descargar para Windows
           </a>
-          <a class="download-card-alt" href="downloads/jet-windows.bat" download="jet-windows.bat">Descargar .bat</a>
+          <a class="download-card-alt" href="https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-windows.bat" download="jet-windows.bat">Descargar .bat</a>
         </li>
       </ul>
 
@@ -323,6 +323,7 @@ cargo build --release -p jet-app -p jet-cli</code></pre>
     </div>
     <p class="foot-note">Sin cuentas ni servidor propio</p>
     <nav class="foot-nav" aria-label="Pie">
+      <a href="mailto:contacto@proyectosdenuevos.com">proyectosdenuevos.com</a>
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a>

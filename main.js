@@ -118,25 +118,27 @@
     });
   });
 
+  var RELEASE = "https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/";
+
   /* ── Detección de sistema para la descarga recomendada ── */
   var PLATFORMS = {
     linux: {
       name: "JET para Linux",
-      hint: "Paquete .deb o AppImage portable",
+      hint: "Script .sh desde el release",
       file: "jet-linux.sh",
-      command: "git clone https://github.com/ekbfjefbfb/JETs && cd JETs && ./scripts/install.sh",
+      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
       name: "JET para macOS",
-      hint: "Apple Silicon e Intel. Sin runtime",
+      hint: "Script .sh desde el release",
       file: "jet-macos.sh",
-      command: "git clone https://github.com/ekbfjefbfb/JETs\ncd JETs\ncargo build --release -p jet-app -p jet-cli\nmkdir -p \"$HOME/.local/bin\"\ncp target/release/jet target/release/team \"$HOME/.local/bin/\"",
+      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-macos.sh -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
-      hint: "jet.exe con terminal nativa",
+      hint: "Script .ps1 desde el release",
       file: "jet-windows.ps1",
-      command: "git clone https://github.com/ekbfjefbfb/JETs\ncd JETs\ncargo build --release -p jet-app -p jet-cli",
+      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-windows.ps1 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
     },
   };
 
@@ -170,7 +172,7 @@
     if (installCommand) { installCommand.textContent = info.command; }
     [recoDownload, heroDownload].forEach(function (el) {
       if (!el) { return; }
-      el.setAttribute("href", "downloads/" + info.file);
+      el.setAttribute("href", RELEASE + info.file);
       el.setAttribute("download", info.file);
     });
     var card = document.querySelector('[data-platform-card="' + platform + '"]');
