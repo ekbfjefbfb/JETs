@@ -68,7 +68,7 @@
     window.gsap.to(heroFigure, {
       y: -28,
       ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
     });
   }
 
@@ -90,7 +90,7 @@
     function tickScenes() {
       var moving = false;
       scenes.forEach(function (scene) {
-        scene.current += (scene.target - scene.current) * 0.12;
+        scene.current += (scene.target - scene.current) * 0.34;
         if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
         else { moving = true; }
         var p = scene.current;
