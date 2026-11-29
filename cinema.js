@@ -20,6 +20,7 @@
   var titleEl = cinema.querySelector("[data-cinema-title]");
   var captionEl = cinema.querySelector("[data-cinema-caption]");
   var progressEl = cinema.querySelector("[data-cinema-progress]");
+  var chapterEls = document.querySelectorAll(".cinema-chapters li");
   var playButton = cinema.querySelector("[data-cinema-play]");
   var playLabel = cinema.querySelector("[data-cinema-play-label]");
   var fallback = cinema.querySelector(".cinema-fallback");
@@ -226,7 +227,7 @@
     var chapter = Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT));
     var tints = ["200,212,228", "214,203,230", "230,214,194", "224,190,150"];
     var glow = ctx.createRadialGradient(W * 0.5, H * 0.12, 0, W * 0.5, H * 0.3, W * 0.7);
-    glow.addColorStop(0, "rgba(" + tints[chapter] + ",0.10)");
+    glow.addColorStop(0, "rgba(" + tints[chapter] + ",0.06)");
     glow.addColorStop(1, "rgba(" + tints[chapter] + ",0)");
     ctx.save();
     ctx.globalCompositeOperation = "screen";
@@ -236,7 +237,8 @@
 
     if (vignetteCtx) { ctx.drawImage(vignetteLayer, 0, 0, W, H); }
 
-    setLabel(Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT)));
+    setLabel(chapter);
+    chapterEls.forEach(function (el, i) { el.classList.toggle("is-active", i === chapter); });
     if (progressEl) { progressEl.style.width = (p * 100).toFixed(2) + "%"; }
 
     // Liberación única al cerrar la secuencia: el movimiento desemboca en la descarga.

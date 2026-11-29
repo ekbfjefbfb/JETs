@@ -796,6 +796,29 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   to { opacity: 1; transform: none; }
 }
 
+.cinema-chapters {
+  list-style: none;
+  margin: 0 0 clamp(28px, 3vw, 44px);
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cinema-chapters li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: "Geist Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  transition: color var(--fast) var(--ease-out);
+}
+.cinema-chapters li span { color: var(--faint); }
+.cinema-chapters li.is-active,
+.cinema-chapters li.is-active span { color: var(--text); }
+
 .logo-strip {
   list-style: none;
   margin: 0 0 clamp(40px, 5vw, 64px);
@@ -902,7 +925,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   padding: clamp(24px, 3vw, 40px);
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
-    radial-gradient(90% 120% at 0% 100%, rgba(224, 190, 150, calc(var(--scene-progress, 0) * 0.10)), transparent 62%),
     rgba(20, 22, 26, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -919,9 +941,13 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   background: radial-gradient(90% 140% at 0% 100%, rgba(232, 196, 150, 0.22), transparent 62%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 520ms var(--ease-out);
 }
-.download-reco.is-awake::after { opacity: 1; }
+.download-reco.is-awake::after { animation: cta-halo 900ms var(--ease-out) both; }
+@keyframes cta-halo {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .download-reco.is-awake .btn-primary { animation: cta-wake 620ms var(--ease-out) both; }
 @keyframes cta-wake {
   from { transform: translateY(8px); }
@@ -1488,7 +1514,8 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   .cinema-stage::after,
   .download-reco::after { display: none; }
   .cinema.is-blooming .cinema-stage::after,
-  .download-reco.is-awake .btn-primary { animation: none !important; }
+  .download-reco.is-awake .btn-primary,
+  .download-reco.is-awake::after { animation: none !important; }
   .cinema.is-changing .cinema-copy * { animation: none; }
   .btn-primary::after,
   .site-nav .head-cta::after { display: none; }
