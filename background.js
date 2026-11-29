@@ -156,7 +156,7 @@
     var k = 1 - Math.pow(0.001, dt / 1000); // suavizado independiente del framerate
     smoothPX += (pointerX - smoothPX) * k;
     smoothPY += (pointerY - smoothPY) * k;
-    smoothScroll += (scrollY - smoothScroll) * Math.min(1, k * 3);
+    smoothScroll += (scrollY - smoothScroll) * Math.min(1, k * 2);
     draw(now);
   }
 

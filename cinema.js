@@ -364,7 +364,7 @@
         trigger: cinema,
         start: "top top+=72",
         end: "+=75%",
-        scrub: true,
+        scrub: 0.45,
         invalidateOnRefresh: true,
         onScrubComplete: function () {
           progress = scrollState.p;
