@@ -30,11 +30,15 @@
     if (fallback.complete && !fallback.naturalWidth) { fallback.src = "screenshots/tasks.png"; }
   }
 
+  // Secuencia de 40 fotogramas: 10 por vista, con barrido y crossfade
+  // horneados para que el scroll se lea como vídeo, no como diapositivas.
+  var FRAME_COUNT = 40;
+  var PER_SEGMENT = 10;
   var frames = [
-    { src: "screenshots/tasks.webp",  title: "Tablero",  caption: "Bandeja enfocada" },
-    { src: "screenshots/chat.webp",   title: "Chat",     caption: "Presencia en directo" },
-    { src: "screenshots/detail.webp", title: "Detalle",  caption: "Inspector lateral" },
-    { src: "screenshots/github.webp", title: "GitHub",   caption: "Cuenta e incidencias" },
+    { title: "Tablero",  caption: "Bandeja enfocada" },
+    { title: "Chat",     caption: "Presencia en directo" },
+    { title: "Detalle",  caption: "Inspector lateral" },
+    { title: "GitHub",   caption: "Cuenta e incidencias" },
   ];
 
   var images = [];
@@ -201,28 +205,23 @@
   function render(p) {
     if (!W || !H) { return; }
     p = Math.max(0, Math.min(1, p));
-    var scaled = p * (frames.length - 1);
-    var a = Math.floor(scaled);
-    var b = Math.min(frames.length - 1, a + 1);
-    var blend = scaled - a;
+    var scaled = p * (FRAME_COUNT - 1);
+    var frameIndex = Math.round(scaled);
 
     // Capa de estudio precalculada: fondo, halo y sombra.
     ctx.clearRect(0, 0, W, H);
     if (studioCtx) { ctx.drawImage(studioLayer, 0, 0, W, H); }
 
     var rect = frameRect;
-    var breath = Math.sin(scaled * Math.PI) * 0.006;
-    var scale = 1.025 - scaled * 0.025 + breath;
-    var pan = Math.sin(scaled * Math.PI) * 8;
-    var sweep = (scaled / Math.max(1, frames.length - 1)) * 1.4;
-    drawFrame(images[a], 1, rect, scale, sweep, pan);
-    if (b !== a) {
-      drawFrame(images[b], blend, rect, scale, sweep + 0.35, pan);
-    }
+    var breath = Math.sin(p * Math.PI) * 0.01;
+    var scale = 1.03 - p * 0.03 + breath;
+    var pan = Math.sin(p * Math.PI) * 10;
+    var sweep = p * 1.4;
+    drawFrame(images[frameIndex], 1, rect, scale, sweep, pan);
 
     if (vignetteCtx) { ctx.drawImage(vignetteLayer, 0, 0, W, H); }
 
-    setLabel(Math.round(scaled));
+    setLabel(Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT)));
     if (progressEl) { progressEl.style.width = (p * 100).toFixed(2) + "%"; }
   }
 
@@ -431,25 +430,27 @@
   function loadFrames() {
     if (framesStarted) { return; }
     framesStarted = true;
-    frames.forEach(function (frame) {
-      var img = new Image();
-      img.decoding = "async";
-      img.onload = function () {
-        images[frames.indexOf(frame)] = img;
-        loaded += 1;
-        if (loaded === frames.length && failed === 0) { setup(); }
-      };
-      img.onerror = function () {
-        failed += 1;
-        loaded += 1;
-        if (loaded === frames.length && failed > 0) {
-          cinema.classList.remove("is-ready");
-          disableDemo();
-        }
-      };
-      img.src = frame.src;
-      images[frames.indexOf(frame)] = img;
-    });
+    for (var i = 0; i < FRAME_COUNT; i++) {
+      (function (index) {
+        var img = new Image();
+        img.decoding = "async";
+        img.onload = function () {
+          images[index] = img;
+          loaded += 1;
+          if (loaded === FRAME_COUNT && failed === 0) { setup(); }
+        };
+        img.onerror = function () {
+          failed += 1;
+          loaded += 1;
+          if (loaded === FRAME_COUNT && failed > 0) {
+            cinema.classList.remove("is-ready");
+            disableDemo();
+          }
+        };
+        img.src = "screenshots/sequence/frame-" + String(index + 1).padStart(3, "0") + ".webp";
+        images[index] = img;
+      })(i);
+    }
   }
 
   if ("IntersectionObserver" in window) {
