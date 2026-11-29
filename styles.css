@@ -612,7 +612,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 }
 .cinema-stage {
   position: relative;
-  height: min(82vh, 820px);
+  height: min(100vh, 960px);
   min-height: 540px;
   overflow: hidden;
   border-radius: 0;
@@ -882,6 +882,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   padding: clamp(24px, 3vw, 40px);
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    radial-gradient(90% 120% at 0% 100%, rgba(224, 190, 150, calc(var(--scene-progress, 0) * 0.10)), transparent 62%),
     rgba(20, 22, 26, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);

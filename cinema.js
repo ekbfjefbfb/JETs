@@ -219,6 +219,19 @@
     var sweep = p * 1.4;
     drawFrame(images[frameIndex], 1, rect, scale, sweep, pan);
 
+    // Color de capítulo: la luz del estudio cambia con cada vista y
+    // conduce la mirada hacia la descarga al cerrar la secuencia.
+    var chapter = Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT));
+    var tints = ["200,212,228", "214,203,230", "230,214,194", "224,190,150"];
+    var glow = ctx.createRadialGradient(W * 0.5, H * 0.12, 0, W * 0.5, H * 0.3, W * 0.7);
+    glow.addColorStop(0, "rgba(" + tints[chapter] + ",0.10)");
+    glow.addColorStop(1, "rgba(" + tints[chapter] + ",0)");
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
     if (vignetteCtx) { ctx.drawImage(vignetteLayer, 0, 0, W, H); }
 
     setLabel(Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT)));
@@ -261,7 +274,7 @@
     if (scrollTween && scrollSuspended) { resumeScroll(); }
     var trigger = document.querySelector("[data-demo-trigger]");
     if (trigger) {
-      trigger.textContent = "Ver cómo funciona";
+      trigger.textContent = "Ver demo";
       trigger.removeAttribute("data-demo-trigger");
     }
   }
@@ -332,7 +345,7 @@
       scrollTrigger: {
         trigger: cinema,
         start: "top top+=72",
-        end: "+=100%",
+        end: "+=75%",
         scrub: 1.2,
         invalidateOnRefresh: true,
         onScrubComplete: function () {

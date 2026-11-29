@@ -285,7 +285,7 @@ test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ 
     visibleReveals: document.querySelectorAll('[data-reveal].is-visible').length,
     totalReveals: document.querySelectorAll('[data-reveal]').length,
   }));
-  expect(reducedState.cta).toBe('Ver cómo funciona');
+  expect(reducedState.cta).toBe('Ver demo');
   expect(reducedState.canPlay).toBe(false);
   expect(reducedState.buttonDisplay).toBe('none');
   expect(reducedState.visibleReveals).toBe(reducedState.totalReveals);
@@ -318,11 +318,11 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
     canPlay: document.querySelector('[data-cinema]').classList.contains('can-play'),
     ready: document.querySelector('[data-cinema]').classList.contains('is-ready'),
   }));
-  expect(noGsapState).toEqual({ cta: 'Ver cómo funciona', canPlay: false, ready: true });
+  expect(noGsapState).toEqual({ cta: 'Ver demo', canPlay: false, ready: true });
   await noGsapContext.close();
 
   const noImagesContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-  await noImagesContext.route('**/screenshots/*.webp', (route) => route.abort());
+  await noImagesContext.route('**/screenshots/**/*.webp', (route) => route.abort());
   const noImages = await noImagesContext.newPage();
   await noImages.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   await noImages.locator('[data-cinema]').scrollIntoViewIfNeeded();
@@ -338,7 +338,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   expect(noImagesState.canvasOpacity).toBe('0');
   expect(noImagesState.fallbackOpacity).toBe('1');
   expect(noImagesState.fallbackNaturalWidth).toBeGreaterThan(0);
-  expect(noImagesState.cta).toBe('Ver cómo funciona');
+  expect(noImagesState.cta).toBe('Ver demo');
   await noImagesContext.close();
 
   const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
