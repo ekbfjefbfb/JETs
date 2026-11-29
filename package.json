@@ -5,7 +5,9 @@
   "description": "QA reproducible para la landing de JET",
   "scripts": {
     "dev": "node tests/server.js",
-    "test": "playwright test",
+    "test": "playwright test --project=chromium",
+    "test:cross-browser": "playwright test --project=firefox --project=webkit",
+    "test:all": "playwright test",
     "test:install": "playwright install chromium firefox webkit",
     "test:headed": "playwright test --headed",
     "test:report": "playwright show-report"

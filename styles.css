@@ -1314,6 +1314,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
     gap: 16px;
   }
   .foot-note { min-width: 0; }
+  .foot-nav { flex-wrap: wrap; gap: 8px 16px; }
 }
 
 @media (max-width: 380px) {
