@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JET — Equipo, agentes de IA y terminal en una sola app</title>
-  <meta name="description" content="JET reúne tareas, chat, GitHub y terminal real para coordinar equipos de desarrollo y agentes de IA. Nativo en Rust para Windows, macOS y Linux." />
+  <title>JET equipo y terminal</title>
+  <meta name="description" content="Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows, macOS y Linux" />
   <meta name="theme-color" content="#0b0c0e" />
-  <meta property="og:title" content="JET — Tu equipo y tu IA, en una sola ventana" />
-  <meta property="og:description" content="Tareas, chat, GitHub y terminal real para tu equipo y tus agentes de IA. Sin registro ni servidor propio." />
+  <meta property="og:title" content="JET equipo y terminal" />
+  <meta property="og:description" content="Tareas, chat, GitHub y terminal PTY en una sola ventana" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -123,10 +123,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div class="hero-copy" data-reveal data-stagger>
-          <p class="eyebrow hero-eyebrow">Para equipos que construyen con IA</p>
-          <h1 id="hero-title">Tu equipo y tu IA, en una sola ventana</h1>
+          <p class="eyebrow hero-eyebrow">Equipos y agentes</p>
+          <h1 id="hero-title">El equipo arriba y la terminal abajo</h1>
           <p class="lede">
-            Tareas, chat, GitHub y terminal real sin perder el contexto
+            Un escritorio nativo en Rust con GitHub y terminal PTY
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" id="hero-download" href="downloads/jet-linux.sh" download="jet-linux.sh">Descargar JET</a>
@@ -135,7 +135,7 @@
           <p class="hero-meta">
             <span>Nativo en Rust</span>
             <span>Windows macOS y Linux</span>
-            <span>Sin registro ni servidor propio</span>
+            <span>Sin cuentas ni servidor</span>
           </p>
         </div>
 
@@ -145,7 +145,7 @@
             <title id="vitruvio-title">Hombre de Vitruvio con dos poses inscritas en un círculo y un cuadrado, con la proporción áurea</title>
             <use href="#vitruvio-figure"></use>
           </svg>
-          <figcaption>Diseño nativo · proporción 1.618</figcaption>
+          <figcaption>Círculo cuadrado y cuerpo</figcaption>
         </figure>
       </div>
     </section>
@@ -153,9 +153,9 @@
     <!-- ─────────────────────── PRODUCTO ─────────────────────── -->
     <section id="producto" class="product" aria-labelledby="product-title">
       <header class="section-head product-head" data-reveal data-stagger>
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Del plan al código</p>
-        <h2 id="product-title">De la tarea al terminal, sin perder el hilo</h2>
-        <p class="section-lede">Personas y agentes comparten el mismo contexto de trabajo</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Producto</p>
+        <h2 id="product-title">Todo el flujo en una sola ventana</h2>
+        <p class="section-lede">Estado compartido arriba y terminal PTY abajo</p>
       </header>
 
       <!-- Escena cinematográfica: Canvas + frames reales + GSAP scrub -->
@@ -193,8 +193,8 @@
     <section id="descargar" class="download" aria-labelledby="download-title">
       <header class="section-head" data-reveal data-stagger>
         <p class="eyebrow">Descargar</p>
-        <h2 id="download-title">Empieza con JET en tu sistema</h2>
-        <p class="section-lede">Windows, macOS y Linux. Sin registro ni runtime</p>
+        <h2 id="download-title">JET para tu sistema</h2>
+        <p class="section-lede">Binarios nativos para Linux macOS y Windows</p>
       </header>
 
       <!-- Descarga recomendada (se rellena según el sistema del visitante) -->
@@ -249,7 +249,7 @@
         <li class="download-card" data-platform-card="windows">
           <div class="download-card-head">
             <span class="download-card-os">Windows</span>
-            <span class="download-card-tag">.ps1 · .bat</span>
+            <span class="download-card-tag">.ps1 o .bat</span>
           </div>
           <p class="download-card-desc">Scripts <code>.ps1</code> y <code>.bat</code></p>
           <a class="download-card-link" href="downloads/jet-windows.ps1" download="jet-windows.ps1">
@@ -269,8 +269,8 @@
     <section id="instalar" class="install" aria-labelledby="install-title">
       <header class="section-head" data-reveal data-stagger>
         <p class="eyebrow">Instalar</p>
-        <h2 id="install-title">Compila JET en tu plataforma</h2>
-        <p class="section-lede">Rust ≥ 1.85, Git y herramientas de compilación. Sin WebView ni runtime</p>
+        <h2 id="install-title">Instala en tres plataformas</h2>
+        <p class="section-lede">Sin runtime sin WebView y sin servidor</p>
       </header>
 
       <div class="install-tabs" role="tablist" aria-label="Plataforma">
@@ -319,9 +319,9 @@ cargo build --release -p jet-app -p jet-cli</code></pre>
   <footer class="site-foot" data-reveal>
     <div class="foot-brand">
       <img src="assets/jet.svg" width="22" height="22" alt="" />
-      <span>JET · Equipo, IA y terminal</span>
+      <span>JET equipo y terminal</span>
     </div>
-    <p class="foot-note">Proyecto JET · Sin registro ni servidor propio</p>
+    <p class="foot-note">Sin cuentas ni servidor propio</p>
     <nav class="foot-nav" aria-label="Pie">
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
