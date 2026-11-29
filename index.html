@@ -179,6 +179,15 @@
         </div>
       </div>
 
+      <ul class="logo-strip" aria-label="Herramientas conectadas" data-reveal>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l3 3-3 3M14 15h2"/></svg><span>OpenCode</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Claude Code</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l7 18 2-7 7-2z"/></svg><span>Cursor</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M8 12h8"/></svg><span>Codex</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span>Gemini</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 16c0-4 1.8-6 4-6s4 2 4 6M8 16v-2M16 16v-2"/></svg><span>GitHub</span></li>
+      </ul>
+
       <ul class="feature-list" data-reveal data-stagger>
         <li><strong>Agentes sin fricción</strong><span>OpenCode y Claude Code en PTY</span></li>
         <li><strong>Contexto compartido</strong><span>Tareas, chat y GitHub en un repo</span></li>
@@ -283,28 +292,23 @@
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
           <h3>Linux</h3>
           <p>Rust ≥ 1.85, Git y dependencias nativas de X11 o Wayland</p>
-          <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
-cd JETs
-./scripts/install.sh</code></pre>
+          <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code>curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh
+sh jet-linux.sh</code></pre>
           <p class="install-note">Instala en <code>~/.local/bin</code> sin privilegios</p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0" data-panel="macos" hidden>
           <h3>macOS</h3>
           <p>Rust ≥ 1.85 y Xcode Command Line Tools</p>
-          <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
-cd JETs
-cargo build --release -p jet-app -p jet-cli
-mkdir -p "$HOME/.local/bin"
-cp target/release/jet target/release/team "$HOME/.local/bin/"</code></pre>
+          <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code>curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-macos.sh -o jet-macos.sh
+sh jet-macos.sh</code></pre>
           <p class="install-note">Binarios en <code>~/.local/bin</code></p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
           <h3>Windows</h3>
           <p>Rust ≥ 1.85 y Visual Studio Build Tools</p>
-          <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code>git clone https://github.com/ekbfjefbfb/JETs
-cd JETs
-cargo build --release -p jet-app -p jet-cli</code></pre>
-          <p class="install-note">Binarios en <code>target\release</code></p>
+          <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code>curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-windows.ps1 -o jet-windows.ps1
+powershell -File jet-windows.ps1</code></pre>
+          <p class="install-note">Ejecuta el script <code>.ps1</code> desde el release</p>
         </div>
       </div>
 
