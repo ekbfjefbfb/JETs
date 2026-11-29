@@ -111,6 +111,18 @@
     window.addEventListener("resize", updateScenes, { passive: true });
   }
 
+  /* ── Descarga: el CTA despierta una vez al entrar en pantalla ── */
+  var reco = document.querySelector(".download-reco");
+  if (!reduceMotion && reco && "IntersectionObserver" in window) {
+    var wakeObserver = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+        reco.classList.add("is-awake");
+        wakeObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    wakeObserver.observe(reco);
+  }
+
   /* ── Tarjetas: luz que sigue al puntero, sin animar layout ── */
   if (!reduceMotion) {
     document.querySelectorAll(".download-card").forEach(function (card) {

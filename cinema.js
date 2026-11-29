@@ -53,6 +53,8 @@
   var frameRect = { x: 0, y: 0, w: 0, h: 0 };
   var lastLabel = -1;
   var copyTimer = 0;
+  var bloomFired = false;
+  var bloomTimer = 0;
   var resizeFrame = 0;
   var lastMotionRender = 0;
   var scrollTween = null;
@@ -236,6 +238,20 @@
 
     setLabel(Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT)));
     if (progressEl) { progressEl.style.width = (p * 100).toFixed(2) + "%"; }
+
+    // Liberación única al cerrar la secuencia: el movimiento desemboca en la descarga.
+    if (!reduceMotion) {
+      if (p > 0.92 && !bloomFired) {
+        bloomFired = true;
+        cinema.classList.add("is-blooming");
+        window.clearTimeout(bloomTimer);
+        bloomTimer = window.setTimeout(function () {
+          cinema.classList.remove("is-blooming");
+        }, 720);
+      } else if (p < 0.6 && bloomFired) {
+        bloomFired = false;
+      }
+    }
   }
 
   function renderMotion(p) {
