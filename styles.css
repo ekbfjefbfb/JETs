@@ -175,6 +175,21 @@ code, pre {
 }
 .skip-link:focus { left: 0; }
 
+/* Coreografía de página: la misma señal de scroll mueve cada capa.
+   `translate` compone con el `transform` de los reveals sin pelear con él. */
+[data-scene] .hero-copy,
+[data-scene] .vitruvio,
+[data-scene] .section-head > *,
+[data-scene] .logo-strip > li,
+[data-scene] .feature-list > li,
+[data-scene] .download-reco,
+[data-scene] .download-command,
+[data-scene] .download-card,
+[data-scene] .install-tab,
+[data-scene] .install-panel {
+  translate: 0 var(--scene-drift, 0px);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1421,6 +1436,16 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
     transform: none !important;
   }
   .live-dot { animation: none; }
+  [data-scene] .hero-copy,
+  [data-scene] .vitruvio,
+  [data-scene] .section-head > *,
+  [data-scene] .logo-strip > li,
+  [data-scene] .feature-list > li,
+  [data-scene] .download-reco,
+  [data-scene] .download-command,
+  [data-scene] .download-card,
+  [data-scene] .install-tab,
+  [data-scene] .install-panel { translate: none; }
   .cinema-play { display: none !important; }
   .cinema.is-changing .cinema-copy * { animation: none; }
   .btn-primary::after,

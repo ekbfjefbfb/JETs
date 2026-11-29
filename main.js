@@ -72,6 +72,45 @@
     });
   }
 
+  /* ── Coreografía de página: una sola señal suavizada para todas las secciones ──
+     Una única señal 0→1 por sección, interpolada (current += (target-current)*0.12)
+     y escrita solo en custom properties. Sin pin, sin saltos y sin tocar layout. */
+  if (!reduceMotion && "requestAnimationFrame" in window) {
+    var scenes = Array.prototype.map.call(document.querySelectorAll("[data-scene]"), function (el) {
+      return { el: el, target: 0, current: 0 };
+    });
+    var sceneFrame = 0;
+
+    function sceneProgress(el) {
+      var r = el.getBoundingClientRect();
+      var total = Math.max(1, r.height - window.innerHeight * 0.5);
+      return Math.min(1, Math.max(0, -r.top / total));
+    }
+
+    function tickScenes() {
+      var moving = false;
+      scenes.forEach(function (scene) {
+        scene.current += (scene.target - scene.current) * 0.12;
+        if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
+        else { moving = true; }
+        var p = scene.current;
+        var t = p * p * (3 - 2 * p); // smoothstep
+        scene.el.style.setProperty("--scene-drift", ((1 - t) * 18 - t * 18).toFixed(2) + "px");
+        scene.el.style.setProperty("--scene-progress", p.toFixed(4));
+      });
+      sceneFrame = moving ? window.requestAnimationFrame(tickScenes) : 0;
+    }
+
+    function updateScenes() {
+      scenes.forEach(function (scene) { scene.target = sceneProgress(scene.el); });
+      if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
+    }
+
+    updateScenes();
+    window.addEventListener("scroll", updateScenes, { passive: true });
+    window.addEventListener("resize", updateScenes, { passive: true });
+  }
+
   /* ── Tarjetas: luz que sigue al puntero, sin animar layout ── */
   if (!reduceMotion) {
     document.querySelectorAll(".download-card").forEach(function (card) {
