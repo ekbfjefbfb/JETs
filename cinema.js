@@ -49,6 +49,13 @@
   var vignetteCtx = vignetteLayer.getContext("2d");
   var loaded = 0;
   var failed = 0;
+  var anchors = [];
+  for (var ai = 0; ai < FRAME_COUNT; ai += 8) { anchors.push(ai); }
+  if (anchors[anchors.length - 1] !== FRAME_COUNT - 1) { anchors.push(FRAME_COUNT - 1); }
+  var anchorDone = 0;
+  var anchorFailed = 0;
+  var anchorsReady = false;
+  var restStarted = false;
   var progress = 0;
   var W = 0, H = 0, dpr = 1;
   var frameRect = { x: 0, y: 0, w: 0, h: 0 };
@@ -158,6 +165,17 @@
     vignetteCtx.fillRect(0, 0, W, H);
   }
 
+  function nearestLoaded(index) {
+    if (images[index] && images[index].complete && images[index].naturalWidth) { return images[index]; }
+    for (var offset = 1; offset < FRAME_COUNT; offset += 1) {
+      var before = images[index - offset];
+      var after = images[index + offset];
+      if (before && before.complete && before.naturalWidth) { return before; }
+      if (after && after.complete && after.naturalWidth) { return after; }
+    }
+    return null;
+  }
+
   function drawFrame(img, alpha, rect, scale, lightSweep, pan) {
     if (!img || !img.complete || !img.naturalWidth) { return; }
     ctx.save();
@@ -220,7 +238,7 @@
     var scale = 1.03 - p * 0.03 + breath;
     var pan = Math.sin(p * Math.PI) * 10;
     var sweep = p * 1.4;
-    drawFrame(images[frameIndex], 1, rect, scale, sweep, pan);
+    drawFrame(nearestLoaded(frameIndex), 1, rect, scale, sweep, pan);
 
     // Color de capítulo: la luz del estudio cambia con cada vista y
     // conduce la mirada hacia la descarga al cerrar la secuencia.
@@ -455,33 +473,56 @@
 
   window.addEventListener("resize", scheduleResize, { passive: true });
 
-  // Precarga bajo demanda. Si alguno falla, conservamos la captura estática
-  // en lugar de ocultarla y dejar el canvas vacío.
+  // Precarga por pasadas: primero los anclas (cada 8 fotogramas) para que
+  // el scrubbing arranque enseguida, y el resto en segundo plano y baja
+  // prioridad. Mientras falta un frame se dibuja el vecino ya decodificado.
   var framesStarted = false;
+  function isAnchor(index) { return anchors.indexOf(index) !== -1; }
+  function keepFallback() {
+    cinema.classList.remove("is-ready");
+    disableDemo();
+  }
+  function finishFallbackCheck() {
+    if (loaded === FRAME_COUNT && failed > 0) { keepFallback(); }
+  }
+  function loadRest() {
+    if (restStarted) { return; }
+    restStarted = true;
+    for (var i = 0; i < FRAME_COUNT; i += 1) {
+      if (!isAnchor(i)) { requestFrame(i, "low"); }
+    }
+  }
+  function anchorDoneNow() {
+    anchorDone += 1;
+    if (anchorDone !== anchors.length || anchorsReady) { return; }
+    if (anchorFailed === anchors.length) { keepFallback(); return; }
+    anchorsReady = true;
+    setup();
+    loadRest();
+  }
+  function requestFrame(index, priority) {
+    var img = new Image();
+    img.decoding = "async";
+    if (priority && img.fetchPriority !== undefined) { img.fetchPriority = priority; }
+    img.onload = function () {
+      images[index] = img;
+      loaded += 1;
+      if (!anchorsReady && isAnchor(index)) { anchorDoneNow(); }
+      finishFallbackCheck();
+    };
+    img.onerror = function () {
+      failed += 1;
+      loaded += 1;
+      if (!anchorsReady && isAnchor(index)) { anchorFailed += 1; anchorDoneNow(); }
+      finishFallbackCheck();
+    };
+    img.src = "screenshots/sequence/frame-" + String(index + 1).padStart(3, "0") + ".webp";
+    images[index] = img;
+  }
   function loadFrames() {
     if (framesStarted) { return; }
     framesStarted = true;
-    for (var i = 0; i < FRAME_COUNT; i++) {
-      (function (index) {
-        var img = new Image();
-        img.decoding = "async";
-        img.onload = function () {
-          images[index] = img;
-          loaded += 1;
-          if (loaded === FRAME_COUNT && failed === 0) { setup(); }
-        };
-        img.onerror = function () {
-          failed += 1;
-          loaded += 1;
-          if (loaded === FRAME_COUNT && failed > 0) {
-            cinema.classList.remove("is-ready");
-            disableDemo();
-          }
-        };
-        img.src = "screenshots/sequence/frame-" + String(index + 1).padStart(3, "0") + ".webp";
-        images[index] = img;
-      })(i);
-    }
+    anchors.forEach(function (index) { requestFrame(index, "high"); });
   }
 
   if ("IntersectionObserver" in window) {
