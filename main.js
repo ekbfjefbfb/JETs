@@ -42,7 +42,7 @@
     if (!scrollFrame) { scrollFrame = window.requestAnimationFrame(syncScrollUI); }
   }
 
-  syncScrollUI();
+  window.requestAnimationFrame(syncScrollUI);
   window.addEventListener("scroll", requestScrollUI, { passive: true });
   window.addEventListener("resize", requestScrollUI, { passive: true });
 
@@ -106,7 +106,7 @@
       if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
     }
 
-    updateScenes();
+    window.requestAnimationFrame(updateScenes);
     window.addEventListener("scroll", updateScenes, { passive: true });
     window.addEventListener("resize", updateScenes, { passive: true });
   }

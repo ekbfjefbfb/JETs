@@ -975,7 +975,10 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   line-height: 1.6;
   margin: 0 0 calc(var(--u) * 1.5);
 }
-.download-reco .btn { align-self: flex-start; }
+.download-reco .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
 
 .download-command {
   border: 1px solid var(--line);
@@ -1330,8 +1333,8 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 [data-reveal] {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity var(--panel) var(--ease-out),
-              transform var(--panel) var(--ease-out);
+  transition: opacity var(--base) var(--ease-out),
+              transform var(--base) var(--ease-out);
   will-change: opacity, transform;
 }
 [data-reveal].is-visible {
