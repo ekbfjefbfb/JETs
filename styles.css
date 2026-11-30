@@ -1071,6 +1071,37 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   line-height: 1.6;
   margin: 0;
 }
+
+.auth-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin-top: clamp(24px, 3vw, 40px);
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(11, 12, 14, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.auth-guide-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0 0 6px;
+}
+.auth-guide-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .auth-guide { grid-template-columns: 1fr; }
+}
 .download-command-note code,
 .download-card-desc code {
   background: var(--surface-2);

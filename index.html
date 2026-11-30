@@ -9,6 +9,11 @@
   <meta property="og:title" content="JET equipo y terminal" />
   <meta property="og:description" content="Tareas, chat, GitHub y terminal PTY en una sola ventana" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jets-f5zj.onrender.com" />
+  <meta property="og:image" content="https://jets-f5zj.onrender.com/assets/og-jet.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jets-f5zj.onrender.com/assets/og-jet.png" />
+  <link rel="canonical" href="https://jets-f5zj.onrender.com" />
   <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
@@ -294,6 +299,19 @@
         <a href="https://github.com/ekbfjefbfb/JETs/releases" target="_blank" rel="noopener">Todas las versiones</a>
         <a href="#instalar">Compilar desde código</a>
       </p>
+
+      <div class="auth-guide" data-reveal>
+        <div class="auth-guide-copy">
+          <p class="auth-guide-label" id="auth-cmd-label">GitHub</p>
+          <p class="auth-guide-text">Conecta tu cuenta desde la app</p>
+        </div>
+        <div class="copy-field">
+          <pre class="copy-field-code" aria-labelledby="auth-cmd-label"><code id="auth-command">jet github login --native</code></pre>
+          <button class="copy-btn" type="button" data-copy-target="auth-command" aria-label="Copiar comando de conexión">
+            <span class="copy-btn-text">Copiar</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- ─────────────────────── INSTALAR ─────────────────────── -->

@@ -214,9 +214,9 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
   await expect(page.locator('#tab-macos')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#panel-macos')).toBeVisible();
 
-  await page.locator('.copy-btn').click();
+  await page.locator('[data-copy-target="install-command"]').click();
   await expect(page.locator('[data-copy-feedback]')).toContainText('Comando copiado');
-  await expect(page.locator('.copy-btn')).toHaveClass(/is-copied/);
+  await expect(page.locator('[data-copy-target="install-command"]')).toHaveClass(/is-copied/);
 
   await page.locator('#tab-linux').click();
   const code = page.locator('#panel-linux > pre');
