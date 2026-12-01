@@ -2,11 +2,11 @@
 
 ## Descargar JET
 
-Linux, macOS y Windows, release v0.1.1:
+Linux, macOS y Windows, release v0.1.2:
 
 ```sh
 # Linux
-curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.1/jet-linux.sh -o jet-linux.sh
+curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.2/jet-linux.sh -o jet-linux.sh
 sh jet-linux.sh
 ```
 
