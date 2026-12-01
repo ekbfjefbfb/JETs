@@ -2,16 +2,20 @@
 
 ## Descargar JET
 
-Linux x86_64, release v0.1.0:
+Linux, macOS y Windows, release v0.1.1:
 
 ```sh
-curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh
+# Linux
+curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.1/jet-linux.sh -o jet-linux.sh
 sh jet-linux.sh
 ```
 
-El instalador verifica el SHA-256 y deja `jet` y `team` en `~/.local/bin`.
+macOS y Windows tienen instaladores propios en la misma release. Todos
+verifican SHA-256 antes de instalar y no requieren permisos de administrador.
+Linux deja `jet` y `team` en `~/.local/bin`; Windows crea un acceso en Inicio.
 
-Landing estática de JET. No hace peticiones a servicios externos durante la navegación.
+El código fuente completo de esta versión vive en `source/`. La landing es
+estática y no hace peticiones a servicios externos durante la navegación.
 
 ## Servir localmente
 
