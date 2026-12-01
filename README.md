@@ -1,5 +1,16 @@
 # JET — Landing
 
+## Descargar JET
+
+Linux x86_64, release v0.1.0:
+
+```sh
+curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh
+sh jet-linux.sh
+```
+
+El instalador verifica el SHA-256 y deja `jet` y `team` en `~/.local/bin`.
+
 Landing estática de JET. No hace peticiones a servicios externos durante la navegación.
 
 ## Servir localmente
