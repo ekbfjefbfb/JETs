@@ -11,7 +11,7 @@ Versión `0.1.2`. Los archivos viven en [`downloads/`](downloads/) y se sirven c
 | macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.2) | Usa el binario si existe; en `0.1.2` compila la fuente verificada y requiere Rust ≥ 1.85 |
 | Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.2) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-source.tar.gz?v=0.1.2) |
 
-Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**. macOS requiere Rust solo mientras no haya un binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador.
+Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**. macOS requiere Rust solo mientras no haya un binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador. En Windows, la versión completa son `jet.exe` y `team.exe` en la misma carpeta; el ZIP los contiene juntos.
 
 Instalación rápida en Linux:
 
