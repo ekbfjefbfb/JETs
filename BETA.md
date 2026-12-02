@@ -21,6 +21,13 @@ https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2
 
 El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
 
+Para abrir JET después de instalar:
+
+1. El propio instalador abre la app al terminar.
+2. Si no se abrió, pulsa **Inicio** y abre **JET**.
+3. También puedes pulsar **Win+R**, escribir `%LOCALAPPDATA%\Programs\JET` y doble clic en `jet.exe`.
+4. Si SmartScreen avisa porque el binario no está firmado: **Más información → Ejecutar de todas formas**.
+
 Desde PowerShell, después de instalar:
 
 ```powershell
@@ -29,6 +36,8 @@ cd $env:LOCALAPPDATA\Programs\JET
 .\team.exe --version
 .\team.exe connect --global
 ```
+
+`jet.exe` abre la interfaz. `team.exe` no abre ventana: es solo la CLI/MCP para terminal y agentes.
 
 Si prefieres no instalar, descarga los portables en la misma carpeta:
 
