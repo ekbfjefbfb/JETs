@@ -21,6 +21,24 @@ https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2
 
 El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
 
+#### Descargar y abrir desde PowerShell
+
+```powershell
+$dir = "$env:USERPROFILE\Downloads\JET"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2.exe?v=0.1.2" -OutFile "$dir\JET-Setup-0.1.2.exe"
+Unblock-File "$dir\JET-Setup-0.1.2.exe" -ErrorAction SilentlyContinue
+Start-Process "$dir\JET-Setup-0.1.2.exe"
+```
+
+#### Descargar y abrir desde CMD
+
+```cmd
+mkdir "%USERPROFILE%\Downloads\JET" 2>nul
+curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2.exe?v=0.1.2" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.2.exe"
+start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.2.exe"
+```
+
 Para abrir JET después de instalar:
 
 1. El propio instalador abre la app al terminar.
