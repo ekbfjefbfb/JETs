@@ -93,7 +93,7 @@ Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallb
 - **Agentes**: sesiones PTY por tarea, agente visible, detener, terminal integrada y estado real.
 - **Chat**: panel derecho, mensajes del equipo, respuestas, reintento y borradores.
 - **Archivos**: explorador Git plegable, visor de solo lectura, búsqueda Quick Open, resaltado, metadatos y bloqueos.
-- **Terminal**: PTY nativo con OpenMono, la tipografía ligera de OpenCode; colores ANSI intactos.
+- **Terminal**: PTY nativo integrado en la parte inferior de JET, con OpenMono, la tipografía ligera de OpenCode; colores ANSI intactos. No abre una terminal externa.
 - **GitHub**: cuenta, repositorio, issues como tareas, PRs, colaboradores y MCP.
 - **Comodidad visual**: baja la luz con sensor IIO o hora local; transición suave y reduced-motion.
 - **Interfaz única permanente**: la cabecera compacta es la única vista; no hay modo alternativo ni botón para activarlo.
