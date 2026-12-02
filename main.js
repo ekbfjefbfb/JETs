@@ -175,20 +175,20 @@
   var PLATFORMS = {
     linux: {
       name: "JET para Linux",
-      hint: "Script .sh desde el release",
+      hint: "Instalador .sh; binario precompilado",
       file: "jet-linux.sh",
       command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
       name: "JET para macOS",
-      hint: "Script .sh desde el release",
+      hint: "Apple Silicon e Intel; fuente verificada si no hay binario",
       file: "jet-macos.sh",
       command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
-      hint: "Script .ps1 desde el release",
-      file: "jet-windows.ps1",
+      hint: "ZIP precompilado con jet.exe y team.exe",
+      file: "jet-0.1.2-windows-x86_64.zip",
       command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
     },
   };

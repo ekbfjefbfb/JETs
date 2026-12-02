@@ -33,7 +33,7 @@ Las sumas están en `downloads/SHA256SUMS`. No se publica el código fuente como
 
 1. Abre `jet` y elige la carpeta del proyecto.
 2. JET crea `.team/state.json` y `.team/TEAM_CONTEXT.md` si no existen.
-3. El tablero abre en **modo enfoque**: cabecera compacta, buscador centrado y `Archivos`, `Chat` y `Más` a la misma altura.
+3. El tablero abre con la **interfaz compacta permanente**: cabecera única, buscador centrado y un solo menú `Más`; Archivos y Chat viven dentro de ese menú, sin botones duplicados.
 4. Crea una tarea con `Ctrl+N` o desde `Más`.
 5. `Empezar` toma la tarea; `Delegar al agente` lanza OpenCode/Claude en el PTY integrado y escribe el contexto.
 
@@ -46,12 +46,12 @@ Las sumas están en `downloads/SHA256SUMS`. No se publica el código fuente como
 - **Terminal**: PTY nativo con OpenMono, la tipografía ligera de OpenCode; colores ANSI intactos.
 - **GitHub**: cuenta, repositorio, issues como tareas, PRs, colaboradores y MCP.
 - **Comodidad visual**: baja la luz con sensor IIO o hora local; transición suave y reduced-motion.
-- **Modo enfoque permanente**: la cabecera compacta es la vista por defecto; no hay que activarla.
+- **Interfaz única permanente**: la cabecera compacta es la única vista; no hay modo alternativo ni botón para activarlo.
 
 ## Límites conocidos de esta beta
 
 - **Windows x86_64** está compilado y arranca bajo Wine; falta una pasada en Windows nativo. `jet.exe` es GUI y `team.exe` consola.
-- **macOS** aún no tiene binario publicado; el instalador queda preparado para cuando exista.
+- **macOS** aún no tiene binario publicado; el instalador compila la fuente verificada y requiere Rust ≥ 1.85 y Xcode Command Line Tools.
 - El sensor de luz usa IIO en Linux; si no existe, usa la hora local y lo dice en Ajustes.
 - Las releases de GitHub no se usan para distribuir: los binarios viven en `downloads/` del repo JETs. GitHub no permite eliminar los enlaces automáticos de código fuente de una release, por eso se retiraron las releases y los tags públicos.
 - El código de la app permanece en el repositorio privado `JET`. La landing solo contiene la web y los binarios.

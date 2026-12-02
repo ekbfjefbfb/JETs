@@ -2,19 +2,25 @@
 
 ## Descargar JET
 
-Linux, macOS y Windows, release v0.1.2:
+Versión `0.1.2`. Los archivos viven en [`downloads/`](downloads/) y se sirven con URLs raw:
+
+| Sistema | Descarga recomendada | Alternativas |
+| --- | --- | --- |
+| Linux x86_64 | [Instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh) | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-linux-x86_64.AppImage), [`jet_0.1.2_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.2_amd64.deb), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-linux-x86_64.tar.gz) |
+| Windows x86_64 | [`jet-0.1.2-windows-x86_64.zip`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip) | [Instalador PowerShell](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat) |
+| macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh) | Usa el binario si existe; en `0.1.2` compila la fuente verificada y requiere Rust ≥ 1.85 |
+| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-source.tar.gz) |
+
+Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**. macOS requiere Rust solo mientras no haya un binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador.
+
+Instalación rápida en Linux:
 
 ```sh
 curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
 sh jet-linux.sh
 ```
 
-macOS y Windows tienen instaladores propios en la misma release. Todos
-verifican SHA-256 antes de instalar y no requieren permisos de administrador.
-Linux deja `jet` y `team` en `~/.local/bin`; Windows crea un acceso en Inicio.
-
-El código fuente completo de esta versión vive en `source/`. La landing es
-estática y no hace peticiones a servicios externos durante la navegación.
+La landing es estática y no hace peticiones a servicios externos durante la navegación.
 
 ## Servir localmente
 

@@ -255,7 +255,7 @@
           </div>
           <p class="copy-feedback" role="status" data-copy-feedback></p>
           <p class="download-command-note">
-            Linux y macOS requieren Rust estable
+            Linux y Windows ya llevan binarios; macOS compila la fuente si no hay binario
           </p>
         </div>
       </div>
@@ -265,19 +265,21 @@
         <li class="download-card" data-platform-card="linux">
           <div class="download-card-head">
             <span class="download-card-os">Linux</span>
-            <span class="download-card-tag">.sh</span>
+            <span class="download-card-tag">.sh / .AppImage</span>
           </div>
-          <p class="download-card-desc">Instalador <code>.sh</code> con Rust estable</p>
+          <p class="download-card-desc">Instalador <code>.sh</code>, AppImage o <code>.deb</code>; binario precompilado</p>
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh" download="jet-linux.sh">
-            Descargar para Linux
+            Descargar instalador
           </a>
+          <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-linux-x86_64.AppImage" download="jet-0.1.2-linux-x86_64.AppImage">Descargar .AppImage</a>
+          <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.2_amd64.deb" download="jet_0.1.2_amd64.deb">Descargar .deb</a>
         </li>
         <li class="download-card" data-platform-card="macos">
           <div class="download-card-head">
             <span class="download-card-os">macOS</span>
             <span class="download-card-tag">.sh</span>
           </div>
-          <p class="download-card-desc">Script <code>.sh</code> para Apple Silicon e Intel</p>
+          <p class="download-card-desc">Apple Silicon e Intel; usa el binario o compila la fuente verificada</p>
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh" download="jet-macos.sh">
             Descargar para macOS
           </a>
@@ -285,13 +287,14 @@
         <li class="download-card" data-platform-card="windows">
           <div class="download-card-head">
             <span class="download-card-os">Windows</span>
-            <span class="download-card-tag">.ps1 o .bat</span>
+            <span class="download-card-tag">.zip / .ps1</span>
           </div>
-          <p class="download-card-desc">Scripts <code>.ps1</code> y <code>.bat</code></p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1" download="jet-windows.ps1">
+          <p class="download-card-desc">ZIP con <code>jet.exe</code> y <code>team.exe</code>, o instalador PowerShell</p>
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip" download="jet-0.1.2-windows-x86_64.zip">
             Descargar para Windows
           </a>
-          <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat" download="jet-windows.bat">Descargar .bat</a>
+          <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1" download="jet-windows.ps1">Instalador .ps1</a>
+          <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat" download="jet-windows.bat">Instalador .bat</a>
         </li>
       </ul>
 
@@ -331,24 +334,24 @@
       <div class="install-panels">
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
           <h3>Linux</h3>
-          <p>Rust ≥ 1.85, Git y dependencias nativas de X11 o Wayland</p>
+          <p>Binario precompilado x86_64; X11 o Wayland y OpenGL. No requiere Rust</p>
           <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code>curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
 sh jet-linux.sh</code></pre>
           <p class="install-note">Instala en <code>~/.local/bin</code> sin privilegios</p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0" data-panel="macos" hidden>
           <h3>macOS</h3>
-          <p>Rust ≥ 1.85 y Xcode Command Line Tools</p>
+          <p>Apple Silicon e Intel; si no hay binario, compila la fuente con Rust ≥ 1.85 y Xcode Command Line Tools</p>
           <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code>curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh -o jet-macos.sh
 sh jet-macos.sh</code></pre>
-          <p class="install-note">Binarios en <code>~/.local/bin</code></p>
+          <p class="install-note">Instala en <code>~/.local/bin</code> sin privilegios</p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
           <h3>Windows</h3>
-          <p>Rust ≥ 1.85 y Visual Studio Build Tools</p>
+          <p>Binario precompilado para Windows 10/11 x86_64. No requiere Rust ni Build Tools</p>
           <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code>curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1 -o jet-windows.ps1
 powershell -File jet-windows.ps1</code></pre>
-          <p class="install-note">Ejecuta el script <code>.ps1</code> desde el release</p>
+          <p class="install-note">También puedes descargar el ZIP con <code>jet.exe</code> y <code>team.exe</code></p>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-# Descargas y release de JET
+# Descargas de JET
 
 ## Dónde viven los binarios
 
@@ -18,13 +18,14 @@ La landing enlaza directamente a:
 - `jet_0.1.2-linux-x86_64.AppImage`
 - `jet_0.1.2-windows-x86_64.zip`
 - `jet_0.1.2_amd64.deb`
+- `jet-0.1.2-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
 
 GitHub añade automáticamente “Código fuente (zip)” y “Código fuente (tar.gz)” a cada release y no permite eliminarlos. Para no exponer enlaces de código en la página de descarga:
 
-1. No se publican releases ni tags en `JETs`.
+1. No se publican releases ni tags en `JETs`; los binarios y la fuente viven en `downloads/`.
 2. El código de la app vive solo en el repositorio privado `JET`.
 3. Los binarios se sirven desde `downloads/` con URLs raw.
 4. Los instaladores y la landing usan esas URLs, no `/releases/`.
@@ -43,13 +44,13 @@ Los instaladores descargan `SHA256SUMS`, buscan su archivo y abortan si la suma 
 1. Subir `version` en `Cargo.toml`.
 2. Ejecutar `cargo fmt --check`, `clippy -D warnings`, tests y build release.
 3. Generar `.tar.gz`, `.deb`, `.AppImage` y el ZIP de Windows.
-4. Copiar los artefactos a `JETs/downloads/`.
+4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS.
 5. Regenerar `SHA256SUMS` con los nombres base, sin rutas.
 6. Actualizar `VERSION` en los instaladores y las URLs de la landing.
 7. Hacer commit y push a `JETs/main`.
 8. Verificar las URLs raw y `sha256sum -c`.
 
-No se sube un `source.tar.gz` ni se crea un tag/release público.
+El `source.tar.gz` solo existe para que macOS pueda compilar cuando no hay binario; no se crea un tag ni una release pública.
 
 ## Windows
 
