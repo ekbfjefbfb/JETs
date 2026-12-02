@@ -27,7 +27,7 @@ Dentro están `jet.exe` (app, sin consola) y `team.exe` (CLI/MCP). También pued
 sha256sum -c SHA256SUMS
 ```
 
-Las sumas están en `downloads/SHA256SUMS`. No se publica el código fuente como asset ni se mantiene un espejo público del código en la landing.
+Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallback de macOS, dentro de `downloads/`.
 
 ## Primer arranque
 
