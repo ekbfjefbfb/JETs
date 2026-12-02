@@ -177,19 +177,19 @@
       name: "JET para Linux",
       hint: "Instalador .sh; binario precompilado",
       file: "jet-linux.sh",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh && sh jet-linux.sh",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.2 -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
       name: "JET para macOS",
       hint: "Apple Silicon e Intel; fuente verificada si no hay binario",
       file: "jet-macos.sh",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh -o jet-macos.sh && sh jet-macos.sh",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.2 -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
       hint: "ZIP precompilado con jet.exe y team.exe",
       file: "jet-0.1.2-windows-x86_64.zip",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.2 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
     },
   };
 
@@ -223,7 +223,7 @@
     if (installCommand) { installCommand.textContent = info.command; }
     [recoDownload, heroDownload].forEach(function (el) {
       if (!el) { return; }
-      el.setAttribute("href", RELEASE + info.file);
+      el.setAttribute("href", RELEASE + info.file + "?v=0.1.2");
       el.setAttribute("download", info.file);
     });
     var card = document.querySelector('[data-platform-card="' + platform + '"]');

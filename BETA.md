@@ -7,7 +7,7 @@ JET es una app de escritorio nativa en Rust para coordinar tareas, personas y ag
 ### Linux x86_64
 
 ```bash
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.2 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -17,7 +17,7 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 Descarga el ZIP:
 
-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip?v=0.1.2
 
 Dentro están `jet.exe` (app, sin consola) y `team.exe` (CLI/MCP). También puedes usar `jet-windows.ps1` o `jet-windows.bat`, que descargan, verifican el SHA-256 y crean el acceso directo.
 

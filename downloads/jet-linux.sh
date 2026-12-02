@@ -37,8 +37,8 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
 echo "Descargando JET ${VERSION}..."
-download "${BASE}/${ARCHIVE}" "${tmp}/${ARCHIVE}"
-download "${BASE}/SHA256SUMS" "${tmp}/SHA256SUMS"
+download "${BASE}/${ARCHIVE}?v=${VERSION}" "${tmp}/${ARCHIVE}"
+download "${BASE}/SHA256SUMS?v=${VERSION}" "${tmp}/SHA256SUMS"
 
 (
   cd "$tmp"

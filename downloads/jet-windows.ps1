@@ -40,8 +40,8 @@ try {
     $built = $false
     try {
         Write-Host "Descargando JET $Version..."
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Archive" -OutFile "$Temp/$Archive"
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS" -OutFile "$Temp/SHA256SUMS"
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Archive?v=$Version" -OutFile "$Temp/$Archive"
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS?v=$Version" -OutFile "$Temp/SHA256SUMS"
         Verify-Hash "$Temp/$Archive" $Archive "$Temp/SHA256SUMS"
         Expand-Archive -Path "$Temp/$Archive" -DestinationPath $Temp
         $source = Join-Path $Temp $Folder
@@ -57,8 +57,8 @@ try {
         }
         $SourceArchive = "jet-$Version-source.tar.gz"
         $SourceFolder = "jet-$Version-source"
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$SourceArchive" -OutFile "$Temp/$SourceArchive"
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS" -OutFile "$Temp/SHA256SUMS"
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$SourceArchive?v=$Version" -OutFile "$Temp/$SourceArchive"
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS?v=$Version" -OutFile "$Temp/SHA256SUMS"
         Verify-Hash "$Temp/$SourceArchive" $SourceArchive "$Temp/SHA256SUMS"
         tar -xzf "$Temp/$SourceArchive" -C $Temp
         $source = Join-Path $Temp $SourceFolder

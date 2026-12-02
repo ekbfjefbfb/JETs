@@ -48,8 +48,8 @@ bin="${HOME}/.local/bin"
 mkdir -p "$bin"
 
 echo "Descargando JET ${VERSION} para macOS ${ARCH}..."
-if download "${BASE}/${ARCHIVE}" "${tmp}/${ARCHIVE}" \
-  && download "${BASE}/SHA256SUMS" "${tmp}/SHA256SUMS"; then
+if download "${BASE}/${ARCHIVE}?v=${VERSION}" "${tmp}/${ARCHIVE}" \
+  && download "${BASE}/SHA256SUMS?v=${VERSION}" "${tmp}/SHA256SUMS"; then
   expected="$(grep "  ${ARCHIVE}$" "${tmp}/SHA256SUMS" | awk '{print $1}')"
   if [ -z "$expected" ]; then
     echo "El release no publica el checksum de ${ARCHIVE}." >&2
@@ -72,11 +72,11 @@ else
     exit 1
   fi
   SOURCE="jet-${VERSION}-source.tar.gz"
-  download "${BASE}/${SOURCE}" "${tmp}/${SOURCE}" || {
+  download "${BASE}/${SOURCE}?v=${VERSION}" "${tmp}/${SOURCE}" || {
     echo "No se pudo descargar la fuente de JET ${VERSION}." >&2
     exit 1
   }
-  download "${BASE}/SHA256SUMS" "${tmp}/SHA256SUMS" || {
+  download "${BASE}/SHA256SUMS?v=${VERSION}" "${tmp}/SHA256SUMS" || {
     echo "No se pudo descargar SHA256SUMS; no se instala nada." >&2
     exit 1
   }
