@@ -169,7 +169,7 @@
     });
   });
 
-  var RELEASE = "https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/";
+  var RELEASE = "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/";
 
   /* ── Detección de sistema para la descarga recomendada ── */
   var PLATFORMS = {
@@ -177,19 +177,19 @@
       name: "JET para Linux",
       hint: "Script .sh desde el release",
       file: "jet-linux.sh",
-      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh && sh jet-linux.sh",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
       name: "JET para macOS",
       hint: "Script .sh desde el release",
       file: "jet-macos.sh",
-      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-macos.sh -o jet-macos.sh && sh jet-macos.sh",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
       hint: "Script .ps1 desde el release",
       file: "jet-windows.ps1",
-      command: "curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-windows.ps1 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
     },
   };
 

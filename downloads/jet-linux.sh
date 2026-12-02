@@ -4,8 +4,8 @@
 # el lanzador y el icono. No compila ni clona el repositorio.
 set -eu
 
-VERSION="0.1.0"
-BASE="${JET_RELEASE_BASE:-https://github.com/ekbfjefbfb/JETs/releases/download/v${VERSION}}"
+VERSION="0.1.2"
+BASE="${JET_RELEASE_BASE:-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads}"
 ARCHIVE="jet-${VERSION}-linux-x86_64.tar.gz"
 FOLDER="jet-${VERSION}-linux-x86_64"
 
@@ -42,7 +42,7 @@ download "${BASE}/SHA256SUMS" "${tmp}/SHA256SUMS"
 
 (
   cd "$tmp"
-  grep "  \./${ARCHIVE}$" SHA256SUMS | sha256sum -c -
+  grep "  ${ARCHIVE}$" SHA256SUMS | sha256sum -c -
 ) || {
   echo "La verificación del paquete falló. No se instala nada." >&2
   exit 1

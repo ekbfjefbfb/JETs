@@ -239,7 +239,7 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
 
 test('detección de plataforma y comandos por sistema', async ({ browser }) => {
   const cases = [
-    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: 'jet-linux.sh', command: 'curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh' },
+    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: 'jet-linux.sh', command: 'curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh' },
     { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'jet-windows.ps1', command: 'powershell -File jet-windows.ps1' },
     { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh', command: 'sh jet-macos.sh' },
     { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null, command: null },
@@ -262,7 +262,7 @@ test('detección de plataforma y comandos por sistema', async ({ browser }) => {
       command: document.getElementById('install-command').textContent,
     }));
     if (item.file) {
-      expect(state.href, item.name).toBe(`https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/${item.file}`);
+      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}`);
       expect(state.download, item.name).toBe(item.file);
       expect(state.command).toContain(item.command);
     }

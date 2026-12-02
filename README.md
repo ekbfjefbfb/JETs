@@ -5,7 +5,7 @@
 Linux x86_64, release v0.1.0:
 
 ```sh
-curl -L https://github.com/ekbfjefbfb/JETs/releases/download/v0.1.0/jet-linux.sh -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
 sh jet-linux.sh
 ```
 
