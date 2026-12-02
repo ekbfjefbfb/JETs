@@ -262,7 +262,7 @@ test('detección de plataforma y comandos por sistema', async ({ browser }) => {
       command: document.getElementById('install-command').textContent,
     }));
     if (item.file) {
-      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}`);
+      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}?v=0.1.2`);
       expect(state.download, item.name).toBe(item.file);
       expect(state.command).toContain(item.command);
     }
