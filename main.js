@@ -175,8 +175,8 @@
   var PLATFORMS = {
     linux: {
       name: "JET para Linux",
-      hint: "Instalador .sh; binario precompilado",
-      file: "jet-linux.sh",
+      hint: "AppImage precompilado para Linux x86_64",
+      file: "jet-0.1.2-linux-x86_64.AppImage",
       command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.2 -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
