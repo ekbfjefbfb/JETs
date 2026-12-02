@@ -99,3 +99,8 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 ## Diseño
 
 Editorial Minimalist / Neo-Swiss: tipografía Geist, líneas de 1 px, superficies carbón, proporción áurea y movimiento lineal sin rebotes. La captura real del producto es el centro del cinema; la demo es opcional y nunca bloquea el scroll.
+
+## Documentación
+
+- [Guía para beta](BETA.md)
+- [Cómo funcionan las descargas](DESCARGAS.md)

@@ -1,0 +1,68 @@
+# JET 0.1.2 — guía para beta
+
+JET es una app de escritorio nativa en Rust para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
+
+## Instalar
+
+### Linux x86_64
+
+```bash
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
+sh jet-linux.sh
+```
+
+El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en `~/.local/bin`. También hay `.deb`, `.AppImage` y `.tar.gz` en `downloads/`.
+
+### Windows x86_64
+
+Descarga el ZIP:
+
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip
+
+Dentro están `jet.exe` (app, sin consola) y `team.exe` (CLI/MCP). También puedes usar `jet-windows.ps1` o `jet-windows.bat`, que descargan, verifican el SHA-256 y crean el acceso directo.
+
+### Verificar
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+Las sumas están en `downloads/SHA256SUMS`. No se publica el código fuente como asset ni se mantiene un espejo público del código en la landing.
+
+## Primer arranque
+
+1. Abre `jet` y elige la carpeta del proyecto.
+2. JET crea `.team/state.json` y `.team/TEAM_CONTEXT.md` si no existen.
+3. El tablero abre en **modo enfoque**: cabecera compacta, buscador centrado y `Archivos`, `Chat` y `Más` a la misma altura.
+4. Crea una tarea con `Ctrl+N` o desde `Más`.
+5. `Empezar` toma la tarea; `Delegar al agente` lanza OpenCode/Claude en el PTY integrado y escribe el contexto.
+
+## Qué hace
+
+- **Tareas**: bandeja por persona, prioridad, rama, archivos, contexto, notas, bloqueo, completar y archivar.
+- **Agentes**: sesiones PTY por tarea, agente visible, detener, terminal integrada y estado real.
+- **Chat**: panel derecho, mensajes del equipo, respuestas, reintento y borradores.
+- **Archivos**: explorador Git plegable, visor de solo lectura, búsqueda Quick Open, resaltado, metadatos y bloqueos.
+- **Terminal**: PTY nativo con OpenMono, la tipografía ligera de OpenCode; colores ANSI intactos.
+- **GitHub**: cuenta, repositorio, issues como tareas, PRs, colaboradores y MCP.
+- **Comodidad visual**: baja la luz con sensor IIO o hora local; transición suave y reduced-motion.
+- **Modo enfoque permanente**: la cabecera compacta es la vista por defecto; no hay que activarla.
+
+## Límites conocidos de esta beta
+
+- **Windows x86_64** está compilado y arranca bajo Wine; falta una pasada en Windows nativo. `jet.exe` es GUI y `team.exe` consola.
+- **macOS** aún no tiene binario publicado; el instalador queda preparado para cuando exista.
+- El sensor de luz usa IIO en Linux; si no existe, usa la hora local y lo dice en Ajustes.
+- Las releases de GitHub no se usan para distribuir: los binarios viven en `downloads/` del repo JETs. GitHub no permite eliminar los enlaces automáticos de código fuente de una release, por eso se retiraron las releases y los tags públicos.
+- El código de la app permanece en el repositorio privado `JET`. La landing solo contiene la web y los binarios.
+
+## Feedback de beta
+
+Incluye:
+
+- sistema y versión (`jet --version`, `team --version`);
+- qué esperabas y qué ocurrió;
+- captura o pasos mínimos;
+- si afecta a una tarea, su ID.
+
+No adjuntes tokens, claves SSH ni contenido de `.team/state.json`.
