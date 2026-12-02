@@ -62,24 +62,14 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ── Hero: parallax sutil del Vitruvio ── */
-  var heroFigure = document.querySelector(".vitruvio svg");
-  if (!reduceMotion && heroFigure && window.gsap && window.ScrollTrigger) {
-    window.gsap.to(heroFigure, {
-      y: -28,
-      ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.45 },
-    });
-  }
-
   /* ── Coreografía de página: una sola señal suavizada para todas las secciones ──
-     Una única señal 0→1 por sección, interpolada (current += (target-current)*0.12)
-     y escrita solo en custom properties. Sin pin, sin saltos y sin tocar layout. */
+     La interpolación usa tiempo real para responder igual a 60 y 120 Hz. */
   if (!reduceMotion && "requestAnimationFrame" in window) {
     var scenes = Array.prototype.map.call(document.querySelectorAll("[data-scene]"), function (el) {
       return { el: el, target: 0, current: 0 };
     });
     var sceneFrame = 0;
+    var lastSceneFrame = 0;
 
     function sceneProgress(el) {
       var r = el.getBoundingClientRect();
@@ -87,10 +77,13 @@
       return Math.min(1, Math.max(0, -r.top / total));
     }
 
-    function tickScenes() {
+    function tickScenes(now) {
+      var elapsed = lastSceneFrame ? Math.min(now - lastSceneFrame, 50) : 1000 / 60;
+      lastSceneFrame = now;
+      var easing = 1 - Math.exp(-elapsed / 80);
       var moving = false;
       scenes.forEach(function (scene) {
-        scene.current += (scene.target - scene.current) * 0.18;
+        scene.current += (scene.target - scene.current) * easing;
         if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
         else { moving = true; }
         var p = scene.current;
@@ -98,7 +91,12 @@
         scene.el.style.setProperty("--scene-drift", ((1 - t) * 18 - t * 18).toFixed(2) + "px");
         scene.el.style.setProperty("--scene-progress", p.toFixed(4));
       });
-      sceneFrame = moving ? window.requestAnimationFrame(tickScenes) : 0;
+      if (moving) {
+        sceneFrame = window.requestAnimationFrame(tickScenes);
+      } else {
+        sceneFrame = 0;
+        lastSceneFrame = 0;
+      }
     }
 
     function updateScenes() {
@@ -106,7 +104,9 @@
       if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
     }
 
-    window.requestAnimationFrame(updateScenes);
+    if (window.scrollY || document.documentElement.scrollTop) {
+      window.requestAnimationFrame(updateScenes);
+    }
     window.addEventListener("scroll", updateScenes, { passive: true });
     window.addEventListener("resize", updateScenes, { passive: true });
   }
@@ -187,9 +187,9 @@
     },
     windows: {
       name: "JET para Windows",
-      hint: "Ejecutable directo para Windows x86_64",
-      file: "jet-0.1.2-windows-x86_64.exe",
-      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.exe?v=0.1.2 -o jet.exe && .\\jet.exe",
+      hint: "Instalador completo: jet.exe + team.exe",
+      file: "JET-Setup-0.1.2.exe",
+      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2.exe?v=0.1.2 -o JET-Setup.exe && .\\JET-Setup.exe",
     },
   };
 

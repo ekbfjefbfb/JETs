@@ -9,13 +9,13 @@
   var canvas = document.getElementById("bg-canvas");
   if (!canvas) { return; }
   var ctx = null;
-  try { ctx = canvas.getContext("2d"); } catch (e) { ctx = null; }
+  try { ctx = canvas.getContext("2d", { alpha: false }); } catch (e) { ctx = null; }
   if (!ctx) { return; }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var PHI = 1.6180339887;
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   var W = 0, H = 0, cx = 0, cy = 0, base = 0;
 
   var scrollY = window.scrollY || 0;
@@ -37,7 +37,7 @@
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.floor(W * dpr);
@@ -167,6 +167,17 @@
     rafId = window.requestAnimationFrame(frame);
   }
 
+  function startWhenIdle() {
+    var startIfVisible = function () {
+      if (!document.hidden && !cinemaVisible) { start(); }
+    };
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(startIfVisible, { timeout: 1000 });
+    } else {
+      window.setTimeout(startIfVisible, 100);
+    }
+  }
+
   function stop() {
     running = false;
     if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
@@ -202,5 +213,5 @@
   });
 
   resize();
-  if (reduceMotion) { draw(0); } else { start(); }
+  if (reduceMotion) { draw(0); } else { startWhenIdle(); }
 })();

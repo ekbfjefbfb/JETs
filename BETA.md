@@ -15,30 +15,34 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 ### Windows x86_64
 
-La versión completa son dos ejecutables: `jet.exe` (app) y `team.exe` (CLI/MCP). Descárgalos directamente:
+Descarga la **versión completa en un solo `.exe`**:
 
-- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.exe?v=0.1.2
-- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.2-windows-x86_64.exe?v=0.1.2
-- ZIP con ambos (alternativa): https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip?v=0.1.2
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2.exe?v=0.1.2
 
-Guarda los dos `.exe` en la misma carpeta y ejecuta desde PowerShell:
+El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
+
+Desde PowerShell, después de instalar:
 
 ```powershell
-cd $env:USERPROFILE\Downloads\JET
+cd $env:LOCALAPPDATA\Programs\JET
 .\jet.exe
 .\team.exe --version
 .\team.exe connect --global
 ```
 
-Si prefieres el ZIP:
+Si prefieres no instalar, descarga los portables en la misma carpeta:
+
+- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.exe?v=0.1.2
+- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.2-windows-x86_64.exe?v=0.1.2
+- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.zip?v=0.1.2
 
 ```powershell
-Expand-Archive .\jet-0.1.2-windows-x86_64.zip -DestinationPath .
-cd .\jet-0.1.2-windows-x86_64
+cd $env:USERPROFILE\Downloads\JET
 .\jet.exe
+.\team.exe --version
 ```
 
-No hace falta Rust ni permisos de administrador. SmartScreen puede avisar porque el binario no está firmado; comprueba el SHA-256 antes de ejecutarlo. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles y crean el acceso directo.
+SmartScreen puede avisar porque el binario no está firmado; comprueba el SHA-256 antes de ejecutarlo. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles como alternativa.
 
 ### Verificar
 

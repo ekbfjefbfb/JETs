@@ -38,7 +38,19 @@ async function settleReveals(page) {
     await page.waitForTimeout(70);
   }
   await scrollInstant(page, height);
-  await page.waitForTimeout(900);
+  // La auditoría mide el estado final, no la animación de entrada. Fija los
+  // reveals y sus hijos escalonados para que axe no lea una opacidad intermedia.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('[data-reveal]')) {
+      el.classList.add('is-visible');
+    }
+    for (const el of document.querySelectorAll('[data-reveal][data-stagger] > *')) {
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }
+  });
+  await page.waitForTimeout(120);
 }
 
 async function cinemaTrigger(page) {
@@ -47,6 +59,11 @@ async function cinemaTrigger(page) {
     const trigger = window.ScrollTrigger.getAll().find((item) => item.trigger === cinema);
     return trigger ? { start: trigger.start, end: trigger.end } : null;
   });
+}
+
+function cinemaProgressPercent(element) {
+  const match = element.style.transform.match(/^scaleX\(([\d.]+)\)$/);
+  return match ? Number(match[1]) * 100 : 0;
 }
 
 test('responsive, assets, navegación y targets de 44 px', async ({ page }, testInfo) => {
@@ -140,10 +157,12 @@ test('el cinema recorre 01→04 y deja el frame final visible', async ({ browser
     const finalState = await page.evaluate(() => {
       const stage = document.querySelector('.cinema-stage').getBoundingClientRect();
       const copy = document.querySelector('.cinema-copy').getBoundingClientRect();
+      const progressTransform = document.querySelector('[data-cinema-progress]').style.transform;
+      const progressScale = progressTransform.match(/^scaleX\(([\d.]+)\)$/);
       return {
         visibleHeight: Math.max(0, Math.min(stage.bottom, window.innerHeight) - Math.max(stage.top, 0)),
         copyVisible: copy.top >= 0 && copy.bottom <= window.innerHeight,
-        progress: parseFloat(document.querySelector('[data-cinema-progress]').style.width),
+        progress: progressScale ? Number(progressScale[1]) * 100 : 0,
       };
     });
     expect(finalState.visibleHeight, `stage final invisible en ${viewport.name}`).toBeGreaterThan(100);
@@ -162,21 +181,37 @@ test('demo reproducible: play, pausa, repetir, teclado e interrupción por scrol
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await openLanding(page);
+  let releaseAnchor;
+  const anchorGate = new Promise((resolve) => { releaseAnchor = resolve; });
+  const anchorRequest = page.waitForRequest('**/screenshots/sequence/frame-001.webp');
+  await page.route('**/screenshots/sequence/frame-001.webp', async (route) => {
+    await anchorGate;
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.gsap && window.ScrollTrigger);
+  await anchorRequest;
   await expect(page.locator('#hero-demo')).toContainText('Ver demo');
 
-  await page.locator('#hero-demo').click();
-  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
+  try {
+    await page.locator('#hero-demo').click();
+    await page.waitForTimeout(900);
+    expect(await page.locator('[data-cinema]').getAttribute('class')).not.toContain('is-demo-playing');
+    releaseAnchor();
+    await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
+  } finally {
+    releaseAnchor();
+  }
   await expect(page.locator('[data-cinema-play-label]')).toHaveText('Pausa');
   await expect(page.locator('[data-cinema-play]')).toHaveAttribute('aria-pressed', 'true');
   await page.waitForFunction(() => document.querySelector('[data-cinema-title]').textContent === 'GitHub' && !document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
   await expect(page.locator('[data-cinema-play-label]')).toHaveText('Repetir');
-  expect(parseFloat(await page.locator('[data-cinema-progress]').evaluate((element) => element.style.width))).toBeGreaterThan(99);
+  expect(await page.locator('[data-cinema-progress]').evaluate(cinemaProgressPercent)).toBeGreaterThan(99);
 
   const trigger = await cinemaTrigger(page);
   await scrollInstant(page, trigger.start + 80);
   await page.waitForTimeout(1_600);
-  expect(parseFloat(await page.locator('[data-cinema-progress]').evaluate((element) => element.style.width))).toBeLessThan(90);
+  expect(await page.locator('[data-cinema-progress]').evaluate(cinemaProgressPercent)).toBeLessThan(90);
 
   await scrollInstant(page, trigger.start);
   await page.waitForTimeout(1_600);
@@ -201,6 +236,63 @@ test('demo reproducible: play, pausa, repetir, teclado e interrupción por scrol
   await page.locator('.cinema-stage').screenshot({ path: testInfo.outputPath('demo-control.png') });
   await testInfo.attach('demo-control', { path: testInfo.outputPath('demo-control.png'), contentType: 'image/png' });
   expect(errors).toEqual([]);
+});
+
+test('la demo aprovecha los callbacks de 60 Hz sin un tope de 30 fps', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  // Evita depender de la frecuencia de pintado de SwiftShader en el entorno de CI.
+  await page.addInitScript(() => {
+    let nextId = 0;
+    const timers = new Map();
+    window.requestAnimationFrame = (callback) => {
+      const id = ++nextId;
+      timers.set(id, window.setTimeout(() => {
+        timers.delete(id);
+        callback(performance.now());
+      }, 1000 / 60));
+      return id;
+    };
+    window.cancelAnimationFrame = (id) => {
+      const timer = timers.get(id);
+      if (timer !== undefined) { window.clearTimeout(timer); }
+      timers.delete(id);
+    };
+  });
+  await openLanding(page);
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  const trigger = await cinemaTrigger(page);
+  await scrollInstant(page, trigger.start);
+  await page.locator('[data-cinema-play]').click();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
+
+  const metrics = await page.evaluate(async () => {
+    const progress = document.querySelector('[data-cinema-progress]');
+    let previous = progress.style.transform;
+    let changes = 0;
+    let frames = 0;
+    const start = performance.now();
+    return new Promise((resolve) => {
+      function sample(now) {
+        frames += 1;
+        const current = progress.style.transform;
+        if (current !== previous) {
+          changes += 1;
+          previous = current;
+        }
+        if (now - start < 1_200) {
+          requestAnimationFrame(sample);
+        } else {
+          resolve({ changes, frames });
+        }
+      }
+      requestAnimationFrame(sample);
+    });
+  });
+
+  // El mock usa temporizadores; el margen tolera jitter, pero no un limite de 30 fps.
+  expect(metrics.frames, `callbacks de refresco en 1,2 s: ${metrics.frames}`).toBeGreaterThan(40);
+  expect(metrics.changes, `actualizaciones de progreso: ${metrics.changes}; callbacks rAF: ${metrics.frames}`).toBeGreaterThan(metrics.frames * 0.9);
 });
 
 test('tabs por teclado, copia y foco de bloques de código', async ({ page }, testInfo) => {
@@ -240,7 +332,7 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
 test('detección de plataforma y comandos por sistema', async ({ browser }) => {
   const cases = [
     { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: 'jet-0.1.2-linux-x86_64.AppImage', command: 'curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh' },
-    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'jet-0.1.2-windows-x86_64.exe', command: 'jet.exe' },
+    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'JET-Setup-0.1.2.exe', command: 'JET-Setup.exe' },
     { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh', command: 'sh jet-macos.sh' },
     { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null, command: null },
     { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null, command: null },

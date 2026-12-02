@@ -27,7 +27,10 @@ test.describe('presupuesto de rendimiento', () => {
         }
       }).observe({ entryTypes: ['layout-shift'] });
       new PerformanceObserver((list) => {
-        window.__perf.longtasks.push(...list.getEntries().map((entry) => entry.duration));
+        window.__perf.longtasks.push(...list.getEntries().map((entry) => ({
+          startTime: entry.startTime,
+          duration: entry.duration,
+        })));
       }).observe({ entryTypes: ['longtask'] });
     });
 
@@ -37,13 +40,17 @@ test.describe('presupuesto de rendimiento', () => {
     const initial = await page.evaluate(() => {
       const resources = performance.getEntriesByType('resource');
       const longtasks = window.__perf.longtasks;
+      const fcp = performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0;
       return {
-        fcp: performance.getEntriesByName('first-contentful-paint')[0]?.startTime || 0,
+        fcp,
         lcp: window.__perf.lcp,
         cls: window.__perf.cls,
         transfer: resources.reduce((sum, entry) => sum + (entry.transferSize || 0), 0),
-        tbt: longtasks.reduce((sum, duration) => sum + Math.max(0, duration - 50), 0),
-        maxLongTask: Math.max(0, ...longtasks),
+        tbt: longtasks.reduce((sum, task) => {
+          const afterFcp = Math.max(0, task.startTime + task.duration - Math.max(task.startTime, fcp));
+          return sum + Math.max(0, afterFcp - 50);
+        }, 0),
+        maxLongTask: Math.max(0, ...longtasks.map((task) => task.duration)),
       };
     });
 
@@ -60,11 +67,11 @@ test.describe('presupuesto de rendimiento', () => {
     await page.waitForFunction(() => !document.querySelector('[data-cinema]').classList.contains('is-demo-playing'), { timeout: 20_000 });
     const demo = await page.evaluate(() => ({
       longtasks: window.__perf.longtasks,
-      maxLongTask: Math.max(0, ...window.__perf.longtasks),
-      progress: document.querySelector('[data-cinema-progress]').style.width,
+      maxLongTask: Math.max(0, ...window.__perf.longtasks.map((task) => task.duration)),
+      progress: document.querySelector('[data-cinema-progress]').style.transform,
     }));
     expect(demo.maxLongTask, `long task del demo ${demo.maxLongTask}`).toBeLessThanOrEqual(200);
-    expect(parseFloat(demo.progress)).toBeGreaterThan(99);
+    expect(Number(demo.progress.match(/^scaleX\(([\d.]+)\)$/)?.[1] || 0) * 100).toBeGreaterThan(99);
 
     const report = { initial, demo };
     await testInfo.attach('performance-budget', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
