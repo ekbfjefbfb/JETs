@@ -187,9 +187,9 @@
     },
     windows: {
       name: "JET para Windows",
-      hint: "ZIP precompilado con jet.exe y team.exe",
-      file: "jet-0.1.2-windows-x86_64.zip",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.2 -o jet-windows.ps1 && powershell -File jet-windows.ps1",
+      hint: "Ejecutable directo para Windows x86_64",
+      file: "jet-0.1.2-windows-x86_64.exe",
+      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.2-windows-x86_64.exe?v=0.1.2 -o jet.exe && .\\jet.exe",
     },
   };
 

@@ -240,7 +240,7 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
 test('detección de plataforma y comandos por sistema', async ({ browser }) => {
   const cases = [
     { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: 'jet-0.1.2-linux-x86_64.AppImage', command: 'curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh' },
-    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'jet-0.1.2-windows-x86_64.zip', command: 'powershell -File jet-windows.ps1' },
+    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'jet-0.1.2-windows-x86_64.exe', command: 'jet.exe' },
     { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh', command: 'sh jet-macos.sh' },
     { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null, command: null },
     { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null, command: null },
