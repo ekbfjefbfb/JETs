@@ -1,0 +1,104 @@
+name: Desktop release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release existente donde adjuntar macOS y Windows"
+        required: true
+        default: "v0.1.2"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: macos-arm64
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            asset: macos-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: windows-x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: source
+          key: desktop-${{ matrix.target }}
+      - name: Version
+        id: version
+        shell: bash
+        working-directory: source
+        run: echo "value=$(sed -n 's/^version = \"\\(.*\\)\"$/\\1/p' Cargo.toml | head -1)" >> "$GITHUB_OUTPUT"
+      - name: Package
+        shell: bash
+        working-directory: source
+        run: ./scripts/package-release.sh --target ${{ matrix.target }} --out dist --version ${{ steps.version.outputs.value }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.asset }}
+          path: source/dist/
+          if-no-files-found: error
+
+  publish:
+    name: Attach binaries and checksums
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          rm -rf release-assets existing
+          mkdir -p release-assets existing
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir existing || true
+
+          declare -A SEEN=()
+          while IFS= read -r file; do
+            base="$(basename "$file")"
+            case "$base" in
+              SHA256SUMS|SHA256SUMS-*|*.sha256) continue ;;
+            esac
+            [[ -n "${SEEN[$base]:-}" ]] && continue
+            SEEN[$base]=1
+            cp "$file" "release-assets/$base"
+          done < <(find artifacts existing -type f -print | sort)
+
+          mapfile -t NEW_FILES < <(find artifacts -type f \
+            \( -name '*.tar.gz' -o -name '*.zip' -o -name '*.sh' \
+               -o -name '*.ps1' -o -name '*.bat' \) -print | sort)
+          for file in "${NEW_FILES[@]}"; do
+            base="$(basename "$file")"
+            [[ -f "release-assets/$base" ]] || cp "$file" "release-assets/$base"
+          done
+
+          : > release-assets/SHA256SUMS
+          while IFS= read -r file; do
+            base="$(basename "$file")"
+            [[ "$base" == SHA256SUMS ]] && continue
+            (cd "$(dirname "$file")" && sha256sum "$base") >> release-assets/SHA256SUMS
+          done < <(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS -print | sort)
+
+          gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
