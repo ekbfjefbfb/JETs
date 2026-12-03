@@ -3,7 +3,7 @@ Set-StrictMode -Version Latest
 
 # Instala JET en el perfil del usuario, sin administrador.
 # Usa el ZIP firmado por SHA-256; si aún no existe, compila la fuente publicada.
-$Version = "0.1.2"
+$Version = "0.1.3"
 $Base = if ($env:JET_RELEASE_BASE) {
     $env:JET_RELEASE_BASE
 } else {
