@@ -61,3 +61,25 @@ El `source.tar.gz` solo existe para que macOS pueda compilar cuando no hay binar
 - Sin tokens ni claves en `.team/`, instaladores o ZIP.
 - Checksums SHA-256 publicados junto a los binarios.
 - La landing no hace peticiones a servicios externos durante la navegación.
+
+## Firma GPG
+
+La clave de release tiene la huella:
+
+```text
+6692 5857 0178 97D5 D782  D037 9D43 5B04 C343 3AAC
+```
+
+Verificación manual de las sumas y de un artefacto:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-signing-key.asc
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS.asc
+gpg --show-keys --with-colons jet-signing-key.asc | awk -F: '$1=="fpr"{print $10; exit}'
+gpg --import jet-signing-key.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+```
+
+La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS exigen la firma y no instalan si falta, no valida o es de otra clave. Windows la verifica si `gpg` está disponible.

@@ -2,7 +2,8 @@ $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 # Instala JET en el perfil del usuario, sin administrador.
-# Usa el ZIP firmado por SHA-256; si aún no existe, compila la fuente publicada.
+# Verifica SHA-256 y, si el release publica SHA256SUMS.asc, también la firma
+# GPG. Si aún no hay binario, compila la fuente publicada.
 $Version = "0.1.3"
 $Base = if ($env:JET_RELEASE_BASE) {
     $env:JET_RELEASE_BASE
@@ -21,7 +22,73 @@ $Temp = Join-Path ([System.IO.Path]::GetTempPath()) ("jet-install-" + [guid]::Ne
 $Target = Join-Path $env:LOCALAPPDATA "Programs\JET"
 New-Item -ItemType Directory -Path $Temp | Out-Null
 
+$RequireSignature = if ($env:JET_REQUIRE_SIGNATURE) { $env:JET_REQUIRE_SIGNATURE -eq "1" } else { $false }
+$Fingerprint = if ($env:JET_GPG_FINGERPRINT) { $env:JET_GPG_FINGERPRINT } else { "66925857017897D5D782D0379D435B04C3433AAC" }
+$script:SignatureChecked = $false
+
+function Verify-Signature([string]$Sums) {
+    if ($script:SignatureChecked) {
+        return
+    }
+    $script:SignatureChecked = $true
+    $sigPath = Join-Path $Temp "SHA256SUMS.asc"
+    $keyPath = Join-Path $Temp "jet-signing-key.asc"
+    $hasSignature = $false
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS.asc?v=$Version" -OutFile $sigPath
+        $hasSignature = (Test-Path $sigPath) -and ((Get-Item $sigPath).Length -gt 0)
+    } catch {
+        $hasSignature = $false
+    }
+    if (-not $hasSignature) {
+        if ($RequireSignature) {
+            throw "El release no publica SHA256SUMS.asc y JET_REQUIRE_SIGNATURE=1. No se instala nada."
+        }
+        Write-Warning "Release sin firma GPG; solo se comprueba SHA-256 (sin identidad de la clave)."
+        return
+    }
+    if (-not (Get-Command gpg -ErrorAction SilentlyContinue)) {
+        throw "Hay firma GPG pero gpg no está instalado. Instala GnuPG o usa un release sin firma."
+    }
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "$Base/jet-signing-key.asc?v=$Version" -OutFile $keyPath
+    } catch {
+        throw "Hay firma pero no se pudo descargar jet-signing-key.asc. No se instala nada."
+    }
+    $gnupg = Join-Path $Temp "gnupg"
+    New-Item -ItemType Directory -Force -Path $gnupg | Out-Null
+    $oldHome = $env:GNUPGHOME
+    $env:GNUPGHOME = $gnupg
+    try {
+        & gpg --batch --quiet --import $keyPath 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            throw "No se pudo importar la clave de firma. No se instala nada."
+        }
+        $status = & gpg --batch --status-fd 1 --verify $sigPath $Sums 2>$null
+        if ($LASTEXITCODE -ne 0) {
+            throw "La firma GPG de SHA256SUMS no es válida. No se instala nada."
+        }
+        $valid = @($status | Where-Object { $_ -match '^\[GNUPG:\] VALIDSIG ' }) |
+            Select-Object -First 1
+        if (-not $valid) {
+            throw "La firma no identifica una clave. No se instala nada."
+        }
+        if ($Fingerprint) {
+            $expected = ($Fingerprint -replace '\s', '').ToUpperInvariant()
+            $signedBy = (($valid -split '\s+')[-1]).ToUpperInvariant()
+            if ($signedBy -ne $expected) {
+                throw "La firma no corresponde a la huella fijada ($expected)."
+            }
+        } else {
+            Write-Warning "JET_GPG_FINGERPRINT no está fijada; la firma es válida pero no se comprueba la identidad de la clave."
+        }
+    } finally {
+        $env:GNUPGHOME = $oldHome
+    }
+}
+
 function Verify-Hash([string]$File, [string]$Name, [string]$Sums) {
+    Verify-Signature $Sums
     $line = Get-Content $Sums |
         Where-Object { $_ -match "\s+$([regex]::Escape($Name))$" } |
         Select-Object -First 1
@@ -38,16 +105,23 @@ function Verify-Hash([string]$File, [string]$Name, [string]$Sums) {
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     $built = $false
+    $binaryAvailable = $true
     try {
         Write-Host "Descargando JET $Version..."
         Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Archive?v=$Version" -OutFile "$Temp/$Archive"
         Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS?v=$Version" -OutFile "$Temp/SHA256SUMS"
+    } catch {
+        $binaryAvailable = $false
+        Write-Host "No hay binario precompilado para Windows x86_64 en este release."
+    }
+    if ($binaryAvailable) {
+        # Un checksum inválido NO cae al fallback de fuente: aborta. El
+        # fallback solo cubre el caso legítimo de que el asset no exista.
         Verify-Hash "$Temp/$Archive" $Archive "$Temp/SHA256SUMS"
         Expand-Archive -Path "$Temp/$Archive" -DestinationPath $Temp
         $source = Join-Path $Temp $Folder
         $built = $true
-    } catch {
-        Write-Host "No hay binario precompilado para Windows x86_64 en este release."
+    } else {
         Write-Host "Compilando desde la fuente verificada..."
         if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
             throw "Falta Rust (https://rustup.rs). Instálalo y vuelve a ejecutar el script."

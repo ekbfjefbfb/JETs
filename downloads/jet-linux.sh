@@ -6,8 +6,21 @@ set -eu
 
 VERSION="0.1.3"
 BASE="${JET_RELEASE_BASE:-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads}"
-ARCHIVE="jet-${VERSION}-linux-x86_64.tar.gz"
-FOLDER="jet-${VERSION}-linux-x86_64"
+case "$(uname -m)" in
+  x86_64|amd64) ARCH="x86_64" ;;
+  aarch64|arm64)
+    echo "No hay binario Linux arm64 publicado para esta release. Compila desde la fuente." >&2
+    exit 1
+    ;;
+  *)
+    echo "Arquitectura no soportada: $(uname -m). Esta release publica Linux x86_64." >&2
+    exit 1
+    ;;
+esac
+ARCHIVE="jet-${VERSION}-linux-${ARCH}.tar.gz"
+FOLDER="jet-${VERSION}-linux-${ARCH}"
+REQUIRE_SIGNATURE="${JET_REQUIRE_SIGNATURE:-1}"
+FINGERPRINT="${JET_GPG_FINGERPRINT:-66925857017897D5D782D0379D435B04C3433AAC}"
 
 need() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -33,12 +46,68 @@ need tar
 need sha256sum
 need mktemp
 
+# Verifica SHA256SUMS.asc contra la clave publicada. Si no hay firma, solo
+# avisa (o falla si JET_REQUIRE_SIGNATURE=1). Una firma presente que no valide
+# aborta siempre: no se degrada a checksum.
+verify_sums_signature() {
+  sums="$1"
+  sig="$2"
+  key="$3"
+  home="$4"
+  if [ ! -s "$sig" ]; then
+    if [ "$REQUIRE_SIGNATURE" = "1" ]; then
+      echo "El release no publica SHA256SUMS.asc y JET_REQUIRE_SIGNATURE=1. No se instala nada." >&2
+      exit 1
+    fi
+    echo "Aviso: release sin firma GPG; solo se comprueba el SHA-256." >&2
+    return 0
+  fi
+  need gpg
+  if [ ! -s "$key" ]; then
+    echo "Hay firma pero falta jet-signing-key.asc. No se instala nada." >&2
+    exit 1
+  fi
+  mkdir -p "$home"
+  chmod 700 "$home"
+  if ! GNUPGHOME="$home" gpg --batch --quiet --import "$key" >/dev/null 2>&1; then
+    echo "No se pudo importar la clave de firma. No se instala nada." >&2
+    exit 1
+  fi
+  status="$home/verify.status"
+  if ! GNUPGHOME="$home" gpg --batch --status-fd 3 --verify "$sig" "$sums" 3>"$status" >/dev/null 2>&1; then
+    echo "La firma GPG de SHA256SUMS no es válida. No se instala nada." >&2
+    exit 1
+  fi
+  signed_by="$(awk '/VALIDSIG/{print $NF; exit}' "$status")"
+  if [ -z "$signed_by" ]; then
+    echo "La firma no identifica una clave. No se instala nada." >&2
+    exit 1
+  fi
+  if [ -n "$FINGERPRINT" ]; then
+    expected="$(printf '%s' "$FINGERPRINT" | tr -d '[:space:]' | tr 'a-f' 'A-F')"
+    if [ "$signed_by" != "$expected" ]; then
+      echo "La firma no corresponde a la huella fijada ($expected)." >&2
+      exit 1
+    fi
+  else
+    echo "Aviso: JET_GPG_FINGERPRINT no está fijada; la firma es válida pero no se comprueba la identidad de la clave." >&2
+  fi
+}
+
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
 echo "Descargando JET ${VERSION}..."
 download "${BASE}/${ARCHIVE}?v=${VERSION}" "${tmp}/${ARCHIVE}"
 download "${BASE}/SHA256SUMS?v=${VERSION}" "${tmp}/SHA256SUMS"
+download "${BASE}/SHA256SUMS.asc?v=${VERSION}" "${tmp}/SHA256SUMS.asc" 2>/dev/null || true
+if [ -s "${tmp}/SHA256SUMS.asc" ]; then
+  download "${BASE}/jet-signing-key.asc?v=${VERSION}" "${tmp}/jet-signing-key.asc" || {
+    echo "Hay firma pero no se pudo descargar la clave pública. No se instala nada." >&2
+    exit 1
+  }
+fi
+verify_sums_signature "${tmp}/SHA256SUMS" "${tmp}/SHA256SUMS.asc" "${tmp}/jet-signing-key.asc" "${tmp}/gnupg"
 
 (
   cd "$tmp"
