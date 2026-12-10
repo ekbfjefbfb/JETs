@@ -110,3 +110,13 @@ Editorial Minimalist / Neo-Swiss: tipografía Geist, líneas de 1 px, superficie
 
 - [Guía para beta](BETA.md)
 - [Cómo funcionan las descargas](DESCARGAS.md)
+
+## Confianza y verificación
+
+- Código MPL-2.0; documentación y capturas CC BY 4.0.
+- Firma GPG de releases: huella `6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC`.
+- Verificación paso a paso: [`docs/TRUST.md`](docs/TRUST.md) y [`SECURITY.md`](SECURITY.md).
+- SBOM CycloneDX: [`sbom/jet-0.1.4.cdx.json`](sbom/jet-0.1.4.cdx.json).
+- Sin telemetría: [`TELEMETRY.md`](TELEMETRY.md).
+- Licencia y modelo open core: [`LICENSING.md`](LICENSING.md).
+- Perfiles y posicionamiento: [`docs/PERSONAS.md`](docs/PERSONAS.md) y [`docs/MARKETING.md`](docs/MARKETING.md).

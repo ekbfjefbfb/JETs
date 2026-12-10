@@ -1,0 +1,87 @@
+# Descargas de JET
+
+## Dónde viven los binarios
+
+La landing pública no usa GitHub Releases. Los artefactos viven en el repositorio `JETs`, carpeta `downloads/`:
+
+```
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/
+```
+
+La landing enlaza directamente a:
+
+- `jet-linux.sh`
+- `jet-macos.sh`
+- `jet-windows.ps1`
+- `jet-windows.bat`
+- `jet-0.1.4-linux-x86_64.tar.gz`
+- `jet_0.1.4-linux-x86_64.AppImage`
+- `jet_0.1.4-windows-x86_64.zip`
+- `jet_0.1.4_amd64.deb`
+- `jet-0.1.4-source.tar.gz` (solo para el fallback de macOS)
+- `SHA256SUMS`
+
+## Por qué no hay releases públicas
+
+GitHub añade automáticamente “Código fuente (zip)” y “Código fuente (tar.gz)” a cada release y no permite eliminarlos. Para no exponer enlaces de código en la página de descarga:
+
+1. No se publican releases ni tags en `JETs`; los binarios y la fuente viven en `downloads/`.
+2. El código de la app vive solo en el repositorio privado `JET`.
+3. Los binarios se sirven desde `downloads/` con URLs raw.
+4. Los instaladores y la landing usan esas URLs, no `/releases/`.
+
+## Verificar un artefacto
+
+```bash
+cd downloads
+sha256sum -c SHA256SUMS
+```
+
+Los instaladores descargan `SHA256SUMS`, buscan su archivo y abortan si la suma no coincide. Nunca instalan un binario sin verificar.
+
+## Publicar una versión nueva
+
+1. Subir `version` en `Cargo.toml`.
+2. Ejecutar `cargo fmt --check`, `clippy -D warnings`, tests y build release.
+3. Generar `.tar.gz`, `.deb`, `.AppImage` y el ZIP de Windows.
+4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS.
+5. Regenerar `SHA256SUMS` con los nombres base, sin rutas.
+6. Actualizar `VERSION` en los instaladores y las URLs de la landing.
+7. Hacer commit y push a `JETs/main`.
+8. Verificar las URLs raw y `sha256sum -c`.
+
+El `source.tar.gz` solo existe para que macOS pueda compilar cuando no hay binario; no se crea un tag ni una release pública.
+
+## Windows
+
+`jet.exe` se compila con `cargo xwin` para `x86_64-pc-windows-msvc` y se enlaza con `windows_subsystem = "windows"` en release. `team.exe` queda como consola. El ZIP incluye README, LICENSE y las licencias OFL de las fuentes.
+
+## Seguridad
+
+- Sin tokens ni claves en `.team/`, instaladores o ZIP.
+- Checksums SHA-256 publicados junto a los binarios.
+- La landing no hace peticiones a servicios externos durante la navegación.
+
+
+## Firma GPG
+
+La clave de release tiene la huella:
+
+```text
+6692 5857 0178 97D5 D782  D037 9D43 5B04 C343 3AAC
+```
+
+Verificación manual de las sumas y de un artefacto:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-signing-key.asc
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS
+curl -fsSLO https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS.asc
+gpg --show-keys --with-colons jet-signing-key.asc | awk -F: '$1=="fpr"{print $10; exit}'
+gpg --import jet-signing-key.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
+```
+
+La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS
+hacen esta comprobación solos y no instalan si la firma falta o no valida.
