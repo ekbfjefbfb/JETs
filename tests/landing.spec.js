@@ -83,7 +83,7 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
         const rect = element.getBoundingClientRect();
         return { text: element.textContent.trim(), width: rect.width, height: rect.height, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
       });
-      const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .site-nav a, .foot-nav a')]
+      const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .download-more summary, .verify-guide summary, .cinema-chapter, .site-nav a, .foot-nav a')]
         .filter((element) => element.getClientRects().length)
         .map((element) => Math.round(element.getBoundingClientRect().height));
       return {
@@ -190,6 +190,9 @@ test('demo reproducible: play, pausa, repetir, teclado e interrupción por scrol
   });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.gsap && window.ScrollTrigger);
+  // Los fotogramas son perezosos: solo se piden cuando el cinema entra en
+  // pantalla. La prueba es sobre la carrera de la demo, no sobre el prefetch.
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await anchorRequest;
   await expect(page.locator('#hero-demo')).toContainText('Ver demo');
 
@@ -209,7 +212,11 @@ test('demo reproducible: play, pausa, repetir, teclado e interrupción por scrol
   expect(await page.locator('[data-cinema-progress]').evaluate(cinemaProgressPercent)).toBeGreaterThan(99);
 
   const trigger = await cinemaTrigger(page);
-  await scrollInstant(page, trigger.start + 80);
+  // El smooth scroll puede terminar justo en start + 80: fuerza un desplazamiento
+  // real para que el navegador emita scroll y la demo reconstruya el scrub.
+  const currentY = await page.evaluate(() => window.scrollY);
+  const resumeTarget = Math.abs(currentY - (trigger.start + 80)) < 1 ? trigger.start + 160 : trigger.start + 80;
+  await scrollInstant(page, resumeTarget);
   await page.waitForTimeout(1_600);
   expect(await page.locator('[data-cinema-progress]').evaluate(cinemaProgressPercent)).toBeLessThan(90);
 
@@ -263,6 +270,8 @@ test('la demo aprovecha los callbacks de 60 Hz sin un tope de 30 fps', async ({ 
   await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
   const trigger = await cinemaTrigger(page);
   await scrollInstant(page, trigger.start);
+  await page.locator('[data-cinema-play]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(450);
   await page.locator('[data-cinema-play]').click();
   await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
 
@@ -306,12 +315,12 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
   await expect(page.locator('#tab-macos')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#panel-macos')).toBeVisible();
 
-  await page.locator('[data-copy-target="install-command"]').click();
-  await expect(page.locator('[data-copy-feedback]')).toContainText('Comando copiado');
-  await expect(page.locator('[data-copy-target="install-command"]')).toHaveClass(/is-copied/);
+  await page.locator('#panel-macos [data-copy-target="install-macos"]').click();
+  await expect(page.locator('#panel-macos [data-copy-feedback]')).toContainText('Comando copiado');
+  await expect(page.locator('#panel-macos [data-copy-target="install-macos"]')).toHaveClass(/is-copied/);
 
   await page.locator('#tab-linux').click();
-  const code = page.locator('#panel-linux > pre');
+  const code = page.locator('#panel-linux > .panel-command > pre');
   await code.focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
@@ -329,13 +338,14 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
   expect(focusState.outlineStyle).not.toBe('none');
 });
 
-test('detección de plataforma y comandos por sistema', async ({ browser }) => {
+test('detección de plataforma, descarga y pestaña de instalación por sistema', async ({ browser }) => {
+  const version = '0.1.4';
   const cases = [
-    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: 'jet-0.1.4-linux-x86_64.AppImage', command: 'curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh' },
-    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: 'JET-Setup-0.1.4.exe', command: 'JET-Setup.exe' },
-    { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh', command: 'sh jet-macos.sh' },
-    { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null, command: null },
-    { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null, command: null },
+    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: `jet-${version}-linux-x86_64.AppImage` },
+    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: `JET-Setup-${version}.exe` },
+    { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh' },
+    { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null },
+    { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null },
   ];
 
   for (const item of cases) {
@@ -351,17 +361,91 @@ test('detección de plataforma y comandos por sistema', async ({ browser }) => {
       label: document.getElementById('reco-label').textContent,
       href: document.getElementById('reco-download').getAttribute('href'),
       download: document.getElementById('reco-download').getAttribute('download'),
-      command: document.getElementById('install-command').textContent,
+      heroHref: document.getElementById('hero-download').getAttribute('href'),
+      selectedTab: document.querySelector('.install-tab[aria-selected="true"]')?.getAttribute('data-platform'),
+      visiblePanel: [...document.querySelectorAll('.install-panel')].find((panel) => !panel.hidden)?.getAttribute('data-panel'),
+      badgeVisible: (() => {
+        const badge = document.querySelector('.download-card.is-recommended .download-card-badge');
+        return badge ? !badge.hidden : false;
+      })(),
     }));
     if (item.file) {
-      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}?v=0.1.4`);
+      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}?v=${version}`);
       expect(state.download, item.name).toBe(item.file);
-      expect(state.command).toContain(item.command);
+      expect(state.heroHref, item.name).toBe(state.href);
+      expect(state.selectedTab, item.name).toBe(item.name);
+      expect(state.visiblePanel, item.name).toBe(item.name);
+      expect(state.badgeVisible, item.name).toBe(true);
     }
-    if (item.name === 'macos' || item.name === 'windows') expect(state.command).not.toContain('./scripts/install.sh');
-    if (item.name === 'android' || item.name === 'ipad-desktop') expect(state.label).toBe('Aplicación de escritorio');
+    if (item.name === 'android' || item.name === 'ipad-desktop') {
+      expect(state.label).toBe('Aplicación de escritorio');
+      expect(state.heroHref).toBe('#descargar');
+    }
     await context.close();
   }
+});
+
+test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
+  // JETs es el espejo público de la landing: no siempre tiene Cargo.toml
+  // al lado. Si existe, la versión debe coincidir con la del producto.
+  let expectedVersion = null;
+  try {
+    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
+    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
+  } catch (_) {
+    expectedVersion = null;
+  }
+  await openLanding(page);
+  const state = await page.evaluate(() => {
+    const version = document.documentElement.getAttribute('data-version');
+    const hrefs = [...document.querySelectorAll('a[href*="/downloads/"]')].map((a) => a.getAttribute('href'));
+    return {
+      version,
+      count: hrefs.length,
+      wrongQuery: hrefs.filter((href) => !href.includes('?v=' + version)),
+      wrongFileVersion: hrefs
+        .map((href) => (href.match(/-(\d+\.\d+\.\d+)-/) || [])[1])
+        .filter((found) => found && found !== version),
+    };
+  });
+  if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
+  expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
+  expect(state.count).toBeGreaterThan(5);
+  expect(state.wrongQuery).toEqual([]);
+  expect(state.wrongFileVersion).toEqual([]);
+});
+
+test('las opciones avanzadas de descarga se revelan bajo demanda', async ({ page }) => {
+  await openLanding(page);
+  const card = page.locator('[data-platform-card="windows"]');
+  await card.scrollIntoViewIfNeeded();
+  const details = card.locator('details');
+  await expect(details).not.toHaveAttribute('open', '');
+  await expect(card.locator('.download-card-alt').first()).toBeHidden();
+  await card.locator('summary').click();
+  await expect(details).toHaveAttribute('open', '');
+  await expect(card.locator('.download-card-alt').first()).toBeVisible();
+});
+
+test('la verificación de firma se explica bajo demanda', async ({ page }) => {
+  await openLanding(page);
+  const guide = page.locator('.verify-guide');
+  await guide.scrollIntoViewIfNeeded();
+  await expect(guide).not.toHaveAttribute('open', '');
+  await guide.locator('summary').click();
+  await expect(guide).toHaveAttribute('open', '');
+  await expect(guide.locator('.verify-guide-body')).toContainText('gpg --verify');
+  await expect(guide.locator('.verify-guide-body')).toContainText('6692 5857');
+});
+
+test('los capítulos de la demo llevan a su parte de la secuencia', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  await page.locator('.cinema-chapter[data-chapter="2"]').click();
+  await page.waitForFunction(() => document.querySelector('[data-cinema-title]').textContent === 'Detalle');
+  await expect(page.locator('.cinema-chapter[data-chapter="2"]')).toHaveAttribute('aria-current', 'step');
 });
 
 test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ browser, page }) => {
@@ -381,6 +465,9 @@ test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ 
   expect(reducedState.canPlay).toBe(false);
   expect(reducedState.buttonDisplay).toBe('none');
   expect(reducedState.visibleReveals).toBe(reducedState.totalReveals);
+  // Sin scrub, los capítulos siguen siendo control real: salto directo.
+  await reduced.locator('.cinema-chapter[data-chapter="3"]').click();
+  await expect(reduced.locator('[data-cinema-title]')).toHaveText('GitHub');
   await reducedContext.close();
 
   await openLanding(page);
@@ -438,10 +525,12 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   await noJs.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   const noJsState = await noJs.evaluate(() => ({
     heroOpacity: getComputedStyle(document.querySelector('.hero-copy')).opacity,
+    heroHref: document.getElementById('hero-download').getAttribute('href'),
     tabsDisplay: getComputedStyle(document.querySelector('.install-tabs')).display,
     panels: [...document.querySelectorAll('.install-panel')].map((panel) => getComputedStyle(panel).display),
   }));
   expect(noJsState.heroOpacity).toBe('1');
+  expect(noJsState.heroHref).toBe('#descargar');
   expect(noJsState.tabsDisplay).toBe('none');
   expect(noJsState.panels.every((display) => display !== 'none')).toBe(true);
   await noJsContext.close();

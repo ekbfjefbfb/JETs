@@ -23,14 +23,14 @@
   var smoothPX = 0, smoothPY = 0, smoothScroll = 0;
 
   // Campo de partículas que orbita lentamente
-  var N = 32;
+  var N = 44;
   var particles = [];
   for (var i = 0; i < N; i++) {
     particles.push({
       ring: 0.35 + Math.random() * 0.95,   // radio relativo
       speed: 0.00002 + Math.random() * 0.00005,
       phase: Math.random() * Math.PI * 2,
-      size: 0.7 + Math.random() * 1.8,
+      size: 0.8 + Math.random() * 2.0,
       twinkle: Math.random() * Math.PI * 2,
       orbitTilt: (Math.random() - 0.5) * 0.5,
     });
@@ -47,7 +47,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W / 2;
     cy = H / 2;
-    base = Math.min(W, H) / PHI;
+    base = Math.min(W, H) / 1.5;
     if (reduceMotion) { draw(0); }
   }
 
@@ -60,9 +60,9 @@
       cx + ox, cy + oy, base * 0.08,
       cx, cy, base * (1.5 + wave * 0.25)
     );
-    g.addColorStop(0, "rgba(28, 30, 35, " + (0.92 + breathe * 0.06).toFixed(3) + ")");
-    g.addColorStop(0.5, "rgba(14, 15, 18, 0.98)");
-    g.addColorStop(1, "rgba(8, 9, 11, 1)");
+    g.addColorStop(0, "rgba(26, 26, 26, " + (0.92 + breathe * 0.06).toFixed(3) + ")");
+    g.addColorStop(0.5, "rgba(13, 13, 13, 0.98)");
+    g.addColorStop(1, "rgba(8, 8, 8, 1)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   }
@@ -82,7 +82,7 @@
       var pulse = reduceMotion ? 1 : 1 + Math.sin(t * 0.0006 + i) * 0.012;
       ctx.beginPath();
       ctx.arc(0, 0, r * pulse, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(245, 246, 248, " + (0.05 - i * 0.007).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(246, 246, 246, " + (0.07 - i * 0.008).toFixed(3) + ")";
       ctx.stroke();
     }
 
@@ -97,18 +97,18 @@
       a += Math.PI / 2;
       radius = radius * PHI;
     }
-    ctx.strokeStyle = "rgba(245, 246, 248, 0.10)";
+    ctx.strokeStyle = "rgba(246, 246, 246, 0.14)";
     ctx.lineWidth = 1.1;
     ctx.stroke();
 
     // Cuadrado + círculo vitruvianos
     var s = base * 0.9 * (reduceMotion ? 1 : 1 + Math.sin(t * 0.0004) * 0.01);
-    ctx.strokeStyle = "rgba(245, 246, 248, 0.06)";
+    ctx.strokeStyle = "rgba(246, 246, 246, 0.09)";
     ctx.lineWidth = 1;
     ctx.strokeRect(-s / 2, -s / 2, s, s);
     ctx.beginPath();
     ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(245, 246, 248, 0.05)";
+    ctx.strokeStyle = "rgba(246, 246, 246, 0.08)";
     ctx.stroke();
 
     ctx.restore();
@@ -126,10 +126,10 @@
       var x = Math.cos(ang) * rr;
       var y = Math.sin(ang) * rr * (1 + p.orbitTilt) + Math.sin(ang * 2 + p.twinkle) * base * 0.02;
       var tw = reduceMotion ? 0.6 : Math.sin(t * 0.0016 + p.twinkle) * 0.5 + 0.5;
-      var alpha = 0.05 + tw * 0.13;
+      var alpha = 0.07 + tw * 0.16;
       ctx.beginPath();
       ctx.arc(x, y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(245, 246, 248, " + alpha.toFixed(3) + ")";
+      ctx.fillStyle = "rgba(246, 246, 246, " + alpha.toFixed(3) + ")";
       ctx.fill();
     }
     ctx.restore();

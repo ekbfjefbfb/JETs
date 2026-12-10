@@ -169,6 +169,7 @@
     });
   });
 
+  var VERSION = document.documentElement.getAttribute("data-version") || "";
   var RELEASE = "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/";
 
   /* ── Detección de sistema para la descarga recomendada ── */
@@ -176,20 +177,17 @@
     linux: {
       name: "JET para Linux",
       hint: "AppImage precompilado para Linux x86_64",
-      file: "jet-0.1.4-linux-x86_64.AppImage",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.4 -o jet-linux.sh && sh jet-linux.sh",
+      file: "jet-" + VERSION + "-linux-x86_64.AppImage",
     },
     macos: {
       name: "JET para macOS",
       hint: "Apple Silicon e Intel; fuente verificada si no hay binario",
       file: "jet-macos.sh",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.4 -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
       hint: "Instalador completo: jet.exe + team.exe",
-      file: "JET-Setup-0.1.4.exe",
-      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.4.exe?v=0.1.4 -o JET-Setup.exe && .\\JET-Setup.exe",
+      file: "JET-Setup-" + VERSION + ".exe",
     },
   };
 
@@ -213,26 +211,38 @@
   var recoLabel = document.getElementById("reco-label");
   var recoDownload = document.getElementById("reco-download");
   var heroDownload = document.getElementById("hero-download");
-  var installCommand = document.getElementById("install-command");
   var platform = detectPlatform();
-  if (platform && PLATFORMS[platform]) {
+  if (platform && PLATFORMS[platform] && VERSION) {
     var info = PLATFORMS[platform];
     if (recoName) { recoName.textContent = info.name; }
     if (recoHint) { recoHint.textContent = info.hint; }
     if (recoLabel) { recoLabel.textContent = "Recomendado para ti"; }
-    if (installCommand) { installCommand.textContent = info.command; }
     [recoDownload, heroDownload].forEach(function (el) {
       if (!el) { return; }
-      el.setAttribute("href", RELEASE + info.file + "?v=0.1.4");
+      el.setAttribute("href", RELEASE + info.file + "?v=" + VERSION);
       el.setAttribute("download", info.file);
     });
     var card = document.querySelector('[data-platform-card="' + platform + '"]');
-    if (card) { card.classList.add("is-recommended"); }
+    if (card) {
+      card.classList.add("is-recommended");
+      var badge = card.querySelector(".download-card-badge");
+      if (badge) { badge.hidden = false; }
+    }
+    // Continuidad: la pestaña de instalación por terminal arranca en el SO
+    // detectado, sin robar el foco al visitante.
+    var installTab = document.querySelector('.install-tab[data-platform="' + platform + '"]');
+    if (installTab) { activate(installTab, false); }
   } else {
     if (recoLabel) { recoLabel.textContent = "Aplicación de escritorio"; }
     if (recoName) { recoName.textContent = "JET para Windows, macOS y Linux"; }
     if (recoHint) { recoHint.textContent = "Ábrela desde un equipo de escritorio"; }
-
+    // En un móvil o tablet no se ofrece un binario de escritorio: se ven las
+    // versiones disponibles sin fingir que hay algo instalable.
+    if (recoDownload) {
+      recoDownload.setAttribute("href", "https://github.com/ekbfjefbfb/JETs/tree/main/downloads");
+      recoDownload.removeAttribute("download");
+      recoDownload.textContent = "Ver versiones";
+    }
   }
 
   /* ── Copiar comando con feedback y fallback ── */
@@ -252,7 +262,10 @@
   }
 
   function showFeedback(el, ok) {
-    var feedback = document.querySelector("[data-copy-feedback]");
+    // El aviso vive junto al botón que lo provocó: con varios bloques
+    // copiables en la página, un único aviso global mentiría de contexto.
+    var scope = (el && el.closest(".copy-field, .panel-command")) || document;
+    var feedback = scope.querySelector("[data-copy-feedback]");
     if (feedback) {
       feedback.textContent = ok ? "Comando copiado al portapapeles" : "No se pudo copiar · Selecciona el comando y cópialo a mano";
       feedback.classList.add("is-visible");

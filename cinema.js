@@ -28,6 +28,7 @@
   var captionEl = cinema.querySelector("[data-cinema-caption]");
   var progressEl = cinema.querySelector("[data-cinema-progress]");
   var chapterEls = document.querySelectorAll(".cinema-chapters li");
+  var chapterButtons = document.querySelectorAll(".cinema-chapter");
   var playButton = cinema.querySelector("[data-cinema-play]");
   var playLabel = cinema.querySelector("[data-cinema-play-label]");
   var fallback = cinema.querySelector(".cinema-fallback");
@@ -145,7 +146,15 @@
     if (indexEl) { indexEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(frames.length).padStart(2, "0"); }
     if (titleEl) { titleEl.textContent = frames[index].title; }
     if (captionEl) { captionEl.textContent = frames[index].caption; }
-    chapterEls.forEach(function (el, i) { el.classList.toggle("is-active", i === index); });
+    chapterEls.forEach(function (el, i) {
+      var active = i === index;
+      el.classList.toggle("is-active", active);
+      var button = el.querySelector(".cinema-chapter");
+      if (button) {
+        if (active) { button.setAttribute("aria-current", "step"); }
+        else { button.removeAttribute("aria-current"); }
+      }
+    });
     if (!reduceMotion && cinema.classList.contains("is-ready")) {
       cinema.classList.remove("is-changing");
       void cinema.offsetWidth; // reinicia la animación de entrada
@@ -333,10 +342,35 @@
 
   function requestDemo() {
     if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
+    loadFrames();
     cinema.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
     pendingDemo = true;
     scheduleDemoStart(700);
   }
+
+  // Los capítulos no son decoración: llevan a esa parte de la secuencia.
+  function jumpToChapter(chapter) {
+    loadFrames();
+    var fraction = (chapter + 0.5) / frames.length;
+    if (!scrollTween || !scrollTween.scrollTrigger) {
+      // Sin scrub (movimiento reducido o sin GSAP) el salto es directo.
+      progress = fraction;
+      render(fraction);
+      return;
+    }
+    pendingDemo = false;
+    window.clearTimeout(demoStartTimer);
+    if (demoActive) { stopDemo(false); }
+    if (scrollSuspended) { resumeScroll(); }
+    var trigger = scrollTween.scrollTrigger;
+    var target = trigger.start + (trigger.end - trigger.start) * fraction;
+    window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  chapterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      jumpToChapter(Number(button.getAttribute("data-chapter")) || 0);
+    });
+  });
 
   if (playButton) { playButton.addEventListener("click", startDemo); }
   document.querySelectorAll("[data-demo-trigger]").forEach(function (trigger) {
@@ -446,13 +480,24 @@
   }
 
   if ("IntersectionObserver" in window) {
+    // El hero compacto puede dejar el cinema dentro del primer viewport móvil.
+    // En ese caso la portada estática basta hasta que hay intención real de
+    // recorrerlo; así no descargamos varios MB de fotogramas durante el LCP.
+    var cinemaInView = false;
     var frameObserver = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+      cinemaInView = true;
+      if (window.scrollY || document.documentElement.scrollTop) {
         loadFrames();
         frameObserver.disconnect();
       }
-    }, { rootMargin: "300px 0px" });
+    }, { rootMargin: "0px" });
     frameObserver.observe(cinema);
+    window.addEventListener("scroll", function () {
+      if (!cinemaInView || framesStarted) { return; }
+      loadFrames();
+      frameObserver.disconnect();
+    }, { passive: true });
   } else {
     loadFrames();
   }
