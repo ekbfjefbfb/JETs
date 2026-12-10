@@ -111,35 +111,6 @@
     window.addEventListener("resize", updateScenes, { passive: true });
   }
 
-  /* ── Descarga: el CTA despierta una vez al entrar en pantalla ── */
-  var reco = document.querySelector(".download-reco");
-  if (!reduceMotion && reco && "IntersectionObserver" in window) {
-    var wakeObserver = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) {
-        reco.classList.add("is-awake");
-        wakeObserver.disconnect();
-      }
-    }, { threshold: 0.35 });
-    wakeObserver.observe(reco);
-  }
-
-  /* ── Tarjetas: luz que sigue al puntero, sin animar layout ── */
-  if (!reduceMotion) {
-    document.querySelectorAll(".download-card").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var rect = card.getBoundingClientRect();
-        var x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-        var y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-        card.style.setProperty("--pointer-x", x.toFixed(1) + "%");
-        card.style.setProperty("--pointer-y", y.toFixed(1) + "%");
-      }, { passive: true });
-      card.addEventListener("pointerleave", function () {
-        card.style.removeProperty("--pointer-x");
-        card.style.removeProperty("--pointer-y");
-      }, { passive: true });
-    });
-  }
-
   /* ── Tabs de instalación (patrón WAI-ARIA) ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".install-tab"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".install-panel"));

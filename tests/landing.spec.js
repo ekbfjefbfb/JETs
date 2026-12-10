@@ -86,18 +86,23 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
       const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .download-more summary, .verify-guide summary, .cinema-chapter, .site-nav a, .foot-nav a')]
         .filter((element) => element.getClientRects().length)
         .map((element) => Math.round(element.getBoundingClientRect().height));
+      const logoProblems = [...document.querySelectorAll('.logo-strip li')]
+        .filter((li) => li.scrollWidth > li.clientWidth + 1 || li.querySelector('span').getClientRects().length !== 1)
+        .map((li) => li.textContent.trim());
       return {
         overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         navOverlap: brand.right > nav.left,
         navOutOfBounds: nav.right > window.innerWidth + 1,
         buttons,
         targets,
+        logoProblems,
       };
     });
 
     expect(state.overflowX, `overflowX en ${viewport.name}`).toBe(false);
     expect(state.navOverlap, `nav superpuesto en ${viewport.name}`).toBe(false);
     expect(state.navOutOfBounds, `nav fuera de pantalla en ${viewport.name}`).toBe(false);
+    expect(state.logoProblems, `logos desbordados o partidos en ${viewport.name}`).toEqual([]);
     expect(state.targets.every((height) => height >= 44), `targets menores de 44 px en ${viewport.name}`).toBe(true);
     for (const button of state.buttons) {
       expect(button.height).toBeGreaterThanOrEqual(43.9);
@@ -111,36 +116,10 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
   expect(errors).toEqual([]);
 });
 
-test('el fondo Canvas carga y se anima', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(String(error)));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  const response = await page.request.get('/background.js');
-  expect(response.status()).toBe(200);
-  await openLanding(page);
-  const changed = await page.evaluate(async () => {
-    const canvas = document.getElementById('bg-canvas');
-    const context = canvas.getContext('2d');
-    const sample = () => [...context.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data];
-    const first = sample();
-    const started = performance.now();
-    while (performance.now() - started < 2_000) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      if (sample().some((value, index) => value !== first[index])) return true;
-    }
-    return false;
-  });
-  expect(changed).toBe(true);
-  expect(errors).toEqual([]);
-});
-
 test('el cinema recorre 01→04 y deja el frame final visible', async ({ browser }, testInfo) => {
   test.setTimeout(120_000);
   for (const viewport of viewports.filter((item) => item.name === '1440')) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.route('**/background.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     await openLanding(page);
     await page.waitForTimeout(500);
     await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
@@ -478,11 +457,9 @@ test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ 
   const dynamicState = await page.evaluate(() => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     triggers: window.ScrollTrigger.getAll().length,
-    liveAnimation: getComputedStyle(document.querySelector('.live-dot')).animationName,
   }));
   expect(dynamicState.matches).toBe(true);
   expect(dynamicState.triggers).toBe(0);
-  expect(dynamicState.liveAnimation).toBe('none');
 });
 
 test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) => {
@@ -540,7 +517,6 @@ test('axe WCAG 2.1 AA sin violaciones', async ({ browser }) => {
   test.setTimeout(120_000);
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 1000 }]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.route('**/background.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     await openLanding(page);
     await settleReveals(page);
     await page.addScriptTag({ path: axePath });
