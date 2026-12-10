@@ -176,20 +176,20 @@
     linux: {
       name: "JET para Linux",
       hint: "AppImage precompilado para Linux x86_64",
-      file: "jet-0.1.2-linux-x86_64.AppImage",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.2 -o jet-linux.sh && sh jet-linux.sh",
+      file: "jet-0.1.4-linux-x86_64.AppImage",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.4 -o jet-linux.sh && sh jet-linux.sh",
     },
     macos: {
       name: "JET para macOS",
       hint: "Apple Silicon e Intel; fuente verificada si no hay binario",
       file: "jet-macos.sh",
-      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.2 -o jet-macos.sh && sh jet-macos.sh",
+      command: "curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.4 -o jet-macos.sh && sh jet-macos.sh",
     },
     windows: {
       name: "JET para Windows",
       hint: "Instalador completo: jet.exe + team.exe",
-      file: "JET-Setup-0.1.2.exe",
-      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.2.exe?v=0.1.2 -o JET-Setup.exe && .\\JET-Setup.exe",
+      file: "JET-Setup-0.1.4.exe",
+      command: "curl.exe -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.4.exe?v=0.1.4 -o JET-Setup.exe && .\\JET-Setup.exe",
     },
   };
 
@@ -223,7 +223,7 @@
     if (installCommand) { installCommand.textContent = info.command; }
     [recoDownload, heroDownload].forEach(function (el) {
       if (!el) { return; }
-      el.setAttribute("href", RELEASE + info.file + "?v=0.1.2");
+      el.setAttribute("href", RELEASE + info.file + "?v=0.1.4");
       el.setAttribute("download", info.file);
     });
     var card = document.querySelector('[data-platform-card="' + platform + '"]');

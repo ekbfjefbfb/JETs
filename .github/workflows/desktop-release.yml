@@ -6,7 +6,7 @@ on:
       tag:
         description: "Release existente donde adjuntar macOS y Windows"
         required: true
-        default: "v0.1.2"
+        default: "v0.1.4"
         type: string
 
 permissions:

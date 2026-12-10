@@ -4,7 +4,7 @@
 # y coloca jet y team. No compila ni clona el repositorio.
 set -eu
 
-VERSION="0.1.3"
+VERSION="0.1.4"
 BASE="${JET_RELEASE_BASE:-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads}"
 
 case "$(uname -m)" in
