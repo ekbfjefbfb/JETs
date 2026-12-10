@@ -11,6 +11,11 @@
 
 No se usa Apache 2.0.
 
+Cada release publica `jet-<version>-source.tar.gz` con el código fuente
+correspondiente a los binarios. Eso cumple la obligación de MPL-2.0 de poner el
+Source Code Form a disposición de quien recibe el Executable Form, sin obligar a
+abrir el historial completo del repositorio de desarrollo.
+
 ## Por qué MPL-2.0 y no MIT/Apache
 
 MIT/Apache permiten que un competidor cierre el código, cambie el nombre y venda

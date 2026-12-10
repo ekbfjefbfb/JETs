@@ -13,8 +13,9 @@ No abras un issue público con detalles explotables.
    `https://github.com/ekbfjefbfb/JET/security/advisories/new`.
 2. Incluye: versión, sistema operativo, pasos mínimos, impacto y prueba de
    concepto si la tienes.
-3. Si no puedes usar el formulario, abre un issue **sin detalles técnicos**
-   pidiendo contacto seguro.
+3. Si el formulario privado no está disponible en el repositorio, abre un
+   issue **sin detalles técnicos** titulado `Security contact request` y el
+   mantenedor propondrá un canal privado.
 
 Compromiso de respuesta:
 
