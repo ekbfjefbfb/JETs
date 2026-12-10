@@ -215,6 +215,11 @@ code, pre {
   font-size: 14px;
 }
 .brand img { display: block; }
+.brand {
+  transition: opacity var(--fast) var(--ease-out);
+}
+.brand:hover { opacity: 0.78; }
+.brand:active { opacity: 1; }
 
 .site-nav {
   display: flex;
@@ -316,6 +321,21 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .section-head {
   max-width: 760px;
   margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--text);
+  vertical-align: 1px;
+  animation: live-pulse 2.6s var(--ease-out) infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }
 
 [data-reveal][data-stagger] > * {
@@ -1026,6 +1046,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .download-card-link:hover,
 .download-card-link:focus-visible {
   border-color: var(--text);
+  color: #ffffff;
 }
 .download-more summary {
   display: flex;
@@ -1063,7 +1084,8 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   transition: color var(--fast) var(--ease-out);
 }
 .download-card-alt:hover,
-.download-card-alt:focus-visible { color: var(--text); }
+.download-card-alt:focus-visible,
+.download-card-alt:active { color: var(--text); }
 
 /* ─────────────────────── Instalar ─────────────────────── */
 
@@ -1235,7 +1257,8 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   text-underline-offset: 3px;
   text-decoration-color: var(--line-strong);
 }
-.install-cta a:hover { text-decoration-color: var(--text); }
+.install-cta a:hover,
+.install-cta a:active { text-decoration-color: var(--text); }
 
 /* ─────────────────────── Cierre ─────────────────────── */
 
@@ -1309,7 +1332,8 @@ main > section.final-cta { contain-intrinsic-size: auto 360px; }
   transition: color var(--fast) var(--ease-out);
 }
 .foot-nav a:hover,
-.foot-nav a:focus-visible {
+.foot-nav a:focus-visible,
+.foot-nav a:active {
   color: var(--text);
 }
 
@@ -1486,5 +1510,6 @@ main > section.final-cta { contain-intrinsic-size: auto 360px; }
   [data-scene] .install-tab,
   [data-scene] .install-panel { translate: none; }
   .cinema-play { display: none !important; }
+  .live-dot { animation: none; opacity: 0.8; }
   .cinema.is-changing .cinema-copy * { animation: none; }
 }
