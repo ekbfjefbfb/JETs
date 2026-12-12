@@ -427,6 +427,97 @@ test('los capítulos de la demo llevan a su parte de la secuencia', async ({ pag
   await expect(page.locator('.cinema-chapter[data-chapter="2"]')).toHaveAttribute('aria-current', 'step');
 });
 
+test('la última elección durante la carga manda sobre demo y scrub', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const page = await context.newPage();
+  let releaseAnchor;
+  const anchorGate = new Promise((resolve) => { releaseAnchor = resolve; });
+  const anchorRequest = page.waitForRequest('**/screenshots/sequence/frame-001.webp');
+  await page.route('**/screenshots/sequence/frame-001.webp', async (route) => {
+    await anchorGate;
+    await route.continue();
+  });
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.gsap && window.ScrollTrigger);
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await anchorRequest;
+  await page.locator('#hero-demo').click();
+  await page.locator('.cinema-chapter[data-chapter="2"]').click();
+  releaseAnchor();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  await page.waitForTimeout(700);
+  await expect(page.locator('[data-cinema-title]')).toHaveText('Detalle');
+  await expect(page.locator('[data-cinema]')).not.toHaveClass(/is-demo-playing/);
+  await context.close();
+
+  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const reduced = await reducedContext.newPage();
+  let releaseReduced;
+  const reducedGate = new Promise((resolve) => { releaseReduced = resolve; });
+  const reducedRequest = reduced.waitForRequest('**/screenshots/sequence/frame-001.webp');
+  await reduced.route('**/screenshots/sequence/frame-001.webp', async (route) => {
+    await reducedGate;
+    await route.continue();
+  });
+  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await reduced.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await reducedRequest;
+  await reduced.locator('.cinema-chapter[data-chapter="2"]').click();
+  releaseReduced();
+  await reduced.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-ready'));
+  await expect(reduced.locator('[data-cinema-title]')).toHaveText('Detalle');
+  await expect(reduced.locator('[data-cinema]')).not.toHaveClass(/can-play/);
+  await reducedContext.close();
+});
+
+test('el teclado lleva el foco al destino visible de demo y capítulos', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  await page.locator('#hero-demo').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
+  const playFocus = await page.evaluate(() => {
+    const el = document.activeElement;
+    const r = el.getBoundingClientRect();
+    return { isPlay: el.hasAttribute('data-cinema-play'), visible: r.top >= 0 && r.bottom <= window.innerHeight };
+  });
+  expect(playFocus).toEqual({ isPlay: true, visible: true });
+
+  await page.locator('.cinema-chapter[data-chapter="2"]').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(650);
+  const chapterFocus = await page.evaluate(() => {
+    const el = document.activeElement;
+    const r = el.getBoundingClientRect();
+    return { isTitle: el.hasAttribute('data-cinema-title'), visible: r.top >= 0 && r.bottom <= window.innerHeight };
+  });
+  expect(chapterFocus).toEqual({ isTitle: true, visible: true });
+});
+
+test('el fallback de copiado conserva foco y etiqueta accesible original', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    document.execCommand = (command) => command === 'copy';
+  });
+  await openLanding(page);
+  const copy = page.locator('[data-copy-target="auth-command"]');
+  await copy.scrollIntoViewIfNeeded();
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.auth-guide [data-copy-feedback]')).toContainText('Comando copiado');
+  expect(await copy.evaluate((el) => document.activeElement === el)).toBe(true);
+  await page.waitForTimeout(1_900);
+  await expect(copy).toHaveAttribute('aria-label', 'Copiar comando de conexión');
+
+  await page.evaluate(() => { document.execCommand = () => false; });
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.auth-guide [data-copy-feedback]')).toContainText('No se pudo copiar');
+  expect(await copy.evaluate((el) => document.activeElement === el)).toBe(true);
+  await page.waitForTimeout(1_900);
+  await expect(copy).toHaveAttribute('aria-label', 'Copiar comando de conexión');
+});
+
 test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ browser, page }) => {
   const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const reduced = await reducedContext.newPage();
@@ -449,17 +540,101 @@ test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ 
   await expect(reduced.locator('[data-cinema-title]')).toHaveText('GitHub');
   await reducedContext.close();
 
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await openLanding(page);
-  const navigation = page.waitForNavigation({ waitUntil: 'networkidle' });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await navigation;
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  await page.locator('.cinema-chapter[data-chapter="2"]').click();
+  await page.waitForFunction(() => document.querySelector('[data-cinema-title]').textContent === 'Detalle');
+  // Clic DOM con foco preventScroll: reproduce la transición capítulo → Play
+  // sin que el auto-scroll de Playwright cambie la escena por nosotros.
+  await page.evaluate(() => {
+    const play = document.querySelector('[data-cinema-play]');
+    play.focus({ preventScroll: true });
+    play.click();
+  });
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('is-demo-playing'));
   await page.waitForTimeout(250);
+  await expect(page.locator('[data-cinema]')).toHaveClass(/is-demo-playing/);
+  const before = await page.evaluate(() => ({ scrollY: window.scrollY }));
+  let navigations = 0;
+  page.on('framenavigated', (frame) => { if (frame === page.mainFrame()) navigations += 1; });
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => window.ScrollTrigger.getAll().length === 0);
+  await page.waitForFunction(() => document.activeElement && document.activeElement.hasAttribute('data-cinema-title'));
+  await page.waitForTimeout(100);
   const dynamicState = await page.evaluate(() => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     triggers: window.ScrollTrigger.getAll().length,
+    scrollY: window.scrollY,
+    focusTitle: document.activeElement?.hasAttribute('data-cinema-title') ? document.activeElement.textContent : null,
+    focusVisible: (() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; })(),
+    canPlay: document.querySelector('[data-cinema]').classList.contains('can-play'),
+    playing: document.querySelector('[data-cinema]').classList.contains('is-demo-playing'),
+    title: document.querySelector('[data-cinema-title]').textContent,
+    progress: Number(document.querySelector('[data-cinema-progress]').style.transform.match(/scaleX\(([\d.]+)\)/)?.[1] || 0),
   }));
   expect(dynamicState.matches).toBe(true);
   expect(dynamicState.triggers).toBe(0);
+  expect(dynamicState.canPlay).toBe(false);
+  expect(dynamicState.playing).toBe(false);
+  expect(dynamicState.focusTitle).toBe(dynamicState.title);
+  expect(dynamicState.focusVisible).toBe(true);
+  expect(Math.abs(dynamicState.scrollY - before.scrollY)).toBeLessThanOrEqual(24);
+  expect(navigations).toBe(0);
+
+  // Volver a activar motion tampoco recarga ni reinicia la reproducción.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  const restored = await page.evaluate(() => ({
+    triggers: window.ScrollTrigger.getAll().length,
+    scrollY: window.scrollY,
+    focusTitle: document.activeElement?.hasAttribute('data-cinema-title') ? document.activeElement.textContent : null,
+    focusVisible: (() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; })(),
+    playing: document.querySelector('[data-cinema]').classList.contains('is-demo-playing'),
+    title: document.querySelector('[data-cinema-title]').textContent,
+    progress: Number(document.querySelector('[data-cinema-progress]').style.transform.match(/scaleX\(([\d.]+)\)/)?.[1] || 0),
+  }));
+  expect(restored.triggers).toBeGreaterThan(0);
+  expect(restored.playing).toBe(false);
+  expect(restored.focusTitle).toBe(dynamicState.title);
+  expect(restored.focusVisible).toBe(true);
+  expect(restored.title).toBe(dynamicState.title);
+  expect(Math.abs(restored.progress - dynamicState.progress)).toBeLessThanOrEqual(0.03);
+  expect(navigations).toBe(0);
+});
+
+test('clics rápidos mantienen coherentes capítulos, demo y pestañas', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+
+  for (const chapter of [1, 3, 0, 2, 1, 3]) {
+    await page.locator(`.cinema-chapter[data-chapter="${chapter}"]`).click();
+  }
+  await expect(page.locator('[data-cinema-title]')).toHaveText('GitHub');
+  await expect(page.locator('.cinema-chapter[data-chapter="3"]')).toHaveAttribute('aria-current', 'step');
+
+  for (let i = 0; i < 6; i += 1) {
+    await page.locator('[data-cinema-play]').click();
+  }
+  const demo = await page.evaluate(() => ({
+    pressed: document.querySelector('[data-cinema-play]').getAttribute('aria-pressed'),
+    playing: document.querySelector('[data-cinema]').classList.contains('is-demo-playing'),
+  }));
+  expect(demo.pressed === 'true').toBe(demo.playing);
+
+  for (const platform of ['macos', 'windows', 'linux', 'windows']) {
+    await page.locator(`#tab-${platform}`).click();
+  }
+  await expect(page.locator('#tab-windows')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#panel-windows')).toBeVisible();
+  await expect(page.locator('.install-panel:visible')).toHaveCount(1);
+  expect(errors).toEqual([]);
 });
 
 test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) => {
@@ -495,6 +670,14 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   expect(noImagesState.fallbackOpacity).toBe('1');
   expect(noImagesState.fallbackNaturalWidth).toBeGreaterThan(0);
   expect(noImagesState.cta).toBe('Ver demo');
+  await expect(noImages.locator('.cinema-chapters')).toBeHidden();
+  await expect(noImages.locator('[data-cinema-title]')).toHaveText('Tablero');
+  await expect(noImages.locator('.cinema-fallback')).not.toHaveAttribute('aria-hidden', 'true');
+  await noImages.emulateMedia({ reducedMotion: 'reduce' });
+  await noImages.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(noImages.locator('[data-cinema]')).not.toHaveClass(/can-play/);
+  await expect(noImages.locator('[data-cinema]')).toHaveClass(/demo-disabled/);
+  await expect(noImages.locator('.cinema-chapters')).toBeHidden();
   await noImagesContext.close();
 
   const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
@@ -505,12 +688,29 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
     heroHref: document.getElementById('hero-download').getAttribute('href'),
     tabsDisplay: getComputedStyle(document.querySelector('.install-tabs')).display,
     panels: [...document.querySelectorAll('.install-panel')].map((panel) => getComputedStyle(panel).display),
+    copyButtons: [...document.querySelectorAll('.copy-btn')].map((button) => getComputedStyle(button).display),
   }));
   expect(noJsState.heroOpacity).toBe('1');
   expect(noJsState.heroHref).toBe('#descargar');
   expect(noJsState.tabsDisplay).toBe('none');
   expect(noJsState.panels.every((display) => display !== 'none')).toBe(true);
+  expect(noJsState.copyButtons.every((display) => display === 'none')).toBe(true);
   await noJsContext.close();
+});
+
+test('un frame ausente no invalida los demás ni la reproducción', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  await context.route('**/screenshots/sequence/frame-002.webp', (route) => route.abort());
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  await page.evaluate(() => document.querySelector('[data-cinema-play]').click());
+  await page.waitForFunction(() => document.querySelector('[data-cinema-title]').textContent === 'GitHub' && !document.querySelector('[data-cinema]').classList.contains('is-demo-playing'), null, { timeout: 20_000 });
+  await expect(page.locator('[data-cinema]')).toHaveClass(/is-ready/);
+  await expect(page.locator('[data-cinema]')).not.toHaveClass(/demo-disabled/);
+  await expect(page.locator('.cinema-chapters')).toBeVisible();
+  await context.close();
 });
 
 test('axe WCAG 2.1 AA sin violaciones', async ({ browser }) => {

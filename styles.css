@@ -79,6 +79,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
@@ -181,13 +183,13 @@ code, pre {
   justify-content: space-between;
   width: 100%;
   padding: 12px var(--gutter);
-  background: rgba(8, 8, 8, 0.92);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   transition: background var(--base) var(--ease-out),
               border-color var(--base) var(--ease-out);
 }
 .site-head.is-scrolled {
-  background: rgba(8, 8, 8, 0.98);
+  background: var(--bg);
   border-color: var(--line-strong);
 }
 .scroll-progress {

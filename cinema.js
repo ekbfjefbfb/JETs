@@ -21,7 +21,8 @@
   canvas.style.display = "none";
   stage.insertBefore(frameLayer, canvas.nextSibling);
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduceMotion = motionQuery.matches;
   var gsapReady = window.gsap && window.ScrollTrigger;
   var indexEl = cinema.querySelector("[data-cinema-index]");
   var titleEl = cinema.querySelector("[data-cinema-title]");
@@ -29,9 +30,11 @@
   var progressEl = cinema.querySelector("[data-cinema-progress]");
   var chapterEls = document.querySelectorAll(".cinema-chapters li");
   var chapterButtons = document.querySelectorAll(".cinema-chapter");
+  var chapterList = document.querySelector(".cinema-chapters");
   var playButton = cinema.querySelector("[data-cinema-play]");
   var playLabel = cinema.querySelector("[data-cinema-play-label]");
   var fallback = cinema.querySelector(".cinema-fallback");
+  if (titleEl) { titleEl.setAttribute("tabindex", "-1"); }
   if (playButton) { playButton.setAttribute("aria-controls", frameLayer.id); }
   if (fallback) {
     fallback.addEventListener("error", function () {
@@ -73,6 +76,13 @@
   var demoTween = null;
   var demoActive = false;
   var pendingDemo = false;
+  var pendingChapter = null;
+  var pendingDemoFocus = false;
+  var chapterFocusTimer = 0;
+  var playHadFocus = false;
+  var programmaticScrollUntil = 0;
+  var motionRestoreProgress = null;
+  var frameFailure = false;
   var demoStartTimer = 0;
   var demoStartedAt = 0;
   var resumeScrollFrame = 0;
@@ -218,11 +228,9 @@
     pendingDemo = false;
     window.clearTimeout(demoStartTimer);
     if (scrollTween && scrollSuspended) { resumeScroll(); }
-    var trigger = document.querySelector("[data-demo-trigger]");
-    if (trigger) {
-      trigger.textContent = "Ver demo";
-      trigger.removeAttribute("data-demo-trigger");
-    }
+    // El enlace del hero conserva su ancla a #producto: desactivar la
+    // reproducción no debe convertir un control útil en texto muerto ni
+    // destruir su icono. Al volver el motion, el mismo control se reactiva.
   }
 
   function stopDemo(restoreScroll) {
@@ -240,6 +248,7 @@
     if (!scrollTween || reduceMotion) { return; }
     pendingDemo = false;
     window.clearTimeout(demoStartTimer);
+    window.clearTimeout(chapterFocusTimer);
     if (resumeScrollFrame) {
       window.cancelAnimationFrame(resumeScrollFrame);
       resumeScrollFrame = 0;
@@ -249,12 +258,21 @@
       return;
     }
     if (progress >= 0.995) { progress = 0; }
+    // Un capítulo puede haber iniciado un smooth scroll. Lo cancelamos en la
+    // posición actual: sus eventos restantes no deben parecer una
+    // interrupción manual de la última orden, que es Reproducir.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    programmaticScrollUntil = performance.now() + 400;
     scrollTween.pause();
     scrollSuspended = true;
     demoActive = true;
     demoStartedAt = performance.now();
     cinema.classList.add("is-demo-playing");
     setPlayUI("playing");
+    if (playButton && pendingDemoFocus) {
+      pendingDemoFocus = false;
+      try { playButton.focus({ preventScroll: true }); } catch (_) { playButton.focus(); }
+    }
     var playState = { p: progress };
     demoTween = window.gsap.to(playState, {
       p: 1,
@@ -283,7 +301,10 @@
   }
 
   function createScrollTween() {
-    scrollState.p = progress;
+    // p es progreso ABSOLUTO de la escena (0→1), no un valor relativo desde
+    // la posición actual. Inicializarlo en `progress` hacía que GSAP
+    // interpolara de nuevo y convirtiera, por ejemplo, 0,625 en 0,859.
+    scrollState.p = 0;
     return window.gsap.to(scrollState, {
       p: 1,
       ease: "none",
@@ -324,44 +345,103 @@
     });
   }
 
-  function requestDemo() {
+  function focusChapterTitle(delay) {
+    if (!titleEl) { return; }
+    window.clearTimeout(chapterFocusTimer);
+    function applyFocus() {
+      try { titleEl.focus({ preventScroll: true }); } catch (_) { titleEl.focus(); }
+      var rect = titleEl.getBoundingClientRect();
+      if (rect.top < 72 || rect.bottom > window.innerHeight) {
+        // En Firefox el smooth scroll puede seguir en curso: foco invisible no
+        // es una entrega válida. Centramos el destino y conservamos el foco.
+        titleEl.scrollIntoView({ behavior: "instant", block: "center" });
+        programmaticScrollUntil = performance.now() + 250;
+        try { titleEl.focus({ preventScroll: true }); } catch (_) { titleEl.focus(); }
+      }
+    }
+    if (delay > 0) { chapterFocusTimer = window.setTimeout(applyFocus, delay); }
+    else { applyFocus(); }
+  }
+
+  function requestDemo(fromKeyboard) {
     if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
+    window.clearTimeout(chapterFocusTimer);
     loadFrames();
+    pendingDemoFocus = fromKeyboard === true;
+    programmaticScrollUntil = performance.now() + 900;
     cinema.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
     pendingDemo = true;
     scheduleDemoStart(700);
   }
 
   // Los capítulos no son decoración: llevan a esa parte de la secuencia.
-  function jumpToChapter(chapter) {
+  function jumpToChapter(chapter, fromKeyboard) {
+    if (frameFailure) { return; }
+    window.clearTimeout(chapterFocusTimer);
+    // Cancela un scrollIntoView anterior (por ejemplo, Ver demo) antes de
+    // aplicar el capítulo: el desplazamiento viejo no puede ganar al nuevo.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    programmaticScrollUntil = performance.now() + 250;
     loadFrames();
+    pendingChapter = chapter;
+    // La última intención manda también si los frames aún están cargando.
+    pendingDemo = false;
+    pendingDemoFocus = false;
+    window.clearTimeout(demoStartTimer);
+    if (resumeScrollFrame) {
+      window.cancelAnimationFrame(resumeScrollFrame);
+      resumeScrollFrame = 0;
+    }
+    if (demoActive) { stopDemo(false); }
     var fraction = (chapter + 0.5) / frames.length;
     if (!scrollTween || !scrollTween.scrollTrigger) {
-      // Sin scrub (movimiento reducido o sin GSAP) el salto es directo.
+      // Sin scrub (movimiento reducido, sin GSAP o frames cargando), el salto
+      // es directo. setup() aplicará pendingChapter cuando lleguen los datos.
       progress = fraction;
       render(fraction);
+      if (!gsapReady || reduceMotion) { pendingChapter = null; }
+      if (fromKeyboard) { focusChapterTitle(0); }
       return;
     }
-    pendingDemo = false;
-    window.clearTimeout(demoStartTimer);
-    if (demoActive) { stopDemo(false); }
+    pendingChapter = null;
     if (scrollSuspended) { resumeScroll(); }
     var trigger = scrollTween.scrollTrigger;
     var target = trigger.start + (trigger.end - trigger.start) * fraction;
     window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
+    if (!reduceMotion) { programmaticScrollUntil = performance.now() + 900; }
+    if (fromKeyboard) { focusChapterTitle(reduceMotion ? 0 : 500); }
+  }
+  var keyboardActivation = false;
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") { keyboardActivation = true; }
+    if (["PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp"].indexOf(event.key) !== -1) {
+      programmaticScrollUntil = 0;
+    }
+  });
+  document.addEventListener("pointerdown", function () { keyboardActivation = false; });
+  function isKeyboardActivation(event) {
+    // Firefox puede emitir click.detail=1 también al activar con Enter.
+    var keyboard = keyboardActivation || event.detail === 0;
+    keyboardActivation = false;
+    return keyboard;
   }
   chapterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      jumpToChapter(Number(button.getAttribute("data-chapter")) || 0);
+    button.addEventListener("click", function (event) {
+      jumpToChapter(Number(button.getAttribute("data-chapter")) || 0, isKeyboardActivation(event));
     });
   });
 
   if (playButton) { playButton.addEventListener("click", startDemo); }
+  document.addEventListener("focusin", function (event) {
+    // El navegador puede ocultar Play antes de emitir motionchange. Recordar
+    // el último foco visible permite devolverlo al capítulo correcto.
+    playHadFocus = event.target === playButton;
+  });
   document.querySelectorAll("[data-demo-trigger]").forEach(function (trigger) {
     trigger.addEventListener("click", function (event) {
       if (!gsapReady || reduceMotion || cinema.classList.contains("demo-disabled")) { return; }
       event.preventDefault();
-      requestDemo();
+      requestDemo(isKeyboardActivation(event));
     });
   });
   window.addEventListener("scroll", function () {
@@ -370,23 +450,40 @@
       return;
     }
     if (demoActive) {
-      if (performance.now() - demoStartedAt > 120) { stopDemo(true); }
+      if (performance.now() > programmaticScrollUntil && performance.now() - demoStartedAt > 120) {
+        stopDemo(true);
+      }
     } else if (scrollSuspended && scrollTween) {
       setPlayUI("idle");
       scheduleScrollResume();
     }
   }, { passive: true });
+  function manualScrollIntent() {
+    // Rueda, trackpad y touch son intención explícita: interrumpen al instante
+    // aunque todavía exista un smooth scroll programático en curso.
+    programmaticScrollUntil = 0;
+    if (demoActive) { stopDemo(true); }
+  }
+  window.addEventListener("wheel", manualScrollIntent, { passive: true });
+  window.addEventListener("touchmove", manualScrollIntent, { passive: true });
 
   function setup() {
+    if (frameFailure) { return; }
     // Ocultar fallback cuando las capas de imágenes están listas.
     cinema.classList.add("is-ready");
     frameLayer.style.display = "block";
     if (fallback) { fallback.setAttribute("aria-hidden", "true"); }
     resize();
 
+    var chapterToRestore = pendingChapter;
+    var progressToRestore = motionRestoreProgress;
+    pendingChapter = null;
+    motionRestoreProgress = null;
     if (reduceMotion || !gsapReady) {
       disableDemo();
-      render(0); // frame estático, sin pin ni scrub
+      if (progressToRestore !== null) { progress = progressToRestore; }
+      else if (chapterToRestore !== null) { progress = (chapterToRestore + 0.5) / frames.length; }
+      render(progress); // estático, conservando la elección del usuario
       return;
     }
 
@@ -394,7 +491,68 @@
     scrollTween = createScrollTween();
     cinema.classList.add("can-play");
     setPlayUI("idle");
-    if (pendingDemo) { scheduleDemoStart(180); }
+    if (progressToRestore !== null && scrollTween.scrollTrigger) {
+      // La demo avanza sin mover el scroll. Al volver el motion, alinear el
+      // scrub con el frame visible evita que el capítulo salte hacia atrás.
+      var restoreTrigger = scrollTween.scrollTrigger;
+      window.scrollTo({
+        top: restoreTrigger.start + (restoreTrigger.end - restoreTrigger.start) * progressToRestore,
+        behavior: "instant",
+      });
+      programmaticScrollUntil = performance.now() + 250;
+      progress = progressToRestore;
+      render(progress);
+    } else if (chapterToRestore !== null && scrollTween.scrollTrigger) {
+      var fraction = (chapterToRestore + 0.5) / frames.length;
+      var trigger = scrollTween.scrollTrigger;
+      window.scrollTo({
+        top: trigger.start + (trigger.end - trigger.start) * fraction,
+        behavior: "smooth",
+      });
+      programmaticScrollUntil = performance.now() + 900;
+    } else if (pendingDemo) {
+      scheduleDemoStart(180);
+    }
+  }
+
+  function handleMotionChange() {
+    reduceMotion = motionQuery.matches;
+    if (frameFailure) { return; }
+    if (reduceMotion) {
+      pendingDemo = false;
+      pendingDemoFocus = false;
+      window.clearTimeout(demoStartTimer);
+      window.clearTimeout(chapterFocusTimer);
+      // Si el foco estaba en Reproducir, ese botón desaparece: lo llevamos al
+      // título visible, no a un capítulo que puede quedar fuera de pantalla.
+      var activeElement = document.activeElement;
+      var playLostFocus = activeElement === playButton || activeElement === document.body || activeElement === document.documentElement;
+      if (playButton && playHadFocus && playLostFocus) { focusChapterTitle(0); }
+      if (resumeScrollFrame) {
+        window.cancelAnimationFrame(resumeScrollFrame);
+        resumeScrollFrame = 0;
+      }
+      motionRestoreProgress = progress;
+      stopDemo(false);
+      if (scrollTween) {
+        if (scrollTween.scrollTrigger) { scrollTween.scrollTrigger.kill(); }
+        scrollTween.kill();
+        scrollTween = null;
+      }
+      scrollSuspended = false;
+      cinema.classList.remove("is-changing");
+      disableDemo();
+      render(progress); // mismo capítulo y scroll; solo se detiene el movimiento
+      return;
+    }
+    if (!gsapReady) { return; }
+    cinema.classList.remove("demo-disabled");
+    if (anchorsReady) { setup(); }
+  }
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", handleMotionChange);
+  } else if (typeof motionQuery.addListener === "function") {
+    motionQuery.addListener(handleMotionChange);
   }
 
   function scheduleResize() {
@@ -414,14 +572,35 @@
   var framesStarted = false;
   function isAnchor(index) { return anchors.indexOf(index) !== -1; }
   function keepFallback() {
-    cinema.classList.remove("is-ready");
+    if (frameFailure) { return; }
+    frameFailure = true;
+    pendingDemo = false;
+    pendingChapter = null;
+    pendingDemoFocus = false;
+    window.clearTimeout(demoStartTimer);
+    window.clearTimeout(chapterFocusTimer);
+    stopDemo(false);
+    if (scrollTween) {
+      if (scrollTween.scrollTrigger) { scrollTween.scrollTrigger.kill(); }
+      scrollTween.kill();
+      scrollTween = null;
+    }
+    scrollSuspended = false;
+    cinema.classList.remove("is-ready", "is-changing");
     frameLayer.style.display = "none";
     frameWindow.replaceChildren();
     frameNodes = [null, null];
+    if (fallback) { fallback.removeAttribute("aria-hidden"); }
+    progress = 0;
+    render(0);
+    if (chapterList) { chapterList.hidden = true; }
+    chapterButtons.forEach(function (button) { button.disabled = true; });
     disableDemo();
   }
   function finishFallbackCheck() {
-    if (loaded === FRAME_COUNT && failed > 0) { keepFallback(); }
+    // Un frame ausente ya se resuelve con nearestLoaded(). Solo el fallo
+    // total cambia al modo estático; nunca descartamos frames válidos.
+    if (loaded === FRAME_COUNT && failed === FRAME_COUNT) { keepFallback(); }
   }
   function loadRest() {
     if (restStarted) { return; }

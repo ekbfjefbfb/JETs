@@ -6,13 +6,6 @@
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduceMotion = motionQuery.matches;
-  if (typeof motionQuery.addEventListener === "function") {
-    motionQuery.addEventListener("change", function () {
-      // Los motores Canvas/GSAP leen esta preferencia al arrancar. Recargar
-      // garantiza que un cambio en caliente también detenga sus animaciones.
-      window.location.reload();
-    });
-  }
 
   /* ── Reveals escalonados: el índice lo consume CSS, sin releer layout ── */
   document.querySelectorAll("[data-reveal][data-stagger]").forEach(function (group) {
@@ -48,67 +41,104 @@
 
   /* ── Reveal al hacer scroll (control milimétrico del usuario) ── */
   var revealEls = document.querySelectorAll("[data-reveal]");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
+  var revealObserver = null;
+
+  function setupReveals() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    revealObserver = observer;
+    revealEls.forEach(function (el) {
+      if (!el.classList.contains("is-visible")) { revealObserver.observe(el); }
+    });
   }
+  setupReveals();
 
   /* ── Coreografía de página: una sola señal suavizada para todas las secciones ──
      La interpolación usa tiempo real para responder igual a 60 y 120 Hz. */
-  if (!reduceMotion && "requestAnimationFrame" in window) {
-    var scenes = Array.prototype.map.call(document.querySelectorAll("[data-scene]"), function (el) {
-      return { el: el, target: 0, current: 0 };
+  var scenes = Array.prototype.map.call(document.querySelectorAll("[data-scene]"), function (el) {
+    return { el: el, target: 0, current: 0 };
+  });
+  var sceneFrame = 0;
+  var lastSceneFrame = 0;
+
+  function sceneProgress(el) {
+    var r = el.getBoundingClientRect();
+    var total = Math.max(1, r.height - window.innerHeight * 0.5);
+    return Math.min(1, Math.max(0, -r.top / total));
+  }
+
+  function stopScenes() {
+    if (sceneFrame) { window.cancelAnimationFrame(sceneFrame); }
+    sceneFrame = 0;
+    lastSceneFrame = 0;
+    scenes.forEach(function (scene) {
+      scene.current = 0;
+      scene.target = 0;
+      scene.el.style.setProperty("--scene-drift", "0px");
+      scene.el.style.setProperty("--scene-progress", "0");
     });
-    var sceneFrame = 0;
-    var lastSceneFrame = 0;
+  }
 
-    function sceneProgress(el) {
-      var r = el.getBoundingClientRect();
-      var total = Math.max(1, r.height - window.innerHeight * 0.5);
-      return Math.min(1, Math.max(0, -r.top / total));
+  function tickScenes(now) {
+    if (reduceMotion) { stopScenes(); return; }
+    var elapsed = lastSceneFrame ? Math.min(now - lastSceneFrame, 50) : 1000 / 60;
+    lastSceneFrame = now;
+    var easing = 1 - Math.exp(-elapsed / 80);
+    var moving = false;
+    scenes.forEach(function (scene) {
+      scene.current += (scene.target - scene.current) * easing;
+      if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
+      else { moving = true; }
+      var p = scene.current;
+      var t = p * p * (3 - 2 * p); // smoothstep
+      scene.el.style.setProperty("--scene-drift", ((1 - t) * 18 - t * 18).toFixed(2) + "px");
+      scene.el.style.setProperty("--scene-progress", p.toFixed(4));
+    });
+    if (moving) {
+      sceneFrame = window.requestAnimationFrame(tickScenes);
+    } else {
+      sceneFrame = 0;
+      lastSceneFrame = 0;
     }
+  }
 
-    function tickScenes(now) {
-      var elapsed = lastSceneFrame ? Math.min(now - lastSceneFrame, 50) : 1000 / 60;
-      lastSceneFrame = now;
-      var easing = 1 - Math.exp(-elapsed / 80);
-      var moving = false;
-      scenes.forEach(function (scene) {
-        scene.current += (scene.target - scene.current) * easing;
-        if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
-        else { moving = true; }
-        var p = scene.current;
-        var t = p * p * (3 - 2 * p); // smoothstep
-        scene.el.style.setProperty("--scene-drift", ((1 - t) * 18 - t * 18).toFixed(2) + "px");
-        scene.el.style.setProperty("--scene-progress", p.toFixed(4));
-      });
-      if (moving) {
-        sceneFrame = window.requestAnimationFrame(tickScenes);
-      } else {
-        sceneFrame = 0;
-        lastSceneFrame = 0;
-      }
-    }
+  function updateScenes() {
+    if (reduceMotion) { return; }
+    scenes.forEach(function (scene) { scene.target = sceneProgress(scene.el); });
+    if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
+  }
 
-    function updateScenes() {
-      scenes.forEach(function (scene) { scene.target = sceneProgress(scene.el); });
-      if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
-    }
+  if (!reduceMotion && (window.scrollY || document.documentElement.scrollTop)) {
+    window.requestAnimationFrame(updateScenes);
+  }
+  window.addEventListener("scroll", updateScenes, { passive: true });
+  window.addEventListener("resize", updateScenes, { passive: true });
 
-    if (window.scrollY || document.documentElement.scrollTop) {
-      window.requestAnimationFrame(updateScenes);
-    }
-    window.addEventListener("scroll", updateScenes, { passive: true });
-    window.addEventListener("resize", updateScenes, { passive: true });
+  // Cambio en caliente: no recargar ni perder scroll, foco o estado. El CSS
+  // detiene las transiciones y el cinema desmonta su propio scrub por su lado.
+  function onMotionChange() {
+    reduceMotion = motionQuery.matches;
+    setupReveals();
+    if (reduceMotion) { stopScenes(); } else { updateScenes(); }
+  }
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", onMotionChange);
+  } else if (typeof motionQuery.addListener === "function") {
+    motionQuery.addListener(onMotionChange);
   }
 
   /* ── Tabs de instalación (patrón WAI-ARIA) ── */
@@ -218,6 +248,7 @@
 
   /* ── Copiar comando con feedback y fallback ── */
   function legacyCopy(text) {
+    var previousFocus = document.activeElement;
     var ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
@@ -229,6 +260,11 @@
     var ok = false;
     try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     document.body.removeChild(ta);
+    // Seleccionar el textarea desplaza el foco; devolverlo al mismo botón
+    // evita que el fallback deje al teclista al inicio del documento.
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      try { previousFocus.focus({ preventScroll: true }); } catch (_) { previousFocus.focus(); }
+    }
     return ok;
   }
 
@@ -254,13 +290,14 @@
       el._t = window.setTimeout(function () {
         el.classList.remove("is-copied");
         if (label) { label.textContent = "Copiar"; }
-        el.setAttribute("aria-label", "Copiar comando de instalación");
+        el.setAttribute("aria-label", el.getAttribute("data-copy-original-label") || "Copiar");
       }, 1800);
     }
   }
 
   var copyBtns = document.querySelectorAll("[data-copy-target]");
   copyBtns.forEach(function (btn) {
+    btn.setAttribute("data-copy-original-label", btn.getAttribute("aria-label") || "Copiar");
     btn.addEventListener("click", function () {
       var target = document.getElementById(btn.getAttribute("data-copy-target"));
       if (!target) { return; }
