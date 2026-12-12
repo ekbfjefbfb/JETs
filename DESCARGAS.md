@@ -15,7 +15,7 @@ La landing enlaza directamente a:
 - `jet-windows.ps1`
 - `jet-windows.bat`
 - `jet-0.1.5-linux-x86_64.tar.gz`
-- `jet_0.1.5-linux-x86_64.AppImage`
+- `jet-0.1.5-linux-x86_64.AppImage`
 - `jet_0.1.5-windows-x86_64.zip`
 - `jet_0.1.5_amd64.deb`
 - `jet-0.1.5-source.tar.gz` (solo para el fallback de macOS)
