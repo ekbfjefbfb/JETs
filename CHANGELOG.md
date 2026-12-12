@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.1.5 — 2026-12-12
+
+### Marca
+
+- Logo nuevo: J geométrica y cursor ámbar sobre cuadrado cálido, legible a
+  16 px. Fuente SVG, PNG de 512 y `jet.ico` con 16/24/32/48/64/128/256.
+- El icono viaja en la ventana y en los recursos PE de `jet.exe` y
+  `JET-Setup.exe`; el acceso directo de Windows usa el mismo icono.
+- La bienvenida vuelve a ser solo texto: la marca vive en el icono de la app,
+  no repartida por la interfaz.
+
+### Chat
+
+- Se puede seleccionar el texto de una burbuja con el ratón y copiarlo con
+  `Ctrl+C`. El menú contextual (Copiar mensaje, Responder) se ancla al clic
+  derecho sin bloquear la selección; el pill flotante sigue copiando exacto.
+
+### Pruebas
+
+- Regresión de los assets del icono (7 tamaños, límites del ICO, PNG RGBA de
+  8 bits en 256) y del ciclo abrir/cerrar del menú contextual.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.5.exe`.
+  Los tres ejecutables llevan el icono de la app; la pasada en hardware
+  nativo sigue pendiente y no se oculta en la guía de beta.
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.4 — 2026-12-10
 
 ### Seguridad y confianza
