@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.6 — 2026-12-13
+
+### Windows
+
+- `jet.exe` y `team.exe` se enlazan con CRT estático: ya no importan
+  `VCRUNTIME140.dll` ni dependen del VC++ Redistributable. Un Windows limpio
+  puede arrancar la app después del instalador.
+- Verificado con `llvm-readobj --coff-imports`: los tres ejecutables
+  (incluido `JET-Setup-0.1.6.exe`, que ya era estático) quedan sin runtime
+  dinámico de MSVC.
+- `SHA256SUMS` y GPG se mantienen; sin Authenticode, SmartScreen puede avisar.
+
+### Descargas
+
+- Linux tar.gz, `.deb` y AppImage.
+- Windows ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.6.exe`.
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.5 — 2026-12-12
 
 ### Marca
