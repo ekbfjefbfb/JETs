@@ -325,21 +325,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   margin-bottom: clamp(40px, 5vw, 64px);
 }
 
-.live-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: var(--text);
-  vertical-align: 1px;
-  animation: live-pulse 2.6s var(--ease-out) infinite;
-}
-@keyframes live-pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
-
 [data-reveal][data-stagger] > * {
   opacity: 1;
   transform: none;
@@ -1512,6 +1497,5 @@ main > section.final-cta { contain-intrinsic-size: auto 360px; }
   [data-scene] .install-tab,
   [data-scene] .install-panel { translate: none; }
   .cinema-play { display: none !important; }
-  .live-dot { animation: none; opacity: 0.8; }
   .cinema.is-changing .cinema-copy * { animation: none; }
 }

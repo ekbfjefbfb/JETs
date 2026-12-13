@@ -318,7 +318,10 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
 });
 
 test('detección de plataforma, descarga y pestaña de instalación por sistema', async ({ browser }) => {
-  const version = '0.1.4';
+  // La versión se lee del propio index: fijarla aquí la desincroniza en
+  // cuanto se publica una release nueva.
+  const version = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8').match(/data-version="([^"]+)"/)?.[1];
+  expect(version).toBeTruthy();
   const cases = [
     { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: `jet-${version}-linux-x86_64.AppImage` },
     { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: `JET-Setup-${version}.exe` },
