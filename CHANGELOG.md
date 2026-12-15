@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.1.8 — 2026-12-15
+
+### Visor y detección de lenguajes
+
+- Motor **Nivel 2**: resaltado TextMate con `syntect` + `two-face` (Rust puro)
+  y tema propio **JET Warm Editorial**; negritas/cursivas, comentarios
+  multilínea, strings, diffs unificados coloreados y puntos de color por
+  lenguaje en árbol, quick open, cabecera y actividad del agente.
+- Motor **Nivel 3**: AST real con `tree-sitter` para Rust, TypeScript/TSX,
+  JavaScript/JSX, Python, Go, Dart, C, C++ y JSON; panel **Símbolos** con
+  filtro y salto, breadcrumb estructural, plegado de bloques y aviso de
+  errores sintácticos.
+- Detección corregida: `Gemfile`/`Rakefile`/`Podfile` → Ruby,
+  `.editorconfig` → Config, `.bashrc`/`.zshrc` → Shell,
+  `build.gradle`/`Jenkinsfile` → Groovy, `.gitignore` → Ignore y etiquetas
+  propias para Dockerfile, Makefile, Just y Dotenv.
+- Catálogo ampliado a **80+ lenguajes**: se suman Groovy, Objective-C/C++,
+  MATLAB, Pascal, Elm, Crystal, Nim, Tcl, AWK, Ada, VHDL, Verilog,
+  SystemVerilog, Vim script, Racket, D, CoffeeScript, GDScript, GLSL, WGSL,
+  reStructuredText, AsciiDoc, LaTeX, Vue, Svelte, Astro y Puppet.
+- Detección por contenido: shebang robusto (`env -S`, versiones, BOM,
+  `FOO=bar`), modelines de Vim/Emacs, firmas `<?php`/`<?xml`/HTML/JSON y
+  desambiguación de `.m` entre Objective-C y MATLAB.
+- La gramática se elige por lenguaje detectado: scripts `.txt` con shebang
+  ya no caen en texto plano, F# no se pinta como GLSL y PowerShell dispone
+  de lexer de respaldo con comentarios, cadenas, variables y cmdlets.
+- Árbol, quick open, filas de actividad y cabecera del diff reutilizan la
+  misma detección cacheada por contenido.
+
+### Calidad
+
+- 648 pruebas en verde en el workspace (7 ignoradas por red/entorno), `fmt`
+  y `clippy --workspace --all-targets -D warnings` limpios.
+- Verificación visual en Xvfb del visor con `.editorconfig`, `Gemfile`,
+  `build.gradle`, `calc.m` (MATLAB), `model.m` (Objective-C), `script.ps1`
+  (PowerShell), `script.txt` (Shell por shebang), `main.fs` y `page.vue`.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.8.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.7 — 2026-12-15
 
 ### MCP y agentes
