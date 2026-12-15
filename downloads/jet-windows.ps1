@@ -4,7 +4,7 @@ Set-StrictMode -Version Latest
 # Instala JET en el perfil del usuario, sin administrador.
 # Verifica SHA-256 y, si el release publica SHA256SUMS.asc, también la firma
 # GPG. Si aún no hay binario, compila la fuente publicada.
-$Version = "0.1.6"
+$Version = "0.1.7"
 $Base = if ($env:JET_RELEASE_BASE) {
     $env:JET_RELEASE_BASE
 } else {

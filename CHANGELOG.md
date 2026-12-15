@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.1.7 — 2026-12-15
+
+### MCP y agentes
+
+- MCP Tasks (2025-11-25): tareas MCP con notificaciones de progreso,
+  cancelación y `jet_attention` para decisiones humanas estructuradas.
+- Plano de control en SQLite WAL: revisiones CAS, Outbox transaccional y
+  sincronización de Atención entre procesos.
+- Prueba de carrera en `tasks/list` canalizado y paginación.
+
+### Interfaz
+
+- Iconos familiares: `⋯` en Más, carpeta en proyecto, chevron en terminal,
+  play en Continuar, equipo, rama Git, lista con viñetas y engranaje.
+- Cards con contraste armónico: superficie y borde en reposo, hover y
+  selección coherentes, 14 px de aire interior y foco alineado al borde.
+- Borde sutil en las burbujas propias del chat.
+- **Tareas** vuelve a estar en el menú Más para regresar desde Completadas o
+  Registro.
+- **Ver agente** usa un ojo en lugar de la flecha circular que parecía un
+  anillo; el modal «Enviar a un agente» muestra sus botones sin scroll.
+
+### Visor y revisión
+
+- El visor reconoce más lenguajes (Zig, Dart, Scala, Elixir, Erlang, Haskell,
+  OCaml, F#, Clojure, Lisp, R, Julia, Perl, PowerShell, Batch, HCL, Protobuf,
+  GraphQL, Nix, Solidity, Assembly, INI, Fortran y CMake) y scripts sin
+  extensión por shebang.
+- Abrir «Cambios» en una carpeta sin Git explica el motivo en lugar de
+  mostrar la ayuda críptica de `git diff --cached`.
+
+### Terminal
+
+- Detener un agente desde la UI o al salir de la TUI muestra un aviso neutro
+  **«Agente detenido»**; ya no pinta una banda roja de error ni marca la
+  pestaña como fallida.
+
+### Distribución
+
+- Preparación de MSIX para Microsoft Store (manifiesto, assets y script);
+  pendiente de cuenta y envío.
+- Landing: correo de contacto correcto y prueba de versión derivada del HTML.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.7.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.6 — 2026-12-13
 
 ### Windows
