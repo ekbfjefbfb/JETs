@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.9 — 2026-12-15
+
+### Rendimiento y fluidez del visor
+
+- **Carga asíncrona de archivos**: leer, resaltar con `syntect` y construir el
+  AST con `tree-sitter` sale del hilo de UI a un worker `jet-file-preview` con
+  token de generación. Abrir un archivo grande muestra «Cargando archivo» al
+  instante y permite seguir usando el explorador, quick open o cambiar de
+  archivo; un resultado tardío ya no pisa la selección actual.
+- **Caché acotada** por sello de tamaño y modificación (8 archivos / 32 MB):
+  volver a un archivo reciente es instantáneo; si cambia en disco se recarga.
+- **Árbol virtualizado** con `show_rows` y detección de lenguaje perezosa solo
+  para filas visibles: ya no recorre ni abre cabeceras de todo el repositorio
+  al entrar en Archivos.
+- `git ls-files` usa timeout de 5 s para no bloquear la UI si Git se cuelga.
+- El buscador interno se recalcula cuando termina la carga asíncrona.
+- Pruebas nuevas: carga no bloqueante, caché e invalidación por cambio,
+  archivo binario, detección perezosa y aplanado del árbol; 652 pruebas verdes.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.9.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.8 — 2026-12-15
 
 ### Visor y detección de lenguajes
