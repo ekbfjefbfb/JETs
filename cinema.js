@@ -82,6 +82,7 @@
   var playHadFocus = false;
   var programmaticScrollUntil = 0;
   var motionRestoreProgress = null;
+  var scrubRestoreGuardUntil = 0;
   var frameFailure = false;
   var demoStartTimer = 0;
   var demoStartedAt = 0;
@@ -320,6 +321,9 @@
         },
       },
       onUpdate: function () {
+        // Tras restaurar motion, el scrub tiene ~150 ms de suavizado interno.
+        // Se ignora ese tramo para no pintar capítulos intermedios falsos.
+        if (performance.now() < scrubRestoreGuardUntil) { return; }
         renderMotion(scrollState.p);
       },
     });
@@ -500,8 +504,13 @@
         behavior: "instant",
       });
       programmaticScrollUntil = performance.now() + 250;
+      // Sincroniza el tween en el mismo frame: sin esto el scrub interpolaba
+      // desde 0 y la escena parpadeaba por Tablero/Chat antes de asentarse.
+      scrollTween.progress(restoreTrigger.progress);
+      scrollState.p = restoreTrigger.progress;
       progress = progressToRestore;
       render(progress);
+      scrubRestoreGuardUntil = performance.now() + 250;
     } else if (chapterToRestore !== null && scrollTween.scrollTrigger) {
       var fraction = (chapterToRestore + 0.5) / frames.length;
       var trigger = scrollTween.scrollTrigger;

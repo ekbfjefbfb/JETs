@@ -56,6 +56,7 @@
   --fast: 110ms;
   --base: 160ms;
   --panel: 240ms;
+  --enter: 360ms;
   --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
 
   --max: 1720px; /* ancho máximo real */
@@ -185,8 +186,7 @@ code, pre {
   padding: 12px var(--gutter);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  transition: background var(--base) var(--ease-out),
-              border-color var(--base) var(--ease-out);
+  transition: border-color var(--base) var(--ease-out);
 }
 .site-head.is-scrolled {
   background: var(--bg);
@@ -334,7 +334,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   transform: translateY(12px);
 }
 [data-reveal][data-stagger].is-visible > * {
-  animation: stagger-in 360ms var(--ease-out) backwards;
+  animation: stagger-in var(--enter) var(--ease-out) backwards;
   animation-delay: calc(var(--stagger-index, 0) * 55ms);
 }
 @keyframes stagger-in {
@@ -420,7 +420,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   transition: transform var(--fast) var(--ease-out),
               background var(--fast) var(--ease-out),
               border-color var(--fast) var(--ease-out),
-              box-shadow var(--fast) var(--ease-out),
               color var(--fast) var(--ease-out);
 }
 .btn:active {
@@ -681,7 +680,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .cinema.is-changing .cinema-index,
 .cinema.is-changing .cinema-title,
 .cinema.is-changing .cinema-caption {
-  animation: cinema-copy-in 380ms var(--ease-out) both;
+  animation: cinema-copy-in var(--enter) var(--ease-out) both;
 }
 .cinema.is-changing .cinema-title { animation-delay: 35ms; }
 .cinema.is-changing .cinema-caption { animation-delay: 80ms; }
@@ -785,14 +784,16 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   position: absolute;
   left: 0;
   top: 0.7em;
-  width: 8px;
+  width: 14px;
   height: 1px;
   background: var(--dim);
-  transition: width var(--fast) var(--ease-out),
+  transform: scaleX(0.5714);
+  transform-origin: left center;
+  transition: transform var(--fast) var(--ease-out),
               background var(--fast) var(--ease-out);
 }
 .feature-list.is-visible > li:hover::before {
-  width: 14px;
+  transform: scaleX(1);
   background: var(--text);
 }
 .feature-list strong {
