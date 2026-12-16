@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.1.10 — 2026-12-16
+
+### Colaboradores estilo Canva
+
+- **Pila de colaboradores en la cabecera**, fuera de cualquier card, junto a
+  Archivos/Chat/Más: avatares reales de GitHub, anillo de presencia, chip `+N`
+  si hay más personas y chevron que rota al desplegar.
+- El panel nace **anclado bajo la pila** con apertura/cierre suave (opacidad +
+  desplazamiento, 180 ms), filas con hover animado y altura corregida para que
+  nunca se recorte la última persona.
+- Hover en la pila: los avatares se separan con suavidad y muestran el resumen
+  de cada persona; el botón `+` invita con GitHub.
+- Roster unificado: equipo JET + colaboradores con acceso directo en GitHub,
+  sin duplicados; las cuentas externas abren la gestión de acceso en GitHub.
+- Cursores de presencia con interpolación exponencial por frame (movimiento
+  fluido estilo lienzo colaborativo) y respeto a reducir movimiento.
+
+### Invitación y GitHub más limpios
+
+- El modal de invitación muestra candidatos del repositorio con su avatar real
+  de GitHub y rol; si GitHub no está conectado ofrece **Abrir GitHub**.
+- Las listas de personas con acceso e invitaciones pendientes del panel GitHub
+  usan avatares reales.
+- Toast de invitación honesto: indica si el mensaje se copió al portapapeles
+  y textos de invitación más claros.
+- 655 pruebas verdes (7 ignoradas por red/entorno), `fmt` y `clippy -D warnings`
+  limpios; verificación visual en Xvfb 1360×860 y 980×700.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.10.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.9 — 2026-12-15
 
 ### Rendimiento y fluidez del visor
