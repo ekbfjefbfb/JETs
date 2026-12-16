@@ -1169,6 +1169,24 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
     background: rgba(24, 24, 24, 0.92);
   }
 }
+.install-caveat {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.install-caveat strong { color: var(--text); font-weight: 600; }
+.install-caveat em { color: var(--text); font-style: normal; }
+.download-card-caveat {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
 .install-note code {
   background: var(--surface-2);
   padding: 1px 5px;

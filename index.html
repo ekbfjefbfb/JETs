@@ -210,6 +210,7 @@
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.11.exe?v=0.1.11" download="JET-Setup-0.1.11.exe">
             Descargar versión completa
           </a>
+          <p class="download-card-caveat">Windows puede avisar: el instalador no lleva Authenticode. Verifica el SHA-256 antes de ejecutarlo.</p>
           <details class="download-more">
             <summary>Más opciones</summary>
             <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.11-windows-x86_64.exe?v=0.1.11" download="jet-0.1.11-windows-x86_64.exe">jet.exe portable</a>
@@ -291,6 +292,13 @@ powershell -File jet-windows.ps1</code></pre>
             <p class="copy-feedback" role="status" data-copy-feedback></p>
           </div>
           <p class="install-note">También hay ZIP portable con <code>jet.exe</code> y <code>team.exe</code>.</p>
+          <p class="install-caveat">
+            <strong>Windows puede avisar al ejecutarlo.</strong> El instalador no está firmado con
+            Authenticode, así que SmartScreen (o el aviso de «editor desconocido») aparecerá aunque el
+            archivo sea el nuestro. Antes de abrirlo, compara su SHA-256 con <code>SHA256SUMS</code> y
+            verifica la firma GPG; si coincide, el aviso es esperado:
+            <em>Más información</em> → <em>Ejecutar de todos modos</em>.
+          </p>
         </div>
       </div>
 

@@ -367,6 +367,19 @@ test('detección de plataforma, descarga y pestaña de instalación por sistema'
   }
 });
 
+test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', async ({ page }) => {
+  await openLanding(page);
+  const card = page.locator('[data-platform-card="windows"]');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.download-card-caveat')).toContainText('Authenticode');
+  await page.locator('#tab-windows').click();
+  const caveat = page.locator('#panel-windows .install-caveat');
+  await expect(caveat).toBeVisible();
+  await expect(caveat).toContainText('SHA256SUMS');
+  await expect(caveat).toContainText('Ejecutar de todos modos');
+  await expect(caveat).not.toContainText('no avisará');
+});
+
 test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
   // JETs es el espejo público de la landing: no siempre tiene Cargo.toml
   // al lado. Si existe, la versión debe coincidir con la del producto.
