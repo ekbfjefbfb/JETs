@@ -921,31 +921,31 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .auth-guide {
   max-width: 760px;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(16px, 3vw, 32px);
-  margin-top: clamp(28px, 3vw, 44px);
+  gap: 16px;
+  margin-top: clamp(20px, 2.4vw, 32px);
 }
 .auth-guide-label {
+  margin: 0;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
-  margin: 0 0 6px;
+  white-space: nowrap;
 }
-.auth-guide-text {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
+.auth-guide-label span {
+  color: var(--faint);
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 @media (max-width: 760px) {
   #producto { contain-intrinsic-size: auto calc(100svh + 700px); }
   #descargar { contain-intrinsic-size: auto 1380px; }
   #instalar { contain-intrinsic-size: auto 920px; }
 
-  .auth-guide { grid-template-columns: 1fr; }
+  .auth-guide { grid-template-columns: 1fr; gap: 8px; }
   .download-reco { align-items: flex-start; flex-direction: column; }
   .download-reco .btn { width: 100%; margin-left: 0; }
 }
@@ -1118,40 +1118,56 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   max-width: 760px;
 }
 .install-panel[hidden] { display: none; }
-.install-panel h3 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 0 0 calc(var(--u) * 1.5);
-}
-.install-panel p {
+.install-desc {
+  max-width: 62ch;
+  margin: 0 0 14px;
   color: var(--muted);
-  font-size: 15px;
-  margin: 0 0 calc(var(--u) * 2.5);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.panel-command {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
 }
 .install-panel pre {
-  background: rgba(8, 8, 8, 0.82);
+  min-width: 0;
+  background: rgba(16, 16, 16, 0.9);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: calc(var(--u) * 2.5) calc(var(--u) * 3);
+  padding: 18px 20px;
   overflow-x: auto;
   margin: 0;
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--text);
 }
-.panel-command {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 8px;
+.install-panel pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.panel-command pre { min-width: 0; }
-.panel-command .copy-feedback { grid-column: 1 / -1; }
-.install-panel .copy-feedback { margin-bottom: calc(var(--u) * 1.5); }
+.panel-command .copy-feedback { grid-column: 1 / -1; margin: 0; }
 .install-panel .install-note {
   color: var(--faint);
-  font-size: 13.5px;
-  margin-bottom: 0;
+  font-size: 12.5px;
+  margin: 10px 0 0;
+}
+@media (min-width: 700px) {
+  /* En escritorio el comando manda: Copiar se integra en la esquina. */
+  .panel-command { display: block; }
+  .panel-command pre { padding-right: 104px; }
+  .panel-command .copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    background: rgba(24, 24, 24, 0.92);
+  }
 }
 .install-note code {
   background: var(--surface-2);
@@ -1232,21 +1248,21 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 24px;
-  margin-top: calc(var(--u) * 4);
-  color: var(--muted);
-  font-size: 15px;
+  gap: 0 20px;
+  margin-top: calc(var(--u) * 3);
+  font-size: 13px;
 }
 .install-cta a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--text);
+  color: var(--muted);
   text-underline-offset: 3px;
   text-decoration-color: var(--line-strong);
+  transition: color var(--fast) var(--ease-out);
 }
 .install-cta a:hover,
-.install-cta a:active { text-decoration-color: var(--text); }
+.install-cta a:active { color: var(--text); text-decoration-color: var(--text); }
 
 /* ─────────────────────── Cierre ─────────────────────── */
 

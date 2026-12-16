@@ -1,5 +1,77 @@
 # Changelog
 
+## 0.1.11 — 2026-12-16
+
+### Iconos reales por lenguaje (sin puntos)
+
+- El explorador, la paleta `Ctrl+P`, la cabecera del visor, la actividad del
+  agente y el modal Cambios usan **iconos reales por lenguaje** de la fuente
+  Nerd Font embebida (`OpenMono-icons.ttf`), no puntos de colores: 82 lenguajes
+  y ecosistemas con glifo propio, especialización React para `.tsx`/`.jsx` y
+  Gradle, y pruebas que validan cada glifo en el atlas de `egui`.
+- El estado de GitHub conserva el icono real de GitHub; nada de marcadores
+  genéricos en la interfaz.
+
+### GitHub funciona de verdad
+
+- **Crear repositorio desde cualquier carpeta**: si el proyecto aún no es Git,
+  JET inicializa el repositorio, oculta `.team/` con el exclude local y crea el
+  commit inicial (o uno vacío si la carpeta no tiene archivos) antes de publicar.
+  La sesión OAuth nativa o el perfil de `gh` se inyectan tanto en `gh` como en
+  Git para que el push autentique en repositorios privados; si `gh` crea el
+  repositorio y falla sólo el push, JET completa el push y conserva el remoto.
+- **Conectar un repositorio existente** funciona también en carpetas sin Git:
+  se inicializa el repositorio, se trae la rama principal por defecto y, si hay
+  archivos locales con el mismo nombre, se conservan como cambios frente al
+  remoto y se materializan únicamente los archivos remotos que faltan. `origin`
+  se restaura si la conexión falla antes de completarse.
+- **Sincronización y workers al vuelo**: al crear o conectar un repositorio se
+  reactivan los workers de sincronización y actividad de archivos sin reiniciar
+  la app; el helper local `git-credential` (o el perfil aislado de `gh`) se
+  respalda y se restaura al cerrar sesión nativa. El estado de GitHub y la
+  cuenta nativa ya se consultan antes de que el proyecto tenga Git, así no hace
+  falta repetir el login al crear o conectar.
+- El modal de GitHub muestra la cuenta activa sin errores artificiales de
+  «observador»; los errores de acción van separados del estado de conexión y
+  los textos de validación/conexión son limpios. Se aceptan `owner/repo`,
+  `github.com/owner/repo`, `www.github.com/owner/repo` y URLs con o sin `.git`.
+
+### Pulido visual de élite
+
+- **Tareas activas y Completadas**: filas editoriales planas con hairlines,
+  hover/selección tonal y metadatos compactos; sin tarjetas permanentes. En
+  Completadas el cierre se resume en dos líneas con badges clicables de commit
+  y PR, acción clara **Reabrir/Restaurar** con icono circular dentro de la fila
+  y kebab `⋯`.
+- **Colaboradores mínimos junto a Más**: como máximo 1 o 2 avatares de 22 px
+  con jerarquía visual y movimiento suave, invitación discreta y sin chip `+N`;
+  JET no aparece como colaborador y la cuenta propia se incluye. El panel
+  desplegable mantiene a todo el equipo sin recortes.
+- **Agente detenido**: pantalla negra pura con el aviso centrado y la acción
+  discreta «Reiniciar sesión», tanto con proceso vivo como ya liberado
+  (`process None`), sin bandas grises ni el antiguo error de apertura.
+- **Cambio de carpeta**: overlay de carga alineado con la interfaz real, barra
+  de terminal plegada de 44 px y esqueleto limpio, sin bloques grises ni saltos
+  de layout.
+
+### Verificación
+
+- 668 pruebas verdes y 0 fallos (7 ignoradas por red/entorno); `fmt --check` y
+  `clippy --workspace --all-targets -- -D warnings` limpios.
+- Verificación visual en Xvfb 1360×860: listas activas y Completadas, pila de
+  colaboradores pequeña junto a Más, overlay de cambio de carpeta, «Agente
+  detenido» y flujo real del modal GitHub crear/conectar con `gh` y remoto
+  locales simulados (incluido push de `team-sync`, conservación de archivos
+  locales y restauración del helper al cerrar sesión).
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.11.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.10 — 2026-12-16
 
 ### Colaboradores estilo Canva

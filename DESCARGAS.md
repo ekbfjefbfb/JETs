@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.10-linux-x86_64.tar.gz`
-- `jet-0.1.10-linux-x86_64.AppImage`
-- `jet_0.1.10-windows-x86_64.zip`
-- `jet_0.1.10_amd64.deb`
-- `jet-0.1.10-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.11-linux-x86_64.tar.gz`
+- `jet-0.1.11-linux-x86_64.AppImage`
+- `jet-0.1.11-windows-x86_64.zip`
+- `jet_0.1.11_amd64.deb`
+- `jet-0.1.11-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
@@ -56,11 +56,21 @@ El `source.tar.gz` solo existe para que macOS pueda compilar cuando no hay binar
 
 `jet.exe` se compila con `cargo xwin` para `x86_64-pc-windows-msvc` y se enlaza con `windows_subsystem = "windows"` en release. `team.exe` queda como consola. El ZIP incluye README, LICENSE y las licencias OFL de las fuentes.
 
+Desde Linux, el compilador de recursos y el archivador de LLVM deben estar en `PATH`. Ubuntu instala `llvm-rc` y `llvm-ar` sin enlace al nombre sin versión, así que una compilación limpia falla con `failed to find tool "llvm-ar"` si no se exporta la carpeta:
+
+```bash
+export PATH="/usr/lib/llvm-14/bin:$PATH"   # ajusta la versión instalada
+cargo xwin build --release -p jet-app --target x86_64-pc-windows-msvc
+```
+
+`build.rs` localiza `llvm-rc` aunque no esté en `PATH`, pero `llvm-ar` lo necesita `cc-rs` para las dependencias nativas. En una máquina Windows con Visual Studio no hace falta nada de esto: `RC.EXE` y `lib.exe` ya vienen con el toolchain MSVC.
+
 ## Seguridad
 
 - Sin tokens ni claves en `.team/`, instaladores o ZIP.
 - Checksums SHA-256 publicados junto a los binarios.
 - La landing no hace peticiones a servicios externos durante la navegación.
+
 
 ## Firma GPG
 
@@ -82,4 +92,5 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS exigen la firma y no instalan si falta, no valida o es de otra clave. Windows la verifica si `gpg` está disponible.
+La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS
+hacen esta comprobación solos y no instalan si la firma falta o no valida.

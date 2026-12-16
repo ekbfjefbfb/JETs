@@ -1,4 +1,4 @@
-# JET 0.1.10 — guía para beta
+# JET 0.1.11 — guía para beta
 
 JET es una app de escritorio nativa en Rust para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
 
@@ -7,7 +7,7 @@ JET es una app de escritorio nativa en Rust para coordinar tareas, personas y ag
 ### Linux x86_64
 
 ```bash
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.10 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.11 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -17,7 +17,7 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 Descarga la **versión completa en un solo `.exe`**:
 
-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.10.exe?v=0.1.10
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.11.exe?v=0.1.11
 
 El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
 
@@ -26,17 +26,17 @@ El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Pro
 ```powershell
 $dir = "$env:USERPROFILE\Downloads\JET"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.10.exe?v=0.1.10" -OutFile "$dir\JET-Setup-0.1.10.exe"
-Unblock-File "$dir\JET-Setup-0.1.10.exe" -ErrorAction SilentlyContinue
-Start-Process "$dir\JET-Setup-0.1.10.exe"
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.11.exe?v=0.1.11" -OutFile "$dir\JET-Setup-0.1.11.exe"
+Unblock-File "$dir\JET-Setup-0.1.11.exe" -ErrorAction SilentlyContinue
+Start-Process "$dir\JET-Setup-0.1.11.exe"
 ```
 
 #### Descargar y abrir desde CMD
 
 ```cmd
 mkdir "%USERPROFILE%\Downloads\JET" 2>nul
-curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.10.exe?v=0.1.10" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.10.exe"
-start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.10.exe"
+curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.11.exe?v=0.1.11" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.11.exe"
+start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.11.exe"
 ```
 
 Para abrir JET después de instalar:
@@ -59,9 +59,9 @@ cd $env:LOCALAPPDATA\Programs\JET
 
 Si prefieres no instalar, descarga los portables en la misma carpeta:
 
-- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.10-windows-x86_64.exe?v=0.1.10
-- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.10-windows-x86_64.exe?v=0.1.10
-- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.10-windows-x86_64.zip?v=0.1.10
+- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.11-windows-x86_64.exe?v=0.1.11
+- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.11-windows-x86_64.exe?v=0.1.11
+- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.11-windows-x86_64.zip?v=0.1.11
 
 ```powershell
 cd $env:USERPROFILE\Downloads\JET
@@ -69,7 +69,7 @@ cd $env:USERPROFILE\Downloads\JET
 .\team.exe --version
 ```
 
-SmartScreen puede avisar porque el binario no está firmado; comprueba el SHA-256 antes de ejecutarlo. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles como alternativa.
+SmartScreen puede avisar porque el binario no está firmado con Authenticode; comprueba el SHA-256 antes de ejecutarlo y consulta `docs/WINDOWS-SIGNING.md`. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles como alternativa.
 
 ### Verificar
 
