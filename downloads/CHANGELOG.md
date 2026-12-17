@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.1.12 — 2026-12-17
+
+### Iconos Lucide monocromos
+
+- El explorador, la búsqueda rápida, la cabecera del visor, la actividad del
+  agente y el modal Cambios dejan atrás los glifos Nerd Font de colores y usan
+  **iconos lineales Lucide** oficiales (lienzo 24×24, trazo 2, cabos y uniones
+  redondos) embebidos como SVG tintable y pintados en un solo tono.
+- Mapa coherente de los 82 lenguajes y ecosistemas a iconos reconocibles y
+  serenos: React (`atom`), Gradle/paquetes (`package`), Docker (`container`),
+  Rust (`settings`), JSON (`braces`), SQL (`database`), Markdown
+  (`book-open-text`), Swift (`bird`), Ruby (`gem`), Java (`coffee`), Go
+  (`rabbit`), Objective-C (`apple`) y familias de sistemas/configuración.
+- Navegación y acciones unificadas con Lucide: Tareas, Equipo, Completadas,
+  Registro, Ajustes, Más, Archivos, Chat, búsqueda, carpeta, nuevas tareas,
+  invitar, sincronizar, Empezar/Continuar/Completar/Ver agente, Reabrir,
+  Desbloquear, Archivar, badges de commit/PR y cierre de modales.
+- Licencia ISC de Lucide incluida en `assets/icons/LUCIDE-LICENSE.txt`, en los
+  paquetes de release y en el instalador de Windows.
+
+### Tarjetas, grafito neutro y radios mínimos
+
+- Superficie oscura recalibrada a **grafito neutro** (fondo #101113, superficie
+  #17181C, tarjeta #1B1C21, menú #1C1D22) con texto #ECEEF1 y contraste AA/AAA
+  conservado también bajo el velo de comodidad visual.
+- Escala de radios reducida a lo esencial: 4 keycaps, 6 controles y campos,
+  8 superficies flotantes, 10 tarjetas/modales y 12 burbujas; se acabó el
+  redondeo excesivo de 14–16 px. Modales con borde hairline y sombra serena.
+- Landing: tarjetas de descarga en #101113 con borde hairline, hover #17181B,
+  recomendada con borde sutil y radio 10; badges y controles compactos.
+- 670 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; verificación visual en Xvfb del explorador con iconos
+  Lucide, visor, modal de tarea, Tareas y Completadas.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.12.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.11 — 2026-12-16
 
 ### Iconos reales por lenguaje (sin puntos)
