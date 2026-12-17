@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.1.13 — 2026-12-17
+
+### Espacio, cabecera sin solapes y botón de estado claro
+
+- La pila de avatares de GitHub y el botón `+` de invitar respiran: avatares
+  separados 2 px (4 px al pasar el cursor), chevron con hueco propio, `+` a
+  8 px del bloque de presencia y filas del panel GitHub con más aire.
+- Corregido el solape de la cabecera a 1366 px: el ancho de `Atención N` se
+  reserva antes de dibujar las herramientas para que `Buscar archivo`,
+  `Archivos`, `Chat` y la pila de equipo nunca se pisen.
+- El botón de estado de autonomía de la terminal muestra siempre el modo real
+  (`Manual`, `Supervisado 1/1`, `Autónomo 0/3`) y su menú marca el activo con
+  un check monocromo; documentación y README dejan de llamarlo `Auto`.
+- Radios de chat, compositor, atajos y filas de búsqueda normalizados a la
+  escala 4/6/8/10/12; el cierre del panel Equipo usa el icono Lucide `X`.
+
+### Obsidiana neutra, menos brillo y contraste medido 2026
+
+- Paleta recalibrada a obsidiana neutra con menos luminancia: fondo #0D0E11,
+  profundo #08090B, superficie #131519, tarjeta #17191E, menú #191B21, hover
+  #1D2026, texto #D8DCE4 sin blanco deslumbrante, secundario #ACB2BE y
+  terciario #9097A4; bordes, acentos y botones primarios más serenos.
+- Contraste WCAG 2.2 medido en toda la escalera: texto principal AAA (≥11:1),
+  secundario AAA (≥7:1) y terciario/metatexto AA (≥4.5:1), también bajo el
+  velo de comodidad visual; una prueba bloquea regresiones de brillo y tinte.
+- Bienvenida sin resplandores ni animación de fondo: degradado plano de dos
+  tonos y cero repintados periódicos; se quitaron halos y sombras interiores
+  brillantes de la landing, y el tema de sintaxis/visor se oscureció para
+  evitar deslumbramiento.
+- Landing actualizada a los mismos tokens neutros y CTA plana.
+
+### Visor limpio, sin buscador interno ni botones de copiar
+
+- Eliminado por completo el buscador de palabras dentro del archivo y del
+  texto OCR: barra, contador, resaltados, atajo `Ctrl/Cmd+F`, estado y pruebas
+  asociadas. También se retiró el botón `Copiar texto` del OCR (el texto sigue
+  siendo seleccionable) para que el visor sea solo lectura limpia.
+- Se mantienen `Buscar archivo` global (`Ctrl/Cmd+P`), la paleta Quick Open y
+  la navegación por símbolos; el visor no añade barras ni acciones extra.
+
+### Verificación
+
+- 670 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy
+  -D warnings` limpios; revisión visual en Xvfb de la cabecera a 1366 px con
+  `Atención`, pila de equipo y `+`, menú de autonomía con check, visor sin
+  buscador interno y bienvenida sin resplandores.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.13.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.12 — 2026-12-17
 
 ### Iconos Lucide monocromos
