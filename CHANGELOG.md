@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.1.24 — 2026-12-18
+
+### App bilingüe automática ES/EN y legibilidad óptica
+
+- **Idioma automático según el sistema operativo**: locale `es*` → español;
+  cualquier otro → inglés. Override explícito con `JET_LANG=es|en`. La
+  detección usa `sys-locale` y no cambia el idioma de los tests existentes.
+- **Catálogo y macro de traducción**: `i18n/en.tsv` con ~1.100 entradas
+  curadas, `tr_display` para textos finales y la proc-macro `tf!` para traducir
+  plantillas `format!` antes de interpolar. Traducción dinámica de eventos de
+  `jet-core`, autoría de completadas, fechas relativas, etiquetas del árbol de
+  archivos y roles/estados.
+- **Toda la interfaz en inglés o español**: barra superior y menú Más, tareas,
+  completadas, registro, detalle, ajustes, archivos, chat, equipo, GitHub,
+  atención, invitación, nuevo/editar/completar tarea, bienvenida y estados
+  vacíos. Verificado en vivo en Xvfb en ambos idiomas.
+- **Legibilidad de élite en obsidiana**: el cuerpo sube a Geist Medium (500) y
+  controles/énfasis a SemiBold (600); botones a 14 px con más aire horizontal y
+  etiquetas de acciones/encabezados a 13,5 px. Los iconos ProIcons pasan a trazo
+  2,25 px sobre rejilla 24 y los glifos pequeños suben a 16–20 px para igualar el
+  peso óptico del texto y no desaparecer sobre fondo oscuro.
+- **Ajustes de layout**: resumen de flujo sin truncar «In progress», selector
+  de alcance y filtros medidos con el texto traducido, modales de nueva/editar
+  tarea más altos para mostrar «Más opciones» y títulos/versiones localizados.
+- Verificado: `fmt --check`, `clippy --workspace --all-targets -D warnings`,
+  688 pruebas verdes / 7 ignoradas, capturas ES/EN en Xvfb; builds Linux y
+  Windows.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.24.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.23 — 2026-12-18
 
 ### Iconos nítidos en toda la interfaz y auditoría de chrome
