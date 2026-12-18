@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.17 — 2026-12-17
+
+### Percepción humana: integración visible y lenguaje claro
+
+- Estado persistente de integración por tarea (`Integración: Integrada en main`,
+  `Conflicto de integración`, `Sin integrar`) visible en tarjeta, completadas y
+  detalle, con motivo/commit en tooltip; deja de depender de un toast efímero.
+- Modal Completar más informativo y humano: resumen `rama → base`, botón
+  `Ver cambios` con diff real de la rama, aviso preventivo si el checkout
+  principal está sucio o en otra rama y evidencia existente; altura ajustada.
+- Lenguaje sin jerga: se ocultan rutas de worktree en detalle y completar
+  (`Copia aislada · rama …`), avisos de cambios sin guardar en lenguaje claro.
+- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; build Linux y Windows verificado.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.17.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.16 — 2026-12-17
 
 ### Integración con rebase y fallback a sesión de agente
