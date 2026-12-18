@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.1.15 — 2026-12-17
+
+### Worktrees invisibles por tarea, cero fricción
+
+- Un worktree y una rama por tarea se preparan automáticamente al lanzar el
+  agente (checkout e índice aislados, sin compartir checkout principal); la
+  persona no ejecuta ningún comando de Git.
+- Copia automática de configuración local ignorada del proyecto (`.env`,
+  `*.local`, etc.) al worktree nuevo, sin copiar cachés ni `target/`,
+  `node_modules/` y sin sobrescribir archivos existentes.
+- El PTY del agente recibe `JET_TASK_ID`, `JET_WORKTREE`, `JET_PORT` y `PORT`
+  con un puerto libre por tarea para evitar choques de dev servers/servicios
+  en paralelo.
+- Limpieza automática del worktree limpio también en `jet done` y poda de
+  worktrees limpios de tareas cerradas, archivadas o huérfanas al abrir el
+  proyecto; los que tienen cambios locales se conservan y se avisan sin
+  perder trabajo.
+- 677 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; build Linux y Windows verificado.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.15.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.14 — 2026-12-17
 
 ### Nota de estado en texto plano y recuperación tras caídas
