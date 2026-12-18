@@ -4,7 +4,7 @@
    cuerpo > metadatos. Sin puntos ni adornos. */
 
 .docs-main {
-  max-width: 1160px;
+  max-width: 1440px;
 }
 
 /* El artículo es corto: sin content-visibility, los anclas y las
@@ -150,8 +150,8 @@ main.docs-main > section {
 
 .docs-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 196px;
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: clamp(24px, 3vw, 48px);
   align-items: start;
 }
 .docs-layout > * {
@@ -160,9 +160,9 @@ main.docs-main > section {
 
 .docs-section {
   padding: clamp(44px, 5vw, 64px) 0;
-  border-top: 1px solid var(--line);
 }
 
+.docs-section:first-child { padding-top: 0; }
 .docs-section h2 {
   margin: 0 0 12px;
   font-size: clamp(23px, 2.3vw, 32px);
@@ -186,7 +186,7 @@ main.docs-main > section {
 
 /* Entrada de sección: más grande que el cuerpo, más callada que el título. */
 .docs-sub {
-  max-width: 62ch;
+  max-width: 64ch;
   margin: 0 0 26px;
   color: var(--muted);
   font-size: 16.5px;
@@ -195,7 +195,7 @@ main.docs-main > section {
 }
 
 .docs-prose p {
-  max-width: 68ch;
+  max-width: 70ch;
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 15.5px;
@@ -229,13 +229,9 @@ main.docs-main > section {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   column-gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
+  padding: 14px 0;
 }
-.docs-flow li:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
+.docs-flow li:first-child { padding-top: 0; }
 .docs-step {
   grid-row: 1 / span 2;
   padding-top: 2px;
@@ -295,11 +291,10 @@ main.docs-main > section {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
+  gap: 22px 40px;
 }
 .docs-grid li {
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--line);
+  padding: 0;
 }
 .docs-grid h4 {
   margin: 0 0 4px;
@@ -317,16 +312,13 @@ main.docs-main > section {
 
 .docs-tools {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(28px, 4vw, 56px);
   margin: 0 0 24px;
   padding: 0;
 }
-.docs-tools li {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
+.docs-tools li { padding: 0; }
 .docs-tool {
   color: var(--text);
   font-size: clamp(16px, 1.7vw, 21px);
@@ -339,25 +331,14 @@ main.docs-main > section {
   margin: 0;
   padding: 0;
 }
-.docs-platforms li {
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--line);
-}
-.docs-platforms li:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
+.docs-platforms li { padding: 0 0 18px; }
+.docs-platforms li:last-child { padding-bottom: 0; }
 @media (min-width: 700px) {
   .docs-platforms {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 32px;
+    gap: 0 40px;
   }
-  .docs-platforms li {
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-  }
-  .docs-platforms li:first-child { padding-top: 14px; }
 }
 @media (min-width: 1000px) {
   .docs-platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -383,12 +364,9 @@ main.docs-main > section {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
+  gap: 22px 40px;
 }
-.docs-privacy li {
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--line);
-}
+.docs-privacy li { padding: 0; }
 .docs-privacy strong {
   display: block;
   margin-bottom: 3px;
@@ -432,18 +410,15 @@ main.docs-main > section {
   gap: 5px;
   min-height: 44px;
   padding: 18px 20px;
-  border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: rgba(19, 21, 25, 0.72);
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition: background var(--base) var(--ease-out),
-              border-color var(--base) var(--ease-out);
+  transition: background var(--base) var(--ease-out);
 }
 .docs-contact-card:hover,
 .docs-contact-card:focus-visible {
   background: var(--surface-2);
-  border-color: rgba(216, 220, 228, 0.28);
 }
 .docs-contact-label {
   color: var(--dim);
@@ -486,7 +461,6 @@ main.docs-main > section {
 .docs-rail {
   position: sticky;
   top: 96px;
-  padding-top: clamp(36px, 4.5vw, 56px);
 }
 .docs-toc-label {
   margin: 0 0 12px;
@@ -502,29 +476,15 @@ main.docs-main > section {
   padding: 0;
 }
 .docs-toc a {
-  position: relative;
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 7px 0 7px 14px;
-  border-left: 1px solid var(--line);
+  padding: 6px 0;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.4;
   text-decoration: none;
   transition: color var(--fast) var(--ease-out);
-}
-.docs-toc a::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--text);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform var(--panel) var(--ease-silk);
 }
 .docs-toc a:hover,
 .docs-toc a:focus-visible {
@@ -532,10 +492,9 @@ main.docs-main > section {
 }
 .docs-toc a.is-current {
   color: var(--text);
+  font-weight: 500;
 }
-.docs-toc a.is-current::before {
-  transform: scaleY(1);
-}
+.docs-toc a.is-current .docs-toc-num { color: var(--text); }
 .docs-toc-num {
   font-family: "Geist Mono", monospace;
   font-size: 10.5px;
@@ -581,7 +540,6 @@ main.docs-main > section {
   }
   .docs-toc li:first-child a {
     padding-left: 0;
-    border-left: 0;
   }
   .docs-toc-num {
     display: none;
