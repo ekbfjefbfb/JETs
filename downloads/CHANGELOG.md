@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.19 — 2026-12-17
+
+### MCP `jet_merge_task` y auditoría visual en vivo
+
+- Nueva herramienta MCP `jet_merge_task` (superficie de 29 herramientas):
+  integra una tarea completada con rebase + fast-forward seguro y devuelve
+  `outcome` (`merged`/`up_to_date`/`conflict`/`blocked`), `worktree` y
+  `agent_prompt` en conflicto, además de `sync`. Instrucciones y skill actualizadas.
+- `team merge` sincroniza el estado tras persistir el resultado de integración
+  y el borrador de Completar se guarda también al abrir `Ver cambios`.
+- Auditoría visual en vivo en Xvfb de menú, detalle, Ajustes, Completar y
+  Ver cambios: `Ver cambios` queda compacto para que `rama → base` + aviso no
+  desborden el modal, y sin diff de rama muestra un motivo claro en lugar del
+  mensaje genérico de cambios sin commitear.
+- 683 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; builds Linux y Windows verificados.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.19.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.18 — 2026-12-17
 
 ### Acabado visual: elevación, foco y jerarquía sin carga
