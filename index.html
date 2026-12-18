@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-version="0.1.22">
+<html lang="es" data-version="0.1.23">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,17 +79,19 @@
         <div class="hero-ambient-inner">
           <div class="hero-aurora hero-aurora-a"></div>
           <div class="hero-aurora hero-aurora-b"></div>
+          <div class="hero-stream"></div>
           <div class="hero-planet">
             <div class="hero-planet-body"></div>
-            <svg class="hero-orbit" viewBox="0 0 800 800" focusable="false">
-              <g transform="rotate(-22 400 400)">
-                <ellipse class="hero-orbit-track" cx="400" cy="400" rx="392" ry="126" pathLength="100" />
-                <ellipse class="hero-orbit-light" cx="400" cy="400" rx="392" ry="126" pathLength="100" />
-              </g>
-              <g transform="rotate(34 400 400)" opacity="0.55">
-                <ellipse class="hero-orbit-track" cx="400" cy="400" rx="310" ry="190" />
-              </g>
-            </svg>
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="hero-orbit-plane hero-orbit-plane-a">
+                <span class="hero-orbit-ring"></span>
+                <span class="hero-orbit-ring hero-orbit-ring-light"></span>
+              </div>
+              <div class="hero-orbit-plane hero-orbit-plane-b">
+                <span class="hero-orbit-ring"></span>
+                <span class="hero-orbit-ring hero-orbit-ring-light hero-orbit-ring-light-reverse"></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -209,14 +211,14 @@
             <span class="download-card-tag">.AppImage / .deb</span>
           </div>
           <p class="download-card-desc">AppImage, <code>.deb</code> o <code>.tar.gz</code>; binario precompilado</p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-linux-x86_64.AppImage?v=0.1.22" download="jet-0.1.22-linux-x86_64.AppImage">
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.AppImage?v=0.1.23" download="jet-0.1.23-linux-x86_64.AppImage">
             Descargar AppImage
           </a>
           <details class="download-more">
             <summary>Más opciones</summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.22_amd64.deb?v=0.1.22" download="jet_0.1.22_amd64.deb">Descargar .deb</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-linux-x86_64.tar.gz?v=0.1.22" download="jet-0.1.22-linux-x86_64.tar.gz">Descargar .tar.gz</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.22" download="jet-linux.sh">Instalador .sh</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.23_amd64.deb?v=0.1.23" download="jet_0.1.23_amd64.deb">Descargar .deb</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.tar.gz?v=0.1.23" download="jet-0.1.23-linux-x86_64.tar.gz">Descargar .tar.gz</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23" download="jet-linux.sh">Instalador .sh</a>
           </details>
         </li>
         <li class="download-card" data-platform-card="macos">
@@ -226,7 +228,7 @@
             <span class="download-card-tag">.sh</span>
           </div>
           <p class="download-card-desc">Apple Silicon e Intel; usa el binario o compila la fuente verificada</p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.22" download="jet-macos.sh">
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23" download="jet-macos.sh">
             Descargar para macOS
           </a>
         </li>
@@ -237,16 +239,16 @@
             <span class="download-card-tag">Setup .exe</span>
           </div>
           <p class="download-card-desc">Un solo instalador con <code>jet.exe</code> y <code>team.exe</code>; también hay modo portable</p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.22.exe?v=0.1.22" download="JET-Setup-0.1.22.exe">
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.23.exe?v=0.1.23" download="JET-Setup-0.1.23.exe">
             Descargar versión completa
           </a>
           <p class="download-card-caveat">Windows puede avisar: el instalador no lleva Authenticode. Verifica el SHA-256 antes de ejecutarlo.</p>
           <details class="download-more">
             <summary>Más opciones</summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-windows-x86_64.exe?v=0.1.22" download="jet-0.1.22-windows-x86_64.exe">jet.exe portable</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.22-windows-x86_64.exe?v=0.1.22" download="team-0.1.22-windows-x86_64.exe">team.exe</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-windows-x86_64.zip?v=0.1.22" download="jet-0.1.22-windows-x86_64.zip">Paquete ZIP</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.22" download="jet-windows.ps1">Instalador .ps1</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.exe?v=0.1.23" download="jet-0.1.23-windows-x86_64.exe">jet.exe portable</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.23-windows-x86_64.exe?v=0.1.23" download="team-0.1.23-windows-x86_64.exe">team.exe</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.zip?v=0.1.23" download="jet-0.1.23-windows-x86_64.zip">Paquete ZIP</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23" download="jet-windows.ps1">Instalador .ps1</a>
           </details>
         </li>
       </ul>
@@ -290,7 +292,7 @@ sha256sum -c SHA256SUMS</code></pre>
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
           <p class="install-desc">Binario precompilado x86_64; X11 o Wayland y OpenGL. No requiere Rust.</p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.22 -o jet-linux.sh
+            <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23 -o jet-linux.sh
 sh jet-linux.sh</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-linux" aria-label="Copiar comandos de instalación en Linux">
               <span class="copy-btn-text">Copiar</span>
@@ -302,7 +304,7 @@ sh jet-linux.sh</code></pre>
         <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0" data-panel="macos" hidden>
           <p class="install-desc">Apple Silicon e Intel; si no hay binario, compila la fuente con Rust ≥ 1.85 y Xcode Command Line Tools.</p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code id="install-macos">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.22 -o jet-macos.sh
+            <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code id="install-macos">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23 -o jet-macos.sh
 sh jet-macos.sh</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-macos" aria-label="Copiar comandos de instalación en macOS">
               <span class="copy-btn-text">Copiar</span>
@@ -314,7 +316,7 @@ sh jet-macos.sh</code></pre>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
           <p class="install-desc">Binario precompilado para Windows 10/11 x86_64. No requiere Rust ni Build Tools.</p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.22 -o jet-windows.ps1
+            <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23 -o jet-windows.ps1
 powershell -File jet-windows.ps1</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-windows" aria-label="Copiar comandos de instalación en Windows">
               <span class="copy-btn-text">Copiar</span>
@@ -361,7 +363,7 @@ powershell -File jet-windows.ps1</code></pre>
         </div>
       </div>
       <div class="final-cta-media" data-reveal>
-        <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" poster="screenshots/tasks.webp" data-lazy-video>
+        <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" poster="assets/jet-poster.webp" data-lazy-video>
           <source src="assets/jet-loop.webm" type="video/webm" />
           <source src="assets/jet-loop.mp4" type="video/mp4" />
         </video>
@@ -384,9 +386,9 @@ powershell -File jet-windows.ps1</code></pre>
     </nav>
   </footer>
 
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="cinema.js"></script>
-  <script src="main.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="cinema.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>

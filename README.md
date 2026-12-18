@@ -2,21 +2,21 @@
 
 ## Descargar JET
 
-Versión `0.1.22`. Los archivos viven en [`downloads/`](downloads/) y se sirven con URLs raw:
+Versión `0.1.23`. Los archivos viven en [`downloads/`](downloads/) y se sirven con URLs raw:
 
 | Sistema | Descarga recomendada | Alternativas |
 | --- | --- | --- |
-| Linux x86_64 | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-linux-x86_64.AppImage?v=0.1.22) | [`jet_0.1.22_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.22_amd64.deb?v=0.1.22), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-linux-x86_64.tar.gz?v=0.1.22), [instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.22) |
-| Windows x86_64 | [`JET-Setup-0.1.22.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.22.exe?v=0.1.22) | [`jet.exe` portable](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-windows-x86_64.exe?v=0.1.22), [`team.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.22-windows-x86_64.exe?v=0.1.22), [ZIP](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-windows-x86_64.zip?v=0.1.22), [`.ps1`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.22), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.22) |
-| macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.22) | Usa el binario si existe; en `0.1.22` compila la fuente verificada y requiere Rust ≥ 1.85 |
-| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.22) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.22-source.tar.gz?v=0.1.22) |
+| Linux x86_64 | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.AppImage?v=0.1.23) | [`jet_0.1.23_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.23_amd64.deb?v=0.1.23), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.tar.gz?v=0.1.23), [instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23) |
+| Windows x86_64 | [`JET-Setup-0.1.23.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.23.exe?v=0.1.23) | [`jet.exe` portable](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.exe?v=0.1.23), [`team.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.23-windows-x86_64.exe?v=0.1.23), [ZIP](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.zip?v=0.1.23), [`.ps1`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.23) |
+| macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23) | Usa el binario si existe; en `0.1.23` compila la fuente verificada y requiere Rust ≥ 1.85 |
+| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.23) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-source.tar.gz?v=0.1.23) |
 
 Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**. macOS requiere Rust solo mientras no haya un binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador. En Windows, la versión completa son `jet.exe` y `team.exe` en la misma carpeta; el ZIP los contiene juntos.
 
 Instalación rápida en Linux:
 
 ```sh
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.22 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -85,7 +85,7 @@ La suite cubre:
 - El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15`. El mismo progreso abre la ventana y mueve un barrido de luz sobre la escena; el capítulo activo dibuja su hairline.
 - El frame final termina visible, sin pin ni scroll-jacking.
 - El hero abre con una cortina simétrica en el titular y fundido escalonado del resto. Los reveals de sección son opacidad y máscara en titulares; nunca desplazan el layout.
-- El fondo del hero es un planeta obsidiana con órbita y auroras en movimiento continuo (solo `transform`), con parallax suave de puntero y scroll. Sin canvas, sin partículas, sin estrellas y sin puntos decorativos.
+- El fondo del hero es un planeta obsidiana con dos órbitas de luz en sentidos opuestos, auroras y una corriente de luz diagonal (estela JET) en movimiento continuo (solo `transform`), con parallax suave de puntero y scroll. Sin canvas, sin partículas, sin estrellas y sin puntos decorativos.
 - La franja de herramientas es una marquesina continua con copia `aria-hidden` para un bucle sin salto; se pausa al pasar el puntero.
 - La navegación marca la sección visible con `aria-current="location"` y un subrayado que sigue al scroll.
 - El vídeo del cierre vive en una tarjeta junto al texto, con `preload="none"` y reproducción solo cuando entra en pantalla; con movimiento reducido se queda en su póster.
@@ -105,7 +105,7 @@ La suite cubre:
 
 ## Versión y enlaces de descarga
 
-`<html data-version="0.1.22">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
+`<html data-version="0.1.23">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
 
 ## Presupuesto de rendimiento
 
@@ -117,7 +117,7 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 514 KB, LCP 2,20 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 429 KB, LCP 1,96 s, CLS 0, TBT aproximado 23 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 
@@ -135,7 +135,7 @@ Reglas aplicadas:
   ofrece un binario de otro sistema. El capítulo de la demo es un control real.
 - **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y MPL-2.0 aparecen en el hero y en la
   zona de descarga, donde nace el miedo a un binario ajeno.
-- **Fondo con vida, sin ruido**: el hero lleva un planeta obsidiana con órbita y auroras sobre el
+- **Fondo con vida, sin ruido**: el hero lleva un planeta obsidiana con órbitas, auroras y estela JET sobre el
   que el texto mantiene contraste AAA (medido también contra el fondo renderizado). Fuera del hero
   la superficie es sólida; sin canvas, sin estrellas, sin puntos ni separadores con punto medio. La
   jerarquía la llevan la tipografía y los hairlines; el movimiento es continuo y solo compone
@@ -151,7 +151,7 @@ Reglas aplicadas:
 - Código MPL-2.0; documentación y capturas CC BY 4.0.
 - Firma GPG de releases: huella `6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC`.
 - Verificación paso a paso: [`docs/TRUST.md`](docs/TRUST.md) y [`SECURITY.md`](SECURITY.md).
-- SBOM CycloneDX: [`sbom/jet-0.1.22.cdx.json`](sbom/jet-0.1.22.cdx.json).
+- SBOM CycloneDX: [`sbom/jet-0.1.23.cdx.json`](sbom/jet-0.1.23.cdx.json).
 - Sin telemetría: [`TELEMETRY.md`](TELEMETRY.md).
 - Licencia y modelo open core: [`LICENSING.md`](LICENSING.md).
 - Perfiles y posicionamiento: [`docs/PERSONAS.md`](docs/PERSONAS.md) y [`docs/MARKETING.md`](docs/MARKETING.md).

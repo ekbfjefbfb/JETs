@@ -276,7 +276,7 @@
     setPlayUI("playing");
     if (playButton && pendingDemoFocus) {
       pendingDemoFocus = false;
-      try { playButton.focus({ preventScroll: true }); } catch (_) { playButton.focus(); }
+      focusPlayButton();
     }
     var playState = { p: progress };
     demoTween = window.gsap.to(playState, {
@@ -369,6 +369,19 @@
     }
     if (delay > 0) { chapterFocusTimer = window.setTimeout(applyFocus, delay); }
     else { applyFocus(); }
+  }
+
+  function focusPlayButton() {
+    if (!playButton) { return; }
+    try { playButton.focus({ preventScroll: true }); } catch (_) { playButton.focus(); }
+    var rect = playButton.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      // En máquinas lentas el smooth scroll puede seguir en curso cuando la
+      // demo arranca: el foco de teclado nunca debe quedar fuera de pantalla.
+      playButton.scrollIntoView({ behavior: "instant", block: "center" });
+      programmaticScrollUntil = performance.now() + 250;
+      try { playButton.focus({ preventScroll: true }); } catch (_) { playButton.focus(); }
+    }
   }
 
   function requestDemo(fromKeyboard) {

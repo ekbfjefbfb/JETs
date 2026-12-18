@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.23 — 2026-12-18
+
+### Iconos nítidos en toda la interfaz y auditoría de chrome
+
+- **Causa raíz del borrosado**: los SVG se rasterizaban en tamaños lógicos no
+  enteros (15/17/18 px) que al 125 % del sistema caían en píxeles fraccionarios
+  y se reescalaban con interpolación lineal. `Icon::paint` ahora alinea el rect
+  a la rejilla física (`pixels_per_point`), rasteriza al píxel exacto y usa
+  muestreo `NEAREST` 1:1; tamaños normalizados a 16/20 px.
+- **Archivos**: el `file-text` a 14 px colapsaba pliegue y líneas internas en
+  un borrón; ahora usa el documento simple `file` a 20 px. **Chat** pasa a
+  `comment` de 20 px, con slots de 18 px + 7 px y etiquetas alineadas a 38 px;
+  `HEADER_TOOLS_BASE` sube a 296.
+- **Resto de iconos dibujados a mano migrados a ProIcons oficiales**: icono
+  de archivos del rail, chat del panel, check de estado/entrega, copiar,
+  responder, cerrar de toast/chat, carpeta de proyecto en «Cambiar de
+  proyecto», chevrones de selects, plegado de diffs y árbol de archivos, y
+  menú kebab (`more`). Se añaden `copy` y `arrow-reply` de ProIcons.
+- Verificado en Xvfb; suite completa 684 pruebas verdes / 7 ignoradas;
+  `fmt --check` y `clippy -D warnings` limpios.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.23.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.22 — 2026-12-18
 
 ### Iconografía ProIcons oficial, limpia y redondeada

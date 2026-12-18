@@ -132,7 +132,8 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
       ambientLabel: document.querySelector('.hero-ambient')?.getAttribute('aria-hidden'),
       planetAnimation: css('.hero-planet', 'animationName'),
       auroraAnimation: css('.hero-aurora-a', 'animationName'),
-      orbitAnimation: css('.hero-orbit-light', 'animationName'),
+      streamAnimation: css('.hero-stream', 'animationName'),
+      orbitAnimation: css('.hero-orbit-ring-light', 'animationName'),
       trackAnimation: css('.logo-track', 'animationName'),
       cloneHidden: document.querySelector('.logo-strip-clone')?.getAttribute('aria-hidden'),
     };
@@ -141,12 +142,16 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
   expect(live.ambientLabel).toBe('true');
   expect(live.planetAnimation).toBe('planet-float');
   expect(live.auroraAnimation).toBe('aurora-a');
+  expect(live.streamAnimation).toBe('jet-stream');
   expect(live.orbitAnimation).toBe('orbit-travel');
   expect(live.trackAnimation).toBe('logo-glide');
   expect(live.cloneHidden).toBe('true');
 
   await scrollInstant(page, 240);
-  await page.waitForTimeout(180);
+  await page.waitForFunction(() => {
+    const shift = document.querySelector('.hero').style.getPropertyValue('--hero-shift');
+    return parseFloat(shift) > 0;
+  }, null, { timeout: 5_000 });
   const shift = await page.evaluate(() => document.querySelector('.hero').style.getPropertyValue('--hero-shift'));
   expect(parseFloat(shift)).toBeGreaterThan(0);
 
@@ -160,7 +165,8 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
     return {
       planet: css('.hero-planet', 'animationName'),
       aurora: css('.hero-aurora-a', 'animationName'),
-      orbit: css('.hero-orbit-light', 'animationName'),
+      stream: css('.hero-stream', 'animationName'),
+      orbit: css('.hero-orbit-ring-light', 'animationName'),
       track: css('.logo-track', 'animationName'),
       clone: css('.logo-strip-clone', 'display'),
       grid: css('.logo-strip', 'display'),
@@ -170,6 +176,7 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
   expect(frozen).toEqual({
     planet: 'none',
     aurora: 'none',
+    stream: 'none',
     orbit: 'none',
     track: 'none',
     clone: 'none',
