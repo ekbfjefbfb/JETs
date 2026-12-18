@@ -105,6 +105,7 @@ html[lang="en"] [data-lang="es"] { display: none !important; }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
@@ -784,7 +785,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   margin: 0 calc(var(--gutter) * -1) calc(var(--u) * 10);
 }
 .cinema-stage {
-  --cinema-sweep: -100%;
   position: relative;
   height: min(100vh, 960px);
   min-height: 540px;
@@ -829,8 +829,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform-origin: center;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
 
 .cinema-fallback {
@@ -851,8 +850,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   pointer-events: none;
   background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.38));
 }
-.cinema-stage::after {
-  content: "";
+.cinema-sweep {
   position: absolute;
   top: -25%;
   bottom: -25%;
@@ -861,7 +859,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(100deg, transparent 32%, rgba(216, 220, 228, 0.065) 50%, transparent 68%);
-  transform: translate3d(var(--cinema-sweep, -100%), 0, 0);
+  transform: translate3d(-100%, 0, 0);
   will-change: transform;
 }
 
@@ -1209,39 +1207,47 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 }
 .copy-field .copy-feedback { grid-column: 1 / -1; }
 
+/* Copiar: hit de 44 px para el dedo, chip visual de 30 px para que no
+   compita con el comando ni con la CTA primaria. */
 .copy-btn {
+  position: relative;
   flex: 0 0 auto;
   min-width: 44px;
   height: 44px;
   padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease-out);
+}
+.copy-btn::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(216, 220, 228, 0.14);
   background: var(--copy-btn-bg, rgba(216, 220, 228, 0.04));
-  color: var(--text);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
   transition: background var(--fast) var(--ease-out),
-              border-color var(--fast) var(--ease-out),
-              color var(--fast) var(--ease-out);
+              border-color var(--fast) var(--ease-out);
 }
-.copy-btn:hover {
+.copy-btn > * { position: relative; z-index: 1; }
+.copy-btn:hover::before {
   background: var(--surface-2);
   border-color: rgba(216, 220, 228, 0.28);
 }
 .copy-btn:focus-visible {
-  background: var(--surface-2);
-  border-color: rgba(216, 220, 228, 0.28);
   outline: 2px solid rgba(216, 220, 228, 0.6);
   outline-offset: 3px;
 }
-.copy-btn:active { background: var(--surface-2); }
-.copy-btn.is-copied {
+.copy-btn:active::before { background: var(--surface-2); }
+.copy-btn.is-copied { color: var(--bg-deep); }
+.copy-btn.is-copied::before {
   background: var(--btn-soft);
-  color: var(--bg-deep);
   border-color: var(--btn-soft-border);
-  box-shadow: var(--btn-soft-shadow);
 }
 
 .copy-feedback {
@@ -1431,9 +1437,9 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   border-radius: var(--radius-sm);
   color: var(--muted);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
-  padding: 10px 20px;
+  padding: 10px 16px;
   cursor: pointer;
   min-height: 44px;
   transition: color var(--fast) var(--ease-out),
@@ -1659,10 +1665,12 @@ main > section.final-cta { contain-intrinsic-size: auto 460px; }
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   border-radius: inherit;
   pointer-events: none;
   box-shadow: inset 0 1px 0 rgba(216, 220, 228, 0.08);
 }
+.final-cta-poster,
 .final-cta-video {
   position: absolute;
   inset: 0;
@@ -1670,7 +1678,22 @@ main > section.final-cta { contain-intrinsic-size: auto 460px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.final-cta-poster {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 600ms var(--ease-silk);
+  pointer-events: none;
+}
+.final-cta-video {
+  z-index: 0;
   background: var(--bg-deep);
+}
+/* El póster cubre la tarjeta mientras el vídeo carga y se disuelve cuando ya
+   está pintando: sin hueco negro ni salto de imagen. */
+.final-cta-media.is-playing .final-cta-poster { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .final-cta-video { display: none; }
 }
 
 /* ─────────────────────── Footer ─────────────────────── */
