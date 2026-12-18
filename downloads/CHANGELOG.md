@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.27 — 2026-12-18
+
+### Bienvenida fiable en el arranque
+
+- **Detección de proyecto**: la app solo auto-abre el directorio actual si es
+  un repositorio Git real (`.git` o `git rev-parse --show-toplevel`). Un
+  `.team/state.json` suelto —por ejemplo en la carpeta personal tras abrirla
+  como proyecto— ya no se trata como proyecto ni oculta la bienvenida.
+- **Recientes y último proyecto**: la lista de recientes solo ofrece
+  repositorios Git reales, tal como especifica `docs/ui-ux.md`. Al abrir JET
+  desde `$HOME` sin repositorio aparece «Abre un proyecto» o «Continúa donde
+  lo dejaste» según haya recientes válidos. `--repo RUTA` y `JET_REPO` siguen
+  abriendo explícitamente cualquier carpeta válida.
+- **Comando `jet update` y Ajustes**: `jet update` (reenviado a `team update`)
+  consulta la última versión publicada en JETs, compara versiones y ejecuta el
+  instalador oficial con verificación SHA-256 y firma GPG; `jet update --check`
+  solo consulta y `--force` reinstala. En Ajustes, **Actualizaciones** permite
+  buscar y aplicar la nueva versión en segundo plano sin congelar la interfaz.
+- Incluye todo lo de 0.1.26: transiciones nativas, rejilla de espaciado
+  4/8 px, terminal adaptativa sin solapes, paleta grafito neutro y landing
+  0.1.27.
+- Verificado: `cargo fmt --all -- --check`,
+  `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo test --workspace -- --test-threads=1` (706 verdes / 7 ignoradas),
+  build release y prueba en Xvfb desde `$HOME` con `.team` suelto mostrando la
+  bienvenida.
+
 ## 0.1.26 — 2026-12-18
 
 ### Aire en el chrome y transiciones nativas de élite

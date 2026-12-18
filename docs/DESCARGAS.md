@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.26-linux-x86_64.tar.gz`
-- `jet-0.1.26-linux-x86_64.AppImage`
-- `jet-0.1.26-windows-x86_64.zip`
-- `jet_0.1.26_amd64.deb`
-- `jet-0.1.26-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.27-linux-x86_64.tar.gz`
+- `jet-0.1.27-linux-x86_64.AppImage`
+- `jet-0.1.27-windows-x86_64.zip`
+- `jet_0.1.27_amd64.deb`
+- `jet-0.1.27-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
@@ -29,6 +29,24 @@ GitHub añade automáticamente “Código fuente (zip)” y “Código fuente (t
 2. El código de la app vive solo en el repositorio privado `JET`.
 3. Los binarios se sirven desde `downloads/` con URLs raw.
 4. Los instaladores y la landing usan esas URLs, no `/releases/`.
+
+## Actualizar JET
+
+`jet update` (o `team update`) consulta la última versión publicada en JETs,
+compara con la instalada y ejecuta el instalador oficial de la plataforma con
+verificación SHA-256 y firma GPG:
+
+```bash
+jet update --check   # solo indica la versión publicada y si hay una nueva
+jet update           # descarga y aplica la actualización
+jet update --force   # reinstala aunque sea la misma versión
+```
+
+En la app, **Ajustes → Actualizaciones → Buscar actualizaciones** hace la misma
+comprobación en segundo plano y ofrece **Actualizar a vX** cuando hay una
+versión nueva. Tras actualizar, reinicia JET si estaba abierto.
+
+La versión vigente también se publica en `downloads/VERSION`.
 
 ## Verificar un artefacto
 
