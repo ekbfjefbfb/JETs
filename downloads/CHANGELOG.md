@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.1.14 — 2026-12-17
+
+### Nota de estado en texto plano y recuperación tras caídas
+
+- Cada tarea activa genera `.team/tasks/<ID>.md` en texto plano (y una copia
+  `.jet-task.md` en su worktree): responsable, estado, rama, archivos
+  esperados, comandos exactos de prueba, último commit en verde, contexto y
+  último avance. Se regenera en cada mutación y al arrancar el agente, y se
+  expone en `jet show`, `jet resume` y las herramientas MCP.
+- La evidencia de verificación guarda también `exact_commands` y el último
+  commit en verde (`last_green_commit`/`last_green_at`) solo cuando la
+  verificación completa del workspace pasa; una ejecución rápida o roja no lo
+  sobrescribe. Así se puede repetir el comando exacto en otro worktree.
+
+### Bloqueos de archivos con caducidad visible
+
+- Los bloqueos derivados de tareas en curso o bloqueadas tienen TTL
+  configurable con `JET_LOCK_TTL_SECS` (2 h por defecto); la presencia reciente
+  del responsable los renueva.
+- Los caducados se muestran como `OBSOLETO` en `jet status`, el contexto de
+  agentes y `jet_locks` (MCP), y dejan de aparecer como bloqueos vigentes para
+  que una sesión caída no frene al equipo. El explorador de la app también
+  ignora bloqueos obsoletos.
+- 675 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; build Linux y Windows verificado.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.14.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.13 — 2026-12-17
 
 ### Espacio, cabecera sin solapes y botón de estado claro
