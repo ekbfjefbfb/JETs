@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.1.26 — 2026-12-18
+
+### Aire en el chrome y transiciones nativas de élite
+
+- **Iconos y etiquetas con aire**: menús, cabecera y barra de terminal usan una
+  geometría constante (objetivo táctil 44 px, dibujo 30 px, icono 18–20 px,
+  etiqueta 13,5 px, padding 12 px, aire 12–16 px y chevron 16 px). Perfil/equipo,
+  Agentes, bash, Más, Archivos, Chat, kebab, selectores, filas de Equipo y
+  acciones de fila dejan de rozarse. Los botones de la terminal conservan 44 px
+  de objetivo táctil con 30 px visuales y un test fija su geometría.
+- **Transiciones de apertura y cierre**: modales centrados con fundido y
+  desplazamiento óptico de 8 px (200 ms al entrar / 140 ms al salir, Out Quint
+  para entrar y salida acelerada); paneles laterales (detalle, ajustes, GitHub,
+  atención) con cortina de ancho y contenido de ancho fijo sin reflow
+  (220/150 ms); menús, kebab, selectores y menús contextuales con fundido y
+  deslizamiento; popover de Equipo, panel de Archivos y chat con cierre animado;
+  terminal que se pliega/estira junto al tablero (220/160 ms). La primera
+  apertura también anima (sembrado a 0) y todo respeta `JET_REDUCE_MOTION` y la
+  preferencia del sistema.
+- **Paleta grafito neutro e iconos 2×**: escalera de superficies sin tinte azul
+  y rasterizado 2× de SVG para iconos sedosos a 16–20 px.
+- **Landing y documentación**: jerarquía editorial de `docs.html`, búsqueda
+  bilingüe y enlaces de descarga actualizados a 0.1.26.
+- Verificado en el commit de release: `cargo fmt --all -- --check`,
+  `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo test --workspace -- --test-threads=1`, builds release Linux/Windows y
+  capturas Xvfb de menús, modal, detalle, Equipo y terminal.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.26.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.25 — 2026-12-18
 
 ### Cajas aisladas por agente y trabajo paralelo sin contención
