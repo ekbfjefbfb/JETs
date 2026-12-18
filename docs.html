@@ -82,150 +82,210 @@
       <span>JET</span>
     </a>
     <nav class="site-nav" aria-label="Principal" data-aria-es="Principal" data-aria-en="Main">
-      <a href="#como-funciona"><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></a>
-      <a href="#integraciones"><span data-lang="es">Integraciones</span><span data-lang="en">Integrations</span></a>
-      <a href="#contacto"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <a href="index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+      <a class="nav-github" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a href="docs.html" aria-current="page" data-aria-es="Documentación" data-aria-en="Documentation"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
       <a class="head-cta" href="index.html#descargar"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></a>
     </nav>
   </header>
 
   <main id="main" class="docs-main" tabindex="-1">
 
-    <section class="docs-hero" aria-labelledby="docs-title" data-reveal data-stagger>
-      <p class="eyebrow"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></p>
-      <h1 id="docs-title"><span data-lang="es">JET, de dentro a fuera</span><span data-lang="en">JET, inside out</span></h1>
-      <p class="docs-lede"><span data-lang="es">Qué es JET, cómo funciona, con qué se integra y cómo hablar con el equipo.</span><span data-lang="en">What JET is, how it works, what it integrates with, and how to reach the team.</span></p>
-      <p class="docs-facts">
-        <span><span data-lang="es">Nativo en Rust</span><span data-lang="en">Native Rust</span></span>
-        <span><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></span>
-        <span>MPL-2.0</span>
-      </p>
-    </section>
-
-    <section id="que-es" class="docs-section" aria-labelledby="que-es-title" data-reveal>
-      <h2 id="que-es-title"><span data-lang="es">Qué es JET</span><span data-lang="en">What JET is</span></h2>
-      <div class="docs-prose">
-        <p><span data-lang="es">JET es un escritorio nativo para equipos que trabajan con agentes de IA. Reúne en una sola ventana el tablero de tareas, el chat del equipo, los agentes en terminales PTY reales y la conexión con GitHub.</span><span data-lang="en">JET is a native desktop app for teams working with AI agents. It brings the task board, team chat, agents in real PTY terminals, and your GitHub connection into one window.</span></p>
-        <p><span data-lang="es">No hay servidor central ni telemetría: el estado del equipo vive en tu repositorio y en tu máquina. Se instala como una aplicación de escritorio en Windows, macOS y Linux, y también habla por CLI y MCP para que tus agentes operen sobre el mismo estado.</span><span data-lang="en">There is no central server and no telemetry: team state lives in your repository and on your machine. It installs as a desktop app on Windows, macOS, and Linux, and it also speaks CLI and MCP so your agents work on that same state.</span></p>
+    <section class="docs-hero" aria-labelledby="docs-title">
+      <div class="docs-ambient" aria-hidden="true">
+        <div class="hero-ambient-inner">
+          <div class="hero-aurora hero-aurora-a"></div>
+          <div class="hero-planet">
+            <div class="hero-planet-body"></div>
+            <div class="hero-orbit">
+              <div class="hero-orbit-plane hero-orbit-plane-a">
+                <span class="hero-orbit-ring"></span>
+                <span class="hero-orbit-ring hero-orbit-ring-light"></span>
+              </div>
+              <div class="hero-orbit-plane hero-orbit-plane-b">
+                <span class="hero-orbit-ring"></span>
+                <span class="hero-orbit-ring hero-orbit-ring-light hero-orbit-ring-light-reverse"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="docs-hero-copy">
+        <p class="eyebrow"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></p>
+        <h1 id="docs-title"><span data-lang="es">JET, de dentro a fuera</span><span data-lang="en">JET, inside out</span></h1>
+        <p class="docs-lede"><span data-lang="es">Qué es JET, cómo funciona, con qué se integra y cómo hablar con el equipo.</span><span data-lang="en">What JET is, how it works, what it integrates with, and how to reach the team.</span></p>
+        <p class="docs-facts">
+          <span><span data-lang="es">Nativo en Rust</span><span data-lang="en">Native Rust</span></span>
+          <span><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></span>
+          <span>MPL-2.0</span>
+        </p>
+        <p class="docs-quick">
+          <a href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+          <a href="index.html#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
+          <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </div>
     </section>
 
-    <section id="como-funciona" class="docs-section" aria-labelledby="como-funciona-title" data-reveal>
-      <h2 id="como-funciona-title"><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></h2>
-      <p class="docs-sub"><span data-lang="es">El ciclo completo, de la descarga al cierre de una tarea con pruebas.</span><span data-lang="en">The full cycle, from download to closing a task with tests.</span></p>
-      <ol class="docs-flow">
-        <li>
-          <span class="docs-step" aria-hidden="true">01</span>
-          <h3><span data-lang="es">Instala</span><span data-lang="en">Install</span></h3>
-          <p><span data-lang="es">Un comando o un binario. El instalador verifica la firma GPG y el SHA-256 antes de tocar el sistema.</span><span data-lang="en">One command or one binary. The installer verifies the GPG signature and the SHA-256 before touching your system.</span></p>
-        </li>
-        <li>
-          <span class="docs-step" aria-hidden="true">02</span>
-          <h3><span data-lang="es">Abre tu repositorio</span><span data-lang="en">Open your repository</span></h3>
-          <p><span data-lang="es">JET lee el proyecto y el estado del equipo que ya vive en el repositorio.</span><span data-lang="en">JET reads the project and the team state that already lives in the repository.</span></p>
-        </li>
-        <li>
-          <span class="docs-step" aria-hidden="true">03</span>
-          <h3><span data-lang="es">Toma una tarea</span><span data-lang="en">Take a task</span></h3>
-          <p><span data-lang="es">El tablero muestra qué está pendiente, en curso o bloqueado, con prioridad y responsable.</span><span data-lang="en">The board shows what is pending, in progress, or blocked, with priority and assignee.</span></p>
-        </li>
-        <li>
-          <span class="docs-step" aria-hidden="true">04</span>
-          <h3><span data-lang="es">Trabaja con agentes</span><span data-lang="en">Work with agents</span></h3>
-          <p><span data-lang="es">La terminal es una PTY real: lanza OpenCode, Claude Code o cualquier agente mientras el chat y el tablero siguen a la vista.</span><span data-lang="en">The terminal is a real PTY: run OpenCode, Claude Code, or any agent while chat and the board stay in view.</span></p>
-        </li>
-        <li>
-          <span class="docs-step" aria-hidden="true">05</span>
-          <h3><span data-lang="es">Cierra con evidencia</span><span data-lang="en">Close with evidence</span></h3>
-          <p><span data-lang="es">Registra el resultado, las pruebas y el commit; el estado se sincroniza por Git, sin servidor propio.</span><span data-lang="en">Record the result, the tests, and the commit; state syncs through Git, with no server of our own.</span></p>
-        </li>
-      </ol>
+    <div class="docs-layout">
+      <article class="docs-article">
 
-      <h3 class="docs-piece-title"><span data-lang="es">Las piezas</span><span data-lang="en">The pieces</span></h3>
-      <ul class="docs-grid">
-        <li>
-          <h3><span data-lang="es">Tablero de tareas</span><span data-lang="en">Task board</span></h3>
-          <p><span data-lang="es">Tareas con estado, prioridad y responsable. Es la fuente de verdad compartida del equipo.</span><span data-lang="en">Tasks with status, priority, and assignee. It is the team's shared source of truth.</span></p>
-        </li>
-        <li>
-          <h3><span data-lang="es">Chat del equipo</span><span data-lang="en">Team chat</span></h3>
-          <p><span data-lang="es">La conversación vive junto al trabajo: sin cambiar de pestaña ni de contexto.</span><span data-lang="en">Conversation lives next to the work: no tab or context switching.</span></p>
-        </li>
-        <li>
-          <h3><span data-lang="es">Terminal PTY</span><span data-lang="en">PTY terminal</span></h3>
-          <p><span data-lang="es">Una shell real por sesión, con agentes y procesos interactivos de verdad, no una simulación.</span><span data-lang="en">A real shell per session, with agents and genuinely interactive processes, not a simulation.</span></p>
-        </li>
-        <li>
-          <h3>GitHub</h3>
-          <p><span data-lang="es">Issues, pull requests y colaboradores en el mismo flujo, opcional y solo si lo conectas.</span><span data-lang="en">Issues, pull requests, and collaborators in the same flow, optional and only if you connect it.</span></p>
-        </li>
-        <li>
-          <h3><span data-lang="es">Sincronización por Git</span><span data-lang="en">Git sync</span></h3>
-          <p><span data-lang="es">El repositorio es el transporte del estado del equipo: funciona con tu remoto habitual.</span><span data-lang="en">The repository is the transport for team state: it works with your usual remote.</span></p>
-        </li>
-        <li>
-          <h3><span data-lang="es">CLI y MCP</span><span data-lang="en">CLI and MCP</span></h3>
-          <p><span data-lang="es">Los binarios <code>jet</code> y <code>team</code> exponen tareas, contexto y verificación a cualquier agente.</span><span data-lang="en">The <code>jet</code> and <code>team</code> binaries expose tasks, context, and verification to any agent.</span></p>
-        </li>
-      </ul>
-    </section>
+        <section id="que-es" class="docs-section" aria-labelledby="que-es-title" data-reveal>
+          <h2 id="que-es-title"><span class="docs-num" aria-hidden="true">01</span><span data-lang="es">Qué es JET</span><span data-lang="en">What JET is</span></h2>
+          <div class="docs-prose">
+            <p class="docs-lead"><span data-lang="es">JET es un escritorio nativo para equipos que trabajan con agentes de IA. Reúne en una sola ventana el tablero de tareas, el chat del equipo, los agentes en terminales PTY reales y la conexión con GitHub.</span><span data-lang="en">JET is a native desktop app for teams working with AI agents. It brings the task board, team chat, agents in real PTY terminals, and your GitHub connection into one window.</span></p>
+            <p><span data-lang="es">No hay servidor central ni telemetría: el estado del equipo vive en tu repositorio y en tu máquina. Se instala como una aplicación de escritorio en Windows, macOS y Linux, y también habla por CLI y MCP para que tus agentes operen sobre el mismo estado.</span><span data-lang="en">There is no central server and no telemetry: team state lives in your repository and on your machine. It installs as a desktop app on Windows, macOS, and Linux, and it also speaks CLI and MCP so your agents work on that same state.</span></p>
+          </div>
+        </section>
 
-    <section id="integraciones" class="docs-section" aria-labelledby="integraciones-title" data-reveal>
-      <h2 id="integraciones-title"><span data-lang="es">Integraciones</span><span data-lang="en">Integrations</span></h2>
-      <p class="docs-sub"><span data-lang="es">JET no encierra tus herramientas: las sienta en la misma ventana.</span><span data-lang="en">JET does not lock your tools in: it seats them in the same window.</span></p>
-      <ul class="docs-tools">
-        <li><span class="docs-tool">OpenCode</span></li>
-        <li><span class="docs-tool">Claude Code</span></li>
-        <li><span class="docs-tool">Cursor</span></li>
-        <li><span class="docs-tool">Codex</span></li>
-        <li><span class="docs-tool">Gemini</span></li>
-        <li><span class="docs-tool">GitHub</span></li>
-      </ul>
-      <div class="docs-prose">
-        <p><span data-lang="es">Además de estas herramientas, cualquier agente que corra en una terminal funciona dentro de JET, y cualquier cliente MCP puede usar sus herramientas de equipo. No hace falta crear una cuenta para empezar.</span><span data-lang="en">Beyond these tools, any agent that runs in a terminal works inside JET, and any MCP client can use its team tools. No account is needed to start.</span></p>
-      </div>
-    </section>
+        <section id="como-funciona" class="docs-section" aria-labelledby="como-funciona-title" data-reveal>
+          <h2 id="como-funciona-title"><span class="docs-num" aria-hidden="true">02</span><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></h2>
+          <p class="docs-sub"><span data-lang="es">El ciclo completo, de la descarga al cierre de una tarea con pruebas.</span><span data-lang="en">The full cycle, from download to closing a task with tests.</span></p>
+          <ol class="docs-flow">
+            <li>
+              <span class="docs-step" aria-hidden="true">01</span>
+              <h3><span data-lang="es">Instala</span><span data-lang="en">Install</span></h3>
+              <p><span data-lang="es">Un comando o un binario. El instalador verifica la firma GPG y el SHA-256 antes de tocar el sistema.</span><span data-lang="en">One command or one binary. The installer verifies the GPG signature and the SHA-256 before touching your system.</span></p>
+            </li>
+            <li>
+              <span class="docs-step" aria-hidden="true">02</span>
+              <h3><span data-lang="es">Abre tu repositorio</span><span data-lang="en">Open your repository</span></h3>
+              <p><span data-lang="es">JET lee el proyecto y el estado del equipo que ya vive en el repositorio.</span><span data-lang="en">JET reads the project and the team state that already lives in the repository.</span></p>
+            </li>
+            <li>
+              <span class="docs-step" aria-hidden="true">03</span>
+              <h3><span data-lang="es">Toma una tarea</span><span data-lang="en">Take a task</span></h3>
+              <p><span data-lang="es">El tablero muestra qué está pendiente, en curso o bloqueado, con prioridad y responsable.</span><span data-lang="en">The board shows what is pending, in progress, or blocked, with priority and assignee.</span></p>
+            </li>
+            <li>
+              <span class="docs-step" aria-hidden="true">04</span>
+              <h3><span data-lang="es">Trabaja con agentes</span><span data-lang="en">Work with agents</span></h3>
+              <p><span data-lang="es">La terminal es una PTY real: lanza OpenCode, Claude Code o cualquier agente mientras el chat y el tablero siguen a la vista.</span><span data-lang="en">The terminal is a real PTY: run OpenCode, Claude Code, or any agent while chat and the board stay in view.</span></p>
+            </li>
+            <li>
+              <span class="docs-step" aria-hidden="true">05</span>
+              <h3><span data-lang="es">Cierra con evidencia</span><span data-lang="en">Close with evidence</span></h3>
+              <p><span data-lang="es">Registra el resultado, las pruebas y el commit; el estado se sincroniza por Git, sin servidor propio.</span><span data-lang="en">Record the result, the tests, and the commit; state syncs through Git, with no server of our own.</span></p>
+            </li>
+          </ol>
 
-    <section id="plataformas" class="docs-section" aria-labelledby="plataformas-title" data-reveal>
-      <h2 id="plataformas-title"><span data-lang="es">Plataformas y requisitos</span><span data-lang="en">Platforms and requirements</span></h2>
-      <ul class="docs-platforms">
-        <li>
-          <h3>Linux x86_64</h3>
-          <p><span data-lang="es">AppImage, <code>.deb</code> o <code>.tar.gz</code>. X11 o Wayland y OpenGL. No requiere Rust.</span><span data-lang="en">AppImage, <code>.deb</code>, or <code>.tar.gz</code>. X11 or Wayland and OpenGL. Rust not required.</span></p>
-        </li>
-        <li>
-          <h3>macOS</h3>
-          <p><span data-lang="es">Apple Silicon e Intel mediante el instalador. Si no hay binario, compila la fuente verificada con Rust ≥ 1.85 y Xcode Command Line Tools.</span><span data-lang="en">Apple Silicon and Intel through the installer. If no binary exists, it builds the verified source with Rust ≥ 1.85 and Xcode Command Line Tools.</span></p>
-        </li>
-        <li>
-          <h3>Windows 10/11 x86_64</h3>
-          <p><span data-lang="es">Instalador completo con <code>jet.exe</code> y <code>team.exe</code>, o ZIP portable. Sin Rust ni Build Tools. SmartScreen puede avisar porque no hay firma Authenticode: verifica el SHA-256 y la firma GPG.</span><span data-lang="en">Full installer with <code>jet.exe</code> and <code>team.exe</code>, or a portable ZIP. No Rust or Build Tools. SmartScreen may warn because there is no Authenticode signature: verify the SHA-256 and the GPG signature.</span></p>
-        </li>
-      </ul>
-    </section>
+          <div class="docs-command">
+            <p class="docs-command-label" id="docs-install-label"><span data-lang="es">Empieza en Linux</span><span data-lang="en">Start on Linux</span></p>
+            <div class="panel-command">
+              <pre role="region" aria-labelledby="docs-install-label" data-aria-es="Instalación rápida en Linux" data-aria-en="Quick install on Linux"><code id="docs-install">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh -o jet-linux.sh
+sh jet-linux.sh</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="docs-install" aria-label="Copiar comandos de instalación">
+                <span class="copy-btn-text">Copiar</span>
+              </button>
+              <p class="copy-feedback" role="status" data-copy-feedback></p>
+            </div>
+          </div>
 
-    <section id="privacidad" class="docs-section" aria-labelledby="privacidad-title" data-reveal>
-      <h2 id="privacidad-title"><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></h2>
-      <div class="docs-prose">
-        <p><span data-lang="es">JET no envía telemetría ni guarda tus datos en un servidor ajeno. El estado del equipo permanece en el repositorio que tú controlas y la app funciona en local. GitHub solo se usa si decides conectar tu cuenta.</span><span data-lang="en">JET sends no telemetry and stores your data on no third-party server. Team state stays in the repository you control and the app runs locally. GitHub is only used if you choose to connect your account.</span></p>
-      </div>
-    </section>
+          <h3 class="docs-piece-title"><span data-lang="es">Las piezas</span><span data-lang="en">The pieces</span></h3>
+          <ul class="docs-grid">
+            <li>
+              <h4><span data-lang="es">Tablero de tareas</span><span data-lang="en">Task board</span></h4>
+              <p><span data-lang="es">Tareas con estado, prioridad y responsable. Es la fuente de verdad compartida del equipo.</span><span data-lang="en">Tasks with status, priority, and assignee. It is the team's shared source of truth.</span></p>
+            </li>
+            <li>
+              <h4><span data-lang="es">Chat del equipo</span><span data-lang="en">Team chat</span></h4>
+              <p><span data-lang="es">La conversación vive junto al trabajo: sin cambiar de pestaña ni de contexto.</span><span data-lang="en">Conversation lives next to the work: no tab or context switching.</span></p>
+            </li>
+            <li>
+              <h4><span data-lang="es">Terminal PTY</span><span data-lang="en">PTY terminal</span></h4>
+              <p><span data-lang="es">Una shell real por sesión, con agentes y procesos interactivos de verdad, no una simulación.</span><span data-lang="en">A real shell per session, with agents and genuinely interactive processes, not a simulation.</span></p>
+            </li>
+            <li>
+              <h4>GitHub</h4>
+              <p><span data-lang="es">Issues, pull requests y colaboradores en el mismo flujo, opcional y solo si lo conectas.</span><span data-lang="en">Issues, pull requests, and collaborators in the same flow, optional and only if you connect it.</span></p>
+            </li>
+            <li>
+              <h4><span data-lang="es">Sincronización por Git</span><span data-lang="en">Git sync</span></h4>
+              <p><span data-lang="es">El repositorio es el transporte del estado del equipo: funciona con tu remoto habitual.</span><span data-lang="en">The repository is the transport for team state: it works with your usual remote.</span></p>
+            </li>
+            <li>
+              <h4><span data-lang="es">CLI y MCP</span><span data-lang="en">CLI and MCP</span></h4>
+              <p><span data-lang="es">Los binarios <code>jet</code> y <code>team</code> exponen tareas, contexto y verificación a cualquier agente.</span><span data-lang="en">The <code>jet</code> and <code>team</code> binaries expose tasks, context, and verification to any agent.</span></p>
+            </li>
+          </ul>
+        </section>
 
-    <section id="contacto" class="docs-section docs-contact" aria-labelledby="contacto-title" data-reveal>
-      <h2 id="contacto-title"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></h2>
-      <p class="docs-sub"><span data-lang="es">Para dudas, errores, propuestas o alianzas, escribe al equipo o abre un issue.</span><span data-lang="en">For questions, bugs, proposals, or partnerships, write to the team or open an issue.</span></p>
-      <div class="docs-contact-links">
-        <a class="docs-contact-card" href="mailto:proyectosdenuevos@gmail.com">
-          <span class="docs-contact-label"><span data-lang="es">Correo</span><span data-lang="en">Email</span></span>
-          <span class="docs-contact-value">proyectosdenuevos@gmail.com</span>
-        </a>
-        <a class="docs-contact-card" href="https://github.com/ekbfjefbfb/JETs/issues" target="_blank" rel="noopener">
-          <span class="docs-contact-label">GitHub</span>
-          <span class="docs-contact-value"><span data-lang="es">Abrir un issue</span><span data-lang="en">Open an issue</span></span>
-        </a>
-      </div>
-      <p class="docs-back"><a href="index.html"><span data-lang="es">Volver a la landing</span><span data-lang="en">Back to the landing</span></a></p>
-    </section>
+        <section id="integraciones" class="docs-section" aria-labelledby="integraciones-title" data-reveal>
+          <h2 id="integraciones-title"><span class="docs-num" aria-hidden="true">03</span><span data-lang="es">Integraciones</span><span data-lang="en">Integrations</span></h2>
+          <p class="docs-sub"><span data-lang="es">JET no encierra tus herramientas: las sienta en la misma ventana.</span><span data-lang="en">JET does not lock your tools in: it seats them in the same window.</span></p>
+          <ul class="docs-tools">
+            <li><span class="docs-tool">OpenCode</span></li>
+            <li><span class="docs-tool">Claude Code</span></li>
+            <li><span class="docs-tool">Cursor</span></li>
+            <li><span class="docs-tool">Codex</span></li>
+            <li><span class="docs-tool">Gemini</span></li>
+            <li><span class="docs-tool">GitHub</span></li>
+          </ul>
+          <div class="docs-prose">
+            <p><span data-lang="es">Además de estas herramientas, cualquier agente que corra en una terminal funciona dentro de JET, y cualquier cliente MCP puede usar sus herramientas de equipo. No hace falta crear una cuenta para empezar.</span><span data-lang="en">Beyond these tools, any agent that runs in a terminal works inside JET, and any MCP client can use its team tools. No account is needed to start.</span></p>
+          </div>
+        </section>
+
+        <section id="plataformas" class="docs-section" aria-labelledby="plataformas-title" data-reveal>
+          <h2 id="plataformas-title"><span class="docs-num" aria-hidden="true">04</span><span data-lang="es">Plataformas y requisitos</span><span data-lang="en">Platforms and requirements</span></h2>
+          <ul class="docs-platforms">
+            <li>
+              <h3>Linux x86_64</h3>
+              <p><span data-lang="es">AppImage, <code>.deb</code> o <code>.tar.gz</code>. X11 o Wayland y OpenGL. No requiere Rust.</span><span data-lang="en">AppImage, <code>.deb</code>, or <code>.tar.gz</code>. X11 or Wayland and OpenGL. Rust not required.</span></p>
+            </li>
+            <li>
+              <h3>macOS</h3>
+              <p><span data-lang="es">Apple Silicon e Intel mediante el instalador. Si no hay binario, compila la fuente verificada con Rust ≥ 1.85 y Xcode Command Line Tools.</span><span data-lang="en">Apple Silicon and Intel through the installer. If no binary exists, it builds the verified source with Rust ≥ 1.85 and Xcode Command Line Tools.</span></p>
+            </li>
+            <li>
+              <h3>Windows 10/11 x86_64</h3>
+              <p><span data-lang="es">Instalador completo con <code>jet.exe</code> y <code>team.exe</code>, o ZIP portable. Sin Rust ni Build Tools. SmartScreen puede avisar porque no hay firma Authenticode: verifica el SHA-256 y la firma GPG.</span><span data-lang="en">Full installer with <code>jet.exe</code> and <code>team.exe</code>, or a portable ZIP. No Rust or Build Tools. SmartScreen may warn because there is no Authenticode signature: verify the SHA-256 and the GPG signature.</span></p>
+            </li>
+          </ul>
+        </section>
+
+        <section id="privacidad" class="docs-section" aria-labelledby="privacidad-title" data-reveal>
+          <h2 id="privacidad-title"><span class="docs-num" aria-hidden="true">05</span><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></h2>
+          <div class="docs-prose">
+            <p><span data-lang="es">JET no envía telemetría ni guarda tus datos en un servidor ajeno. El estado del equipo permanece en el repositorio que tú controlas y la app funciona en local. GitHub solo se usa si decides conectar tu cuenta.</span><span data-lang="en">JET sends no telemetry and stores your data on no third-party server. Team state stays in the repository you control and the app runs locally. GitHub is only used if you choose to connect your account.</span></p>
+          </div>
+        </section>
+
+        <section id="contacto" class="docs-section docs-contact" aria-labelledby="contacto-title" data-reveal>
+          <h2 id="contacto-title"><span class="docs-num" aria-hidden="true">06</span><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></h2>
+          <p class="docs-sub"><span data-lang="es">Para dudas, errores, propuestas o alianzas, escribe al equipo o abre un issue.</span><span data-lang="en">For questions, bugs, proposals, or partnerships, write to the team or open an issue.</span></p>
+          <div class="docs-contact-links">
+            <a class="docs-contact-card" href="mailto:proyectosdenuevos@gmail.com">
+              <span class="docs-contact-label"><span data-lang="es">Correo</span><span data-lang="en">Email</span></span>
+              <span class="docs-contact-value">proyectosdenuevos@gmail.com</span>
+            </a>
+            <a class="docs-contact-card" href="https://github.com/ekbfjefbfb/JETs/issues" target="_blank" rel="noopener">
+              <span class="docs-contact-label">GitHub</span>
+              <span class="docs-contact-value"><span data-lang="es">Abrir un issue</span><span data-lang="en">Open an issue</span></span>
+            </a>
+          </div>
+          <p class="docs-back">
+            <a href="#main"><span data-lang="es">Volver arriba</span><span data-lang="en">Back to top</span></a>
+            <a href="index.html"><span data-lang="es">Volver a la landing</span><span data-lang="en">Back to the landing</span></a>
+          </p>
+        </section>
+
+      </article>
+
+      <aside class="docs-rail">
+        <nav class="docs-toc" aria-label="En esta página" data-aria-es="En esta página" data-aria-en="On this page">
+          <p class="docs-toc-label"><span data-lang="es">En esta página</span><span data-lang="en">On this page</span></p>
+          <ol>
+            <li><a href="#que-es"><span class="docs-toc-num" aria-hidden="true">01</span><span data-lang="es">Qué es JET</span><span data-lang="en">What JET is</span></a></li>
+            <li><a href="#como-funciona"><span class="docs-toc-num" aria-hidden="true">02</span><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></a></li>
+            <li><a href="#integraciones"><span class="docs-toc-num" aria-hidden="true">03</span><span data-lang="es">Integraciones</span><span data-lang="en">Integrations</span></a></li>
+            <li><a href="#plataformas"><span class="docs-toc-num" aria-hidden="true">04</span><span data-lang="es">Plataformas</span><span data-lang="en">Platforms</span></a></li>
+            <li><a href="#privacidad"><span class="docs-toc-num" aria-hidden="true">05</span><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></a></li>
+            <li><a href="#contacto"><span class="docs-toc-num" aria-hidden="true">06</span><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a></li>
+          </ol>
+        </nav>
+      </aside>
+    </div>
 
   </main>
 

@@ -225,6 +225,7 @@ code, pre {
   font-size: 14px;
 }
 .brand img { display: block; }
+.brand span { white-space: nowrap; }
 .brand {
   transition: opacity var(--fast) var(--ease-out);
 }
@@ -322,9 +323,6 @@ main > section:not(.hero) {
 section { padding: clamp(72px, 9vw, 120px) 0; }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -332,15 +330,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   color: var(--dim);
   margin: 0 0 calc(var(--u) * 2);
 }
-.eyebrow::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.65;
-}
-.hero-eyebrow { justify-content: center; }
 
 .section-head {
   max-width: 760px;
@@ -1227,7 +1216,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   padding: 0 16px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(216, 220, 228, 0.14);
-  background: rgba(216, 220, 228, 0.04);
+  background: var(--copy-btn-bg, rgba(216, 220, 228, 0.04));
   color: var(--text);
   font: inherit;
   font-size: 13.5px;
@@ -1520,7 +1509,9 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
     min-width: 44px;
     padding: 0 12px;
     font-size: 12.5px;
-    background: rgba(25, 27, 33, 0.92);
+    /* La variable deja que el estado Copiado cambie el fondo sin pelear
+       con la especificidad de este bloque. */
+    --copy-btn-bg: rgba(25, 27, 33, 0.92);
   }
 }
 .install-caveat {
@@ -1558,13 +1549,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .download-trust > span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-.download-trust > span::before {
-  content: "";
-  width: 7px;
-  height: 1px;
-  background: var(--dim);
 }
 
 .verify-guide {
@@ -1819,6 +1803,9 @@ main > section.final-cta { contain-intrinsic-size: auto 460px; }
 
 @media (max-width: 560px) {
   :root { --gutter: 20px; }
+  /* En pantallas estrechas quedan Documentación y Descargar: el resto
+     sigue accesible en la página sin apretar la cabecera. */
+  .site-nav .nav-how { display: none; }
 
   body { font-size: 15px; }
 

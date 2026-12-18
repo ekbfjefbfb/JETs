@@ -274,14 +274,21 @@ test('inglés detectado por locale, cambio sin recarga y sin desbordes', async (
   }
 });
 
-test('documentación enlazada desde el hero, bilingüe y accesible', async ({ browser }) => {
+test('documentación enlazada desde hero y header, bilingüe y accesible', async ({ browser, browserName }) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
+  const canGrantClipboard = browserName === 'chromium';
+  if (canGrantClipboard) {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:4173' });
+  }
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   const docsLink = page.locator('.hero-docs a');
   await expect(docsLink).toBeVisible();
   await expect(docsLink).toHaveAttribute('href', 'docs.html');
-  await docsLink.click();
+  const headerDocs = page.locator('.site-nav a[href="docs.html"]');
+  await expect(headerDocs).toHaveCount(1);
+  await expect(headerDocs).toBeVisible();
+  await headerDocs.click();
   await page.waitForURL('**/docs.html');
   // innerText depende del layout: esperar a que el documento nuevo pinte.
   await page.waitForFunction(() => {
@@ -293,8 +300,14 @@ test('documentación enlazada desde el hero, bilingüe y accesible', async ({ br
     title: document.title,
     h1: document.getElementById('docs-title').innerText.trim(),
     sections: [...document.querySelectorAll('.docs-section')].map((section) => section.id),
+    toc: [...document.querySelectorAll('.docs-toc a')].map((link) => link.getAttribute('href')),
+    missingToc: [...document.querySelectorAll('.docs-toc a')]
+      .map((link) => link.getAttribute('href'))
+      .filter((href) => !document.querySelector(href)),
+    currentPage: document.querySelector('.site-nav a[aria-current="page"]')?.innerText.trim() || '',
     contact: document.querySelector('a[href^="mailto:"]').getAttribute('href'),
     githubRel: document.querySelector('.docs-contact-card[target="_blank"]').rel,
+    copyAria: document.querySelector('[data-copy-target="docs-install"]').getAttribute('aria-label'),
     overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     dots: /[·•]/.test(document.body.innerText),
     visibleEnglish: [...document.querySelectorAll('[data-lang="en"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
@@ -303,11 +316,27 @@ test('documentación enlazada desde el hero, bilingüe y accesible', async ({ br
   expect(es.title).toBe('JET Documentación');
   expect(es.h1).toBe('JET, de dentro a fuera');
   expect(es.sections).toEqual(['que-es', 'como-funciona', 'integraciones', 'plataformas', 'privacidad', 'contacto']);
+  expect(es.toc).toEqual(['#que-es', '#como-funciona', '#integraciones', '#plataformas', '#privacidad', '#contacto']);
+  expect(es.missingToc).toEqual([]);
+  expect(es.currentPage).toBe('Documentación');
   expect(es.contact).toBe('mailto:proyectosdenuevos@gmail.com');
   expect(es.githubRel).toContain('noopener');
+  expect(es.copyAria).toBe('Copiar comandos de instalación');
   expect(es.overflowX).toBe(false);
   expect(es.dots).toBe(false);
   expect(es.visibleEnglish).toBe(0);
+
+  // El índice sigue a la sección visible.
+  await page.locator('#integraciones').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.docs-toc a[href="#integraciones"]')?.classList.contains('is-current'));
+
+  // El comando de instalación se copia de verdad donde el navegador lo permite.
+  const installCopy = page.locator('[data-copy-target="docs-install"]');
+  await expect(installCopy).toHaveText('Copiar');
+  if (canGrantClipboard) {
+    await installCopy.click();
+    await expect(page.locator('.docs-command [data-copy-feedback]')).toContainText('Comando copiado');
+  }
 
   // La auditoría mide el estado final, no la entrada escalonada.
   await settleReveals(page);
@@ -322,8 +351,9 @@ test('documentación enlazada desde el hero, bilingüe y accesible', async ({ br
     lang: document.documentElement.lang,
     h1: document.getElementById('docs-title').innerText.trim(),
     title: document.title,
+    copyAria: document.querySelector('[data-copy-target="docs-install"]').getAttribute('aria-label'),
   }));
-  expect(en).toEqual({ lang: 'en', h1: 'JET, inside out', title: 'JET Documentation' });
+  expect(en).toEqual({ lang: 'en', h1: 'JET, inside out', title: 'JET Documentation', copyAria: 'Copy install commands' });
   await context.close();
 
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {

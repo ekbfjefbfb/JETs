@@ -101,7 +101,7 @@ La suite cubre:
 ## Páginas
 
 - `index.html`: la landing.
-- `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero. Comparte tokens, cabecera y pie con la landing; `docs.css` solo define la retícula del artículo.
+- `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens, cabecera y pie con la landing; `docs.css` define la retícula del artículo, el índice sticky con sección activa y la escena ambiental del hero.
 
 ## Idioma
 

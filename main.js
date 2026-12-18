@@ -26,6 +26,7 @@
         "install-macos": "Copiar comandos de instalación en macOS",
         "install-windows": "Copiar comandos de instalación en Windows",
         "auth-command": "Copiar comando de conexión",
+        "docs-install": "Copiar comandos de instalación",
       },
       reco: {
         recommended: "Recomendado para ti",
@@ -56,6 +57,7 @@
         "install-macos": "Copy macOS install commands",
         "install-windows": "Copy Windows install commands",
         "auth-command": "Copy connection command",
+        "docs-install": "Copy install commands",
       },
       reco: {
         recommended: "Recommended for you",
@@ -239,6 +241,37 @@
       }
     }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
     navPairs.forEach(function (pair) { navObserver.observe(pair.section); });
+  }
+
+  /* ── Índice del artículo: la sección visible marca su entrada ── */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.docs-toc a[href^="#"]'));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var tocPairs = [];
+    tocLinks.forEach(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      if (section) { tocPairs.push({ link: link, section: section }); }
+    });
+    var tocObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var pair = null;
+        for (var i = 0; i < tocPairs.length; i += 1) {
+          if (tocPairs[i].section === entry.target) { pair = tocPairs[i]; break; }
+        }
+        if (!pair) { return; }
+        if (entry.isIntersecting) {
+          tocPairs.forEach(function (item) {
+            var on = item === pair;
+            item.link.classList.toggle("is-current", on);
+            if (on) { item.link.setAttribute("aria-current", "location"); }
+            else { item.link.removeAttribute("aria-current"); }
+          });
+        } else if (pair.link.classList.contains("is-current")) {
+          pair.link.classList.remove("is-current");
+          pair.link.removeAttribute("aria-current");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+    tocPairs.forEach(function (pair) { tocObserver.observe(pair.section); });
   }
 
   // Cambio en caliente: no recargar ni perder scroll, foco o estado. Los
