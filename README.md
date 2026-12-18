@@ -65,6 +65,7 @@ La suite cubre:
 - `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
 - fondo ambiental del hero (planeta, órbita y auroras), marquesina de logos, scrollspy y ausencia de puntos decorativos;
 - detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
+- documentación (`docs.html`): enlace real desde el hero, bilingüe, axe sin violaciones y sin desbordes en 320, 390 y 1440;
 - clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
 - elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
 - axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
@@ -96,6 +97,11 @@ La suite cubre:
 - `prefers-reduced-motion` desactiva demo, parallax, marquesina, órbita y animaciones continuas; el fondo queda estático y la franja de logos vuelve a rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
 - El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
 - Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo.
+
+## Páginas
+
+- `index.html`: la landing.
+- `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero. Comparte tokens, cabecera y pie con la landing; `docs.css` solo define la retícula del artículo.
 
 ## Idioma
 

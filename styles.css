@@ -621,6 +621,7 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
 .hero-copy h1 { animation: hero-reveal 300ms var(--ease-silk) both; }
 .hero-copy .lede { animation: hero-fade 460ms var(--ease-silk) 130ms both; }
 .hero-actions { animation: hero-fade 460ms var(--ease-silk) 190ms both; }
+.hero-docs { animation: hero-fade 460ms var(--ease-silk) 220ms both; }
 .hero-meta { animation: hero-fade 460ms var(--ease-silk) 240ms both; }
 .hero-trust { animation: hero-fade 460ms var(--ease-silk) 280ms both; }
 @keyframes hero-fade {
@@ -736,6 +737,27 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   border-color: rgba(216, 220, 228, 0.26);
   outline: 2px solid rgba(216, 220, 228, 0.6);
   outline-offset: 3px;
+}
+
+.hero-docs {
+  margin: calc(var(--u) * -1.5) 0 calc(var(--u) * 3);
+  font-size: 13px;
+}
+.hero-docs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color var(--fast) var(--ease-out),
+              text-decoration-color var(--base) var(--ease-silk);
+}
+.hero-docs a:hover,
+.hero-docs a:focus-visible {
+  color: var(--text);
+  text-decoration-color: currentColor;
 }
 
 .hero-meta {
@@ -1873,6 +1895,7 @@ main > section.final-cta { contain-intrinsic-size: auto 460px; }
     gap: 8px;
     margin-bottom: 12px;
   }
+  .hero-docs { margin: -4px 0 8px; }
   .hero-actions .btn {
     flex: 0 1 auto;
     padding: 0 14px;

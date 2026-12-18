@@ -274,6 +274,74 @@ test('inglés detectado por locale, cambio sin recarga y sin desbordes', async (
   }
 });
 
+test('documentación enlazada desde el hero, bilingüe y accesible', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  const docsLink = page.locator('.hero-docs a');
+  await expect(docsLink).toBeVisible();
+  await expect(docsLink).toHaveAttribute('href', 'docs.html');
+  await docsLink.click();
+  await page.waitForURL('**/docs.html');
+  // innerText depende del layout: esperar a que el documento nuevo pinte.
+  await page.waitForFunction(() => {
+    const h1 = document.getElementById('docs-title');
+    return h1 && h1.innerText.trim().length > 0;
+  });
+  const es = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    title: document.title,
+    h1: document.getElementById('docs-title').innerText.trim(),
+    sections: [...document.querySelectorAll('.docs-section')].map((section) => section.id),
+    contact: document.querySelector('a[href^="mailto:"]').getAttribute('href'),
+    githubRel: document.querySelector('.docs-contact-card[target="_blank"]').rel,
+    overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    dots: /[·•]/.test(document.body.innerText),
+    visibleEnglish: [...document.querySelectorAll('[data-lang="en"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
+  }));
+  expect(es.lang).toBe('es');
+  expect(es.title).toBe('JET Documentación');
+  expect(es.h1).toBe('JET, de dentro a fuera');
+  expect(es.sections).toEqual(['que-es', 'como-funciona', 'integraciones', 'plataformas', 'privacidad', 'contacto']);
+  expect(es.contact).toBe('mailto:proyectosdenuevos@gmail.com');
+  expect(es.githubRel).toContain('noopener');
+  expect(es.overflowX).toBe(false);
+  expect(es.dots).toBe(false);
+  expect(es.visibleEnglish).toBe(0);
+
+  // La auditoría mide el estado final, no la entrada escalonada.
+  await settleReveals(page);
+  await page.addScriptTag({ path: axePath });
+  const results = await page.evaluate(async () => await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+  }));
+  expect(results.violations.map((violation) => ({ id: violation.id, nodes: violation.nodes.map((node) => node.target) }))).toEqual([]);
+
+  await page.locator('[data-lang-toggle]').click();
+  const en = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    h1: document.getElementById('docs-title').innerText.trim(),
+    title: document.title,
+  }));
+  expect(en).toEqual({ lang: 'en', h1: 'JET, inside out', title: 'JET Documentation' });
+  await context.close();
+
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const ctx = await browser.newContext({ viewport, locale: 'en-US' });
+    const p = await ctx.newPage();
+    await p.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+    const state = await p.evaluate(() => ({
+      lang: document.documentElement.lang,
+      h1: document.getElementById('docs-title').innerText.trim(),
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      navOut: document.querySelector('.site-nav').getBoundingClientRect().right > window.innerWidth + 1,
+      navOverlap: document.querySelector('.brand').getBoundingClientRect().right > document.querySelector('.site-nav').getBoundingClientRect().left,
+    }));
+    expect(state, `${viewport.width}x${viewport.height}`).toEqual({ lang: 'en', h1: 'JET, inside out', overflowX: false, navOut: false, navOverlap: false });
+    await ctx.close();
+  }
+});
+
 test('el cinema recorre 01→04 y deja el frame final visible', async ({ browser }, testInfo) => {
   test.setTimeout(120_000);
   for (const viewport of viewports.filter((item) => item.name === '1440')) {
@@ -817,7 +885,13 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   const noGsap = await noGsapContext.newPage();
   await noGsap.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   await noGsap.locator('[data-cinema]').scrollIntoViewIfNeeded();
-  await noGsap.waitForTimeout(500);
+  // La escena está lista cuando cargan los anclajes: esperar la señal real
+  // evita que un Firefox lento convierta una carga válida en un falso fallo.
+  await noGsap.waitForFunction(
+    () => document.querySelector('[data-cinema]').classList.contains('is-ready'),
+    null,
+    { timeout: 15_000 },
+  );
   const noGsapState = await noGsap.evaluate(() => ({
     cta: document.getElementById('hero-demo').innerText.trim(),
     canPlay: document.querySelector('[data-cinema]').classList.contains('can-play'),
