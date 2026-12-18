@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.1.20 — 2026-12-17
+
+### Obsidiana neutra AAA y UI nativa plana
+
+- Paleta obsidiana neutra calibrada en toda la app: texto principal `#D8DCE4`
+  (≥11:1), secundario `#BCC1CA` (≥8.3:1), terciario `#B5BAC4` (≥7.7:1) y
+  metatexto `#AEB3BD` (≥7.2:1) sobre toda la escalera, por encima de AAA y del
+  ≥7:1 de Apple HIG para color personalizado. Estados semánticos (`#CCB084`
+  atención, `#96C4AB` éxito, `#E6A0A4` riesgo) también ≥7:1 en todas las
+  superficies; tests bloquean cualquier regresión.
+- Sintaxis, terminal, burbujas de chat, toggles y toasts sincronizados con la
+  escalera neutra: fondo de terminal `#0D0E11`, comentarios de código ≥5:1,
+  sin blancos cálidos sueltos ni azul decorativo. Hover siempre tonal neutro.
+- Tareas, completadas, registro y bienvenida permanecen como filas editoriales
+  planas, sin tarjetas ni cajas por fila. Los cards quedan solo en contenedores
+  reales (modales y paneles) con `SURFACE_CARD`, radio 10 y hairline unificado;
+  la escala de radios documentada coincide con los tokens reales.
+- Botones custom con press state táctil sobrio: hundimiento de 0.5 px,
+  oscurecido ~10–12 %, sombra exterior negra translúcida (Geist: nunca halo
+  opaco ni de color) y filo interior de 1.5 px (Material/Compose `innerShadow`;
+  Apple HIG exige press state). Verificado en vivo en Xvfb.
+- 684 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; builds Linux y Windows verificados.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.20.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.19 — 2026-12-17
 
 ### MCP `jet_merge_task` y auditoría visual en vivo
