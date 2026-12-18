@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.1.18 — 2026-12-17
+
+### Acabado visual: elevación, foco y jerarquía sin carga
+
+- Capas flotantes con borde hairline consistente y velo más profundo (modales,
+  panel lateral, menús y popover de Equipo): profundidad clara sin subir la
+  luminancia ni añadir brillo.
+- Firma de estado activo unificada: subrayado fino en ámbitos del tablero y
+  riel de selección más nítido en tareas; títulos de fila a 15 px medium para
+  una jerarquía más clara.
+- Revisión guiada por UX Principles Human–AI (transparencia progresiva, control,
+  fallo elegante) y Microsoft HAX Guidelines (18 prácticas basadas en evidencia).
+- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; build Linux y Windows verificado.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.18.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.17 — 2026-12-17
 
 ### Percepción humana: integración visible y lenguaje claro
