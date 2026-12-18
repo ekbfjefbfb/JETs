@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.1.22 — 2026-12-18
+
+### Iconografía ProIcons oficial, limpia y redondeada
+
+- Chrome, menús y acciones pasan a **ProIcons** (ProCode, MIT), set lineal
+  descargado de la fuente oficial (71 SVG, sin dibujar a mano): rejilla 24×24
+  con 2 px de padding, trazo 1.5 px centrado, cabos y uniones redondos,
+  geometría suave sin esquinas duras ni rellenos obstructivos.
+- Menú **Más** a 18 px con columna alineada: Tareas (`task-list`), Equipo
+  (`person-multiple`), Completadas (`checkmark-circle`), Registro (`history`),
+  GitHub (marca oficial `github`) y Ajustes (`settings`); el chevron del botón
+  Más también es icono. Chrome a 16–18 px: carpeta, búsqueda, Archivos, Chat
+  (`comment`), cerrar y acciones de fila; iconos de lenguaje re-mapeados.
+- Licencia MIT de ProIcons incluida en instalador Windows y artefactos Linux;
+  README de assets y guía UI actualizados. Verificado en vivo en Xvfb.
+- Suite completa: 684 pruebas verdes / 7 ignoradas; `fmt --check` y `clippy -D
+  warnings` limpios; builds Linux y Windows verificados.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.22.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.21 — 2026-12-17
 
 ### Fix visual de Cambiar de proyecto
