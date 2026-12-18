@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.1.25 — 2026-12-18
+
+### Cajas aisladas por agente y trabajo paralelo sin contención
+
+- **Cajas aisladas (Linux/bubblewrap)**: cada agente de una tarea se ejecuta con
+  namespaces propios de PID, IPC y UTS (`--unshare-pid/ipc/uts`,
+  `--die-with-parent`). La raíz queda en solo lectura, el worktree propio,
+  `.git` y `.team` son de escritura, los worktrees hermanos se ocultan con
+  `tmpfs`, `/tmp` y la caché son privados, y cada caja reserva un puerto libre
+  real (`JET_PORT`/`PORT`) con lease persistente. `JET_BOX_NET=isolated` añade
+  un network namespace propio (modo offline). Si no hay bubblewrap se conserva
+  el fallback de worktree local y el detalle lo refleja; `JET_BOX_BACKEND=off`
+  lo fuerza. Limpieza de caja y puerto al completar y poda de cajas/leases
+  huérfanos al arrancar. Documentado en `docs/AGENT-BOXES.md`.
+- **Ownership y contención**: `crates/jet-core/src/ownership.rs` define las
+  áreas del repositorio y `team ownership` (humano y `--json`) agrupa locks
+  solapados (incluido directorio contra archivo hijo), ignora caducados y
+  recomienda cómo partir la tarea. `team audit` detecta esos solapes con test
+  de regresión.
+- **Refactor seguro**: los handoffs se separan en
+  `crates/jet-core/src/sessions/handoff.rs` (230 líneas) manteniendo la API;
+  `sessions.rs` baja de ~1.010 a ~795 líneas. Guía en
+  `docs/PARALLEL-WORK.md`.
+- Incluye el rediseño de UI e iconos SVG por lenguaje ya integrado en `main`.
+- Verificado en el commit de release: `cargo fmt --all -- --check`,
+  `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo test --workspace -- --test-threads=1` (700 verdes / 7 ignoradas) y
+  builds release Linux/Windows; pruebas reales de aislamiento con `bwrap`.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.25.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.24 — 2026-12-18
 
 ### App bilingüe automática ES/EN y legibilidad óptica
