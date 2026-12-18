@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.21 — 2026-12-17
+
+### Fix visual de Cambiar de proyecto
+
+- La fila del proyecto actual en el modal **Cambiar de proyecto** medía 40 px
+  para dos líneas: la ruta quedaba fuera del fondo de selección. Ahora cada
+  fila mide 48 px reales, con nombre, `(actual)`, ruta e icono dibujados dentro
+  del mismo rect; la lista crece como `filas × 52 − 4` con 4 px de separación.
+- El buscador usa `SURFACE` sobre la tarjeta `SURFACE_CARD` del modal para
+  leerse como campo propio con hairline, en lugar de fundirse con el fondo.
+- Test de alturas actualizado; verificado en vivo en Xvfb. 684 pruebas verdes /
+  7 ignoradas por red; `fmt --check` y `clippy -D warnings` limpios.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.21.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.20 — 2026-12-17
 
 ### Obsidiana neutra AAA y UI nativa plana

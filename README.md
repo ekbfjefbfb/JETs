@@ -2,21 +2,21 @@
 
 ## Descargar JET
 
-Versión `0.1.20`. Los archivos viven en [`downloads/`](downloads/) y se sirven con URLs raw:
+Versión `0.1.21`. Los archivos viven en [`downloads/`](downloads/) y se sirven con URLs raw:
 
 | Sistema | Descarga recomendada | Alternativas |
 | --- | --- | --- |
-| Linux x86_64 | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.20-linux-x86_64.AppImage?v=0.1.20) | [`jet_0.1.20_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.20_amd64.deb?v=0.1.20), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.20-linux-x86_64.tar.gz?v=0.1.20), [instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.20) |
-| Windows x86_64 | [`JET-Setup-0.1.20.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.20.exe?v=0.1.20) | [`jet.exe` portable](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.20-windows-x86_64.exe?v=0.1.20), [`team.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.20-windows-x86_64.exe?v=0.1.20), [ZIP](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.20-windows-x86_64.zip?v=0.1.20), [`.ps1`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.20), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.20) |
-| macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.20) | Usa el binario si existe; en `0.1.20` compila la fuente verificada y requiere Rust ≥ 1.85 |
-| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.20) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.20-source.tar.gz?v=0.1.20) |
+| Linux x86_64 | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.21-linux-x86_64.AppImage?v=0.1.21) | [`jet_0.1.21_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.21_amd64.deb?v=0.1.21), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.21-linux-x86_64.tar.gz?v=0.1.21), [instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.21) |
+| Windows x86_64 | [`JET-Setup-0.1.21.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.21.exe?v=0.1.21) | [`jet.exe` portable](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.21-windows-x86_64.exe?v=0.1.21), [`team.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.21-windows-x86_64.exe?v=0.1.21), [ZIP](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.21-windows-x86_64.zip?v=0.1.21), [`.ps1`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.21), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.21) |
+| macOS Apple Silicon / Intel | [Instalador `jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.21) | Usa el binario si existe; en `0.1.21` compila la fuente verificada y requiere Rust ≥ 1.85 |
+| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.21) | [Fuente reproducible](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.21-source.tar.gz?v=0.1.21) |
 
 Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**. macOS requiere Rust solo mientras no haya un binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador. En Windows, la versión completa son `jet.exe` y `team.exe` en la misma carpeta; el ZIP los contiene juntos.
 
 Instalación rápida en Linux:
 
 ```sh
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.20 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.21 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -116,7 +116,7 @@ Editorial Minimalist / Neo-Swiss: tipografía Geist, líneas de 1 px, superficie
 - Código MPL-2.0; documentación y capturas CC BY 4.0.
 - Firma GPG de releases: huella `6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC`.
 - Verificación paso a paso: [`docs/TRUST.md`](docs/TRUST.md) y [`SECURITY.md`](SECURITY.md).
-- SBOM CycloneDX: [`sbom/jet-0.1.20.cdx.json`](sbom/jet-0.1.20.cdx.json).
+- SBOM CycloneDX: [`sbom/jet-0.1.21.cdx.json`](sbom/jet-0.1.21.cdx.json).
 - Sin telemetría: [`TELEMETRY.md`](TELEMETRY.md).
 - Licencia y modelo open core: [`LICENSING.md`](LICENSING.md).
 - Perfiles y posicionamiento: [`docs/PERSONAS.md`](docs/PERSONAS.md) y [`docs/MARKETING.md`](docs/MARKETING.md).
