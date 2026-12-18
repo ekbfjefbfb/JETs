@@ -117,7 +117,7 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 429 KB, LCP 1,96 s, CLS 0, TBT aproximado 23 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 429 KB, LCP 1,96 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 
