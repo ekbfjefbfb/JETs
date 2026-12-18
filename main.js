@@ -6,6 +6,8 @@
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduceMotion = motionQuery.matches;
+  var hero = document.querySelector(".hero");
+  var heroAmbientInner = document.querySelector(".hero-ambient-inner");
 
   /* ── Reveals escalonados: el índice lo consume CSS, sin releer layout ── */
   document.querySelectorAll("[data-reveal][data-stagger]").forEach(function (group) {
@@ -29,6 +31,12 @@
       var p = Math.max(0, Math.min(1, y / max));
       scrollBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
     }
+    if (hero && !reduceMotion) {
+      // Parallax suave del fondo: el planeta se queda atrás mientras el
+      // contenido sube. Solo una variable CSS, sin recalcular layout.
+      var shift = Math.min(y, window.innerHeight * 1.2) * 0.08;
+      hero.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
+    }
   }
 
   function requestScrollUI() {
@@ -38,6 +46,54 @@
   window.requestAnimationFrame(syncScrollUI);
   window.addEventListener("scroll", requestScrollUI, { passive: true });
   window.addEventListener("resize", requestScrollUI, { passive: true });
+
+  /* ── Fondo del hero: parallax de puntero con interpolación suave ── */
+  var pointerTargetX = 0;
+  var pointerTargetY = 0;
+  var pointerX = 0;
+  var pointerY = 0;
+  var pointerFrame = 0;
+
+  function stepHeroPointer() {
+    pointerFrame = 0;
+    if (reduceMotion || !heroAmbientInner) {
+      pointerX = 0;
+      pointerY = 0;
+      pointerTargetX = 0;
+      pointerTargetY = 0;
+      if (heroAmbientInner) { heroAmbientInner.style.transform = ""; }
+      return;
+    }
+    pointerX += (pointerTargetX - pointerX) * 0.12;
+    pointerY += (pointerTargetY - pointerY) * 0.12;
+    heroAmbientInner.style.transform =
+      "translate3d(" + pointerX.toFixed(2) + "px," + pointerY.toFixed(2) + "px,0)";
+    if (Math.abs(pointerTargetX - pointerX) > 0.05 || Math.abs(pointerTargetY - pointerY) > 0.05) {
+      pointerFrame = window.requestAnimationFrame(stepHeroPointer);
+    }
+  }
+
+  function requestHeroPointer() {
+    if (!pointerFrame) { pointerFrame = window.requestAnimationFrame(stepHeroPointer); }
+  }
+
+  if (hero && heroAmbientInner && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointermove", function (event) {
+      if (reduceMotion) { return; }
+      var rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) { return; }
+      var nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      var ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      pointerTargetX = Math.max(-1, Math.min(1, nx)) * 14;
+      pointerTargetY = Math.max(-1, Math.min(1, ny)) * 10;
+      requestHeroPointer();
+    });
+    hero.addEventListener("pointerleave", function () {
+      pointerTargetX = 0;
+      pointerTargetY = 0;
+      requestHeroPointer();
+    });
+  }
 
   /* ── Reveal al hacer scroll (control milimétrico del usuario) ── */
   var revealEls = document.querySelectorAll("[data-reveal]");
@@ -67,73 +123,66 @@
   }
   setupReveals();
 
-  /* ── Coreografía de página: una sola señal suavizada para todas las secciones ──
-     La interpolación usa tiempo real para responder igual a 60 y 120 Hz. */
-  var scenes = Array.prototype.map.call(document.querySelectorAll("[data-scene]"), function (el) {
-    return { el: el, target: 0, current: 0 };
-  });
-  var sceneFrame = 0;
-  var lastSceneFrame = 0;
-
-  function sceneProgress(el) {
-    var r = el.getBoundingClientRect();
-    var total = Math.max(1, r.height - window.innerHeight * 0.5);
-    return Math.min(1, Math.max(0, -r.top / total));
-  }
-
-  function stopScenes() {
-    if (sceneFrame) { window.cancelAnimationFrame(sceneFrame); }
-    sceneFrame = 0;
-    lastSceneFrame = 0;
-    scenes.forEach(function (scene) {
-      scene.current = 0;
-      scene.target = 0;
-      scene.el.style.setProperty("--scene-drift", "0px");
-      scene.el.style.setProperty("--scene-progress", "0");
+  /* ── Sección visible en la navegación: subrayado que sigue al scroll ── */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a:not(.head-cta)[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var navPairs = [];
+    navLinks.forEach(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      if (section) { navPairs.push({ link: link, section: section }); }
     });
+    var navObserver = new IntersectionObserver(function (entries) {
+      var active = null;
+      entries.forEach(function (entry) {
+        var pair = null;
+        for (var i = 0; i < navPairs.length; i += 1) {
+          if (navPairs[i].section === entry.target) { pair = navPairs[i]; break; }
+        }
+        if (!pair) { return; }
+        if (entry.isIntersecting) {
+          active = pair;
+        } else if (pair.link.classList.contains("is-current")) {
+          pair.link.classList.remove("is-current");
+          pair.link.removeAttribute("aria-current");
+        }
+      });
+      if (active) {
+        navPairs.forEach(function (pair) {
+          var on = pair === active;
+          pair.link.classList.toggle("is-current", on);
+          if (on) { pair.link.setAttribute("aria-current", "location"); }
+          else { pair.link.removeAttribute("aria-current"); }
+        });
+      }
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    navPairs.forEach(function (pair) { navObserver.observe(pair.section); });
   }
 
-  function tickScenes(now) {
-    if (reduceMotion) { stopScenes(); return; }
-    var elapsed = lastSceneFrame ? Math.min(now - lastSceneFrame, 50) : 1000 / 60;
-    lastSceneFrame = now;
-    var easing = 1 - Math.exp(-elapsed / 80);
-    var moving = false;
-    scenes.forEach(function (scene) {
-      scene.current += (scene.target - scene.current) * easing;
-      if (Math.abs(scene.target - scene.current) < 0.001) { scene.current = scene.target; }
-      else { moving = true; }
-      var p = scene.current;
-      var t = p * p * (3 - 2 * p); // smoothstep
-      scene.el.style.setProperty("--scene-drift", ((1 - t) * 18 - t * 18).toFixed(2) + "px");
-      scene.el.style.setProperty("--scene-progress", p.toFixed(4));
-    });
-    if (moving) {
-      sceneFrame = window.requestAnimationFrame(tickScenes);
-    } else {
-      sceneFrame = 0;
-      lastSceneFrame = 0;
-    }
-  }
-
-  function updateScenes() {
-    if (reduceMotion) { return; }
-    scenes.forEach(function (scene) { scene.target = sceneProgress(scene.el); });
-    if (!sceneFrame) { sceneFrame = window.requestAnimationFrame(tickScenes); }
-  }
-
-  if (!reduceMotion && (window.scrollY || document.documentElement.scrollTop)) {
-    window.requestAnimationFrame(updateScenes);
-  }
-  window.addEventListener("scroll", updateScenes, { passive: true });
-  window.addEventListener("resize", updateScenes, { passive: true });
-
-  // Cambio en caliente: no recargar ni perder scroll, foco o estado. El CSS
-  // detiene las transiciones y el cinema desmonta su propio scrub por su lado.
+  // Cambio en caliente: no recargar ni perder scroll, foco o estado. Los
+  // reveals se recalculan; el cinema desmonta su propio scrub por su lado.
   function onMotionChange() {
     reduceMotion = motionQuery.matches;
     setupReveals();
-    if (reduceMotion) { stopScenes(); } else { updateScenes(); }
+    if (reduceMotion) {
+      pointerX = 0;
+      pointerY = 0;
+      pointerTargetX = 0;
+      pointerTargetY = 0;
+      if (pointerFrame) {
+        window.cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+      }
+      if (heroAmbientInner) { heroAmbientInner.style.transform = ""; }
+      if (hero) { hero.style.setProperty("--hero-shift", "0px"); }
+      lazyVideos.forEach(function (video) { video.pause(); });
+    } else {
+      lazyVideos.forEach(function (video) {
+        if (video._inView) {
+          var promise = video.play();
+          if (promise && typeof promise.catch === "function") { promise.catch(function () {}); }
+        }
+      });
+    }
   }
   if (typeof motionQuery.addEventListener === "function") {
     motionQuery.addEventListener("change", onMotionChange);
@@ -149,6 +198,7 @@
     var videoObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var video = entry.target;
+        video._inView = entry.isIntersecting;
         if (entry.isIntersecting && !reduceMotion) {
           var promise = video.play();
           if (promise && typeof promise.catch === "function") { promise.catch(function () {}); }
@@ -293,7 +343,7 @@
     var scope = (el && el.closest(".copy-field, .panel-command")) || document;
     var feedback = scope.querySelector("[data-copy-feedback]");
     if (feedback) {
-      feedback.textContent = ok ? "Comando copiado al portapapeles" : "No se pudo copiar · Selecciona el comando y cópialo a mano";
+      feedback.textContent = ok ? "Comando copiado al portapapeles" : "No se pudo copiar. Selecciona el comando y cópialo a mano";
       feedback.classList.add("is-visible");
       window.clearTimeout(feedback._t);
       feedback._t = window.setTimeout(function () {
@@ -304,7 +354,7 @@
       var label = el.querySelector(".copy-btn-text");
       el.classList.toggle("is-copied", ok);
       if (label) { label.textContent = ok ? "Copiado" : "Reintenta"; }
-      el.setAttribute("aria-label", ok ? "Comando copiado" : "No se pudo copiar · Reintenta");
+      el.setAttribute("aria-label", ok ? "Comando copiado" : "No se pudo copiar. Reintenta");
       window.clearTimeout(el._t);
       el._t = window.setTimeout(function () {
         el.classList.remove("is-copied");

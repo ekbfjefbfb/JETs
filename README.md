@@ -56,10 +56,16 @@ npm run test:all
 La suite cubre:
 
 - responsive en 320, 390, 768, 1024, 1440 y landscape;
-- fondo Canvas, scrub 01→04 y demo con play/pausa/repetir;
-- teclado, tabs, copia y foco de los bloques de código;
-- detección Linux/macOS/Windows/Android/iPad;
-- `prefers-reduced-motion`, cambio en caliente y fallbacks sin JS, GSAP o imágenes;
+- scrub 01→04 y demo con play/pausa/repetir;
+- capítulos de la demo navegables (también con movimiento reducido);
+- teclado, tabs, copia por bloque, foco en el destino visible y restauración del foco/etiqueta en el fallback de copiado;
+- detección Linux/macOS/Windows/Android/iPad, pestaña de instalación alineada al SO y descarga recomendada;
+- opciones avanzadas de descarga plegadas bajo demanda;
+- versión única: todos los enlaces de descarga coinciden con `data-version`;
+- `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
+- fondo ambiental del hero (planeta, órbita y auroras), marquesina de logos, scrollspy y ausencia de puntos decorativos;
+- clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
+- elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
 - axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
 - presupuesto de rendimiento con 4G y CPU 4× en Chromium.
 
@@ -67,28 +73,39 @@ La suite cubre:
 
 | Ancho | Comportamiento |
 | --- | --- |
-| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con progreso arriba a la izquierda y demo arriba a la derecha |
-| 768 | Dos columnas de características, descarga apilada |
-| 1024 | Hero a dos columnas y cinema de escritorio |
+| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con progreso arriba a la izquierda, demo arriba a la derecha y capítulos en dos columnas |
+| ≤760 | Una columna de descarga, marquesina de logos (rejilla de tres con movimiento reducido), hero de una columna |
+| 768 | Dos columnas de características, descarga aún en tres tarjetas |
+| 1024 | Hero de una columna amplia y cinema de escritorio |
 | 1440 | Ancho editorial máximo y validación principal del cinema |
-| Landscape | Hero compacto a dos columnas para conservar CTA y demo sobre el fold |
+| Landscape | Hero compacto para conservar CTA y demo sobre el fold |
 
 ## Contrato de motion
 
-- El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 1.2`.
+- El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15`. El mismo progreso abre la ventana y mueve un barrido de luz sobre la escena; el capítulo activo dibuja su hairline.
 - El frame final termina visible, sin pin ni scroll-jacking.
+- El hero abre con una cortina simétrica en el titular y fundido escalonado del resto. Los reveals de sección son opacidad y máscara en titulares; nunca desplazan el layout.
+- El fondo del hero es un planeta obsidiana con órbita y auroras en movimiento continuo (solo `transform`), con parallax suave de puntero y scroll. Sin canvas, sin partículas, sin estrellas y sin puntos decorativos.
+- La franja de herramientas es una marquesina continua con copia `aria-hidden` para un bucle sin salto; se pausa al pasar el puntero.
+- La navegación marca la sección visible con `aria-current="location"` y un subrayado que sigue al scroll.
+- El vídeo del cierre vive en una tarjeta junto al texto, con `preload="none"` y reproducción solo cuando entra en pantalla; con movimiento reducido se queda en su póster.
+- Los capítulos `01–04` son botones: llevan a su tramo del scrub; sin scrub (movimiento reducido) el salto es directo.
 - El demo es voluntario: `Ver demo` reproduce 01→04; el botón permite pausar, continuar y repetir.
-- Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real.
-- `prefers-reduced-motion` desactiva demo, parallax y animaciones continuas.
-- El fondo Canvas funciona a 24 fps, DPR máximo 1.25 y se pausa cuando el cinema está visible.
-- El cinema limita el DPR móvil a 1.25 y el render de motion a 30 fps.
+- Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real; los desplazamientos programáticos se cancelan al cambiar de capítulo o iniciar Play para que la última orden prevalezca.
+- `prefers-reduced-motion` desactiva demo, parallax, marquesina, órbita y animaciones continuas; el fondo queda estático y la franja de logos vuelve a rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
+- El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
+- Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo.
 
 ## Fallbacks
 
-- Sin JavaScript: todo el contenido y los tres paneles de instalación son visibles.
-- Sin GSAP: el cinema muestra una captura estática y el CTA pasa a `Ver cómo funciona`.
-- Si falla WebP: se usa el PNG de respaldo.
+- Sin JavaScript: todo el contenido y los tres paneles de instalación son visibles; el CTA del hero apunta a `#descargar` (nunca a un binario de otro sistema), los capítulos y los botones Copiar inertes se ocultan, y los comandos quedan seleccionables.
+- Sin GSAP: el cinema muestra una captura estática y el CTA queda como enlace a `#producto`, sin reproducir la demo.
+- Si falla un WebP concreto, se reutiliza el frame vecino cargado sin descartar la secuencia. Si fallan todos, se usa el PNG de respaldo, se ocultan los capítulos y la demo no puede reactivarse.
 - Android e iPad no reciben recomendaciones de descarga de escritorio.
+
+## Versión y enlaces de descarga
+
+`<html data-version="0.1.22">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
 
 ## Presupuesto de rendimiento
 
@@ -100,11 +117,29 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local: 384 KB, LCP 2,18 s, CLS 0 y TBT aproximado de 49 ms.
+Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 514 KB, LCP 2,20 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 
-Editorial Minimalist / Neo-Swiss: tipografía Geist, líneas de 1 px, superficies carbón, proporción áurea y movimiento lineal sin rebotes. La captura real del producto es el centro del cinema; la demo es opcional y nunca bloquea el scroll.
+Monocromo estricto: escala de grises neutra, sin azul ni ámbar decorativo, una sola superficie con
+desenfoque (la cabecera) y una escala única de radios (4/8/12/16). Jerarquía editorial con Geist,
+proporción áurea en la retícula y movimiento ease-out sin rebotes.
+
+Reglas aplicadas:
+
+- **Una acción por sección.** El hero lleva a descargar o ver la demo; Descargar entrega binarios;
+  Instalar entrega comandos. Las opciones secundarias de cada plataforma viven en `Más opciones`.
+- **Divulgación progresiva.** La tarjeta recomendada muestra una sola acción primaria y una insignia
+  textual (`Recomendado`), no solo color. La pestaña de instalación arranca en el SO detectado.
+- **Continuidad.** El CTA del hero apunta a `#descargar` sin JS y al archivo exacto con JS; nunca
+  ofrece un binario de otro sistema. El capítulo de la demo es un control real.
+- **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y MPL-2.0 aparecen en el hero y en la
+  zona de descarga, donde nace el miedo a un binario ajeno.
+- **Fondo con vida, sin ruido**: el hero lleva un planeta obsidiana con órbita y auroras sobre el
+  que el texto mantiene contraste AAA (medido también contra el fondo renderizado). Fuera del hero
+  la superficie es sólida; sin canvas, sin estrellas, sin puntos ni separadores con punto medio. La
+  jerarquía la llevan la tipografía y los hairlines; el movimiento es continuo y solo compone
+  `transform`, `opacity` o `clip-path`.
 
 ## Documentación
 

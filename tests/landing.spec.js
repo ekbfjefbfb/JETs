@@ -43,11 +43,14 @@ async function settleReveals(page) {
   await page.evaluate(() => {
     for (const el of document.querySelectorAll('[data-reveal]')) {
       el.classList.add('is-visible');
+      el.style.transition = 'none';
+      el.style.opacity = '1';
     }
     for (const el of document.querySelectorAll('[data-reveal][data-stagger] > *')) {
       el.style.animation = 'none';
       el.style.opacity = '1';
       el.style.transform = 'none';
+      el.style.clipPath = 'none';
     }
   });
   await page.waitForTimeout(120);
@@ -114,6 +117,67 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
   }
 
   expect(errors).toEqual([]);
+});
+
+test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await openLanding(page);
+  const live = await page.evaluate(() => {
+    const css = (selector, prop) => {
+      const el = document.querySelector(selector);
+      return el ? getComputedStyle(el)[prop] : null;
+    };
+    return {
+      dots: /[·•]/.test(document.body.innerText),
+      ambientLabel: document.querySelector('.hero-ambient')?.getAttribute('aria-hidden'),
+      planetAnimation: css('.hero-planet', 'animationName'),
+      auroraAnimation: css('.hero-aurora-a', 'animationName'),
+      orbitAnimation: css('.hero-orbit-light', 'animationName'),
+      trackAnimation: css('.logo-track', 'animationName'),
+      cloneHidden: document.querySelector('.logo-strip-clone')?.getAttribute('aria-hidden'),
+    };
+  });
+  expect(live.dots).toBe(false);
+  expect(live.ambientLabel).toBe('true');
+  expect(live.planetAnimation).toBe('planet-float');
+  expect(live.auroraAnimation).toBe('aurora-a');
+  expect(live.orbitAnimation).toBe('orbit-travel');
+  expect(live.trackAnimation).toBe('logo-glide');
+  expect(live.cloneHidden).toBe('true');
+
+  await scrollInstant(page, 240);
+  await page.waitForTimeout(180);
+  const shift = await page.evaluate(() => document.querySelector('.hero').style.getPropertyValue('--hero-shift'));
+  expect(parseFloat(shift)).toBeGreaterThan(0);
+
+  const reduced = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  await openLanding(reduced);
+  const frozen = await reduced.evaluate(() => {
+    const css = (selector, prop) => getComputedStyle(document.querySelector(selector))[prop];
+    return {
+      planet: css('.hero-planet', 'animationName'),
+      aurora: css('.hero-aurora-a', 'animationName'),
+      orbit: css('.hero-orbit-light', 'animationName'),
+      track: css('.logo-track', 'animationName'),
+      clone: css('.logo-strip-clone', 'display'),
+      grid: css('.logo-strip', 'display'),
+      planetShift: document.querySelector('.hero').style.getPropertyValue('--hero-shift'),
+    };
+  });
+  expect(frozen).toEqual({
+    planet: 'none',
+    aurora: 'none',
+    orbit: 'none',
+    track: 'none',
+    clone: 'none',
+    grid: 'grid',
+    planetShift: '',
+  });
+  await reduced.close();
+  await page.close();
 });
 
 test('el cinema recorre 01→04 y deja el frame final visible', async ({ browser }, testInfo) => {

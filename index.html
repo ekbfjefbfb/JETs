@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <title>JET equipo y terminal</title>
   <meta name="description" content="Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows, macOS y Linux" />
-  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="theme-color" content="#0d0e11" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="JET equipo y terminal" />
@@ -74,7 +74,25 @@
   <main id="main" tabindex="-1">
 
     <!-- ───────────────────────── HERO ───────────────────────── -->
-    <section data-scene class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-ambient-inner">
+          <div class="hero-aurora hero-aurora-a"></div>
+          <div class="hero-aurora hero-aurora-b"></div>
+          <div class="hero-planet">
+            <div class="hero-planet-body"></div>
+            <svg class="hero-orbit" viewBox="0 0 800 800" focusable="false">
+              <g transform="rotate(-22 400 400)">
+                <ellipse class="hero-orbit-track" cx="400" cy="400" rx="392" ry="126" pathLength="100" />
+                <ellipse class="hero-orbit-light" cx="400" cy="400" rx="392" ry="126" pathLength="100" />
+              </g>
+              <g transform="rotate(34 400 400)" opacity="0.55">
+                <ellipse class="hero-orbit-track" cx="400" cy="400" rx="310" ry="190" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow">Gratis, sin cuenta, beta abierta</p>
         <h1 id="hero-title">Tus agentes, tu equipo y tu terminal en una ventana</h1>
@@ -96,7 +114,7 @@
     </section>
 
     <!-- ─────────────────────── PRODUCTO ─────────────────────── -->
-    <section data-scene id="producto" class="product" aria-labelledby="product-title">
+    <section id="producto" class="product" aria-labelledby="product-title">
       <header class="section-head product-head" data-reveal data-stagger>
         <p class="eyebrow">Producto</p>
         <h2 id="product-title">Todo el flujo en una sola ventana</h2>
@@ -131,14 +149,26 @@
         <li><button type="button" class="cinema-chapter" data-chapter="3"><span>04</span>GitHub</button></li>
       </ol>
 
-<ul class="logo-strip" aria-label="Herramientas conectadas" data-reveal>
-        <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
-        <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
-        <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
-        <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
-        <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
-        <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
-      </ul>
+      <div class="logo-marquee" data-reveal>
+        <div class="logo-track">
+          <ul class="logo-strip" aria-label="Herramientas conectadas">
+            <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
+          </ul>
+          <ul class="logo-strip logo-strip-clone" aria-hidden="true">
+            <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
+            <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
+          </ul>
+        </div>
+      </div>
 
       <ul class="feature-list" data-reveal data-stagger>
         <li><strong>Agentes PTY</strong><span>OpenCode y Claude Code en PTY</span></li>
@@ -151,7 +181,7 @@
     </section>
 
     <!-- ─────────────────────── DESCARGAR ─────────────────────── -->
-    <section data-scene id="descargar" class="download" aria-labelledby="download-title">
+    <section id="descargar" class="download" aria-labelledby="download-title">
       <header class="section-head" data-reveal data-stagger>
         <p class="eyebrow">Descargar</p>
         <h2 id="download-title">JET para tu sistema</h2>
@@ -243,7 +273,7 @@ sha256sum -c SHA256SUMS</code></pre>
     </section>
 
     <!-- ─────────────────────── INSTALAR ─────────────────────── -->
-    <section data-scene id="instalar" class="install" aria-labelledby="install-title">
+    <section id="instalar" class="install" aria-labelledby="install-title">
       <header class="section-head" data-reveal data-stagger>
         <p class="eyebrow">Instalar</p>
         <h2 id="install-title">Instala desde la terminal</h2>
@@ -320,18 +350,21 @@ powershell -File jet-windows.ps1</code></pre>
     </section>
 
     <!-- ─────────────────────── CIERRE ─────────────────────── -->
-    <section data-scene class="final-cta" aria-labelledby="final-title">
-      <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" poster="screenshots/tasks.webp" data-lazy-video>
-        <source src="assets/jet-loop.mp4" type="video/mp4" />
-      </video>
-      <div class="final-cta-copy">
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="final-cta-copy" data-reveal data-stagger>
         <p class="eyebrow">Sin cuenta, sin servidor</p>
         <h2 id="final-title">Lleva tus agentes a una sola ventana</h2>
         <p class="section-lede">Descarga JET, abre tu repositorio y empieza la primera tarea.</p>
+        <div class="final-cta-actions">
+          <a class="btn btn-primary" href="#descargar">Descargar JET</a>
+          <a class="btn btn-ghost" href="#producto">Ver la demo</a>
+        </div>
       </div>
-      <div class="final-cta-actions">
-        <a class="btn btn-primary" href="#descargar">Descargar JET</a>
-        <a class="btn btn-ghost" href="#producto">Ver la demo</a>
+      <div class="final-cta-media" data-reveal>
+        <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" poster="screenshots/tasks.webp" data-lazy-video>
+          <source src="assets/jet-loop.webm" type="video/webm" />
+          <source src="assets/jet-loop.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
 

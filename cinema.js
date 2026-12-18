@@ -178,6 +178,10 @@
   function render(p) {
     if (!W || !H) { return; }
     p = Math.max(0, Math.min(1, p));
+    // La luz recorre la escena y la ventana se abre con el scroll: solo
+    // transform, sin tocar layout ni añadir trabajo de pintura por frame.
+    stage.style.setProperty("--cinema-sweep", ((p * 282) - 100).toFixed(1) + "%");
+    frameWindow.style.transform = "scale(" + (0.955 + Math.min(1, p / 0.3) * 0.045).toFixed(4) + ")";
     var scaled = p * (FRAME_COUNT - 1);
     var frameIndex = Math.floor(scaled);
     var nextFrameIndex = Math.min(FRAME_COUNT - 1, frameIndex + 1);
