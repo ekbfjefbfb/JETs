@@ -141,6 +141,25 @@
     motionQuery.addListener(onMotionChange);
   }
 
+  /* ── Vídeo de cierre: se descarga y reproduce solo a la vista ──
+     Un autoplay permanente cuesta 1,2 MB en la carga inicial y CPU en bucle;
+     con IntersectionObserver el póster es gratis y el vídeo vive cuando se ve. */
+  var lazyVideos = document.querySelectorAll("video[data-lazy-video]");
+  if (lazyVideos.length && "IntersectionObserver" in window) {
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting && !reduceMotion) {
+          var promise = video.play();
+          if (promise && typeof promise.catch === "function") { promise.catch(function () {}); }
+        } else {
+          video.pause();
+        }
+      });
+    }, { rootMargin: "200px 0px" });
+    lazyVideos.forEach(function (video) { videoObserver.observe(video); });
+  }
+
   /* ── Tabs de instalación (patrón WAI-ARIA) ── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".install-tab"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".install-panel"));

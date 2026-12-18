@@ -41,9 +41,9 @@
   --surface: #131519;
   --surface-2: #1d2026;
   --text: #d8dce4;
-  --muted: #acb2be;
-  --dim: #9097a4;
-  --faint: #8c93a0;
+  --muted: #b8bdc6;
+  --dim: #b1b6c0;
+  --faint: #a9aeb8;
   --line: rgba(216, 220, 228, 0.08);
   --line-strong: rgba(216, 220, 228, 0.16);
   --accent: #d8dce4;
@@ -615,17 +615,6 @@ section { padding: clamp(72px, 9vw, 120px) 0; }
   transform: scaleX(0);
   transform-origin: left center;
   background: var(--text);
-}
-.cinema-progress span::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--text);
-  transform: translate(50%, -50%);
 }
 
 .demo-play-icon {
