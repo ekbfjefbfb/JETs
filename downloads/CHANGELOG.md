@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.1.16 — 2026-12-17
+
+### Integración con rebase y fallback a sesión de agente
+
+- Nuevo flujo de aprobación/integración: al completar una tarea con rama de
+  worktree, JET rebasa la rama sobre la base y avanza el checkout principal con
+  fast-forward solo si está en esa base y limpio; `team merge <ID>` expone el
+  mismo flujo para CLI y la app lo ejecuta automáticamente al completar.
+- Ante conflicto de rebase se aborta limpio en el worktree temporal (la rama y
+  el checkout principal quedan intactos), se prepara el worktree de la tarea y
+  se lanza una sesión del agente con el prompt exacto para resolver, verificar
+  y reintentar; si el checkout base está sucio o en otra rama se bloquea sin
+  tocar nada.
+- Pruebas reales de rebase limpio, rama ya integrada, conflicto con aborto y
+  worktree de agente, checkout sucio bloqueado y tarea no aprobada.
+- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
+  warnings` limpios; builds Linux y Windows verificados.
+
+### Descargas
+
+- Linux: tar.gz, `.deb` y AppImage.
+- Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.16.exe`
+  (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
+- macOS: instalador que compila la fuente verificada.
+- SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
+
 ## 0.1.15 — 2026-12-17
 
 ### Worktrees invisibles por tarea, cero fricción
