@@ -114,16 +114,18 @@
         <p class="eyebrow"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></p>
         <h1 id="docs-title"><span data-lang="es">JET, de dentro a fuera</span><span data-lang="en">JET, inside out</span></h1>
         <p class="docs-lede"><span data-lang="es">Qué es JET, cómo funciona, con qué se integra y cómo hablar con el equipo.</span><span data-lang="en">What JET is, how it works, what it integrates with, and how to reach the team.</span></p>
-        <p class="docs-quick">
-          <a class="btn btn-primary" href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
-          <a class="btn btn-ghost" href="index.html#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
-          <a class="docs-quick-link" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
-        </p>
-        <p class="docs-facts">
-          <span><span data-lang="es">Nativo en Rust</span><span data-lang="en">Native Rust</span></span>
-          <span><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></span>
-          <span>MPL-2.0</span>
-        </p>
+        <div class="docs-hero-foot">
+          <p class="docs-quick">
+            <a class="btn btn-primary" href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+            <a class="btn btn-ghost" href="index.html#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
+            <a class="docs-quick-link" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="docs-facts">
+            <span><span data-lang="es">Nativo en Rust</span><span data-lang="en">Native Rust</span></span>
+            <span><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></span>
+            <span>MPL-2.0</span>
+          </p>
+        </div>
       </div>
     </section>
 
@@ -246,9 +248,31 @@ sh jet-linux.sh</code></pre>
 
         <section id="privacidad" class="docs-section" aria-labelledby="privacidad-title" data-reveal>
           <h2 id="privacidad-title"><span class="docs-num" aria-hidden="true">05</span><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></h2>
+          <ul class="docs-privacy">
+            <li>
+              <strong><span data-lang="es">Sin telemetría</span><span data-lang="en">No telemetry</span></strong>
+              <span><span data-lang="es">Sin analítica ni identificadores de instalación.</span><span data-lang="en">No analytics and no install identifiers.</span></span>
+            </li>
+            <li>
+              <strong><span data-lang="es">Sin cesión de datos</span><span data-lang="en">No data sharing</span></strong>
+              <span><span data-lang="es">No se venden ni se comparten datos con terceros.</span><span data-lang="en">Data is never sold or shared with third parties.</span></span>
+            </li>
+            <li>
+              <strong><span data-lang="es">Sin entrenamiento</span><span data-lang="en">No model training</span></strong>
+              <span><span data-lang="es">Tus datos no se usan para entrenar modelos.</span><span data-lang="en">Your data is not used to train models.</span></span>
+            </li>
+            <li>
+              <strong><span data-lang="es">Local por defecto</span><span data-lang="en">Local by default</span></strong>
+              <span><span data-lang="es">GitHub solo entra si conectas tu cuenta.</span><span data-lang="en">GitHub is only involved if you connect your account.</span></span>
+            </li>
+          </ul>
           <div class="docs-prose">
-            <p><span data-lang="es">JET no envía telemetría ni guarda tus datos en un servidor ajeno. El estado del equipo permanece en el repositorio que tú controlas y la app funciona en local. GitHub solo se usa si decides conectar tu cuenta.</span><span data-lang="en">JET sends no telemetry and stores your data on no third-party server. Team state stays in the repository you control and the app runs locally. GitHub is only used if you choose to connect your account.</span></p>
+            <p><span data-lang="es">JET no recopila tus datos: el estado del equipo vive en el repositorio que tú controlas y la app funciona en tu máquina. Al no haber recopilación, tampoco hay datos que vender, ceder o usar para entrenar modelos.</span><span data-lang="en">JET collects no data: team state lives in the repository you control and the app runs on your machine. With nothing collected, there is nothing to sell, share, or use for training models.</span></p>
           </div>
+          <p class="docs-note">
+            <span data-lang="es">Este resumen puede cambiar con el producto y con el código. La versión vigente está en <a href="https://github.com/ekbfjefbfb/JETs/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a> y <a href="https://github.com/ekbfjefbfb/JETs/blob/main/TELEMETRY.md" target="_blank" rel="noopener">TELEMETRY.md</a> del repositorio; si alguna vez se añadiera telemetría, sería opt-in explícito y estaría documentada.</span>
+            <span data-lang="en">This summary can change with the product and the code. The current version lives in <a href="https://github.com/ekbfjefbfb/JETs/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a> and <a href="https://github.com/ekbfjefbfb/JETs/blob/main/TELEMETRY.md" target="_blank" rel="noopener">TELEMETRY.md</a> in the repository; if telemetry were ever added, it would be explicit opt-in and documented.</span>
+          </p>
         </section>
 
         <section id="contacto" class="docs-section docs-contact" aria-labelledby="contacto-title" data-reveal>
