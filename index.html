@@ -40,10 +40,61 @@
       "license": "https://www.mozilla.org/en-US/MPL/2.0/"
     }
   </script>
-  <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.install-tabs{display:none !important}.install-panel[hidden]{display:block !important}.cinema-chapters{display:none !important}.copy-btn{display:none !important}</style></noscript>
+  <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.install-tabs{display:none !important}.install-panel[hidden]{display:block !important}.cinema-chapters{display:none !important}.copy-btn{display:none !important}.lang-toggle{display:none !important}</style></noscript>
+  <script>
+    (function () {
+      var meta = {
+        es: {
+          title: "JET equipo y terminal",
+          description: "Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows, macOS y Linux",
+          ogTitle: "JET equipo y terminal",
+          ogDescription: "Tareas, chat, GitHub y terminal PTY en una sola ventana",
+          ogAlt: "JET: equipo y terminal en una sola ventana",
+          locale: "es_ES"
+        },
+        en: {
+          title: "JET team and terminal",
+          description: "Native Rust desktop app with tasks, chat, GitHub, and a PTY terminal for Windows, macOS, and Linux",
+          ogTitle: "JET team and terminal",
+          ogDescription: "Tasks, chat, GitHub, and a PTY terminal in one window",
+          ogAlt: "JET: team and terminal in one window",
+          locale: "en_US"
+        }
+      };
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node) { node.setAttribute("content", value); }
+      }
+      function setLang(lang) {
+        lang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = lang;
+        window.__jetLang = lang;
+        var copy = meta[lang];
+        document.title = copy.title;
+        setMeta('meta[name="description"]', copy.description);
+        setMeta('meta[property="og:title"]', copy.ogTitle);
+        setMeta('meta[property="og:description"]', copy.ogDescription);
+        setMeta('meta[name="twitter:title"]', copy.ogTitle);
+        setMeta('meta[name="twitter:description"]', copy.ogDescription);
+        setMeta('meta[property="og:image:alt"]', copy.ogAlt);
+        setMeta('meta[name="twitter:image:alt"]', copy.ogAlt);
+        setMeta('meta[property="og:locale"]', copy.locale);
+        return lang;
+      }
+      var saved = null;
+      var detected = "es";
+      try { saved = window.localStorage.getItem("jet-lang"); } catch (_) {}
+      try {
+        var first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+        detected = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      } catch (_) {}
+      setLang(saved === "es" || saved === "en" ? saved : detected);
+      window.__jetSetLang = setLang;
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
 
   <!-- Definiciones SVG compartidas: logos -->
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -59,15 +110,15 @@
 
   <header class="site-head" data-reveal>
     <span class="scroll-progress" aria-hidden="true"></span>
-    <a class="brand" href="#main" aria-label="JET, inicio">
+    <a class="brand" href="#main" aria-label="JET, inicio" data-aria-es="JET, inicio" data-aria-en="JET, home">
       <img src="assets/jet.svg" width="28" height="28" alt="" />
       <span>JET</span>
     </a>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="#producto">Cómo funciona</a>
-      <a href="#instalar">Instalar</a>
+    <nav class="site-nav" aria-label="Principal" data-aria-es="Principal" data-aria-en="Main">
+      <a href="#producto"><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></a>
+      <a href="#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
       <a class="nav-github" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
-      <a class="head-cta" href="#descargar">Descargar</a>
+      <a class="head-cta" href="#descargar"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></a>
     </nav>
   </header>
 
@@ -96,44 +147,43 @@
         </div>
       </div>
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">Gratis, sin cuenta, beta abierta</p>
-        <h1 id="hero-title">Tus agentes, tu equipo y tu terminal en una ventana</h1>
+        <p class="eyebrow hero-eyebrow"><span data-lang="es">Gratis, sin cuenta, beta abierta</span><span data-lang="en">Free, no account, open beta</span></p>
+        <h1 id="hero-title"><span data-lang="es">Tus agentes, tu equipo y tu terminal en una ventana</span><span data-lang="en">Your agents, your team, and your terminal in one window</span></h1>
         <p class="lede">
-          Una sola fuente de verdad para tareas, GitHub, chat y PTY reales:
-          escritorio nativo en Rust, sin servidor ni telemetría.
+          <span data-lang="es">Una sola fuente de verdad para tareas, GitHub, chat y PTY reales: escritorio nativo en Rust, sin servidor ni telemetría.</span><span data-lang="en">One source of truth for tasks, GitHub, chat, and real PTYs: a native Rust desktop app with no server or telemetry.</span>
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" id="hero-download" href="#descargar">Descargar JET</a>
-          <a class="btn btn-ghost" id="hero-demo" href="#producto" data-demo-trigger><span class="demo-play-icon" aria-hidden="true"></span>Ver demo</a>
+          <a class="btn btn-primary" id="hero-download" href="#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+          <a class="btn btn-ghost" id="hero-demo" href="#producto" data-demo-trigger><span class="demo-play-icon" aria-hidden="true"></span><span data-lang="es">Ver demo</span><span data-lang="en">Watch demo</span></a>
         </div>
         <p class="hero-meta">
-          <span>Nativo en Rust</span>
-          <span>Windows, macOS y Linux</span>
-          <span>Sin servidor ni telemetría</span>
+          <span><span data-lang="es">Nativo en Rust</span><span data-lang="en">Native Rust</span></span>
+          <span><span data-lang="es">Windows, macOS y Linux</span><span data-lang="en">Windows, macOS, and Linux</span></span>
+          <span><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></span>
         </p>
-        <p class="hero-trust">Firma GPG verificada, SHA-256 por artefacto, MPL-2.0</p>
+        <p class="hero-trust"><span data-lang="es">Firma GPG verificada, SHA-256 por artefacto, MPL-2.0</span><span data-lang="en">Verified GPG signature, per-artifact SHA-256, MPL-2.0</span></p>
       </div>
     </section>
 
     <!-- ─────────────────────── PRODUCTO ─────────────────────── -->
     <section id="producto" class="product" aria-labelledby="product-title">
       <header class="section-head product-head" data-reveal data-stagger>
-        <p class="eyebrow">Producto</p>
-        <h2 id="product-title">Todo el flujo en una sola ventana</h2>
-        <p class="section-lede">La demo recorre tablero, chat, detalle y GitHub; la terminal PTY vive abajo en todo momento</p>
+        <p class="eyebrow"><span data-lang="es">Producto</span><span data-lang="en">Product</span></p>
+        <h2 id="product-title"><span data-lang="es">Todo el flujo en una sola ventana</span><span data-lang="en">Your entire workflow in one window</span></h2>
+        <p class="section-lede"><span data-lang="es">La demo recorre tablero, chat, detalle y GitHub; la terminal PTY vive abajo en todo momento</span><span data-lang="en">The demo walks through board, chat, detail, and GitHub; the PTY terminal stays docked below at all times.</span></p>
       </header>
 
       <!-- Escena cinematográfica: Canvas + frames reales + GSAP scrub -->
       <div class="cinema" data-cinema data-reveal>
         <div class="cinema-stage">
-          <img class="cinema-fallback" src="screenshots/tasks.webp" alt="Tablero de tareas de JET" width="1440" height="900" loading="lazy" />
+          <img class="cinema-fallback" src="screenshots/tasks.webp" srcset="screenshots/tasks-480.webp 480w, screenshots/tasks-960.webp 960w, screenshots/tasks.webp 1440w" sizes="100vw" alt="Tablero de tareas de JET" data-alt-es="Tablero de tareas de JET" data-alt-en="JET task board" width="1440" height="900" loading="lazy" />
           <canvas id="cinema-canvas" aria-hidden="true"></canvas>
-          <p class="sr-only">Secuencia de cuatro vistas de JET: tablero, chat, detalle y GitHub</p>
+          <p class="sr-only"><span data-lang="es">Secuencia de cuatro vistas de JET: tablero, chat, detalle y GitHub</span><span data-lang="en">Four JET views: board, chat, detail, and GitHub</span></p>
           <div class="cinema-light" aria-hidden="true"></div>
           <div class="cinema-copy">
             <span class="cinema-index" data-cinema-index>01 / 04</span>
-            <p class="cinema-title" data-cinema-title>Tablero</p>
-            <p class="cinema-caption" data-cinema-caption>Tareas, prioridades y responsables</p>
+            <p class="cinema-title" data-cinema-title><span data-lang="es">Tablero</span><span data-lang="en">Board</span></p>
+            <p class="cinema-caption" data-cinema-caption><span data-lang="es">Tareas, prioridades y responsables</span><span data-lang="en">Tasks, priorities, and assignees</span></p>
           </div>
           <div class="cinema-progress" aria-hidden="true"><span data-cinema-progress></span></div>
           <button class="cinema-play" type="button" data-cinema-play aria-label="Reproducir demo" aria-controls="cinema-canvas">
@@ -144,16 +194,16 @@
         </div>
       </div>
 
-<ol class="cinema-chapters" aria-label="Capítulos de la demo">
-        <li class="is-active"><button type="button" class="cinema-chapter" data-chapter="0" aria-current="step"><span>01</span>Tablero</button></li>
+<ol class="cinema-chapters" aria-label="Capítulos de la demo" data-aria-es="Capítulos de la demo" data-aria-en="Demo chapters">
+        <li class="is-active"><button type="button" class="cinema-chapter" data-chapter="0" aria-current="step"><span>01</span><span data-lang="es">Tablero</span><span data-lang="en">Board</span></button></li>
         <li><button type="button" class="cinema-chapter" data-chapter="1"><span>02</span>Chat</button></li>
-        <li><button type="button" class="cinema-chapter" data-chapter="2"><span>03</span>Detalle</button></li>
+        <li><button type="button" class="cinema-chapter" data-chapter="2"><span>03</span><span data-lang="es">Detalle</span><span data-lang="en">Detail</span></button></li>
         <li><button type="button" class="cinema-chapter" data-chapter="3"><span>04</span>GitHub</button></li>
       </ol>
 
       <div class="logo-marquee" data-reveal>
         <div class="logo-track">
-          <ul class="logo-strip" aria-label="Herramientas conectadas">
+          <ul class="logo-strip" aria-label="Herramientas conectadas" data-aria-es="Herramientas conectadas" data-aria-en="Connected tools">
             <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
             <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
             <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
@@ -173,32 +223,32 @@
       </div>
 
       <ul class="feature-list" data-reveal data-stagger>
-        <li><strong>Agentes PTY</strong><span>OpenCode y Claude Code en PTY</span></li>
-        <li><strong>Estado compartido</strong><span>Tareas, chat y GitHub en un repo</span></li>
-        <li><strong>GitHub</strong><span>Issues, PRs y colaboradores</span></li>
-        <li><strong>Visor Git</strong><span>Visor Git y búsqueda rápida</span></li>
-        <li><strong>IA accionable</strong><span>Tareas accionables detectadas</span></li>
-        <li><strong>Invitaciones</strong><span>Invitaciones reales</span></li>
+        <li><strong><span data-lang="es">Agentes PTY</span><span data-lang="en">PTY agents</span></strong><span><span data-lang="es">OpenCode y Claude Code en PTY</span><span data-lang="en">OpenCode and Claude Code in a PTY</span></span></li>
+        <li><strong><span data-lang="es">Estado compartido</span><span data-lang="en">Shared state</span></strong><span><span data-lang="es">Tareas, chat y GitHub en un repo</span><span data-lang="en">Tasks, chat, and GitHub in one repo</span></span></li>
+        <li><strong>GitHub</strong><span><span data-lang="es">Issues, PRs y colaboradores</span><span data-lang="en">Issues, PRs, and collaborators</span></span></li>
+        <li><strong><span data-lang="es">Visor Git</span><span data-lang="en">Git viewer</span></strong><span><span data-lang="es">Visor Git y búsqueda rápida</span><span data-lang="en">Git viewer and quick search</span></span></li>
+        <li><strong><span data-lang="es">IA accionable</span><span data-lang="en">Actionable AI</span></strong><span><span data-lang="es">Tareas accionables detectadas</span><span data-lang="en">Actionable tasks detected</span></span></li>
+        <li><strong><span data-lang="es">Invitaciones</span><span data-lang="en">Invitations</span></strong><span><span data-lang="es">Invitaciones reales</span><span data-lang="en">Real invitations</span></span></li>
       </ul>
     </section>
 
     <!-- ─────────────────────── DESCARGAR ─────────────────────── -->
     <section id="descargar" class="download" aria-labelledby="download-title">
       <header class="section-head" data-reveal data-stagger>
-        <p class="eyebrow">Descargar</p>
-        <h2 id="download-title">JET para tu sistema</h2>
-        <p class="section-lede">Binarios nativos para Linux, macOS y Windows</p>
+        <p class="eyebrow"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></p>
+        <h2 id="download-title"><span data-lang="es">JET para tu sistema</span><span data-lang="en">JET for your system</span></h2>
+        <p class="section-lede"><span data-lang="es">Binarios nativos para Linux, macOS y Windows</span><span data-lang="en">Native binaries for Linux, macOS, and Windows</span></p>
       </header>
 
       <!-- Descarga recomendada (se rellena según el sistema del visitante) -->
       <div class="download-reco" data-reveal data-stagger>
         <div class="download-reco-copy">
-          <p class="download-reco-label" id="reco-label">Tu sistema</p>
-          <p class="download-reco-name" id="reco-name">JET para tu plataforma</p>
-          <p class="download-reco-hint" id="reco-hint">Descarga el paquete recomendado para tu equipo</p>
+          <p class="download-reco-label" id="reco-label"><span data-lang="es">Tu sistema</span><span data-lang="en">Your system</span></p>
+          <p class="download-reco-name" id="reco-name"><span data-lang="es">JET para tu plataforma</span><span data-lang="en">JET for your platform</span></p>
+          <p class="download-reco-hint" id="reco-hint"><span data-lang="es">Descarga el paquete recomendado para tu equipo</span><span data-lang="en">Download the recommended package for your computer</span></p>
         </div>
         <a class="btn btn-primary" id="reco-download" href="#instalar">
-          Descargar JET completo
+          <span data-lang="es">Descargar JET completo</span><span data-lang="en">Download full JET</span>
         </a>
       </div>
 
@@ -207,82 +257,82 @@
         <li class="download-card" data-platform-card="linux">
           <div class="download-card-head">
             <h3 class="download-card-os">Linux</h3>
-            <span class="download-card-badge" hidden>Recomendado</span>
+            <span class="download-card-badge" hidden><span data-lang="es">Recomendado</span><span data-lang="en">Recommended</span></span>
             <span class="download-card-tag">.AppImage / .deb</span>
           </div>
-          <p class="download-card-desc">AppImage, <code>.deb</code> o <code>.tar.gz</code>; binario precompilado</p>
+          <p class="download-card-desc">AppImage, <code>.deb</code> <span data-lang="es">o</span><span data-lang="en">or</span> <code>.tar.gz</code><span data-lang="es">; binario precompilado</span><span data-lang="en">; prebuilt binary</span></p>
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.AppImage?v=0.1.23" download="jet-0.1.23-linux-x86_64.AppImage">
-            Descargar AppImage
+            <span data-lang="es">Descargar AppImage</span><span data-lang="en">Download AppImage</span>
           </a>
           <details class="download-more">
-            <summary>Más opciones</summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.23_amd64.deb?v=0.1.23" download="jet_0.1.23_amd64.deb">Descargar .deb</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.tar.gz?v=0.1.23" download="jet-0.1.23-linux-x86_64.tar.gz">Descargar .tar.gz</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23" download="jet-linux.sh">Instalador .sh</a>
+            <summary><span data-lang="es">Más opciones</span><span data-lang="en">More options</span></summary>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.23_amd64.deb?v=0.1.23" download="jet_0.1.23_amd64.deb"><span data-lang="es">Descargar .deb</span><span data-lang="en">Download .deb</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-linux-x86_64.tar.gz?v=0.1.23" download="jet-0.1.23-linux-x86_64.tar.gz"><span data-lang="es">Descargar .tar.gz</span><span data-lang="en">Download .tar.gz</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23" download="jet-linux.sh"><span data-lang="es">Instalador .sh</span><span data-lang="en">.sh installer</span></a>
           </details>
         </li>
         <li class="download-card" data-platform-card="macos">
           <div class="download-card-head">
             <h3 class="download-card-os">macOS</h3>
-            <span class="download-card-badge" hidden>Recomendado</span>
+            <span class="download-card-badge" hidden><span data-lang="es">Recomendado</span><span data-lang="en">Recommended</span></span>
             <span class="download-card-tag">.sh</span>
           </div>
-          <p class="download-card-desc">Apple Silicon e Intel; usa el binario o compila la fuente verificada</p>
+          <p class="download-card-desc"><span data-lang="es">Apple Silicon e Intel; usa el binario o compila la fuente verificada</span><span data-lang="en">Apple Silicon and Intel; use the binary or build the verified source</span></p>
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23" download="jet-macos.sh">
-            Descargar para macOS
+            <span data-lang="es">Descargar para macOS</span><span data-lang="en">Download for macOS</span>
           </a>
         </li>
         <li class="download-card" data-platform-card="windows">
           <div class="download-card-head">
             <h3 class="download-card-os">Windows</h3>
-            <span class="download-card-badge" hidden>Recomendado</span>
+            <span class="download-card-badge" hidden><span data-lang="es">Recomendado</span><span data-lang="en">Recommended</span></span>
             <span class="download-card-tag">Setup .exe</span>
           </div>
-          <p class="download-card-desc">Un solo instalador con <code>jet.exe</code> y <code>team.exe</code>; también hay modo portable</p>
+          <p class="download-card-desc"><span data-lang="es">Un solo instalador con</span><span data-lang="en">One installer with</span> <code>jet.exe</code> <span data-lang="es">y</span><span data-lang="en">and</span> <code>team.exe</code><span data-lang="es">; también hay modo portable</span><span data-lang="en">; portable mode also available</span></p>
           <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.23.exe?v=0.1.23" download="JET-Setup-0.1.23.exe">
-            Descargar versión completa
+            <span data-lang="es">Descargar versión completa</span><span data-lang="en">Download full version</span>
           </a>
-          <p class="download-card-caveat">Windows puede avisar: el instalador no lleva Authenticode. Verifica el SHA-256 antes de ejecutarlo.</p>
+          <p class="download-card-caveat"><span data-lang="es">Windows puede avisar: el instalador no lleva Authenticode. Verifica el SHA-256 antes de ejecutarlo.</span><span data-lang="en">Windows may warn you: the installer is not Authenticode-signed. Verify its SHA-256 before running it.</span></p>
           <details class="download-more">
-            <summary>Más opciones</summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.exe?v=0.1.23" download="jet-0.1.23-windows-x86_64.exe">jet.exe portable</a>
+            <summary><span data-lang="es">Más opciones</span><span data-lang="en">More options</span></summary>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.exe?v=0.1.23" download="jet-0.1.23-windows-x86_64.exe"><span data-lang="es">jet.exe portable</span><span data-lang="en">portable jet.exe</span></a>
             <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.23-windows-x86_64.exe?v=0.1.23" download="team-0.1.23-windows-x86_64.exe">team.exe</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.zip?v=0.1.23" download="jet-0.1.23-windows-x86_64.zip">Paquete ZIP</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23" download="jet-windows.ps1">Instalador .ps1</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.23-windows-x86_64.zip?v=0.1.23" download="jet-0.1.23-windows-x86_64.zip"><span data-lang="es">Paquete ZIP</span><span data-lang="en">ZIP package</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23" download="jet-windows.ps1"><span data-lang="es">Instalador .ps1</span><span data-lang="en">.ps1 installer</span></a>
           </details>
         </li>
       </ul>
 
       <p class="download-trust" data-reveal>
-        <span>Firma GPG publicada</span>
-        <span>SHA-256 por artefacto</span>
-        <span>El instalador se detiene si no coincide</span>
+        <span><span data-lang="es">Firma GPG publicada</span><span data-lang="en">Published GPG signature</span></span>
+        <span><span data-lang="es">SHA-256 por artefacto</span><span data-lang="en">Per-artifact SHA-256</span></span>
+        <span><span data-lang="es">El instalador se detiene si no coincide</span><span data-lang="en">Installer stops on mismatch</span></span>
       </p>
 
       <details class="verify-guide" data-reveal>
-        <summary>Verifica la firma antes de instalar</summary>
+        <summary><span data-lang="es">Verifica la firma antes de instalar</span><span data-lang="en">Verify the signature before installing</span></summary>
         <div class="verify-guide-body">
-          <p>Huella de la clave de firma: <code>6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code></p>
+          <p><span data-lang="es">Huella de la clave de firma:</span><span data-lang="en">Signing key fingerprint:</span> <code>6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code></p>
           <pre><code>gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS</code></pre>
-          <p class="verify-guide-note">Descarga <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> y <code>jet-signing-key.asc</code> desde la página de versiones.</p>
+          <p class="verify-guide-note"><span data-lang="es">Descarga</span><span data-lang="en">Download</span> <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> <span data-lang="es">y</span><span data-lang="en">and</span> <code>jet-signing-key.asc</code> <span data-lang="es">desde la página de versiones.</span><span data-lang="en">from the releases page.</span></p>
         </div>
       </details>
 
       <p class="install-cta" data-reveal>
-        <a href="https://github.com/ekbfjefbfb/JETs/tree/main/downloads" target="_blank" rel="noopener">Todas las versiones y checksums</a>
+        <a href="https://github.com/ekbfjefbfb/JETs/tree/main/downloads" target="_blank" rel="noopener"><span data-lang="es">Todas las versiones y checksums</span><span data-lang="en">All releases and checksums</span></a>
       </p>
     </section>
 
     <!-- ─────────────────────── INSTALAR ─────────────────────── -->
     <section id="instalar" class="install" aria-labelledby="install-title">
       <header class="section-head" data-reveal data-stagger>
-        <p class="eyebrow">Instalar</p>
-        <h2 id="install-title">Instala desde la terminal</h2>
-        <p class="section-lede">Un comando por plataforma; el instalador verifica la firma y el SHA-256</p>
+        <p class="eyebrow"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></p>
+        <h2 id="install-title"><span data-lang="es">Instala desde la terminal</span><span data-lang="en">Install from the terminal</span></h2>
+        <p class="section-lede"><span data-lang="es">Un comando por plataforma; el instalador verifica la firma y el SHA-256</span><span data-lang="en">One command per platform; the installer verifies the signature and SHA-256</span></p>
       </header>
 
-      <div class="install-tabs" role="tablist" aria-label="Plataforma">
+      <div class="install-tabs" role="tablist" aria-label="Plataforma" data-aria-es="Plataforma" data-aria-en="Platform">
         <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-platform="linux" id="tab-linux" aria-controls="panel-linux">Linux</button>
         <button type="button" class="install-tab" role="tab" aria-selected="false" data-platform="macos" id="tab-macos" aria-controls="panel-macos" tabindex="-1">macOS</button>
         <button type="button" class="install-tab" role="tab" aria-selected="false" data-platform="windows" id="tab-windows" aria-controls="panel-windows" tabindex="-1">Windows</button>
@@ -290,61 +340,58 @@ sha256sum -c SHA256SUMS</code></pre>
 
       <div class="install-panels">
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
-          <p class="install-desc">Binario precompilado x86_64; X11 o Wayland y OpenGL. No requiere Rust.</p>
+          <p class="install-desc"><span data-lang="es">Binario precompilado x86_64; X11 o Wayland y OpenGL. No requiere Rust.</span><span data-lang="en">Prebuilt x86_64 binary; X11 or Wayland and OpenGL. Rust not required.</span></p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Linux" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23 -o jet-linux.sh
+            <pre role="region" aria-label="Comandos de instalación en Linux" data-aria-es="Comandos de instalación en Linux" data-aria-en="Linux install commands" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.23 -o jet-linux.sh
 sh jet-linux.sh</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-linux" aria-label="Copiar comandos de instalación en Linux">
-              <span class="copy-btn-text">Copiar</span>
+              <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
             </button>
             <p class="copy-feedback" role="status" data-copy-feedback></p>
           </div>
-          <p class="install-note">Se instala en <code>~/.local/bin</code> sin privilegios.</p>
+          <p class="install-note"><span data-lang="es">Se instala en</span><span data-lang="en">Installs to</span> <code>~/.local/bin</code> <span data-lang="es">sin privilegios.</span><span data-lang="en">without root privileges.</span></p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0" data-panel="macos" hidden>
-          <p class="install-desc">Apple Silicon e Intel; si no hay binario, compila la fuente con Rust ≥ 1.85 y Xcode Command Line Tools.</p>
+          <p class="install-desc"><span data-lang="es">Apple Silicon e Intel; si no hay binario, compila la fuente con Rust ≥ 1.85 y Xcode Command Line Tools.</span><span data-lang="en">Apple Silicon and Intel; if no binary is available, build from source with Rust ≥ 1.85 and Xcode Command Line Tools.</span></p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en macOS" tabindex="0"><code id="install-macos">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23 -o jet-macos.sh
+            <pre role="region" aria-label="Comandos de instalación en macOS" data-aria-es="Comandos de instalación en macOS" data-aria-en="macOS install commands" tabindex="0"><code id="install-macos">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.23 -o jet-macos.sh
 sh jet-macos.sh</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-macos" aria-label="Copiar comandos de instalación en macOS">
-              <span class="copy-btn-text">Copiar</span>
+              <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
             </button>
             <p class="copy-feedback" role="status" data-copy-feedback></p>
           </div>
-          <p class="install-note">Se instala en <code>~/.local/bin</code> sin privilegios.</p>
+          <p class="install-note"><span data-lang="es">Se instala en</span><span data-lang="en">Installs to</span> <code>~/.local/bin</code> <span data-lang="es">sin privilegios.</span><span data-lang="en">without root privileges.</span></p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
-          <p class="install-desc">Binario precompilado para Windows 10/11 x86_64. No requiere Rust ni Build Tools.</p>
+          <p class="install-desc"><span data-lang="es">Binario precompilado para Windows 10/11 x86_64. No requiere Rust ni Build Tools.</span><span data-lang="en">Prebuilt x86_64 binary for Windows 10/11. No Rust or Build Tools required.</span></p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Windows" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23 -o jet-windows.ps1
+            <pre role="region" aria-label="Comandos de instalación en Windows" data-aria-es="Comandos de instalación en Windows" data-aria-en="Windows install commands" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.23 -o jet-windows.ps1
 powershell -File jet-windows.ps1</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-windows" aria-label="Copiar comandos de instalación en Windows">
-              <span class="copy-btn-text">Copiar</span>
+              <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
             </button>
             <p class="copy-feedback" role="status" data-copy-feedback></p>
           </div>
-          <p class="install-note">También hay ZIP portable con <code>jet.exe</code> y <code>team.exe</code>.</p>
+          <p class="install-note"><span data-lang="es">También hay ZIP portable con</span><span data-lang="en">A portable ZIP is also available with</span> <code>jet.exe</code> <span data-lang="es">y</span><span data-lang="en">and</span> <code>team.exe</code>.</p>
           <p class="install-caveat">
-            <strong>Windows puede avisar al ejecutarlo.</strong> El instalador no está firmado con
-            Authenticode, así que SmartScreen (o el aviso de «editor desconocido») aparecerá aunque el
-            archivo sea el nuestro. Antes de abrirlo, compara su SHA-256 con <code>SHA256SUMS</code> y
-            verifica la firma GPG; si coincide, el aviso es esperado:
-            <em>Más información</em> → <em>Ejecutar de todos modos</em>.
+            <strong><span data-lang="es">Windows puede avisar al ejecutarlo.</span><span data-lang="en">Windows may warn you when you run it.</span></strong> <span data-lang="es">El instalador no está firmado con Authenticode, así que SmartScreen (o el aviso de «editor desconocido») aparecerá aunque el archivo sea el nuestro. Antes de abrirlo, compara su SHA-256 con</span><span data-lang="en">The installer is not Authenticode-signed, so SmartScreen (or the “unknown publisher” warning) will appear even though the file is ours. Before opening it, compare its SHA-256 with</span> <code>SHA256SUMS</code> <span data-lang="es">y verifica la firma GPG; si coincide, el aviso es esperado:</span><span data-lang="en">and verify the GPG signature; if it matches, the warning is expected:</span>
+            <em><span data-lang="es">Más información</span><span data-lang="en">More info</span></em> → <em><span data-lang="es">Ejecutar de todos modos</span><span data-lang="en">Run anyway</span></em>.
           </p>
         </div>
       </div>
 
       <p class="install-cta" data-reveal>
-        <a href="https://github.com/ekbfjefbfb/JETs#requisitos" target="_blank" rel="noopener">Requisitos</a>
-        <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">Compilar a mano</a>
+        <a href="https://github.com/ekbfjefbfb/JETs#requisitos" target="_blank" rel="noopener"><span data-lang="es">Requisitos</span><span data-lang="en">Requirements</span></a>
+        <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener"><span data-lang="es">Compilar a mano</span><span data-lang="en">Build manually</span></a>
       </p>
 
       <div class="auth-guide" data-reveal>
-        <p class="auth-guide-label" id="auth-cmd-label">GitHub <span>opcional</span></p>
+        <p class="auth-guide-label" id="auth-cmd-label">GitHub <span><span data-lang="es">opcional</span><span data-lang="en">optional</span></span></p>
         <div class="copy-field">
           <pre class="copy-field-code" aria-labelledby="auth-cmd-label"><code id="auth-command">jet github login --native</code></pre>
           <button class="copy-btn" type="button" data-copy-target="auth-command" aria-label="Copiar comando de conexión">
-            <span class="copy-btn-text">Copiar</span>
+            <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
           </button>
           <p class="copy-feedback" role="status" data-copy-feedback></p>
         </div>
@@ -354,16 +401,16 @@ powershell -File jet-windows.ps1</code></pre>
     <!-- ─────────────────────── CIERRE ─────────────────────── -->
     <section class="final-cta" aria-labelledby="final-title">
       <div class="final-cta-copy" data-reveal data-stagger>
-        <p class="eyebrow">Sin cuenta, sin servidor</p>
-        <h2 id="final-title">Lleva tus agentes a una sola ventana</h2>
-        <p class="section-lede">Descarga JET, abre tu repositorio y empieza la primera tarea.</p>
+        <p class="eyebrow"><span data-lang="es">Sin cuenta, sin servidor</span><span data-lang="en">No account, no server</span></p>
+        <h2 id="final-title"><span data-lang="es">Lleva tus agentes a una sola ventana</span><span data-lang="en">Bring your agents into one window</span></h2>
+        <p class="section-lede"><span data-lang="es">Descarga JET, abre tu repositorio y empieza la primera tarea.</span><span data-lang="en">Download JET, open your repository, and start your first task.</span></p>
         <div class="final-cta-actions">
-          <a class="btn btn-primary" href="#descargar">Descargar JET</a>
-          <a class="btn btn-ghost" href="#producto">Ver la demo</a>
+          <a class="btn btn-primary" href="#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+          <a class="btn btn-ghost" href="#producto"><span data-lang="es">Ver la demo</span><span data-lang="en">Watch the demo</span></a>
         </div>
       </div>
       <div class="final-cta-media" data-reveal>
-        <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" poster="assets/jet-poster.webp" data-lazy-video>
+        <video class="final-cta-video" muted loop playsinline aria-hidden="true" preload="none" data-poster="assets/jet-poster.webp" data-lazy-video>
           <source src="assets/jet-loop.webm" type="video/webm" />
           <source src="assets/jet-loop.mp4" type="video/mp4" />
         </video>
@@ -375,14 +422,15 @@ powershell -File jet-windows.ps1</code></pre>
   <footer class="site-foot" data-reveal>
     <div class="foot-brand">
       <img src="assets/jet.svg" width="22" height="22" alt="" />
-      <span>JET equipo y terminal</span>
+      <span><span data-lang="es">JET equipo y terminal</span><span data-lang="en">JET team and terminal</span></span>
     </div>
-    <p class="foot-note">Sin servidor ni telemetría</p>
-    <nav class="foot-nav" aria-label="Pie">
-      <a href="mailto:proyectosdenuevos@gmail.com">Contacto</a>
+    <p class="foot-note"><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></p>
+    <nav class="foot-nav" aria-label="Pie" data-aria-es="Pie" data-aria-en="Footer">
+      <a href="mailto:proyectosdenuevos@gmail.com"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
-      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener">Licencia MPL-2.0</a>
+      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener"><span data-lang="es">Licencia MPL-2.0</span><span data-lang="en">MPL-2.0 License</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
     </nav>
   </footer>
 

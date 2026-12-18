@@ -23,6 +23,18 @@
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduceMotion = motionQuery.matches;
+  function currentLang() { return document.documentElement.lang === "en" ? "en" : "es"; }
+  var UI_TEXT = {
+    es: {
+      play: "Demo", pause: "Pausa", resume: "Continuar", repeat: "Repetir",
+      playAria: "Reproducir demo", pauseAria: "Pausar demo", resumeAria: "Continuar demo", repeatAria: "Repetir demo",
+    },
+    en: {
+      play: "Demo", pause: "Pause", resume: "Resume", repeat: "Replay",
+      playAria: "Play demo", pauseAria: "Pause demo", resumeAria: "Resume demo", repeatAria: "Replay demo",
+    },
+  };
+  var playMode = "idle";
   var gsapReady = window.gsap && window.ScrollTrigger;
   var indexEl = cinema.querySelector("[data-cinema-index]");
   var titleEl = cinema.querySelector("[data-cinema-title]");
@@ -38,19 +50,27 @@
   if (playButton) { playButton.setAttribute("aria-controls", frameLayer.id); }
   if (fallback) {
     fallback.addEventListener("error", function () {
-      if (/\.webp(?:$|\?)/.test(fallback.src)) { fallback.src = "screenshots/tasks.png"; }
+      if (/\.webp(?:$|\?)/.test(fallback.src)) {
+        fallback.removeAttribute("srcset");
+        fallback.removeAttribute("sizes");
+        fallback.src = "screenshots/tasks.png";
+      }
     }, { once: true });
-    if (fallback.complete && !fallback.naturalWidth) { fallback.src = "screenshots/tasks.png"; }
+    if (fallback.complete && !fallback.naturalWidth) {
+      fallback.removeAttribute("srcset");
+      fallback.removeAttribute("sizes");
+      fallback.src = "screenshots/tasks.png";
+    }
   }
 
   // Secuencia de 40 fotogramas: 10 por vista, mezclados en capas CSS.
   var FRAME_COUNT = 40;
   var PER_SEGMENT = 10;
   var frames = [
-    { title: "Tablero",  caption: "Bandeja enfocada" },
-    { title: "Chat",     caption: "Presencia en directo" },
-    { title: "Detalle",  caption: "Inspector lateral" },
-    { title: "GitHub",   caption: "Cuenta e incidencias" },
+    { es: { title: "Tablero", caption: "Bandeja enfocada" }, en: { title: "Board", caption: "Focused inbox" } },
+    { es: { title: "Chat", caption: "Presencia en directo" }, en: { title: "Chat", caption: "Live presence" } },
+    { es: { title: "Detalle", caption: "Inspector lateral" }, en: { title: "Detail", caption: "Side inspector" } },
+    { es: { title: "GitHub", caption: "Cuenta e incidencias" }, en: { title: "GitHub", caption: "Account and issues" } },
   ];
 
   var images = [];
@@ -149,12 +169,13 @@
     }
   }
 
-  function setLabel(index) {
-    if (index === lastLabel || !frames[index]) { return; }
+  function setLabel(index, force) {
+    if ((!force && index === lastLabel) || !frames[index]) { return; }
     lastLabel = index;
+    var copy = frames[index][currentLang()] || frames[index].es;
     if (indexEl) { indexEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(frames.length).padStart(2, "0"); }
-    if (titleEl) { titleEl.textContent = frames[index].title; }
-    if (captionEl) { captionEl.textContent = frames[index].caption; }
+    if (titleEl) { titleEl.textContent = copy.title; }
+    if (captionEl) { captionEl.textContent = copy.caption; }
     chapterEls.forEach(function (el, i) {
       var active = i === index;
       el.classList.toggle("is-active", active);
@@ -209,17 +230,19 @@
 
   function setPlayUI(mode) {
     if (!playButton) { return; }
-    var label = "Demo";
-    var aria = "Reproducir demo";
+    playMode = mode;
+    var copy = UI_TEXT[currentLang()];
+    var label = copy.play;
+    var aria = copy.playAria;
     if (mode === "playing") {
-      label = "Pausa";
-      aria = "Pausar demo";
+      label = copy.pause;
+      aria = copy.pauseAria;
     } else if (mode === "complete") {
-      label = "Repetir";
-      aria = "Repetir demo";
+      label = copy.repeat;
+      aria = copy.repeatAria;
     } else if (mode === "paused" || (progress > 0.02 && progress < 0.98)) {
-      label = "Continuar";
-      aria = "Continuar demo";
+      label = copy.resume;
+      aria = copy.resumeAria;
     }
     playButton.classList.toggle("is-playing", mode === "playing");
     playButton.setAttribute("aria-label", aria);
@@ -580,6 +603,10 @@
   } else if (typeof motionQuery.addListener === "function") {
     motionQuery.addListener(handleMotionChange);
   }
+  document.addEventListener("jet:langchange", function () {
+    if (lastLabel >= 0) { setLabel(lastLabel, true); }
+    if (playButton) { setPlayUI(playMode); }
+  });
 
   function scheduleResize() {
     if (resizeFrame) { return; }
@@ -618,6 +645,8 @@
     frameNodes = [null, null];
     if (fallback) { fallback.removeAttribute("aria-hidden"); }
     progress = 0;
+    lastLabel = -1;
+    setLabel(0, true);
     render(0);
     if (chapterList) { chapterList.hidden = true; }
     chapterButtons.forEach(function (button) { button.disabled = true; });

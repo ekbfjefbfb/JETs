@@ -9,6 +9,89 @@
   var hero = document.querySelector(".hero");
   var heroAmbientInner = document.querySelector(".hero-ambient-inner");
 
+  /* ── Idioma: detección en <head> (español para es-*, inglés para el resto) ── */
+  var I18N = {
+    es: {
+      copy: "Copiar",
+      copied: "Copiado",
+      retry: "Reintenta",
+      copiedFeedback: "Comando copiado al portapapeles",
+      failedFeedback: "No se pudo copiar. Selecciona el comando y cópialo a mano",
+      copiedAria: "Comando copiado",
+      retryAria: "No se pudo copiar. Reintenta",
+      opensNewTab: "abre en pestaña nueva",
+      switchLang: "Cambiar idioma a inglés",
+      copyAria: {
+        "install-linux": "Copiar comandos de instalación en Linux",
+        "install-macos": "Copiar comandos de instalación en macOS",
+        "install-windows": "Copiar comandos de instalación en Windows",
+        "auth-command": "Copiar comando de conexión",
+      },
+      reco: {
+        recommended: "Recomendado para ti",
+        full: "Descargar JET completo",
+        desktopLabel: "Aplicación de escritorio",
+        desktopName: "JET para Windows, macOS y Linux",
+        desktopHint: "Ábrela desde un equipo de escritorio",
+        versions: "Ver versiones",
+        platforms: {
+          linux: { name: "JET para Linux", hint: "AppImage precompilado para Linux x86_64" },
+          macos: { name: "JET para macOS", hint: "Apple Silicon e Intel; fuente verificada si no hay binario" },
+          windows: { name: "JET para Windows", hint: "Instalador completo: jet.exe + team.exe" },
+        },
+      },
+    },
+    en: {
+      copy: "Copy",
+      copied: "Copied",
+      retry: "Retry",
+      copiedFeedback: "Command copied to clipboard",
+      failedFeedback: "Could not copy. Select the command and copy it manually",
+      copiedAria: "Command copied",
+      retryAria: "Could not copy. Try again",
+      opensNewTab: "opens in a new tab",
+      switchLang: "Switch language to Spanish",
+      copyAria: {
+        "install-linux": "Copy Linux install commands",
+        "install-macos": "Copy macOS install commands",
+        "install-windows": "Copy Windows install commands",
+        "auth-command": "Copy connection command",
+      },
+      reco: {
+        recommended: "Recommended for you",
+        full: "Download full JET",
+        desktopLabel: "Desktop application",
+        desktopName: "JET for Windows, macOS, and Linux",
+        desktopHint: "Open it on a desktop computer",
+        versions: "View releases",
+        platforms: {
+          linux: { name: "JET for Linux", hint: "Prebuilt AppImage for Linux x86_64" },
+          macos: { name: "JET for macOS", hint: "Apple Silicon and Intel; verified source if no binary" },
+          windows: { name: "JET for Windows", hint: "Complete installer: jet.exe + team.exe" },
+        },
+      },
+    },
+  };
+
+  function currentLang() { return document.documentElement.lang === "en" ? "en" : "es"; }
+  function t() { return I18N[currentLang()]; }
+
+  function applyStaticLanguage() {
+    var lang = currentLang();
+    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+      var value = el.getAttribute(lang === "en" ? "data-aria-en" : "data-aria-es");
+      if (value) { el.setAttribute("aria-label", value); }
+    });
+    document.querySelectorAll("[data-alt-en]").forEach(function (el) {
+      var value = el.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-es");
+      if (value) { el.setAttribute("alt", value); }
+    });
+    document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", t().switchLang);
+    });
+  }
+  applyStaticLanguage();
+
   /* ── Reveals escalonados: el índice lo consume CSS, sin releer layout ── */
   document.querySelectorAll("[data-reveal][data-stagger]").forEach(function (group) {
     Array.prototype.forEach.call(group.children, function (child, index) {
@@ -199,6 +282,10 @@
       entries.forEach(function (entry) {
         var video = entry.target;
         video._inView = entry.isIntersecting;
+        if (entry.isIntersecting && !video.poster) {
+          var poster = video.getAttribute("data-poster");
+          if (poster) { video.poster = poster; }
+        }
         if (entry.isIntersecting && !reduceMotion) {
           var promise = video.play();
           if (promise && typeof promise.catch === "function") { promise.catch(function () {}); }
@@ -208,6 +295,11 @@
       });
     }, { rootMargin: "200px 0px" });
     lazyVideos.forEach(function (video) { videoObserver.observe(video); });
+  } else {
+    lazyVideos.forEach(function (video) {
+      var poster = video.getAttribute("data-poster");
+      if (poster) { video.poster = poster; }
+    });
   }
 
   /* ── Tabs de instalación (patrón WAI-ARIA) ── */
@@ -244,21 +336,9 @@
 
   /* ── Detección de sistema para la descarga recomendada ── */
   var PLATFORMS = {
-    linux: {
-      name: "JET para Linux",
-      hint: "AppImage precompilado para Linux x86_64",
-      file: "jet-" + VERSION + "-linux-x86_64.AppImage",
-    },
-    macos: {
-      name: "JET para macOS",
-      hint: "Apple Silicon e Intel; fuente verificada si no hay binario",
-      file: "jet-macos.sh",
-    },
-    windows: {
-      name: "JET para Windows",
-      hint: "Instalador completo: jet.exe + team.exe",
-      file: "JET-Setup-" + VERSION + ".exe",
-    },
+    linux: { file: "jet-" + VERSION + "-linux-x86_64.AppImage" },
+    macos: { file: "jet-macos.sh" },
+    windows: { file: "JET-Setup-" + VERSION + ".exe" },
   };
 
   function detectPlatform() {
@@ -282,38 +362,46 @@
   var recoDownload = document.getElementById("reco-download");
   var heroDownload = document.getElementById("hero-download");
   var platform = detectPlatform();
-  if (platform && PLATFORMS[platform] && VERSION) {
-    var info = PLATFORMS[platform];
-    if (recoName) { recoName.textContent = info.name; }
-    if (recoHint) { recoHint.textContent = info.hint; }
-    if (recoLabel) { recoLabel.textContent = "Recomendado para ti"; }
-    [recoDownload, heroDownload].forEach(function (el) {
-      if (!el) { return; }
-      el.setAttribute("href", RELEASE + info.file + "?v=" + VERSION);
-      el.setAttribute("download", info.file);
-    });
-    var card = document.querySelector('[data-platform-card="' + platform + '"]');
-    if (card) {
-      card.classList.add("is-recommended");
-      var badge = card.querySelector(".download-card-badge");
-      if (badge) { badge.hidden = false; }
+
+  function applyPlatformUI(initial) {
+    var copy = t();
+    var info = platform && PLATFORMS[platform] && VERSION ? PLATFORMS[platform] : null;
+    if (info) {
+      var localized = copy.reco.platforms[platform];
+      if (recoName) { recoName.textContent = localized.name; }
+      if (recoHint) { recoHint.textContent = localized.hint; }
+      if (recoLabel) { recoLabel.textContent = copy.reco.recommended; }
+      if (initial) {
+        [recoDownload, heroDownload].forEach(function (el) {
+          if (!el) { return; }
+          el.setAttribute("href", RELEASE + info.file + "?v=" + VERSION);
+          el.setAttribute("download", info.file);
+        });
+        var card = document.querySelector('[data-platform-card="' + platform + '"]');
+        if (card) {
+          card.classList.add("is-recommended");
+          var badge = card.querySelector(".download-card-badge");
+          if (badge) { badge.hidden = false; }
+        }
+        // Continuidad: la pestaña de instalación arranca en el SO detectado,
+        // sin robar el foco al visitante.
+        var installTab = document.querySelector('.install-tab[data-platform="' + platform + '"]');
+        if (installTab) { activate(installTab, false); }
+      }
+    } else {
+      if (recoLabel) { recoLabel.textContent = copy.reco.desktopLabel; }
+      if (recoName) { recoName.textContent = copy.reco.desktopName; }
+      if (recoHint) { recoHint.textContent = copy.reco.desktopHint; }
+      // En un móvil o tablet no se ofrece un binario de escritorio: se ven las
+      // versiones disponibles sin fingir que hay algo instalable.
+      if (initial && recoDownload) {
+        recoDownload.setAttribute("href", "https://github.com/ekbfjefbfb/JETs/tree/main/downloads");
+        recoDownload.removeAttribute("download");
+      }
     }
-    // Continuidad: la pestaña de instalación por terminal arranca en el SO
-    // detectado, sin robar el foco al visitante.
-    var installTab = document.querySelector('.install-tab[data-platform="' + platform + '"]');
-    if (installTab) { activate(installTab, false); }
-  } else {
-    if (recoLabel) { recoLabel.textContent = "Aplicación de escritorio"; }
-    if (recoName) { recoName.textContent = "JET para Windows, macOS y Linux"; }
-    if (recoHint) { recoHint.textContent = "Ábrela desde un equipo de escritorio"; }
-    // En un móvil o tablet no se ofrece un binario de escritorio: se ven las
-    // versiones disponibles sin fingir que hay algo instalable.
-    if (recoDownload) {
-      recoDownload.setAttribute("href", "https://github.com/ekbfjefbfb/JETs/tree/main/downloads");
-      recoDownload.removeAttribute("download");
-      recoDownload.textContent = "Ver versiones";
-    }
+    if (recoDownload) { recoDownload.textContent = info ? copy.reco.full : copy.reco.versions; }
   }
+  applyPlatformUI(true);
 
   /* ── Copiar comando con feedback y fallback ── */
   function legacyCopy(text) {
@@ -337,13 +425,27 @@
     return ok;
   }
 
+  function copyAriaFor(btn) {
+    var copy = t();
+    return copy.copyAria[btn.getAttribute("data-copy-target")] || copy.copy;
+  }
+
+  function setCopyRest(btn) {
+    btn.classList.remove("is-copied");
+    var label = btn.querySelector(".copy-btn-text");
+    if (label) { label.textContent = t().copy; }
+    btn.setAttribute("aria-label", copyAriaFor(btn));
+    btn.setAttribute("data-copy-original-label", copyAriaFor(btn));
+  }
+
   function showFeedback(el, ok) {
     // El aviso vive junto al botón que lo provocó: con varios bloques
     // copiables en la página, un único aviso global mentiría de contexto.
+    var copy = t();
     var scope = (el && el.closest(".copy-field, .panel-command")) || document;
     var feedback = scope.querySelector("[data-copy-feedback]");
     if (feedback) {
-      feedback.textContent = ok ? "Comando copiado al portapapeles" : "No se pudo copiar. Selecciona el comando y cópialo a mano";
+      feedback.textContent = ok ? copy.copiedFeedback : copy.failedFeedback;
       feedback.classList.add("is-visible");
       window.clearTimeout(feedback._t);
       feedback._t = window.setTimeout(function () {
@@ -353,20 +455,21 @@
     if (el) {
       var label = el.querySelector(".copy-btn-text");
       el.classList.toggle("is-copied", ok);
-      if (label) { label.textContent = ok ? "Copiado" : "Reintenta"; }
-      el.setAttribute("aria-label", ok ? "Comando copiado" : "No se pudo copiar. Reintenta");
+      if (label) { label.textContent = ok ? copy.copied : copy.retry; }
+      el.setAttribute("aria-label", ok ? copy.copiedAria : copy.retryAria);
       window.clearTimeout(el._t);
       el._t = window.setTimeout(function () {
         el.classList.remove("is-copied");
-        if (label) { label.textContent = "Copiar"; }
-        el.setAttribute("aria-label", el.getAttribute("data-copy-original-label") || "Copiar");
+        var fresh = t();
+        if (label) { label.textContent = fresh.copy; }
+        el.setAttribute("aria-label", copyAriaFor(el));
       }, 1800);
     }
   }
 
   var copyBtns = document.querySelectorAll("[data-copy-target]");
   copyBtns.forEach(function (btn) {
-    btn.setAttribute("data-copy-original-label", btn.getAttribute("aria-label") || "Copiar");
+    setCopyRest(btn);
     btn.addEventListener("click", function () {
       var target = document.getElementById(btn.getAttribute("data-copy-target"));
       if (!target) { return; }
@@ -387,8 +490,68 @@
   });
 
   /* ── Enlaces externos: se anuncia que abren pestaña nueva ── */
-  document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
-    var label = (a.getAttribute("aria-label") || a.textContent || "").trim();
-    if (label) { a.setAttribute("aria-label", label + " abre en pestaña nueva"); }
+  function visibleLabel(el) {
+    var lang = currentLang();
+    var spans = el.querySelectorAll("[data-lang]");
+    for (var i = 0; i < spans.length; i += 1) {
+      if (spans[i].getAttribute("data-lang") === lang) {
+        return (spans[i].textContent || "").trim();
+      }
+    }
+    return (el.innerText || el.textContent || "").trim();
+  }
+
+  function applyExternalLabels() {
+    var suffix = t().opensNewTab;
+    document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+      var label = visibleLabel(a);
+      if (label) { a.setAttribute("aria-label", label + " " + suffix); }
+    });
+  }
+  applyExternalLabels();
+
+  /* ── Cambio de idioma sin recarga: conserva scroll, foco y estado ── */
+  function resetCopyUI() {
+    copyBtns.forEach(function (btn) {
+      window.clearTimeout(btn._t);
+      setCopyRest(btn);
+      var scope = btn.closest(".copy-field, .panel-command") || document;
+      var feedback = scope.querySelector("[data-copy-feedback]");
+      if (feedback) {
+        window.clearTimeout(feedback._t);
+        feedback.textContent = "";
+        feedback.classList.remove("is-visible");
+      }
+    });
+  }
+
+  function setLanguage(next, persist, trigger) {
+    var lang = next === "en" ? "en" : "es";
+    var before = trigger ? trigger.getBoundingClientRect().top : 0;
+    var applied = typeof window.__jetSetLang === "function" ? window.__jetSetLang(lang) : lang;
+    if (applied !== "es" && applied !== "en") {
+      applied = lang;
+      document.documentElement.lang = applied;
+    }
+    if (persist) {
+      try { window.localStorage.setItem("jet-lang", applied); } catch (_) {}
+    }
+    applyStaticLanguage();
+    applyPlatformUI(false);
+    resetCopyUI();
+    applyExternalLabels();
+    if (trigger) {
+      // El control pulsado no debe saltar bajo el puntero al reflowar el texto.
+      var after = trigger.getBoundingClientRect().top;
+      if (Math.abs(after - before) > 0.5) { window.scrollBy(0, after - before); }
+    }
+    document.dispatchEvent(new CustomEvent("jet:langchange", { detail: { lang: applied } }));
+    return applied;
+  }
+
+  document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLanguage(currentLang() === "es" ? "en" : "es", true, btn);
+    });
   });
 })();

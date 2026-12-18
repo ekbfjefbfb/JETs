@@ -120,7 +120,7 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
 });
 
 test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', async ({ browser }) => {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
   await openLanding(page);
   const live = await page.evaluate(() => {
     const css = (selector, prop) => {
@@ -158,6 +158,7 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
   const reduced = await browser.newPage({
     viewport: { width: 1440, height: 900 },
     reducedMotion: 'reduce',
+    locale: 'es-ES',
   });
   await openLanding(reduced);
   const frozen = await reduced.evaluate(() => {
@@ -187,10 +188,96 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
   await page.close();
 });
 
+test('inglés detectado por locale, cambio sin recarga y sin desbordes', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' });
+  const page = await context.newPage();
+  await openLanding(page);
+  const en = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    title: document.title,
+    h1: document.getElementById('hero-title').innerText.trim(),
+    demo: document.getElementById('hero-demo').innerText.trim(),
+    description: document.querySelector('meta[name="description"]').content,
+    reco: document.getElementById('reco-label').textContent,
+    copyAria: document.querySelector('#panel-linux .copy-btn').getAttribute('aria-label'),
+    copyText: document.querySelector('#panel-linux .copy-btn-text').textContent.trim(),
+    recoBtn: document.getElementById('reco-download').textContent.trim(),
+    navLabel: document.querySelector('.site-nav').getAttribute('aria-label'),
+    overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    dots: /[·•]/.test(document.body.innerText),
+    spanishVisible: [...document.querySelectorAll('[data-lang="es"]')].some((el) => getComputedStyle(el).display !== 'none'),
+  }));
+  expect(en.lang).toBe('en');
+  expect(en.title).toBe('JET team and terminal');
+  expect(en.h1).toBe('Your agents, your team, and your terminal in one window');
+  expect(en.demo).toBe('Watch demo');
+  expect(en.description).toContain('Native Rust desktop app');
+  expect(en.reco).toBe('Recommended for you');
+  expect(en.copyAria).toBe('Copy Linux install commands');
+  expect(en.copyText).toBe('Copy');
+  expect(en.recoBtn).toBe('Download full JET');
+  expect(en.navLabel).toBe('Main');
+  expect(en.overflowX).toBe(false);
+  expect(en.dots).toBe(false);
+  expect(en.spanishVisible).toBe(false);
+
+  await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
+  await expect(page.locator('[data-cinema-title]')).toHaveText('Board');
+
+  await page.evaluate(() => {
+    window.__langMarker = true;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+  await page.waitForFunction(() => document.querySelector('[data-cinema-title]').textContent === 'GitHub');
+  await page.locator('[data-lang-toggle]').click();
+  const toggled = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    marker: window.__langMarker === true,
+    h1: document.getElementById('hero-title').innerText.trim(),
+    toggle: document.querySelector('[data-lang-toggle]').getAttribute('aria-label'),
+    title: document.title,
+    copyText: document.querySelector('#panel-linux .copy-btn-text').textContent.trim(),
+    recoBtn: document.getElementById('reco-download').textContent.trim(),
+    cinemaTitle: document.querySelector('[data-cinema-title]').textContent,
+    cinemaCaption: document.querySelector('[data-cinema-caption]').textContent,
+    scrollY: window.scrollY,
+    maxScroll: Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+  }));
+  expect(toggled.lang).toBe('es');
+  expect(toggled.marker).toBe(true);
+  expect(toggled.h1).toBe('Tus agentes, tu equipo y tu terminal en una ventana');
+  expect(toggled.toggle).toBe('Cambiar idioma a inglés');
+  expect(toggled.title).toBe('JET equipo y terminal');
+  expect(toggled.copyText).toBe('Copiar');
+  expect(toggled.cinemaTitle).toBe('GitHub');
+  expect(toggled.cinemaCaption).toBe('Cuenta e incidencias');
+  expect(toggled.scrollY).toBeGreaterThan(toggled.maxScroll * 0.6);
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe('es');
+  await context.close();
+
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const ctx = await browser.newContext({ viewport, locale: 'en-US' });
+    const p = await ctx.newPage();
+    await openLanding(p);
+    const state = await p.evaluate(() => ({
+      lang: document.documentElement.lang,
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      navOut: document.querySelector('.site-nav').getBoundingClientRect().right > window.innerWidth + 1,
+      navOverlap: document.querySelector('.brand').getBoundingClientRect().right > document.querySelector('.site-nav').getBoundingClientRect().left,
+      heroClip: document.getElementById('hero-title').getBoundingClientRect().right <= window.innerWidth + 1,
+    }));
+    expect(state).toEqual({ lang: 'en', overflowX: false, navOut: false, navOverlap: false, heroClip: true });
+    await ctx.close();
+  }
+});
+
 test('el cinema recorre 01→04 y deja el frame final visible', async ({ browser }, testInfo) => {
   test.setTimeout(120_000);
   for (const viewport of viewports.filter((item) => item.name === '1440')) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, locale: 'es-ES' });
     await openLanding(page);
     await page.waitForTimeout(500);
     await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
@@ -402,7 +489,7 @@ test('detección de plataforma, descarga y pestaña de instalación por sistema'
   ];
 
   for (const item of cases) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, hasTouch: item.touch > 0 });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, hasTouch: item.touch > 0, locale: 'es-ES' });
     await context.addInitScript(({ ua, platform, touch }) => {
       Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => ua });
       Object.defineProperty(navigator, 'platform', { configurable: true, get: () => platform });
@@ -515,7 +602,7 @@ test('los capítulos de la demo llevan a su parte de la secuencia', async ({ pag
 });
 
 test('la última elección durante la carga manda sobre demo y scrub', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   const page = await context.newPage();
   let releaseAnchor;
   const anchorGate = new Promise((resolve) => { releaseAnchor = resolve; });
@@ -537,7 +624,7 @@ test('la última elección durante la carga manda sobre demo y scrub', async ({ 
   await expect(page.locator('[data-cinema]')).not.toHaveClass(/is-demo-playing/);
   await context.close();
 
-  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'es-ES' });
   const reduced = await reducedContext.newPage();
   let releaseReduced;
   const reducedGate = new Promise((resolve) => { releaseReduced = resolve; });
@@ -606,13 +693,13 @@ test('el fallback de copiado conserva foco y etiqueta accesible original', async
 });
 
 test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ browser, page }) => {
-  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'es-ES' });
   const reduced = await reducedContext.newPage();
   await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   await reduced.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await reduced.waitForTimeout(400);
   const reducedState = await reduced.evaluate(() => ({
-    cta: document.getElementById('hero-demo').textContent.trim(),
+    cta: document.getElementById('hero-demo').innerText.trim(),
     canPlay: document.querySelector('[data-cinema]').classList.contains('can-play'),
     buttonDisplay: getComputedStyle(document.querySelector('[data-cinema-play]')).display,
     visibleReveals: document.querySelectorAll('[data-reveal].is-visible').length,
@@ -725,21 +812,21 @@ test('clics rápidos mantienen coherentes capítulos, demo y pestañas', async (
 });
 
 test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) => {
-  const noGsapContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const noGsapContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await noGsapContext.route('**/vendor/*.js', (route) => route.abort());
   const noGsap = await noGsapContext.newPage();
   await noGsap.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   await noGsap.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await noGsap.waitForTimeout(500);
   const noGsapState = await noGsap.evaluate(() => ({
-    cta: document.getElementById('hero-demo').textContent.trim(),
+    cta: document.getElementById('hero-demo').innerText.trim(),
     canPlay: document.querySelector('[data-cinema]').classList.contains('can-play'),
     ready: document.querySelector('[data-cinema]').classList.contains('is-ready'),
   }));
   expect(noGsapState).toEqual({ cta: 'Ver demo', canPlay: false, ready: true });
   await noGsapContext.close();
 
-  const noImagesContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const noImagesContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await noImagesContext.route('**/screenshots/**/*.webp', (route) => route.abort());
   const noImages = await noImagesContext.newPage();
   await noImages.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
@@ -750,7 +837,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
     canvasOpacity: getComputedStyle(document.getElementById('cinema-canvas')).opacity,
     fallbackOpacity: getComputedStyle(document.querySelector('.cinema-fallback')).opacity,
     fallbackNaturalWidth: document.querySelector('.cinema-fallback').naturalWidth,
-    cta: document.getElementById('hero-demo').textContent.trim(),
+    cta: document.getElementById('hero-demo').innerText.trim(),
   }));
   expect(noImagesState.ready).toBe(false);
   expect(noImagesState.canvasOpacity).toBe('0');
@@ -767,7 +854,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   await expect(noImages.locator('.cinema-chapters')).toBeHidden();
   await noImagesContext.close();
 
-  const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false, locale: 'es-ES' });
   const noJs = await noJsContext.newPage();
   await noJs.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
   const noJsState = await noJs.evaluate(() => ({
@@ -786,7 +873,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
 });
 
 test('un frame ausente no invalida los demás ni la reproducción', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await context.route('**/screenshots/sequence/frame-002.webp', (route) => route.abort());
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
@@ -803,7 +890,7 @@ test('un frame ausente no invalida los demás ni la reproducción', async ({ bro
 test('axe WCAG 2.1 AA sin violaciones', async ({ browser }) => {
   test.setTimeout(120_000);
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 1000 }]) {
-    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, locale: 'es-ES' });
     await openLanding(page);
     await settleReveals(page);
     await page.addScriptTag({ path: axePath });

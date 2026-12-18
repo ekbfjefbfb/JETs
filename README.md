@@ -64,6 +64,7 @@ La suite cubre:
 - versión única: todos los enlaces de descarga coinciden con `data-version`;
 - `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
 - fondo ambiental del hero (planeta, órbita y auroras), marquesina de logos, scrollspy y ausencia de puntos decorativos;
+- detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
 - clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
 - elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
 - axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
@@ -96,6 +97,17 @@ La suite cubre:
 - El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
 - Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo.
 
+## Idioma
+
+- El `<head>` detecta `navigator.languages[0]` antes del primer pintado: español para `es-*` e
+  inglés para cualquier otro locale (incluido `en-*`). Actualiza `<html lang>`, título, descripción,
+  Open Graph y Twitter Card.
+- Todo el texto visible se sirve en español e inglés con `data-lang`; CSS muestra solo el idioma de
+  `<html lang>`, así que no hay parpadeo ni salto al cargar. Sin JavaScript queda el español.
+- El control del pie (`data-lang-toggle`) cambia ES/EN en caliente sin recargar: conserva el foco y
+  la posición del control, traduce textos dinámicos (plataforma recomendada, copia, cine, etiquetas
+  accesibles) y guarda la preferencia en `localStorage`.
+
 ## Fallbacks
 
 - Sin JavaScript: todo el contenido y los tres paneles de instalación son visibles; el CTA del hero apunta a `#descargar` (nunca a un binario de otro sistema), los capítulos y los botones Copiar inertes se ocultan, y los comandos quedan seleccionables.
@@ -117,7 +129,7 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 429 KB, LCP 1,96 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 305 KB, LCP 2,04 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 
