@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.28 — 2026-12-18
+
+### TUI cómoda: letra, color y tema JET para OpenCode
+
+- **Preferencias de terminal en Ajustes**: fuente JetBrains Mono u OpenMono,
+  tamaño 12–18 px (zoom 11–20 con `Ctrl/Cmd +`, `-`, `0`), interlineado
+  compacto/normal/amplio, aire interior, cursor bloque/barra/subrayado con
+  parpadeo opcional y color TrueColor/256/16 o `NO_COLOR`. Se guardan en
+  `.team/local.json` y se aplican en caliente; el alto de fila nunca recorta
+  glifos y la PTY se redimensiona con la nueva rejilla. Todo respeta
+  `JET_REDUCE_MOTION` y el parpadeo se apaga con movimiento reducido.
+- **Paleta ANSI con contraste validado**: 16 colores propios sobre el fondo
+  obsidiana `#0D0E11`, texto ≥ 15:1, cursor ≥ 7:1, colores ANSI 1–15 ≥ 4,5:1;
+  cuantización explícita de RGB a xterm-256 o ANSI-16 cuando se elige un modo
+  reducido y render monocromo con `NO_COLOR`.
+- **Tema y perfil JET para OpenCode**: instala el tema V2 completo
+  `~/.config/opencode/themes/jet.json` (grafito, superficies elevadas,
+  `@dialog`, sintaxis, diffs y Markdown semánticos) sin sobrescribir un tema
+  ajeno, e inyecta `OPENCODE_CLI_CONFIG_CONTENT` solo en procesos lanzados
+  desde JET: tema `jet`, animaciones según reduced-motion y modo calma opt-in
+  (Markdown renderizado, agrupación automática, diffs con ajuste, sin pistas
+  ni métricas, pensamiento oculto y scroll sin aceleración). El `cli.json`
+  global del usuario no se modifica.
+- **Otras CLIs**: todas las sesiones PTY heredan el entorno de color/terminal
+  (`TERM`, `COLORTERM`, `NO_COLOR`, `CLICOLOR`/`FORCE_COLOR` coherentes con el
+  modo elegido y `JET_REDUCE_MOTION`), además de la tipografía y el render de
+  JET. Documentado en `docs/TUI.md`.
+- Verificado: `cargo fmt --all -- --check`,
+  `cargo clippy --workspace --all-targets -- -D warnings`,
+  `cargo test --workspace -- --test-threads=1` (721 verdes / 7 ignoradas),
+  tema y config inline probados con OpenCode v2.3.0 real y capturas Xvfb de
+  JET con OpenCode, Ajustes → Terminal y TUI y zoom.
+
 ## 0.1.27 — 2026-12-18
 
 ### Bienvenida fiable en el arranque
