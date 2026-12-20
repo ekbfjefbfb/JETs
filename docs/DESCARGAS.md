@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.28-linux-x86_64.tar.gz`
-- `jet-0.1.28-linux-x86_64.AppImage`
-- `jet-0.1.28-windows-x86_64.zip`
-- `jet_0.1.28_amd64.deb`
-- `jet-0.1.28-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.30-linux-x86_64.tar.gz`
+- `jet-0.1.30-linux-x86_64.AppImage`
+- `jet-0.1.30-windows-x86_64.zip`
+- `jet_0.1.30_amd64.deb`
+- `jet-0.1.30-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas

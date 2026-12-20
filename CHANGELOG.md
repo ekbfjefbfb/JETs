@@ -1,5 +1,66 @@
 # Changelog
 
+## 0.1.30 — 2026-12-19
+
+### GitHub y Equipo: ciclo de vida completo sin fricción
+
+- **La conexión se mantiene viva**: login nativo por Device Flow siempre (app,
+  CLI y MCP), scope `offline_access` para tokens renovables y renovación
+  automática con `client_id` público sin `client_secret`. El worker de GitHub
+  despierta al entrar en la ventana de 60 s antes de caducar, reintenta cada
+  60 s si falla y reconcilia la identidad pendiente después de renovar. La UI
+  muestra «Sesión nativa · renovación automática · caduca …», «Sesión caducada ·
+  reconecta» y errores humanos (`incorrect_client_credentials`,
+  `bad_refresh_token`, `device_flow_disabled`) con acción para reconectar.
+- **Invitaciones recibidas**: el inspector lista las invitaciones de la cuenta
+  con repositorio, quién invita y permiso; **Aceptar** y **Rechazar** ejecutan
+  `PATCH`/`DELETE /user/repository_invitations/{id}` sin salir de JET. La
+  tarjeta del panel de Equipo muestra «N invitaciones recibidas» con acción
+  **Revisar**.
+- **Invitaciones enviadas**: cada pendiente del repositorio muestra **Cancelar
+  invitación** (`DELETE /repos/{owner}/{repo}/invitations/{id}`) cuando la
+  cuenta es administradora.
+- **Gestionar colaboradores**: **Quitar** aparece con permiso de administrador
+  y nunca para la propia cuenta; pide confirmación inline antes de llamar a
+  `DELETE /repos/{owner}/{repo}/collaborators/{username}`. Avisa de que no
+  borra el perfil local ni las tareas y traduce permisos/404/422 a mensajes
+  accionables.
+- **Desconectar y revocar**: **Desconectar** borra el token nativo, limpia
+  `github_account` del proyecto, retira el helper de Git y refresca la sesión
+  (también en CLI y MCP). **Revocar en GitHub** abre la página de autorizaciones
+  de la OAuth App con el `client_id` que emitió el token.
+- Documentado en `docs/GITHUB-UX.md` y `docs/github-auth.md` con fuentes de
+  GitHub Docs (OAuth Device Flow, caducidad/revocación, invitaciones y
+  colaboradores). Verificado con fmt, clippy `-D warnings`, 735 tests verdes /
+  7 ignorados, smoke visual en Xvfb del panel, modal, confirmación inline y
+  desconexión.
+
+## 0.1.29 — 2026-12-19
+
+### GitHub y Equipo: despliegue al pasar el cursor y conexión guiada
+
+- **Panel de Equipo con hover-intent**: pasar el cursor por la pila de avatares
+  de la cabecera despliega el panel tras 140 ms; se mantiene mientras el
+  puntero está en la pila o en la tarjeta (220 ms de gracia al salir) y se
+  cierra al salir. Un clic lo fija; otro clic, la X, `Esc` o un clic fuera lo
+  cierran y suprimen la reapertura por hover hasta abandonar la pila. Clic,
+  teclado y lector de pantalla conservan la ruta completa.
+- **Tarjeta de conexión GitHub en el panel**: estado real y una sola acción
+  contextual. **Conectar** inicia el OAuth nativo automáticamente y abre el
+  modal con el código/estado; **Elegir repo** abre GitHub con el nombre del
+  repositorio enfocado; **Verificar** refresca el acceso; **Gestionar** abre el
+  inspector; una sesión caducada muestra **Reconectar** y una autorización en
+  curso **Ver código**. Invitar sin sesión válida conecta primero GitHub en vez
+  de abrir un formulario condenado a fallar.
+- **Inspector GitHub con menos pasos**: foco automático en repositorio/nombre
+  y confirmación con Enter para conectar o crear; tras autorizar la cuenta el
+  foco pasa al siguiente paso. `begin_github_login` se comparte entre el modal
+  y la tarjeta del panel.
+- Documentado en `docs/GITHUB-UX.md` (revelación progresiva y alternativas de
+  teclado/clic al hover según NN/g). Verificado con fmt, clippy `-D warnings`,
+  `cargo test --workspace -- --test-threads=1` (724 verdes / 7 ignoradas),
+  build release y captura Xvfb abriendo el panel solo con movimiento del ratón.
+
 ## 0.1.28 — 2026-12-18
 
 ### TUI cómoda: letra, color y tema JET para OpenCode
