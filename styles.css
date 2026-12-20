@@ -65,7 +65,7 @@
 
   --u: 8px;
   --gutter: clamp(20px, 5vw, 48px);
-  --max: 1200px;
+  --max: 1600px;
 
   --fast: 140ms;
   --base: 200ms;
@@ -547,7 +547,7 @@ section {
   position: relative;
   z-index: 1;
   margin: clamp(32px, 4.5vw, 56px) auto 0;
-  max-width: 1040px;
+  max-width: 1440px;
   animation: hero-settle 820ms var(--ease-silk) 140ms both;
 }
 /* Sombra difusa neutra bajo la ventana; sin halo de color. */
@@ -898,7 +898,7 @@ section {
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  max-width: 920px;
+  max-width: 1040px;
   margin: 0 auto 18px;
   padding: clamp(24px, 3.2vw, 38px);
   border-radius: var(--radius-xl);
@@ -938,7 +938,7 @@ section {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  max-width: 1104px;
+  max-width: 1440px;
 }
 .download-card {
   display: flex;
