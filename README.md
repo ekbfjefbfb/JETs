@@ -76,7 +76,9 @@ La suite cubre:
 - Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real; los desplazamientos programáticos se cancelan al cambiar de capítulo o iniciar Play para que la última orden prevalezca.
 - `prefers-reduced-motion` desactiva demo, parallax, marquesina, órbita y animaciones continuas; el fondo queda estático y la franja de logos vuelve a rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
 - El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
-- Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo.
+- Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo. Se decodifican en tiempo libre para que el scroll nunca pague la decodificación.
+- El scroll no lee layout por frame: la altura del documento se mide al cambiar (ResizeObserver) y el parallax de puntero reutiliza el rectángulo del hero.
+- El vídeo de cierre entra y sale en negro, así el bucle no corta la imagen de golpe.
 
 ## Páginas
 

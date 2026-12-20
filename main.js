@@ -106,14 +106,26 @@
   var scrollBar = document.querySelector(".scroll-progress");
   var scrollFrame = 0;
 
+  // La altura del documento se mide cuando cambia, no en cada frame de scroll:
+  // leer scrollHeight por frame fuerza layout dentro del gesto.
+  var scrollMax = 1;
+  function measureScroll() {
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+  measureScroll();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(measureScroll).observe(document.body);
+  }
+  window.addEventListener("resize", measureScroll, { passive: true });
+  window.addEventListener("load", measureScroll);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measureScroll); }
+
   function syncScrollUI() {
     scrollFrame = 0;
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     if (head) { head.classList.toggle("is-scrolled", y > 24); }
     if (scrollBar) {
-      var root = document.documentElement;
-      var max = Math.max(1, root.scrollHeight - window.innerHeight);
-      var p = Math.max(0, Math.min(1, y / max));
+      var p = Math.max(0, Math.min(1, y / scrollMax));
       scrollBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
     }
     if (hero && !reduceMotion) {
@@ -162,10 +174,16 @@
     if (!pointerFrame) { pointerFrame = window.requestAnimationFrame(stepHeroPointer); }
   }
 
+  var heroRect = null;
+  function measureHeroRect() { heroRect = hero ? hero.getBoundingClientRect() : null; }
+  window.addEventListener("scroll", function () { heroRect = null; }, { passive: true });
+  window.addEventListener("resize", function () { heroRect = null; }, { passive: true });
+
   if (hero && heroAmbientInner && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointerenter", measureHeroRect);
     hero.addEventListener("pointermove", function (event) {
       if (reduceMotion) { return; }
-      var rect = hero.getBoundingClientRect();
+      var rect = heroRect || hero.getBoundingClientRect();
       if (!rect.width || !rect.height) { return; }
       var nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       var ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -290,7 +308,11 @@
       }
       if (heroAmbientInner) { heroAmbientInner.style.transform = ""; }
       if (hero) { hero.style.setProperty("--hero-shift", "0px"); }
-      lazyVideos.forEach(function (video) { video.pause(); });
+      lazyVideos.forEach(function (video) {
+        video.pause();
+        var card = video.closest(".final-cta-media");
+        if (card) { card.classList.remove("is-playing"); }
+      });
     } else {
       lazyVideos.forEach(function (video) {
         if (video._inView) {
@@ -315,10 +337,6 @@
       entries.forEach(function (entry) {
         var video = entry.target;
         video._inView = entry.isIntersecting;
-        if (entry.isIntersecting && !video.poster) {
-          var poster = video.getAttribute("data-poster");
-          if (poster) { video.poster = poster; }
-        }
         if (entry.isIntersecting && !reduceMotion) {
           var promise = video.play();
           if (promise && typeof promise.catch === "function") { promise.catch(function () {}); }
@@ -327,11 +345,12 @@
         }
       });
     }, { rootMargin: "200px 0px" });
-    lazyVideos.forEach(function (video) { videoObserver.observe(video); });
-  } else {
     lazyVideos.forEach(function (video) {
-      var poster = video.getAttribute("data-poster");
-      if (poster) { video.poster = poster; }
+      video.addEventListener("playing", function () {
+        var card = video.closest(".final-cta-media");
+        if (card) { card.classList.add("is-playing"); }
+      });
+      videoObserver.observe(video);
     });
   }
 

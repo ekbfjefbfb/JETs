@@ -10,6 +10,11 @@
   var stage = cinema && cinema.querySelector(".cinema-stage");
   if (!cinema || !canvas || !stage) { return; }
 
+  var sweepEl = document.createElement("div");
+  sweepEl.className = "cinema-sweep";
+  sweepEl.setAttribute("aria-hidden", "true");
+  stage.appendChild(sweepEl);
+
   var frameLayer = document.createElement("div");
   var frameWindow = document.createElement("div");
   frameLayer.className = "cinema-frame-layer";
@@ -133,6 +138,19 @@
     render(progress);
   }
 
+  var shownIndex = -1;
+  function loadedFrame(index) {
+    var img = images[index];
+    return img && img.complete && img.naturalWidth ? img : null;
+  }
+
+  function frameAtOrHold(index) {
+    var img = loadedFrame(index);
+    if (img) { shownIndex = index; return img; }
+    var held = shownIndex >= 0 ? loadedFrame(shownIndex) : null;
+    return held || nearestLoaded(index);
+  }
+
   function nearestLoaded(index) {
     if (images[index] && images[index].complete && images[index].naturalWidth) { return images[index]; }
     for (var offset = 1; offset < FRAME_COUNT; offset += 1) {
@@ -144,7 +162,7 @@
     return null;
   }
 
-  function presentFrames(first, second, blend, scale, pan) {
+  function presentFrames(first, second, blend) {
     if (frameNodes[0] !== first || frameNodes[1] !== second) {
       frameWindow.replaceChildren();
       frameNodes = [first, second];
@@ -158,15 +176,8 @@
       });
     }
 
-    var transform = "translate3d(" + pan.toFixed(2) + "px, 0, 0) scale(" + scale.toFixed(4) + ")";
-    if (first) {
-      first.style.opacity = "1";
-      first.style.transform = transform;
-    }
-    if (second) {
-      second.style.opacity = blend.toFixed(4);
-      second.style.transform = transform;
-    }
+    if (first) { first.style.opacity = "1"; }
+    if (second) { second.style.opacity = blend.toFixed(4); }
   }
 
   function setLabel(index, force) {
@@ -200,22 +211,19 @@
     if (!W || !H) { return; }
     p = Math.max(0, Math.min(1, p));
     // La luz recorre la escena y la ventana se abre con el scroll: solo
-    // transform, sin tocar layout ni añadir trabajo de pintura por frame.
-    stage.style.setProperty("--cinema-sweep", ((p * 282) - 100).toFixed(1) + "%");
+    // transform directo, sin invalidar estilo del subtree con variables.
+    sweepEl.style.transform = "translate3d(" + ((p * 282) - 100).toFixed(1) + "%, 0, 0)";
     frameWindow.style.transform = "scale(" + (0.955 + Math.min(1, p / 0.3) * 0.045).toFixed(4) + ")";
     var scaled = p * (FRAME_COUNT - 1);
     var frameIndex = Math.floor(scaled);
     var nextFrameIndex = Math.min(FRAME_COUNT - 1, frameIndex + 1);
     var blend = scaled - frameIndex;
 
-    var breath = Math.sin(p * Math.PI) * 0.01;
-    var scale = 1.03 - p * 0.03 + breath;
-    var pan = Math.sin(p * Math.PI) * 10;
-    var currentFrame = nearestLoaded(frameIndex);
-    var nextFrame = nearestLoaded(nextFrameIndex);
-    var firstFrame = currentFrame || nextFrame;
-    var secondFrame = currentFrame && nextFrame !== currentFrame ? nextFrame : null;
-    presentFrames(firstFrame, secondFrame, blend, scale, pan);
+    // Sin saltos hacia atrás: si el frame pedido aún no está, se conserva el
+    // último pintado. El crossfade solo ocurre entre vecinos reales.
+    var currentFrame = frameAtOrHold(frameIndex);
+    var nextFrame = loadedFrame(nextFrameIndex);
+    presentFrames(currentFrame, nextFrame && nextFrame !== currentFrame ? nextFrame : null, blend);
 
     var chapter = Math.min(frames.length - 1, Math.floor(scaled / PER_SEGMENT));
 
@@ -679,6 +687,12 @@
     img.onload = function () {
       images[index] = img;
       loaded += 1;
+      // Decodificar en tiempo libre: el scroll nunca paga la decodificación.
+      if (img.decode) {
+        var run = function () { img.decode().catch(function () {}); };
+        if (window.requestIdleCallback) { window.requestIdleCallback(run, { timeout: 1200 }); }
+        else { window.setTimeout(run, 120); }
+      }
       if (!anchorsReady && isAnchor(index)) { anchorDoneNow(); }
       finishFallbackCheck();
     };
