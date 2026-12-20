@@ -12,9 +12,10 @@ En una frase: **mide, avisa, corta, deja rastro**.
    cuenta tokens de entrada, salida, lectura y escritura de caché, y los
    atribuye a tarea, repositorio, agente y modelo. El almacén es SQLite en
    `.team/budget.db` (WAL).
-2. **Vigila** — tres números siempre visibles en la cabecera: gasto de hoy,
-   gasto de la tarea actual y restante del límite. El aviso al 80 % es discreto
-   (tono ámbar en la cifra y un aviso, no un dashboard).
+2. **Vigila** — el modal «Presupuesto de agentes» muestra tres tarjetas con el
+   gasto de hoy, el de la tarea actual y el restante del límite; el aviso al
+   80 % es discreto (un aviso y un toast, no un dashboard). El restante se lee
+   en verde suave mientras está sano, en rojo si hay corte o emergencia.
 3. **Corta** — al llegar al 100 % deniega la siguiente acción del agente con el
    motivo `Presupuesto agotado. Pide más o cambia de modelo.`, pausa la sesión o
    mata el proceso según la política. Hay topes independientes por tarea,
@@ -148,17 +149,24 @@ trabajo caro y respetar el corte; nunca debe rodearlo.
 
 ## UI nativa
 
-- **Cabecera limpia**: sin números de gasto ni widgets compitiendo.
+- **Cabecera limpia**: sin números de gasto ni widgets compitiendo. Archivos
+  vive en el rail lateral izquierdo, como en los editores de código.
 - **Detalle de tarea**: tarjeta suave «Presupuesto» con gasto y restante de la
-  tarea; al pasar el ratón despliega una tarjeta de resumen (hoy, tarea actual
-  y restante, aviso/corte) y al hacer clic abre el modal. También está en el
-  menú «…» de la tarea.
-- **Menú «Más»**: entrada «Presupuesto» que abre el modal de uso.
-- **Modal «Presupuesto de agentes»**: tarjetas de métricas, barra de límite,
-  aviso discreto, banda de corte con acciones de un clic, pestañas Resumen /
-  Políticas / Historial, exportación CSV/JSON a `.team/exports/` e interruptor
-  de emergencia. No se abre solo al cortar: avisa con un toast discreto y espera
-  a que la persona lo consulte.
+  tarea (radio 14, un solo nivel); al pasar el ratón despliega una tarjeta de
+  resumen compacta (hoy, tarea actual, restante, tokens sin precio y
+  aviso/corte) y al hacer clic abre el modal. También está en el menú «…» de la
+  tarea. Si solo hay tokens sin precio, el importe es `—`, nunca `$0.00`.
+- **Menú «Más»**: entrada «Presupuesto» que abre el modal de uso; todos los
+  menús y kebabs comparten iconos ProIcons, filas compactas (38 px) y apertura
+  suave anclada al botón, sin desbordar la pantalla ni saltar.
+- **Modal «Presupuesto de agentes»**: tres tarjetas de métricas de altura fija
+  (tokens en `M`/`B`/`T`, identificador de tarea como etiqueta), barra de
+  límite, aviso discreto, banda de corte con acciones de un clic, pestañas
+  Resumen / Políticas / Historial, exportación CSV/JSON a `.team/exports/` e
+  interruptor de emergencia. No se abre solo al cortar: avisa con un toast
+  discreto y espera a que la persona lo consulte.
+- **Estética**: obsidiana neutra; verde para éxito/salud, rojo para riesgo; el
+  antiguo acento dorado de agente/atención es platino monocromo.
 
 ## Límites conocidos
 

@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.1.37 — 2026-12-20
+
+### Pulido de UI: tarjetas honestas, menús suaves, rail de Archivos y Completadas
+
+- **Presupuesto en tarjetas**: `Hoy`, `Tarea actual` (con ID como etiqueta) y
+  `Restante del límite` tienen altura fija e igual, sin desbordes ni guiones
+  huérfanos. `format_tokens` usa `B`/`T` (`12.55B` en vez de `12553.85M`); si
+  solo hay tokens sin precio el importe es `—`, nunca `$0.00`; el restante sano
+  va en verde suave, el aviso en platino y el corte en rojo. Barra y foco de
+  pestañas con radio correcto; resumen al hover en un solo nivel (radio 14).
+- **Menús**: iconos ProIcons coherentes en todas las acciones (Editar, Archivar,
+  Bloquear, Enviar, Restaurar, Reabrir, etc.); filas compactas de 38 px, ancho
+  contenido, chevron en lugar de puntos suspensivos en tareas y apertura
+  animada desde el gatillo (seed de animación incluido), sin saltos ni
+  desbordes en ningún borde. Botones de acción a 32 px visuales con hit de
+  44 px; Reabrir/Restaurar sin tarjeta propia que compita con la fila.
+- **Archivos al rail izquierdo** estilo VS Code (44 px, indicador activo),
+  fuera de la cabecera; `Ctrl+4`/`Ctrl+P` siguen funcionando y el clic alterna
+  entre Archivos y la vista anterior.
+- **Completadas y Archivadas**: paneles más limpios con pestañas de alcance
+  redondeadas, breadcrumb `Archivadas`, filas con hover sutil y acción ghost
+  alineada; menú kebab con icono y sin huecos.
+- **Paleta**: el dorado/ámbar de agente y atención pasa a platino monocromo
+  (`#D6D6D8`); se conservan verde éxito y coral riesgo como únicas señales
+  semánticas de color.
+- **Verificación**: 765 tests en verde (311 app + 2 document_extractor + 39 CLI
+  + 5 backlog + 43 integración CLI + 4 e2e + 6 GitHub + 355 core), 7
+  ignorados; fmt y clippy `-D warnings` limpios; verificación visual Xvfb
+  1440×900 de rail, modal, detalle/hover, kebab, Completadas y Archivadas.
+
 ## 0.1.36 — 2026-12-20
 
 ### Presupuesto de agentes: mide, avisa, corta y deja rastro (local)
@@ -10,9 +40,9 @@
   transcripts), atribuye a tarea/repo/agente/modelo y deduplica por
   `external_id`. Tabla de precios fechada al 2026-12-20 con tarifas oficiales;
   si falta el precio se guardan tokens y `—`, nunca una cifra inventada.
-- **Vigilancia y corte**: tres números siempre visibles en la cabecera (hoy,
-  tarea actual, restante), aviso discreto al 80 %, corte al 100 % con límites
-  por tarea/repo/agente y tope duro mensual, `pause`/`kill`/`suggest_cheaper`,
+- **Vigilancia y corte**: tres números en tarjetas (hoy, tarea actual y
+  restante) sin invadir la cabecera, aviso discreto al 80 %, corte al 100 % con
+  límites por tarea/repo/agente y tope duro mensual, `pause`/`kill`/`suggest_cheaper`,
   interruptor de emergencia y salidas de un clic (subir límite o seguir con el
   modelo más barato durante una hora). Roles autorizados (`raise_roles`) con
   verificación en backend.
