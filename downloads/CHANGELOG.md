@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.1.34 — 2026-12-20
+
+### Claridad de paleta, cielo estrellado full-bleed y hover que despliega detalle
+
+- **Tipografía y contraste recuperan claridad**: el cuerpo pasa a **Geist Sans Medium (500)** real
+  (antes Regular se veía fino y borroso a 12–13 px sobre oscuro) y controles/etiquetas a SemiBold
+  (600). La escalera de superficies sube a obsidiana fría (`#080A0F → #30343E`), el texto principal
+  a `#F0F2F6` (≥16:1), secundario `#CCD1DA`, terciario `#B8BECA` y metatexto `#A0A7B5` (≥7:1 de
+  suelo). Se eliminan los grises apagados que hacían que tablero y Registro parecieran borrados.
+- **Registro con paleta semántica real**: tipos de evento con color por significado —información
+  azul `#84B2FA` (tareas tomadas, PR), creación lavanda `#BEA6F6`, éxito verde `#96D6B2`,
+  colaboración verde agua `#8ADED6`, avances hielo `#B2CEF2`, Git ámbar `#E2BE86` y bloqueo coral
+  `#FFB0B8`— siempre junto a su etiqueta textual. Filas de 48 px (58 px compacto), hora mono 12.5,
+  autor y mensaje legibles, hover tonal; filtros `Todo`/`Equipo`/`Git` en píldoras suaves de 44 px
+  con estado activo claro, sin subrayados.
+- **Centro y tablero**: títulos SemiBold 15.5, contexto 13.5 en `DIM` brillante, meta completa
+  (`#ID · Urgente · persona`) en 12.5 sin truncar el nombre, anillo de estado abierto más visible
+  y hover/selección con superficie acorde a la nueva escalera. El vacío central respira con la
+  misma jerarquía.
+- **Terminal legible con superficie propia**: fondo espacial profundo `#080A0F`, barra de sesión
+  elevada `#16181E` con hairline superior, texto base `#EEF1F6` y cursor `#7CBAFF`. Paleta ANSI de
+  16 colores renovada con todos los tonos ≥ **7:1 (AAA)** sobre el fondo; el suelo por celda de las
+  TUI (`ensure_readable_fg`) sube de 4.5 a **7:1** conservando el tono, por lo que los grises tenues
+  de OpenCode y otras TUI se leen sin convertirse en blanco. Tema `jet` de OpenCode alineado.
+- **Bienvenida con cielo estrellado nativo full-bleed**: fondo espacial `#04060C → #0B0F18` con
+  nebulosas tenues, ~370 estrellas mínimas deterministas (tres profundidades + banda de polvo
+  estelar) y barra superior transparente; el cielo llega hasta el borde superior sin corte de
+  46 px. Parpadeo/flotación muy lentos solo con movimiento permitido; con `JET_REDUCE_MOTION`
+  queda estático y sin repintados periódicos. Fondo pintado en la capa base de egui antes del
+  chrome, sin WebView.
+- **Hover que despliega información real**: al pasar el ratón o enfocar una tarjeta reciente se
+  revela la ruta real del proyecto dentro del mismo vidrio con fundido y deslizamiento leve, sin
+  mover el layout ni inventar datos. Pruebas egui de clic real actualizadas.
+- **Navegador lateral integrado**: investigado el estado del arte (VS Code Simple Browser usa
+  webview/iframe con limitaciones de foco y X-Frame-Options; `egui_webview` 0.3 exige eframe/egui
+  0.38 + wgpu y en Linux CEF >1 GiB; el overlay WebKitGTK/wry no es fiable en Wayland). Queda como
+  tarea JET-T2Z3EQ con arquitectura y fuentes; no se publica una integración a medias.
+- Verificado con `fmt --check`, `clippy --workspace --all-targets -D warnings`, suite completa del
+  workspace (**744 pasados / 7 ignorados / 0 fallos**) y capturas Xvfb antes/después de bienvenida
+  (con/sin recientes y hover), tablero, Registro y terminal con paleta ANSI real.
+
 ## 0.1.33 — 2026-12-20
 
 ### Bienvenida Apple HIG 2026 con fondo ambiental nativo; botones de Equipo siempre vivos
