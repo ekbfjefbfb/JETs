@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.1.31 — 2026-12-19
+
+### Colaboradores y tarjetas que responden; OpenCode legible dentro de JET
+
+- **Botones de colaboradores e invitaciones**: el avatar ya no reserva layout
+  con `ui.put` (ahora pinta con `paint_at`), así los chips del modal de invitar
+  no se solapan y su clic coincide con lo visible. El modal de invitar usa
+  `show_form_modal` con pie fijo: **Invitar** y **Cancelar** siempre visibles,
+  chips suaves sin borde duro y botón habilitado al elegir o escribir usuario.
+- **Tarjeta En curso**: la acción primaria (`Empezar`, `Continuar`, `Ver
+  agente`, `Desbloquear`) se registra con un hit real de 44 px sobre la fila,
+  fondo suave en píldora y foco visible; `Ver agente`/`Continuar` despliegan
+  la terminal a un mínimo de 56 % de la ventana (44 % de tablero) para que la
+  TUI respire. Confirmación inline de quitar colaborador en una sola línea
+  suave (`¿Quitar a @beto? Conserva su perfil y tareas.`).
+- **TUI de OpenCode sin fatiga visual dentro de JET**: suelo de contraste por
+  celda (4,5:1) que aclara u oscurece los grises tenues y `SGR 2` de las TUI
+  conservando el tono, sin tocar fondos ni colores que ya cumplen; `NO_COLOR`
+  sigue intacto.
+- Verificado con fmt, clippy `-D warnings`, tests del workspace (incluido clic
+  real egui en la acción de la tarjeta), smoke Xvfb de invitar/colaboradores y
+  captura de OpenCode más legible; artefactos 0.1.31 publicados en JETs e
+  instalados con `jet update`.
+
 ## 0.1.30 — 2026-12-19
 
 ### GitHub y Equipo: ciclo de vida completo sin fricción
