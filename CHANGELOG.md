@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.1.33 — 2026-12-20
+
+### Bienvenida Apple HIG 2026 con fondo ambiental nativo; botones de Equipo siempre vivos
+
+- **Inicio rediseñado**: columna única centrada ópticamente con el icono de la app,
+  título Semibold, subtítulo y una sola acción dominante. Sin recientes, **Elegir
+  carpeta** es una píldora perla de 52 px con icono de carpeta, sombra suave y
+  press state; con recientes, tarjetas de vidrio translúcido redondeadas (radio
+  16, sin borde) para **Continuar en …** y **Abrir …** (nombre, resumen real y
+  actividad, chevron, hover/foco y clic en toda la tarjeta), más **Elegir otra
+  carpeta** como píldora tonal de 44 px. El error de apertura se explica en un
+  panel suave debajo del atajo, sin modal.
+- **Fondo ambiental sin WebView**: degradado vertical obsidiana `BG_DEEP → BG`
+  con resplandores radiales suaves (azul frío, verde agua, ámbar y luz de
+  estudio) pintados con mallas egui y deriva lenta. Con `JET_REDUCE_MOTION` o
+  la preferencia del sistema queda completamente estático y sin repintados
+  periódicos; la animación de entrada es de 160 ms.
+- **Teclado y accesibilidad**: `Enter` continúa el reciente más reciente o elige
+  carpeta si no hay; `Ctrl/Cmd+O` elige carpeta; `Tab` recorre tarjetas y
+  píldoras y `Enter`/`Espacio` las activan. Tarjetas y píldoras son botones con
+  nombre accesible, foco visible y cursor de mano; el error se anuncia como
+  etiqueta. Textos i18n existentes sin claves nuevas.
+- **Botones de Equipo reparados tras modales**: el fondo de cierre y la tarjeta
+  compartían `Order::Foreground`; tras cerrar un modal con `Esc` o la X, el
+  orden de capas podía dejar el fondo encima y todos los clics caían en él. La
+  tarjeta se reafirma arriba en cada frame con `ctx.move_to_top`; verificado en
+  Xvfb que `Invitar colaborador` → `Esc` → `Invitar colaborador` reabre el modal
+  y `Revisar` abre el inspector de GitHub.
+- **Pruebas nuevas**: malla radial (vértices, caída de alfa y borde a cero),
+  deriva acotada y lenta, y clics reales egui sobre tarjetas reciente y
+  píldoras perla/tonal. `fmt`, `clippy -D warnings` y suite del workspace en
+  verde (743 tests / 7 ignoradas); smoke Xvfb con y sin recientes y error real
+  de proyecto corrupto.
+
 ## 0.1.32 — 2026-12-19
 
 ### Apple HIG: nada duro ni cuadrado

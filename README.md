@@ -43,7 +43,8 @@ La suite cubre:
 - opciones avanzadas de descarga plegadas bajo demanda;
 - versión única: todos los enlaces de descarga coinciden con `data-version`;
 - `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
-- fondo ambiental del hero (planeta, órbita y auroras), marquesina de logos, scrollspy y ausencia de puntos decorativos;
+- hero estático de producto (captura real con `preload`, sin fondo animado ni parallax), franja de logos estática, scrollspy y ausencia de puntos decorativos;
+- tema claro editorial: blanco, tinta, azul de acción y metadatos `color-scheme`/`theme-color` coherentes en landing y documentación;
 - detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
 - documentación (`docs.html`): enlace real desde el hero, bilingüe, axe sin violaciones y sin desbordes en 320, 390 y 1440;
 - clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
@@ -55,35 +56,36 @@ La suite cubre:
 
 | Ancho | Comportamiento |
 | --- | --- |
-| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con progreso arriba a la izquierda, demo arriba a la derecha y capítulos en dos columnas |
-| ≤760 | Una columna de descarga, marquesina de logos (rejilla de tres con movimiento reducido), hero de una columna |
-| 768 | Dos columnas de características, descarga aún en tres tarjetas |
-| 1024 | Hero de una columna amplia y cinema de escritorio |
-| 1440 | Ancho editorial máximo y validación principal del cinema |
+| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con barra inferior (copy, progreso y play) y capítulos en rejilla 2×2; logos en rejilla |
+| ≤760 | Hero de una columna, captura del hero a ancho completo con radios menores; descarga en una columna; capítulos de la demo en 2×2 |
+| 768 | Hero de una columna; descarga aún en una columna (corte en 900); cinema con barra bajo el marco |
+| 1024 | Hero centrado con captura de producto hasta 1040 px; cinema de escritorio |
+| 1440 | Ancho editorial máximo (1200 px) y validación principal del cinema |
 | Landscape | Hero compacto para conservar CTA y demo sobre el fold |
 
 ## Contrato de motion
 
-- El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15`. El mismo progreso abre la ventana y mueve un barrido de luz sobre la escena; el capítulo activo dibuja su hairline.
+- El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15` sobre un recorrido de `+=60%`. El escenario es un marco redondeado con los fotogramas a sangre; el progreso asienta el encuadre (`1.015 → 1`) y mueve un barrido de luz. El título, el capítulo y la barra de progreso viven bajo el marco en `.cinema-bar`.
 - El frame final termina visible, sin pin ni scroll-jacking.
-- El hero abre con una cortina simétrica en el titular y fundido escalonado del resto. Los reveals de sección son opacidad y máscara en titulares; nunca desplazan el layout.
-- El fondo del hero es un planeta obsidiana con dos órbitas de luz en sentidos opuestos, auroras y una corriente de luz diagonal (estela JET) en movimiento continuo (solo `transform`), con parallax suave de puntero y scroll. Sin canvas, sin partículas, sin estrellas y sin puntos decorativos.
-- La franja de herramientas es una marquesina continua con copia `aria-hidden` para un bucle sin salto; se pausa al pasar el puntero.
+- El hero es estático y producto primero: ceja azul, titular, entrada, dos CTAs, enlace discreto a documentación, línea de confianza y una captura real de la app (`screenshots/tasks-960.webp` con `srcset` 480/960/1440, `fetchpriority="high"` y `preload`). Solo un lavado estático azul/neutro muy sutil detrás; sin planeta, auroras, órbitas, estela, parallax de puntero ni `--hero-shift`.
+- La captura del hero se anima al entrar con opacidad y un desplazamiento corto (`hero-settle`); los reveals de sección son opacidad y un desplazamiento mínimo; nunca desplazan el layout.
+- La franja de herramientas es una lista estática (`ul.logo-strip`) con los seis logos, sin copia ni marquesina; los logos se reparten centrados y pasan a rejilla en móvil.
 - La navegación marca la sección visible con `aria-current="location"` y un subrayado que sigue al scroll.
 - El vídeo del cierre vive en una tarjeta junto al texto, con `preload="none"` y reproducción solo cuando entra en pantalla; con movimiento reducido se queda en su póster.
 - Los capítulos `01–04` son botones: llevan a su tramo del scrub; sin scrub (movimiento reducido) el salto es directo.
 - El demo es voluntario: `Ver demo` reproduce 01→04; el botón permite pausar, continuar y repetir.
 - Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real; los desplazamientos programáticos se cancelan al cambiar de capítulo o iniciar Play para que la última orden prevalezca.
-- `prefers-reduced-motion` desactiva demo, parallax, marquesina, órbita y animaciones continuas; el fondo queda estático y la franja de logos vuelve a rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
+- `prefers-reduced-motion` desactiva demo, animaciones de entrada, reveals y transiciones; el hero y el resplandor quedan estáticos y la franja de logos sigue en rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
 - El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
 - Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo. Se decodifican en tiempo libre para que el scroll nunca pague la decodificación.
-- El scroll no lee layout por frame: la altura del documento se mide al cambiar (ResizeObserver) y el parallax de puntero reutiliza el rectángulo del hero.
+- El scroll no lee layout por frame: la altura del documento se mide al cambiar (ResizeObserver) y el cinema solo escribe `transform` y `opacity`.
+- El póster del vídeo de cierre (`loading="lazy"`) queda encima mientras el vídeo carga y se disuelve durante 600 ms cuando ya está pintando; sin movimiento reducido el vídeo se oculta y el póster permanece.
 - El vídeo de cierre entra y sale en negro, así el bucle no corta la imagen de golpe.
 
 ## Páginas
 
 - `index.html`: la landing.
-- `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens, cabecera y pie con la landing; `docs.css` define la retícula del artículo, el índice sticky con sección activa y la escena ambiental del hero.
+- `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens claros, cabecera y pie con la landing (`--max` de 1200 px); `docs.css` define la retícula del artículo, el índice sticky con sección activa en azul y el lavado estático del hero (`docs-glow`).
 
 ## Idioma
 
@@ -105,7 +107,7 @@ La suite cubre:
 
 ## Versión y enlaces de descarga
 
-`<html data-version="0.1.32">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
+`<html data-version="0.1.33">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
 
 ## Presupuesto de rendimiento
 
@@ -117,16 +119,25 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local (2026-12-18, Chromium, 4G, CPU 4×): 305 KB, LCP 2,04 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+Última medición local (2026-12-19, Chromium, 4G, CPU 4×): 309 KB (316 854 bytes), LCP 0,93 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 
-Monocromo estricto: escala de grises neutra, sin azul ni ámbar decorativo, una sola superficie con
-desenfoque (la cabecera) y una escala única de radios (4/8/12/16). Jerarquía editorial con Geist,
-proporción áurea en la retícula y movimiento ease-out sin rebotes.
+Tema claro editorial inspirado en Apple HIG y apple.com: blanco `#ffffff` y gris `#f5f5f7` en
+bandas alternas, tinta `#1d1d1f`, grises secundarios `#6e6e73`/`#515154`, hairlines `#d2d2d7`,
+azul de acción `#0071e3` solo en píldoras primarias y azul de enlace `#0066cc` en enlaces y
+controles de texto; cierre en negro `#000000` con `#f5f5f7`/`#a1a1a6`. Contraste AA en texto
+normal (AAA en tinta sobre blanco) y objetivos táctiles de 44 px. Escala de radios
+(10/14/22/28 px más píldora), Geist con fallback al sistema y movimiento ease-out sin rebotes.
+La cabecera es la única superficie translúcida (`rgba(255,255,255,.8)` con blur); los controles
+segmentados usan pista `#e8e8ed` y pulgar blanco.
 
 Reglas aplicadas:
 
+- **Producto primero.** El hero muestra la app real en un marco oscuro redondeado con sombra
+  neutra difusa y una captura optimizada (`srcset` y `preload`), no un fondo decorativo. La ceja
+  del hero es texto azul sin cápsula; las secciones alternan blanco, gris y negro para separar
+  descarga, instalación y cierre sin adornos.
 - **Una acción por sección.** El hero lleva a descargar o ver la demo; Descargar entrega binarios;
   Instalar entrega comandos. Las opciones secundarias de cada plataforma viven en `Más opciones`.
 - **Divulgación progresiva.** La tarjeta recomendada muestra una sola acción primaria y una insignia
@@ -135,8 +146,7 @@ Reglas aplicadas:
   ofrece un binario de otro sistema. El capítulo de la demo es un control real.
 - **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y MPL-2.0 aparecen en el hero y en la
   zona de descarga, donde nace el miedo a un binario ajeno.
-- **Fondo con vida, sin ruido**: el hero lleva un planeta obsidiana con órbitas, auroras y estela JET sobre el
-  que el texto mantiene contraste AAA (medido también contra el fondo renderizado). Fuera del hero
-  la superficie es sólida; sin canvas, sin estrellas, sin puntos ni separadores con punto medio. La
-  jerarquía la llevan la tipografía y los hairlines; el movimiento es continuo y solo compone
-  `transform`, `opacity` o `clip-path`.
+- **Fondo con vida, sin ruido**: un lavado estático muy sutil azul/neutro detrás del hero y de la
+  captura. Fuera de ahí la superficie es sólida; sin canvas, sin partículas, sin estrellas y sin
+  puntos ni separadores con punto medio. La jerarquía la llevan la tipografía, los marcos, los
+  hairlines y el azul contenido; el movimiento solo compone `transform`, `opacity` o `clip-path`.

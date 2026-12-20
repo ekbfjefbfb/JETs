@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.32-linux-x86_64.tar.gz`
-- `jet-0.1.32-linux-x86_64.AppImage`
-- `jet-0.1.32-windows-x86_64.zip`
-- `jet_0.1.32_amd64.deb`
-- `jet-0.1.32-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.33-linux-x86_64.tar.gz`
+- `jet-0.1.33-linux-x86_64.AppImage`
+- `jet-0.1.33-windows-x86_64.zip`
+- `jet_0.1.33_amd64.deb`
+- `jet-0.1.33-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
@@ -89,7 +89,6 @@ cargo xwin build --release -p jet-app --target x86_64-pc-windows-msvc
 - Checksums SHA-256 publicados junto a los binarios.
 - La landing no hace peticiones a servicios externos durante la navegación.
 
-
 ## Firma GPG
 
 La clave de release tiene la huella:
@@ -110,5 +109,4 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS
-hacen esta comprobación solos y no instalan si la firma falta o no valida.
+La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS hacen esta comprobación solos y no instalan si la firma falta o no valida.
