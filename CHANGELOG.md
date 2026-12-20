@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.32 — 2026-12-19
+
+### Apple HIG: nada duro ni cuadrado
+
+- **Radios suaves globales**: controles y campos 10 px, superficies flotantes y
+  menús 14 px, tarjetas/modales y burbujas 16 px, keycaps 6 px. Las filas del
+  tablero y su hover usan radio 14 en lugar de 8/5, y las acciones primarias
+  mantienen la píldora.
+- **Botones secundarios tonales**: `BtnKind::Outline` deja de dibujar hairline
+  y pasa a relleno suave redondeado sin borde duro; deshabilitado conserva
+  superficie tonal. Ningún botón de colaborador, GitHub o menú se ve como una
+  caja con marco.
+- Aplica a panel de Equipo, tarjeta GitHub, inspector, modal de invitar,
+  tarjetas del tablero, kebab y menús flotantes; se conserva contraste AA y
+  `JET_REDUCE_MOTION`.
+- Verificado con fmt, clippy `-D warnings`, tests del workspace, captura Xvfb y
+  artefactos 0.1.32 publicados en JETs e instalados con `jet update`.
+
 ## 0.1.31 — 2026-12-19
 
 ### Colaboradores y tarjetas que responden; OpenCode legible dentro de JET
