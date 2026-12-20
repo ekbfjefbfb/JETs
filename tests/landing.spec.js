@@ -223,7 +223,7 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
   await page.close();
 });
 
-test('tema claro editorial: blanco, tinta, azul de acción y metadatos coherentes', async ({ page }) => {
+test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coherentes', async ({ page }) => {
   await openLanding(page);
   const landing = await page.evaluate(() => {
     const css = (selector, prop) => {
@@ -248,20 +248,20 @@ test('tema claro editorial: blanco, tinta, azul de acción y metadatos coherente
     };
   });
   expect(landing).toEqual({
-    colorScheme: 'light',
-    htmlBg: 'rgb(255, 255, 255)',
-    metaScheme: 'light',
-    metaTheme: '#ffffff',
-    ink: 'rgb(29, 29, 31)',
+    colorScheme: 'dark',
+    htmlBg: 'rgb(0, 0, 0)',
+    metaScheme: 'dark',
+    metaTheme: '#000000',
+    ink: 'rgb(245, 245, 247)',
     primaryBtnBg: 'rgb(0, 113, 227)',
     primaryBtnColor: 'rgb(255, 255, 255)',
-    headerBg: 'rgba(255, 255, 255, 0.8)',
-    productBg: 'rgb(245, 245, 247)',
-    installBg: 'rgb(245, 245, 247)',
+    headerBg: 'rgba(0, 0, 0, 0.66)',
+    productBg: 'rgb(22, 22, 23)',
+    installBg: 'rgb(22, 22, 23)',
     finalBg: 'rgb(0, 0, 0)',
     finalHeading: 'rgb(245, 245, 247)',
-    link: 'rgb(0, 102, 204)',
-    footerBg: 'rgb(245, 245, 247)',
+    link: 'rgb(41, 151, 255)',
+    footerBg: 'rgb(22, 22, 23)',
   });
 
   await page.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
@@ -275,10 +275,10 @@ test('tema claro editorial: blanco, tinta, azul de acción y metadatos coherente
     };
   });
   expect(docs).toEqual({
-    metaScheme: 'light',
-    metaTheme: '#ffffff',
-    htmlBg: 'rgb(255, 255, 255)',
-    cardBg: 'rgb(245, 245, 247)',
+    metaScheme: 'dark',
+    metaTheme: '#000000',
+    htmlBg: 'rgb(0, 0, 0)',
+    cardBg: 'rgb(22, 22, 23)',
   });
 });
 

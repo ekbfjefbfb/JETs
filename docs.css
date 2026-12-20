@@ -1,7 +1,7 @@
 /* JET — Documentación
    Segunda página: comparte tokens, cabecera, pie y tipografía con la landing.
    Escala editorial estricta: título de página > título de sección > entrada >
-   cuerpo > metadatos. Tema claro con hairlines y azul solo para acción. */
+   cuerpo > metadatos. Tema oscuro con hairlines y azul solo para acción. */
 
 .docs-main {
   width: 100%;
@@ -30,8 +30,8 @@ main.docs-main > section {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 46% at 50% 0%, rgba(0, 113, 227, 0.065) 0%, rgba(0, 113, 227, 0.022) 44%, rgba(0, 0, 0, 0) 74%),
-    linear-gradient(180deg, #fbfbfd 0%, #ffffff 58%);
+    radial-gradient(58% 46% at 50% 0%, rgba(41, 151, 255, 0.14) 0%, rgba(41, 151, 255, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
+    linear-gradient(180deg, #0a0a0c 0%, #000000 58%);
 }
 .docs-hero-copy {
   position: relative;
