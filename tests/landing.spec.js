@@ -731,15 +731,9 @@ test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', as
 });
 
 test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
-  // JETs es el espejo público de la landing: no siempre tiene Cargo.toml
-  // al lado. Si existe, la versión debe coincidir con la del producto.
-  let expectedVersion = null;
-  try {
-    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
-    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
-  } catch (_) {
-    expectedVersion = null;
-  }
+  const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
+  const expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1];
+  expect(expectedVersion).toBeTruthy();
   await openLanding(page);
   const state = await page.evaluate(() => {
     const version = document.documentElement.getAttribute('data-version');
@@ -753,8 +747,7 @@ test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', a
         .filter((found) => found && found !== version),
     };
   });
-  if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
-  expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
+  expect(state.version).toBe(expectedVersion);
   expect(state.count).toBeGreaterThan(5);
   expect(state.wrongQuery).toEqual([]);
   expect(state.wrongFileVersion).toEqual([]);
@@ -1189,4 +1182,274 @@ test('enlaces, headings, metadatos y semántica básica', async ({ page }) => {
   expect(state.ogTitle).not.toBe('');
   expect(state.ogDescription).not.toBe('');
   expect(state.externalCount).toBeGreaterThan(0);
+});
+
+test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = [];
+  const remote = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('request', (request) => {
+    const url = request.url();
+    if (/^https?:\/\//.test(url) && !url.startsWith('http://127.0.0.1:4173')) remote.push(url);
+  });
+
+  await openLanding(page);
+  const landingLink = page.locator('.foot-nav a[href="state-of-harness.html"]');
+  await expect(landingLink).toBeVisible();
+  await Promise.all([page.waitForURL('**/state-of-harness.html'), landingLink.click()]);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page).toHaveTitle('State of Harness | JET');
+  await expect(page.locator('h1')).toHaveText('State of Harness');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(80);
+  await expect(page.locator('.soh-hero-meta')).toContainText('Presupuesto de agentes: en desarrollo');
+  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['En desarrollo', 'En desarrollo']);
+  await expect(page.locator('.soh-preview-caption')).toContainText('Mockup de Presupuesto de agentes con cifras de ejemplo');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Estado: en desarrollo');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('todavía no está en la versión pública de JET');
+  expect((await page.locator('.soh-metrics dt').allInnerTexts()).map((text) => text.toLowerCase())).toEqual(['hoy', 'tarea actual', 'restante del límite']);
+  expect(await page.locator('.soh-metric-value').allInnerTexts()).toEqual(['$4.82', '$1.20', '$18.40']);
+  const breakdown = (await page.locator('.soh-breakdown-list li').allInnerTexts()).map((text) => text.replace(/\s+/g, ' ').trim());
+  expect(breakdown).toEqual(['OpenCode $2.40', 'Claude Code $1.75', 'Codex $0.67', 'Cursor 1.2M tokens, —']);
+
+  const featureText = (await page.locator('#presupuesto').innerText()).replace(/\s+/g, ' ');
+  for (const fragment of [
+    'Presupuesto de agentes', 'OpenCode', 'Claude Code', 'Codex', 'Cursor', 'SQLite',
+    '80 %', '100 %', 'tope duro mensual', 'interruptor de emergencia', 'tokens', '«—»',
+    'jet budget', 'MCP', 'CSV', 'JSON', 'equipo',
+  ]) {
+    expect(featureText).toContain(fragment);
+  }
+  const sourcesText = (await page.locator('#fuentes').innerText()).replace(/\s+/g, ' ');
+  expect(sourcesText).toContain('no una encuesta propia');
+  expect(sourcesText).toContain('20 de diciembre de 2026');
+
+  const expectedSources = [
+    'https://www.harness-hub.org/reports/state-of-harness-2026-10.pdf',
+    'https://stackpulsar.com/blog/ai-coding-agent-observability-2026/',
+    'https://dev.to/entelligence-ai/open-source-coding-agent-observability-compared-agentplay-agento11y-openlit-and-codingsh-30nh',
+  ];
+  const sourceLinks = await page.locator('.soh-source-list h3 a').evaluateAll((links) => links.map((link) => ({
+    href: link.getAttribute('href'),
+    target: link.target,
+    rel: link.rel,
+    label: link.getAttribute('aria-label') || '',
+  })));
+  expect(sourceLinks.map((link) => link.href)).toEqual(expectedSources);
+  for (const link of sourceLinks) {
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+    expect(link.label).toMatch(/ abre en pestaña nueva$/);
+  }
+
+  const anchors = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
+    const localLinks = [...document.querySelectorAll('a[href^="#"]')].map((anchor) => anchor.getAttribute('href'));
+    return {
+      duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+      missingAnchors: localLinks.filter((href) => href !== '#' && !document.getElementById(href.slice(1))),
+      imagesWithoutAlt: [...document.images].filter((image) => !image.hasAttribute('alt')).length,
+      current: document.querySelector('.foot-nav a[href="state-of-harness.html"]')?.getAttribute('aria-current'),
+    };
+  });
+  expect(anchors).toEqual({ duplicateIds: [], missingAnchors: [], imagesWithoutAlt: 0, current: 'page' });
+  await expect(page.locator('.site-nav a[href="docs.html"]')).toBeVisible();
+  await expect(page.locator('.foot-nav a[href="docs.html"]')).toBeVisible();
+
+  const docsPage = await page.context().newPage();
+  await docsPage.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  const docsLink = docsPage.locator('.foot-nav a[href="state-of-harness.html"]');
+  await expect(docsLink).toBeVisible();
+  await Promise.all([docsPage.waitForURL('**/state-of-harness.html'), docsLink.click()]);
+  expect(docsPage.url()).toContain('/state-of-harness.html');
+  await docsPage.close();
+
+  await page.evaluate(() => { window.__sohMarker = true; });
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const en = await page.evaluate(() => ({
+    marker: window.__sohMarker === true,
+    title: document.title,
+    h1: document.querySelector('h1').innerText.trim(),
+    statuses: [...document.querySelectorAll('.soh-status-pill')].map((element) => element.innerText.trim()),
+    disclaimer: document.querySelector('.soh-feature-disclaimer').innerText.replace(/\s+/g, ' '),
+    description: document.querySelector('meta[name="description"]').content,
+    ogLocale: document.querySelector('meta[property="og:locale"]').content,
+    toggle: document.querySelector('[data-lang-toggle]').getAttribute('aria-label'),
+    caption: document.querySelector('.soh-preview-caption').innerText,
+    sources: document.querySelector('#fuentes').innerText.replace(/\s+/g, ' '),
+    feature: document.querySelector('#presupuesto').innerText.replace(/\s+/g, ' '),
+    externalLabels: [...document.querySelectorAll('a[target="_blank"]')].map((link) => link.getAttribute('aria-label') || ''),
+    spanishVisible: [...document.querySelectorAll('[data-lang="es"]')].some((element) => getComputedStyle(element).display !== 'none'),
+  }));
+  expect(en.marker).toBe(true);
+  expect(en.title).toBe('State of Harness | JET');
+  expect(en.h1).toBe('State of Harness');
+  expect(en.statuses).toEqual(['In development', 'In development']);
+  expect(en.description).toContain('what agents spend');
+  expect(en.ogLocale).toBe('en_US');
+  expect(en.toggle).toBe('Switch language to Spanish');
+  expect(en.disclaimer).toContain('Status: in development');
+  expect(en.disclaimer).toContain("not in JET's public release yet");
+  expect(en.caption).toContain('mockup with sample figures');
+  expect(en.sources).toContain('December 20, 2026');
+  for (const fragment of [
+    'Agent Budget', 'Local metering', 'OpenCode', 'Claude Code', 'Codex', 'Cursor', 'SQLite',
+    '80% warning', '100% cutoff', 'hard monthly cap', 'emergency switch', 'tokens', '“—”',
+    'jet budget', 'MCP', 'CSV', 'JSON', 'team',
+  ]) {
+    expect(en.feature).toContain(fragment);
+  }
+  expect(en.externalLabels.length).toBeGreaterThan(0);
+  expect(en.externalLabels.every((label) => /opens in a new tab$/.test(label))).toBe(true);
+  expect(en.spanishVisible).toBe(false);
+
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /what agents spend/);
+  expect(errors).toEqual([]);
+  expect(remote).toEqual([]);
+});
+
+test('State of Harness: responsive, targets de 44 px y reduced-motion', async ({ browser }, testInfo) => {
+  test.setTimeout(150_000);
+  for (const lang of ['es', 'en']) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: lang === 'es' ? 'es-ES' : 'en-US' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    for (const viewport of viewports) {
+      if (lang === 'en' && !['320', '390', '1440'].includes(viewport.name)) continue;
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const state = await page.evaluate(() => {
+        const brand = document.querySelector('.brand').getBoundingClientRect();
+        const nav = document.querySelector('.site-nav').getBoundingClientRect();
+        const windowRect = document.querySelector('.soh-window').getBoundingClientRect();
+        const targets = [...document.querySelectorAll('.btn, .site-nav a, .foot-nav a, .lang-toggle')]
+          .filter((element) => element.getClientRects().length)
+          .map((element) => ({ text: element.textContent.trim().slice(0, 24), height: element.getBoundingClientRect().height }));
+        return {
+          lang: document.documentElement.lang,
+          overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          navOverlap: brand.right > nav.left,
+          navOutOfBounds: nav.right > window.innerWidth + 1,
+          mockupOutOfBounds: windowRect.left < -1 || windowRect.right > window.innerWidth + 1,
+          badTargets: targets.filter((target) => target.height < 43.9),
+        };
+      });
+      expect(state.lang, `${lang} ${viewport.name}`).toBe(lang);
+      expect(state.overflowX, `overflowX ${lang} ${viewport.name}`).toBe(false);
+      expect(state.navOverlap, `nav superpuesto ${lang} ${viewport.name}`).toBe(false);
+      expect(state.navOutOfBounds, `nav fuera de pantalla ${lang} ${viewport.name}`).toBe(false);
+      expect(state.mockupOutOfBounds, `mockup fuera de pantalla ${lang} ${viewport.name}`).toBe(false);
+      expect(state.badTargets, `targets menores de 44 px ${lang} ${viewport.name}`).toEqual([]);
+      if (lang === 'es' && ['390', '1440'].includes(viewport.name)) {
+        const shot = testInfo.outputPath(`state-of-harness-${viewport.name}.png`);
+        await page.screenshot({ path: shot, fullPage: true });
+        await testInfo.attach(`state-of-harness-${viewport.name}`, { path: shot, contentType: 'image/png' });
+      }
+    }
+    expect(errors).toEqual([]);
+    await context.close();
+  }
+
+  const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-ES', reducedMotion: 'reduce' });
+  const page = await reduced.newPage();
+  await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+  const state = await page.evaluate(() => ({
+    reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    revealed: [...document.querySelectorAll('[data-reveal]')].every((element) => element.classList.contains('is-visible')),
+    opacity: getComputedStyle(document.querySelector('.soh-hero-copy')).opacity,
+    glowAnimation: getComputedStyle(document.querySelector('.soh-glow')).animationName,
+  }));
+  expect(state).toEqual({ reduced: true, revealed: true, opacity: '1', glowAnimation: 'none' });
+  await reduced.close();
+});
+
+test('State of Harness: axe WCAG 2.1 AA, metadatos y semántica', async ({ browser }) => {
+  test.setTimeout(150_000);
+  for (const config of [
+    { width: 320, height: 568, locale: 'es-ES', lang: 'es' },
+    { width: 390, height: 844, locale: 'es-ES', lang: 'es' },
+    { width: 1440, height: 1000, locale: 'en-US', lang: 'en' },
+  ]) {
+    const page = await browser.newPage({ viewport: { width: config.width, height: config.height }, locale: config.locale });
+    await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await settleReveals(page);
+    await page.addScriptTag({ path: axePath });
+    const results = await page.evaluate(async () => await window.axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+    }));
+    expect(results.violations.map((violation) => ({ id: violation.id, nodes: violation.nodes.map((node) => node.target) }))).toEqual([]);
+    expect(results.passes.length).toBeGreaterThan(0);
+
+    const state = await page.evaluate(({ lang, suffix }) => {
+      const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
+      const internalLinks = [...document.querySelectorAll('a[href^="#"]')].map((anchor) => anchor.getAttribute('href'));
+      const externalLinks = [...document.querySelectorAll('a[target="_blank"]')].map((anchor) => ({
+        href: anchor.href,
+        rel: anchor.rel,
+        label: anchor.getAttribute('aria-label') || anchor.textContent.trim(),
+      }));
+      const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((heading) => ({
+        level: Number(heading.tagName[1]),
+        text: heading.textContent.trim(),
+      }));
+      const color = getComputedStyle(document.documentElement).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
+      const htmlHex = `#${color.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+      return {
+        lang: document.documentElement.lang,
+        duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+        missingAnchors: internalLinks.filter((href) => href !== '#' && !document.getElementById(href.slice(1))),
+        badExternal: externalLinks.filter((link) => !link.rel.includes('noopener') || !link.label.includes(suffix)),
+        externalCount: externalLinks.length,
+        imagesWithoutAlt: [...document.images].filter((image) => !image.hasAttribute('alt')).length,
+        buttonsWithoutType: [...document.querySelectorAll('button')].filter((button) => button.type !== 'button').length,
+        headingSkips: headings.slice(1).filter((heading, index) => heading.level > headings[index].level + 1),
+        wrongLanguageVisible: [...document.querySelectorAll('[data-lang]')]
+          .filter((element) => element.getAttribute('data-lang') !== lang && element.getClientRects().length > 0).length,
+        title: document.title,
+        description: document.querySelector('meta[name="description"]')?.content || '',
+        ogTitle: document.querySelector('meta[property="og:title"]')?.content || '',
+        ogDescription: document.querySelector('meta[property="og:description"]')?.content || '',
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+        metaScheme: document.querySelector('meta[name="color-scheme"]')?.content,
+        computedScheme: getComputedStyle(document.documentElement).colorScheme,
+        metaTheme: document.querySelector('meta[name="theme-color"]')?.content || '',
+        htmlHex,
+      };
+    }, { lang: config.lang, suffix: config.lang === 'es' ? 'pestaña nueva' : 'opens in a new tab' });
+
+    expect(state.lang).toBe(config.lang);
+    expect(state.metaScheme).toBe(state.computedScheme);
+    expect(state.metaTheme.toLowerCase()).toBe(state.htmlHex);
+    expect(state.duplicateIds).toEqual([]);
+    expect(state.missingAnchors).toEqual([]);
+    expect(state.badExternal).toEqual([]);
+    expect(state.externalCount).toBeGreaterThanOrEqual(3);
+    expect(state.imagesWithoutAlt).toBe(0);
+    expect(state.buttonsWithoutType).toBe(0);
+    expect(state.headingSkips).toEqual([]);
+    expect(state.wrongLanguageVisible).toBe(0);
+    expect(state.title.length).toBeGreaterThan(20);
+    expect(state.title.length).toBeLessThanOrEqual(60);
+    expect(state.description.length).toBeGreaterThan(80);
+    expect(state.description.length).toBeLessThanOrEqual(160);
+    expect(state.ogTitle).not.toBe('');
+    expect(state.ogDescription).not.toBe('');
+    expect(state.canonical).toBe('https://jets-f5zj.onrender.com/state-of-harness.html');
+    await page.close();
+  }
 });

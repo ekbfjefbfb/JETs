@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>State of Harness | JET</title>
+  <meta name="description" content="State of Harness 2026: lo que gastan los agentes, por qué el coste se escapa y cómo JET lo mide y lo corta en local." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:site_name" content="JET" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="State of Harness | JET" />
+  <meta property="og:description" content="Lo que gastan los agentes en 2026 y la respuesta local-first de JET: Presupuesto de agentes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jets-f5zj.onrender.com/state-of-harness.html" />
+  <meta property="og:image" content="https://jets-f5zj.onrender.com/assets/og-jet.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JET: State of Harness 2026" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="State of Harness | JET" />
+  <meta name="twitter:description" content="Lo que gastan los agentes en 2026 y la respuesta local-first de JET: Presupuesto de agentes." />
+  <meta name="twitter:image" content="https://jets-f5zj.onrender.com/assets/og-jet.png" />
+  <meta name="twitter:image:alt" content="JET: State of Harness 2026" />
+  <link rel="canonical" href="https://jets-f5zj.onrender.com/state-of-harness.html" />
+  <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="state-of-harness.css" />
+  <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.lang-toggle{display:none !important}</style></noscript>
+  <script>
+    (function () {
+      var meta = {
+        es: {
+          title: "State of Harness | JET",
+          description: "State of Harness 2026: lo que gastan los agentes, por qué el coste se escapa y cómo JET lo mide y lo corta en local.",
+          ogTitle: "State of Harness | JET",
+          ogDescription: "Lo que gastan los agentes en 2026 y la respuesta local-first de JET: Presupuesto de agentes.",
+          ogAlt: "JET: State of Harness 2026",
+          locale: "es_ES"
+        },
+        en: {
+          title: "State of Harness | JET",
+          description: "State of Harness 2026: what agents spend, why costs escape, and how JET measures and caps them locally.",
+          ogTitle: "State of Harness | JET",
+          ogDescription: "What agents spend in 2026 and JET's local-first answer: Agent Budget.",
+          ogAlt: "JET: State of Harness 2026",
+          locale: "en_US"
+        }
+      };
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node) { node.setAttribute("content", value); }
+      }
+      function setLang(lang) {
+        lang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = lang;
+        window.__jetLang = lang;
+        var copy = meta[lang];
+        document.title = copy.title;
+        setMeta('meta[name="description"]', copy.description);
+        setMeta('meta[property="og:title"]', copy.ogTitle);
+        setMeta('meta[property="og:description"]', copy.ogDescription);
+        setMeta('meta[property="og:locale"]', copy.locale);
+        setMeta('meta[property="og:image:alt"]', copy.ogAlt);
+        setMeta('meta[name="twitter:title"]', copy.ogTitle);
+        setMeta('meta[name="twitter:description"]', copy.ogDescription);
+        setMeta('meta[name="twitter:image:alt"]', copy.ogAlt);
+        return lang;
+      }
+      var saved = null;
+      var detected = "es";
+      try { saved = window.localStorage.getItem("jet-lang"); } catch (_) {}
+      try {
+        var first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+        detected = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      } catch (_) {}
+      setLang(saved === "es" || saved === "en" ? saved : detected);
+      window.__jetSetLang = setLang;
+    })();
+  </script>
+</head>
+<body class="soh-page">
+  <a class="skip-link" href="#main"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
+
+  <header class="site-head" data-reveal>
+    <span class="scroll-progress" aria-hidden="true"></span>
+    <a class="brand" href="index.html" aria-label="JET, inicio" data-aria-es="JET, inicio" data-aria-en="JET, home">
+      <img src="assets/jet.svg" width="28" height="28" alt="" />
+      <span>JET</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal" data-aria-es="Principal" data-aria-en="Main">
+      <a href="index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+      <a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+      <a class="nav-github" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a class="head-cta" href="index.html#descargar"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="soh-main" tabindex="-1">
+
+    <!-- ───────────────────────── Hero ───────────────────────── -->
+    <section class="soh-hero" aria-labelledby="soh-title">
+      <div class="soh-glow" aria-hidden="true"></div>
+      <div class="soh-hero-copy" data-reveal data-stagger>
+        <p class="eyebrow"><span data-lang="es">Informe JET 2026</span><span data-lang="en">JET report 2026</span></p>
+        <h1 id="soh-title">State of Harness</h1>
+        <p class="soh-lede">
+          <span data-lang="es">Tus agentes ya escriben, ejecutan y revisan solos. El coste, la verificación y la seguridad todavía no. Esto es lo que dicen los datos de 2026 y la respuesta local-first de JET: Presupuesto de agentes.</span>
+          <span data-lang="en">Your agents already write, run, and review on their own. Cost, verification, and security do not. Here is what the 2026 data says, and JET's local-first answer: Agent Budget.</span>
+        </p>
+        <div class="soh-hero-actions">
+          <a class="btn btn-primary" href="#hallazgos"><span data-lang="es">Ver los hallazgos</span><span data-lang="en">Read the findings</span></a>
+          <a class="btn btn-ghost" href="#presupuesto"><span data-lang="es">Presupuesto de agentes</span><span data-lang="en">Agent Budget</span></a>
+        </div>
+        <p class="soh-hero-meta">
+          <span><span data-lang="es">Datos citados de 2026</span><span data-lang="en">2026 data cited</span></span>
+          <span><span data-lang="es">Presupuesto de agentes: en desarrollo</span><span data-lang="en">Agent Budget: in development</span></span>
+          <span>Local-first</span>
+        </p>
+      </div>
+
+      <figure class="soh-preview" data-reveal aria-labelledby="soh-preview-caption">
+        <div class="soh-preview-stage">
+          <div class="soh-window" role="group" aria-label="Mockup de Presupuesto de agentes" data-aria-es="Mockup de Presupuesto de agentes" data-aria-en="Agent Budget mockup">
+            <div class="soh-window-bar">
+              <p class="soh-window-title">
+                <img src="assets/jet.svg" width="18" height="18" alt="" />
+                <span class="soh-window-app">JET</span>
+                <span class="soh-window-sep" aria-hidden="true">/</span>
+                <span><span data-lang="es">Presupuesto de agentes</span><span data-lang="en">Agent Budget</span></span>
+              </p>
+              <span class="soh-status-pill"><span data-lang="es">En desarrollo</span><span data-lang="en">In development</span></span>
+            </div>
+            <div class="soh-window-body">
+              <div class="soh-window-main">
+                <dl class="soh-metrics">
+                  <div class="soh-metric">
+                    <dt><span data-lang="es">Hoy</span><span data-lang="en">Today</span></dt>
+                    <dd class="soh-metric-value">$4.82</dd>
+                    <dd class="soh-metric-note"><span data-lang="es">3 agentes activos</span><span data-lang="en">3 active agents</span></dd>
+                  </div>
+                  <div class="soh-metric">
+                    <dt><span data-lang="es">Tarea actual</span><span data-lang="en">Current task</span></dt>
+                    <dd class="soh-metric-value">$1.20</dd>
+                    <dd class="soh-metric-note"><span data-lang="es">de $5.00</span><span data-lang="en">of $5.00</span></dd>
+                  </div>
+                  <div class="soh-metric">
+                    <dt><span data-lang="es">Restante del límite</span><span data-lang="en">Limit remaining</span></dt>
+                    <dd class="soh-metric-value">$18.40</dd>
+                    <dd class="soh-metric-note"><span data-lang="es">del tope mensual</span><span data-lang="en">of monthly cap</span></dd>
+                  </div>
+                </dl>
+                <div class="soh-limit">
+                  <div class="soh-limit-head">
+                    <span><span data-lang="es">Tope mensual</span><span data-lang="en">Monthly cap</span></span>
+                    <span>$6.60 <span data-lang="es">de</span><span data-lang="en">of</span> $25.00</span>
+                  </div>
+                  <div class="soh-bar" role="img" aria-label="Consumo mensual de ejemplo: 26 por ciento de 25 dólares; aviso al 80 por ciento y corte al 100 por ciento" data-aria-es="Consumo mensual de ejemplo: 26 por ciento de 25 dólares; aviso al 80 por ciento y corte al 100 por ciento" data-aria-en="Sample monthly usage: 26 percent of 25 dollars; warning at 80 percent and cutoff at 100 percent">
+                    <span class="soh-bar-fill"></span>
+                    <span class="soh-bar-mark"></span>
+                  </div>
+                  <div class="soh-limit-legend">
+                    <span><span data-lang="es">Aviso 80%</span><span data-lang="en">80% warning</span></span>
+                    <span><span data-lang="es">Corte 100%</span><span data-lang="en">100% cutoff</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="soh-window-side">
+                <p class="soh-side-title"><span data-lang="es">Hoy por agente</span><span data-lang="en">Today by agent</span></p>
+                <ul class="soh-breakdown-list">
+                  <li><span>OpenCode</span><span class="soh-breakdown-value">$2.40</span></li>
+                  <li><span>Claude Code</span><span class="soh-breakdown-value">$1.75</span></li>
+                  <li><span>Codex</span><span class="soh-breakdown-value">$0.67</span></li>
+                  <li>
+                    <span data-lang="es">Cursor</span>
+                    <span class="soh-breakdown-value soh-breakdown-muted">1.2M tokens, —</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="soh-preview-caption" class="soh-preview-caption">
+          <span data-lang="es">Mockup de Presupuesto de agentes con cifras de ejemplo. La capacidad está en desarrollo.</span>
+          <span data-lang="en">Agent Budget mockup with sample figures. The capability is in development.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────────────────── Datos ───────────────────────── -->
+    <section class="soh-stats" aria-label="Datos clave de 2026" data-aria-es="Datos clave de 2026" data-aria-en="Key 2026 data">
+      <div class="soh-inner">
+        <ul class="soh-stats-list" data-reveal data-stagger>
+          <li>
+            <p class="soh-stat-value">5/5</p>
+            <p class="soh-stat-label">
+              <span data-lang="es">Severidad de «coste y límites impredecibles» en el informe State of Harness 2026.</span>
+              <span data-lang="en">Severity of “unpredictable cost and limits” in the State of Harness 2026 report.</span>
+            </p>
+            <p class="soh-stat-source"><a href="#fuente-1">State of Harness 2026</a></p>
+          </li>
+          <li>
+            <p class="soh-stat-value">~16%</p>
+            <p class="soh-stat-label">
+              <span data-lang="es">de ~250 publicaciones analizadas señalan economía como su mayor área de queja.</span>
+              <span data-lang="en">of ~250 analyzed posts name economics as their largest complaint area.</span>
+            </p>
+            <p class="soh-stat-source"><a href="#fuente-1">State of Harness 2026</a></p>
+          </li>
+          <li>
+            <p class="soh-stat-value">2026</p>
+            <p class="soh-stat-label">
+              <span data-lang="es">hooks y OTel nativos ya están en los principales agentes de código.</span>
+              <span data-lang="en">native hooks and OTel are already shipping in major coding agents.</span>
+            </p>
+            <p class="soh-stat-source"><a href="#fuente-2">StackPulsar 2026</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Hallazgos ───────────────────────── -->
+    <section id="hallazgos" class="soh-section soh-findings" aria-labelledby="hallazgos-title">
+      <div class="soh-inner">
+        <header class="soh-section-head" data-reveal data-stagger>
+          <p class="eyebrow"><span data-lang="es">01 / Hallazgos</span><span data-lang="en">01 / Findings</span></p>
+          <h2 id="hallazgos-title"><span data-lang="es">El dinero se va antes de que lo veas.</span><span data-lang="en">The money leaves before you see it.</span></h2>
+          <p class="soh-section-lede">
+            <span data-lang="es">Cuatro patrones se repiten en los datos del ecosistema y en el día a día de los equipos que trabajan con agentes.</span>
+            <span data-lang="en">Four patterns repeat across the ecosystem's data and the daily work of teams running agents.</span>
+          </p>
+        </header>
+        <ol class="soh-findings-list" data-reveal data-stagger>
+          <li>
+            <p class="soh-finding-num" aria-hidden="true">01</p>
+            <h3><span data-lang="es">Coste sin atribución</span><span data-lang="en">Cost without attribution</span></h3>
+            <p><span data-lang="es">El gasto suele llegar agregado por herramienta o proveedor. Nadie sabe qué tarea, repo o agente se comió el presupuesto hasta que la factura ya está emitida.</span><span data-lang="en">Spend usually arrives aggregated by tool or provider. Nobody knows which task, repo, or agent ate the budget until the invoice is already issued.</span></p>
+            <p class="soh-finding-source"><a href="#fuente-1">State of Harness 2026</a></p>
+          </li>
+          <li>
+            <p class="soh-finding-num" aria-hidden="true">02</p>
+            <h3><span data-lang="es">Verificar cuesta más que generar</span><span data-lang="en">Verifying costs more than generating</span></h3>
+            <p><span data-lang="es">Pocos equipos pueden comprobar qué entregó realmente un agente. La revisión humana se vuelve el cuello de botella y falta evidencia justo cuando hace falta decidir.</span><span data-lang="en">Few teams can verify what an agent actually shipped. Human review becomes the bottleneck, and evidence is missing right when a decision is needed.</span></p>
+            <p class="soh-finding-source"><a href="#fuente-1">State of Harness 2026</a></p>
+          </li>
+          <li>
+            <p class="soh-finding-num" aria-hidden="true">03</p>
+            <h3><span data-lang="es">Trazas sí, decisiones no</span><span data-lang="en">Traces, yes; decisions, no</span></h3>
+            <p><span data-lang="es">En 2026 los principales agentes ya exponen hooks y OTel nativos. Las señales existen; lo que falta es convertirlas en límites por tarea, repo y agente.</span><span data-lang="en">In 2026 major agents already expose native hooks and OTel. The signals exist; what is missing is turning them into limits per task, repo, and agent.</span></p>
+            <p class="soh-finding-source"><a href="#fuente-2">StackPulsar 2026</a> <a href="#fuente-3">DEV comparison 2026</a></p>
+          </li>
+          <li>
+            <p class="soh-finding-num" aria-hidden="true">04</p>
+            <h3><span data-lang="es">La seguridad es el radio de impacto</span><span data-lang="en">Security is the blast radius</span></h3>
+            <p><span data-lang="es">Cada agente con shell y acceso al repositorio amplía lo que puede salir de la máquina. Los secretos y la salida de datos dejan de ser un detalle de configuración.</span><span data-lang="en">Every agent with a shell and repo access widens what can leave the machine. Secrets and data egress stop being a configuration detail.</span></p>
+            <p class="soh-finding-source"><a href="#fuente-1">State of Harness 2026</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Presupuesto de agentes ───────────────────────── -->
+    <section id="presupuesto" class="soh-section soh-feature" aria-labelledby="presupuesto-title">
+      <div class="soh-inner">
+        <header class="soh-feature-head" data-reveal data-stagger>
+          <div>
+            <p class="eyebrow"><span data-lang="es">02 / La respuesta de JET</span><span data-lang="en">02 / JET's answer</span></p>
+            <h2 id="presupuesto-title"><span data-lang="es">Presupuesto de agentes</span><span data-lang="en">Agent Budget</span></h2>
+            <p class="soh-status-pill"><span data-lang="es">En desarrollo</span><span data-lang="en">In development</span></p>
+          </div>
+          <div>
+            <p class="soh-feature-lede">
+              <span data-lang="es">Una capacidad nativa de JET, como Tareas o Registro. Sin marca aparte y sin servidor: un daemon local mide lo que gastan tus agentes y corta antes de que la factura te sorprenda.</span>
+              <span data-lang="en">A native JET capability, like Tasks or Log. No separate brand and no server: a local daemon measures what your agents spend and cuts off before the invoice surprises you.</span>
+            </p>
+            <p class="soh-feature-note">
+              <span data-lang="es">Vive en tu máquina. La política se comparte con el estado del equipo y el consumo se guarda en SQLite local.</span>
+              <span data-lang="en">It lives on your machine. Policy syncs with team state and usage is stored in local SQLite.</span>
+            </p>
+          </div>
+        </header>
+
+        <ul class="soh-feature-grid" data-reveal data-stagger>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">01</p>
+            <h3><span data-lang="es">Medición local</span><span data-lang="en">Local metering</span></h3>
+            <p><span data-lang="es">Lee hooks y transcripts de OpenCode, Claude Code, Codex y Cursor. Consumo, decisiones y atajos viven en SQLite dentro de tu equipo.</span><span data-lang="en">Reads hooks and transcripts from OpenCode, Claude Code, Codex, and Cursor. Usage, decisions, and overrides live in SQLite on your machine.</span></p>
+          </li>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">02</p>
+            <h3><span data-lang="es">Atribución por tarea</span><span data-lang="en">Per-task attribution</span></h3>
+            <p><span data-lang="es">Cada token y cada dólar se asocian a una tarea, un repositorio y un agente. Ves gasto de hoy, gasto de la tarea actual y restante del límite.</span><span data-lang="en">Every token and dollar is tied to a task, a repository, and an agent. You see today's spend, current task spend, and remaining limit.</span></p>
+          </li>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">03</p>
+            <h3><span data-lang="es">Límites que cortan</span><span data-lang="en">Limits that act</span></h3>
+            <p><span data-lang="es">Aviso al 80 %, corte al 100 % y tope duro mensual. Políticas por tarea, repo y agente, con interruptor de emergencia para pararlo todo.</span><span data-lang="en">80% warning, 100% cutoff, and a hard monthly cap. Policies per task, repo, and agent, with an emergency switch to stop everything.</span></p>
+          </li>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">04</p>
+            <h3><span data-lang="es">Precio honesto</span><span data-lang="en">Honest pricing</span></h3>
+            <p><span data-lang="es">Desglose por agente y modelo. Si el precio de un modelo no se conoce, JET muestra los tokens y «—», nunca una cifra inventada.</span><span data-lang="en">Breakdown by agent and model. If a model's price is unknown, JET shows tokens and “—”, never an invented number.</span></p>
+          </li>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">05</p>
+            <h3><span data-lang="es">Un contrato, varias salidas</span><span data-lang="en">One contract, several outputs</span></h3>
+            <p><span data-lang="es">Panel en la tarea, modal de uso, <code>jet budget</code> por CLI, herramientas MCP y exportación CSV o JSON.</span><span data-lang="en">Task panel, usage modal, <code>jet budget</code> CLI, MCP tools, and CSV or JSON export.</span></p>
+          </li>
+          <li>
+            <p class="soh-card-num" aria-hidden="true">06</p>
+            <h3><span data-lang="es">Hecho para equipo</span><span data-lang="en">Built for teams</span></h3>
+            <p><span data-lang="es">Límites compartidos y enforcement para todo el equipo. La política viaja con el estado del equipo en el repositorio.</span><span data-lang="en">Shared limits and enforcement for the whole team. Policy travels with team state in the repository.</span></p>
+          </li>
+        </ul>
+
+        <p class="soh-feature-disclaimer" data-reveal>
+          <span data-lang="es"><strong>Estado: en desarrollo.</strong> Esta página documenta la capacidad y los datos que la motivan; todavía no está en la versión pública de JET.</span>
+          <span data-lang="en"><strong>Status: in development.</strong> This page documents the capability and the data behind it; it is not in JET's public release yet.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Fuentes ───────────────────────── -->
+    <section id="fuentes" class="soh-section soh-sources" aria-labelledby="fuentes-title">
+      <div class="soh-inner soh-sources-layout">
+        <header class="soh-section-head" data-reveal data-stagger>
+          <p class="eyebrow"><span data-lang="es">03 / Fuentes y método</span><span data-lang="en">03 / Sources and method</span></p>
+          <h2 id="fuentes-title"><span data-lang="es">De dónde salen los datos</span><span data-lang="en">Where the data comes from</span></h2>
+          <p class="soh-section-lede">
+            <span data-lang="es">State of Harness es una lectura editorial de JET, no una encuesta propia. Los datos citados provienen de fuentes públicas de 2026 consultadas el 20 de diciembre de 2026. El informe de Harness Hub analiza unas 250 publicaciones; la comparativa de herramientas y el artículo de StackPulsar describen el estado de la observabilidad de agentes. Las cifras del mockup son de ejemplo.</span>
+            <span data-lang="en">State of Harness is a JET editorial read, not our own survey. The cited data comes from public 2026 sources consulted on December 20, 2026. Harness Hub's report analyzes about 250 posts; the tool comparison and StackPulsar article describe the state of agent observability. The mockup figures are samples.</span>
+          </p>
+        </header>
+
+        <ol class="soh-source-list" data-reveal data-stagger>
+          <li id="fuente-1">
+            <p class="soh-source-num" aria-hidden="true">01</p>
+            <h3><a href="https://www.harness-hub.org/reports/state-of-harness-2026-10.pdf" target="_blank" rel="noopener">State of Harness 2026</a></h3>
+            <p class="soh-source-desc">
+              <span data-lang="es">Harness Hub, octubre de 2026. Unos 250 posts analizados; economía es el área de queja más grande (~16%) y «coste y límites impredecibles» alcanza severidad máxima (5/5).</span>
+              <span data-lang="en">Harness Hub, October 2026. About 250 posts analyzed; economics is the largest complaint area (~16%) and “unpredictable cost and limits” reaches top severity (5/5).</span>
+            </p>
+            <p class="soh-source-url">harness-hub.org/reports/state-of-harness-2026-10.pdf</p>
+          </li>
+          <li id="fuente-2">
+            <p class="soh-source-num" aria-hidden="true">02</p>
+            <h3><a href="https://stackpulsar.com/blog/ai-coding-agent-observability-2026/" target="_blank" rel="noopener">AI Coding Agent Observability 2026: Six Tools</a></h3>
+            <p class="soh-source-desc">
+              <span data-lang="es">StackPulsar, 13 de agosto de 2026. Los agentes principales exponen hooks y OTel nativos; las señales útiles incluyen reintentos, forma del cambio, profundidad de subagentes, atribución de coste y redacción.</span>
+              <span data-lang="en">StackPulsar, August 13, 2026. Major agents expose native hooks and OTel; useful signals include retries, edit shape, subagent depth, cost attribution, and redaction.</span>
+            </p>
+            <p class="soh-source-url">stackpulsar.com/blog/ai-coding-agent-observability-2026</p>
+          </li>
+          <li id="fuente-3">
+            <p class="soh-source-num" aria-hidden="true">03</p>
+            <h3><a href="https://dev.to/entelligence-ai/open-source-coding-agent-observability-compared-agentplay-agento11y-openlit-and-codingsh-30nh" target="_blank" rel="noopener">Open source coding agent observability compared</a></h3>
+            <p class="soh-source-desc">
+              <span data-lang="es">Entelligence AI en DEV Community, 2026. Comparativa de AgentPlay, agento11y, OpenLit y coding.sh: captura local de transcripts y hooks, coste y tokens, barreras y evaluaciones.</span>
+              <span data-lang="en">Entelligence AI on DEV Community, 2026. Comparison of AgentPlay, agento11y, OpenLit, and coding.sh: local transcript and hook capture, cost and token tracking, guards, and evals.</span>
+            </p>
+            <p class="soh-source-url">dev.to/entelligence-ai/open-source-coding-agent-observability-compared-agentplay-agento11y-openlit-and-codingsh-30nh</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Cierre ───────────────────────── -->
+    <section class="final-cta soh-final" aria-labelledby="final-title">
+      <div class="final-cta-copy" data-reveal data-stagger>
+        <h2 id="final-title"><span data-lang="es">Que el próximo agente no te sorprenda con la factura.</span><span data-lang="en">Let your next agent not surprise you with the bill.</span></h2>
+        <p class="section-lede">
+          <span data-lang="es">JET ya reúne tareas, agentes y terminal en una ventana local-first. Presupuesto de agentes está en desarrollo.</span>
+          <span data-lang="en">JET already brings tasks, agents, and a terminal into one local-first window. Agent Budget is in development.</span>
+        </p>
+        <div class="final-cta-actions">
+          <a class="btn btn-primary" href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+          <a class="btn btn-ghost" href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot" data-reveal>
+    <div class="foot-brand">
+      <img src="assets/jet.svg" width="22" height="22" alt="" />
+      <span><span data-lang="es">JET equipo y terminal</span><span data-lang="en">JET team and terminal</span></span>
+    </div>
+    <p class="foot-note"><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></p>
+    <nav class="foot-nav" aria-label="Pie" data-aria-es="Pie" data-aria-en="Footer">
+      <a href="index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+      <a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+      <a href="state-of-harness.html" aria-current="page">State of Harness</a>
+      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:proyectosdenuevos@gmail.com"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener"><span data-lang="es">Licencia MPL-2.0</span><span data-lang="en">MPL-2.0 License</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
+    </nav>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

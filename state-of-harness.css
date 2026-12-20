@@ -1,0 +1,751 @@
+/* JET — State of Harness
+   Página editorial de una sola lectura: datos citados de 2026 y presentación
+   honesta de Presupuesto de agentes (en desarrollo). Comparte tokens, cabecera,
+   pie y tipografía con la landing. Sin recursos remotos. */
+
+.soh-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.soh-inner {
+  width: 100%;
+  padding-left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  padding-right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+}
+
+/* ───────────────────────── Hero ───────────────────────── */
+
+.soh-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(48px, 6vw, 84px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+  text-align: center;
+  background: var(--bg);
+}
+
+.soh-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 42% at 50% 0%, rgba(41, 151, 255, 0.14) 0%, rgba(41, 151, 255, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
+    linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 58%);
+}
+
+.soh-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.soh-hero h1 {
+  max-width: 14ch;
+  margin: 0 auto 18px;
+  color: var(--text);
+  font-size: clamp(46px, 6.8vw, 92px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.soh-lede {
+  max-width: 62ch;
+  margin: 0 auto 26px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.soh-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.soh-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.soh-hero-meta > span + span {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+/* Mockup nativo de Presupuesto de agentes: es DOM, no una captura. */
+.soh-preview {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1136px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.soh-preview-stage {
+  padding: clamp(14px, 2.8vw, 36px);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-xl);
+  background: var(--bg-alt);
+}
+
+.soh-window {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.soh-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 52px;
+  padding: 10px clamp(14px, 2vw, 22px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+
+.soh-window-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.soh-window-title img { display: block; width: 18px; height: 18px; }
+.soh-window-app {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.soh-window-sep { color: var(--faint); }
+
+.soh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--dim);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.soh-window-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.soh-window-main {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-right: 1px solid var(--line);
+}
+
+.soh-window-side {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  background: var(--bg-alt);
+}
+
+.soh-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.soh-metric {
+  min-width: 0;
+  padding: 0 clamp(10px, 1.6vw, 20px);
+  border-left: 1px solid var(--line);
+}
+.soh-metric:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.soh-metric:last-child { padding-right: 0; }
+
+.soh-metric dt {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.soh-metric-value {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.soh-metric-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.soh-limit {
+  margin-top: clamp(20px, 2.8vw, 28px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.soh-limit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.soh-limit-head > span:first-child {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.soh-bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+}
+.soh-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.soh-bar-mark {
+  position: absolute;
+  left: 80%;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--muted);
+}
+
+.soh-limit-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.soh-side-title {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.soh-breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.soh-breakdown-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.soh-breakdown-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.soh-breakdown-value {
+  color: var(--text);
+  font-family: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.soh-breakdown-muted { color: var(--muted); }
+
+.soh-preview-caption {
+  max-width: 68ch;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ───────────────────────── Datos clave ───────────────────────── */
+
+.soh-stats {
+  padding-top: clamp(36px, 4.5vw, 56px);
+  padding-bottom: clamp(36px, 4.5vw, 56px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+
+.soh-stats-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.soh-stats-list > li {
+  min-width: 0;
+  padding: 0 clamp(18px, 3vw, 40px);
+  border-left: 1px solid var(--line);
+}
+.soh-stats-list > li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.soh-stats-list > li:last-child { padding-right: 0; }
+
+.soh-stat-value {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(38px, 4.6vw, 58px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.soh-stat-label {
+  max-width: 34ch;
+  margin: 0 0 10px;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.soh-stat-source {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Enlaces de fuente citados en el texto. */
+.soh-stat-source a,
+.soh-finding-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 42%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--fast) var(--ease-out),
+              text-decoration-color var(--base) var(--ease-silk);
+}
+.soh-stat-source a:hover,
+.soh-stat-source a:focus-visible,
+.soh-finding-source a:hover,
+.soh-finding-source a:focus-visible {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+
+/* ───────────────────────── Secciones editoriales ───────────────────────── */
+
+.soh-section {
+  padding-top: clamp(64px, 7vw, 96px);
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+
+.soh-section-head {
+  max-width: 760px;
+  margin: 0 0 clamp(32px, 4vw, 52px);
+}
+
+.soh-section-head h2,
+.soh-feature-head h2 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.soh-section-lede {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* ───────────────────────── Hallazgos ───────────────────────── */
+
+.soh-findings { background: var(--bg); }
+
+.soh-findings-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 4.5vw, 72px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.soh-findings-list > li {
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 28px) 0 clamp(24px, 3vw, 34px);
+  border-top: 1px solid var(--line);
+}
+.soh-findings-list > li > p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.soh-findings-list .soh-finding-num {
+  margin: 0 0 12px;
+  color: var(--faint);
+  font-family: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+.soh-findings-list h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.soh-findings-list .soh-finding-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  max-width: none;
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* ───────────────────────── Presupuesto de agentes ───────────────────────── */
+
+.soh-feature { background: var(--bg-alt); }
+
+.soh-feature-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+.soh-feature-head .soh-status-pill { margin-top: 2px; }
+
+.soh-feature-lede {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.soh-feature-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.soh-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.soh-feature-grid > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.soh-feature-grid .soh-card-num {
+  margin: 0 0 18px;
+  color: var(--faint);
+  font-family: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+.soh-feature-grid h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.soh-feature-grid p:not(.soh-card-num) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.soh-feature-grid code {
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.soh-feature-disclaimer {
+  max-width: 88ch;
+  margin: clamp(20px, 2.5vw, 28px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.soh-feature-disclaimer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ───────────────────────── Fuentes ───────────────────────── */
+
+.soh-sources { background: var(--bg); }
+
+.soh-sources-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.soh-sources-layout .soh-section-head { margin: 0; }
+
+.soh-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.soh-source-list > li {
+  margin: 0 0 clamp(22px, 2.6vw, 30px);
+  padding: 0 0 clamp(22px, 2.6vw, 30px);
+  border-bottom: 1px solid var(--line);
+}
+.soh-source-list > li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.soh-source-list .soh-source-num {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-family: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+}
+.soh-source-list h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.soh-source-list h3 a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 42%, transparent);
+  text-underline-offset: 4px;
+  transition: color var(--fast) var(--ease-out),
+              text-decoration-color var(--base) var(--ease-silk);
+}
+.soh-source-list h3 a:hover,
+.soh-source-list h3 a:focus-visible {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+.soh-source-list .soh-source-desc {
+  max-width: 62ch;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.soh-source-list .soh-source-url {
+  margin: 0;
+  color: var(--faint);
+  font-family: "Geist Mono", ui-monospace, "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* El cierre reutiliza .final-cta de styles.css. */
+.soh-final {
+  padding-top: clamp(72px, 8vw, 104px);
+  padding-bottom: clamp(72px, 8vw, 104px);
+}
+
+/* ───────────────────────── Responsive ───────────────────────── */
+
+@media (max-width: 1100px) {
+  .soh-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .soh-window-body { grid-template-columns: 1fr; }
+  .soh-window-main {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .soh-feature-head,
+  .soh-sources-layout { grid-template-columns: 1fr; }
+  .soh-feature-head { gap: 22px; }
+  .soh-sources-layout { gap: 28px; }
+}
+
+@media (max-width: 760px) {
+  .soh-findings-list { grid-template-columns: 1fr; }
+  .soh-feature-grid { grid-template-columns: 1fr; }
+
+  .soh-stats-list { grid-template-columns: 1fr; }
+  .soh-stats-list > li {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 4px;
+    row-gap: 4px;
+    align-items: start;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .soh-stats-list > li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .soh-stats-list > li:last-child { padding-bottom: 0; }
+  .soh-stat-value {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  .soh-stat-label {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    max-width: none;
+    font-size: 14.5px;
+  }
+  .soh-stat-source {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .soh-hero { padding-top: 40px; padding-bottom: 46px; }
+  .soh-hero h1 {
+    font-size: clamp(40px, 13vw, 56px);
+    line-height: 1.02;
+  }
+  .soh-lede { font-size: 16px; margin-bottom: 22px; }
+  .soh-hero-actions .btn { flex: 1 1 100%; }
+  .soh-hero-meta { gap: 6px 12px; font-size: 12px; }
+  .soh-hero-meta > span + span { padding-left: 0; border-left: 0; }
+
+  .soh-window-bar { padding-top: 12px; padding-bottom: 12px; }
+  .soh-metrics { grid-template-columns: 1fr; }
+  .soh-metric {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .soh-metric:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .soh-metric:last-child { padding-bottom: 0; }
+  .soh-metric dt { margin: 0; align-self: center; }
+  .soh-metric-value { font-size: 26px; text-align: right; }
+  .soh-metric-note { grid-column: 1 / -1; margin: 0; }
+  .soh-breakdown-list li { font-size: 12.5px; }
+  .soh-preview-caption { text-align: left; }
+}

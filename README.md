@@ -47,6 +47,7 @@ La suite cubre:
 - tema claro editorial: blanco, tinta, azul de acción y metadatos `color-scheme`/`theme-color` coherentes en landing y documentación;
 - detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
 - documentación (`docs.html`): enlace real desde el hero, bilingüe, axe sin violaciones y sin desbordes en 320, 390 y 1440;
+- State of Harness (`state-of-harness.html`): enlace desde el pie de landing y documentación, ES/EN sin recarga con persistencia, mockup de Presupuesto de agentes etiquetado como ejemplo y en desarrollo, fuentes públicas citadas, sin peticiones remotas, sin desbordes en 320/390/768/1024/1440/landscape, targets de 44 px, `prefers-reduced-motion` y axe AA en ambos idiomas;
 - clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
 - elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
 - axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
@@ -86,6 +87,7 @@ La suite cubre:
 
 - `index.html`: la landing.
 - `docs.html`: documentación de producto (qué es, cómo funciona, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens claros, cabecera y pie con la landing (`--max` de 1200 px); `docs.css` define la retícula del artículo, el índice sticky con sección activa en azul y el lavado estático del hero (`docs-glow`).
+- `state-of-harness.html`: State of Harness, lectura editorial 2026 de JET sobre el coste y la observabilidad de agentes. Cita fuentes públicas con fecha de consulta y presenta «Presupuesto de agentes» como capacidad nativa en desarrollo, con un mockup DOM de cifras de ejemplo etiquetado como tal. Comparte tokens, cabecera, pie y cierre con la landing; `state-of-harness.css` define el hero, el mockup, los hallazgos, las seis tarjetas de capacidad y las fuentes. Enlazada desde el pie de `index.html` y `docs.html`.
 
 ## Idioma
 
@@ -107,7 +109,7 @@ La suite cubre:
 
 ## Versión y enlaces de descarga
 
-`<html data-version="0.1.35">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
+`<html data-version="0.1.36">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
 
 ## Presupuesto de rendimiento
 
@@ -119,7 +121,7 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 - TBT aproximado: ≤ 200 ms;
 - ningún long task del demo > 200 ms.
 
-Última medición local (2026-12-19, Chromium, 4G, CPU 4×): 309 KB (316 854 bytes), LCP 0,93 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+Última medición local (2026-12-20, Chromium, 4G, CPU 4×): 311 KB (318 896 bytes), LCP 0,98 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
 
 ## Diseño
 

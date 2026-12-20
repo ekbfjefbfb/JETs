@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.1.36 — 2026-12-20
+
+### Presupuesto de agentes: mide, avisa, corta y deja rastro (local)
+
+- **Medición real**: daemon local con SQLite WAL en `.team/budget.db` que lee
+  hooks y transcripts de OpenCode (plugin V2 + `opencode.db`), Claude Code
+  (`~/.claude/projects`), Codex (`token_usage_record`) y Cursor (hook `stop` +
+  transcripts), atribuye a tarea/repo/agente/modelo y deduplica por
+  `external_id`. Tabla de precios fechada al 2026-12-20 con tarifas oficiales;
+  si falta el precio se guardan tokens y `—`, nunca una cifra inventada.
+- **Vigilancia y corte**: tres números siempre visibles en la cabecera (hoy,
+  tarea actual, restante), aviso discreto al 80 %, corte al 100 % con límites
+  por tarea/repo/agente y tope duro mensual, `pause`/`kill`/`suggest_cheaper`,
+  interruptor de emergencia y salidas de un clic (subir límite o seguir con el
+  modelo más barato durante una hora). Roles autorizados (`raise_roles`) con
+  verificación en backend.
+- **Hooks bloqueantes e integración**: `jet connect`/`--global` instalan hooks
+  de Claude Code, Codex y Cursor y el plugin V2 de OpenCode; `jet budget`
+  (`status`, `policy`, `raise`, `stop`, `resume`, `switch-model`, `export`,
+  `scan`, `daemon`, `hook`), `jet_budget` MCP (`status`, `check`, `raise`,
+  `stop`, `resume`, `switch_model`, `export`) y `jet budget` reenviado por la
+  app. Skill `jet-team` actualizada para consultar `jet_budget check`.
+- **Equipo**: política y agregados de consumo (`budget`, `budget_stop`,
+  `budget_usage`) comparten `.team/state.json` y `team-sync`; el tope mensual y
+  los límites por agente/repo suman a todo el equipo con merge determinista.
+  Historial de decisiones y export CSV/JSON.
+- **UI nativa HIG**: cabecera limpia (sin números ni ruido); `Presupuesto` vive en «Más» y en el detalle de tarea como una tarjeta suave que, al pasar el ratón, despliega la tarjeta de resumen (hoy, tarea y restante) y, al hacer clic, abre el modal «Presupuesto de agentes» con tarjetas de métricas, barra de límite, pestañas Resumen / Políticas / Historial, banda de corte con acciones de un clic, interruptor de emergencia y exportación. Los avisos/cortes se notifican sin abrir ventanas solas. Verificado en Xvfb.
+- **Verificación**: 762 tests en verde (308 app + 2 document_extractor +
+  39 CLI + 5 backlog + 43 integración CLI + 4 e2e + 6 GitHub + 355 core), 7
+  ignorados; fmt/clippy `-D warnings` limpios; cubre precios honestos, dedupe
+  por `external_id`, límites, emergencia, prelación del tope mensual,
+  overrides, merge de equipo, exports, transcripts de los cuatro agentes,
+  hooks bloqueantes reales por CLI y `jet_budget` por MCP. Verificado en Xvfb
+  1440×900: cabecera limpia, modal desde «Más», tarjeta de presupuesto en el
+  detalle con despliegue al hover y clic, banda de corte con subida de límite
+  y atajo de modelo, interruptor de emergencia e historial. Documentado en
+  `docs/PRESUPUESTO.md` con fuentes.
+
+### Playwright MCP y OpenUI integrados para que la IA pruebe frontends reales
+
+- **Navegador MCP junto a JET**: `jet connect` (proyecto) y `jet connect --global`
+  registran el servidor `playwright` (`npx -y @playwright/mcp@latest
+  --browser=chromium`) junto a `jet` en OpenCode, Claude Code, Cursor, VS Code/
+  Copilot, Codex CLI, Gemini CLI y Devin. Si el usuario ya tiene su propio
+  servidor `playwright`, se respeta sin sobrescribirlo; en Codex TOML se añade
+  `[mcp_servers.playwright]` solo si falta fuera del bloque gestionado.
+- **Flujo IA + usuario**: `jet preview --no-browser` y
+  `jet_preview {open_browser: false}` levantan el dev server (incluido el
+  estático `index.html` y `flutter run -d web-server` para Flutter) y devuelven
+  la URL; la IA la abre con `browser_navigate` y verifica con
+  `browser_snapshot`, `browser_click`, `browser_type`, `browser_console_messages`,
+  `browser_network_requests` y `browser_take_screenshot` en ventana headed,
+  mientras el usuario ve el frontend. `browser_close` cierra la sesión.
+- **Descarga explícita del navegador**: nuevo `jet browser install`
+  (`npx -y @playwright/mcp@latest install-browser chromium`) deja Chromium listo
+  para Playwright MCP; JET también acepta `jet preview` reenviado desde el
+  binario de la app (verbos `preview` y `browser`).
+- **Skills e instrucciones actualizadas**: `jet-team`, `openui` y el bloque
+  `AGENTS.md`/`CLAUDE.md` enseñan el flujo obligatorio `jet preview` →
+  Playwright MCP `browser_*` → captura/consola; prohíben inventar clics,
+  consola o capturas; OpenUI sigue siendo solo para UI generativa web/móvil
+  (no para la UI nativa egui de JET ni PTY). Documentado con fuentes en
+  `docs/BROWSER-MCP.md`.
+- **Verificación real**: `npx -y @playwright/mcp@latest --browser=chromium`
+  respondió `initialize`, `tools/list` (25 herramientas), `browser_navigate`,
+  `browser_snapshot`, `browser_evaluate` y `browser_console_messages` contra un
+  servidor local de prueba; Chromium 1259 quedó descargado en
+  `~/.cache/ms-playwright`; `jet connect --global` en HOME aislado escribió
+  `jet` + `playwright` en los 12 archivos de clientes. Suite y builds en verde.
+
 ## 0.1.35 — 2026-12-20
 
 ### Espacio profundo neutro sin azul, bienvenida limpia y materiales nativos
