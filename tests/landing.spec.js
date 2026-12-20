@@ -119,7 +119,7 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
   expect(errors).toEqual([]);
 });
 
-test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', async ({ browser }) => {
+test('hero estático de producto, logos sin marquesina y movimiento reducido congelado', async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
   await openLanding(page);
   const live = await page.evaluate(() => {
@@ -127,33 +127,65 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
       const el = document.querySelector(selector);
       return el ? getComputedStyle(el)[prop] : null;
     };
+    const shot = document.querySelector('.hero-shot img');
+    const preload = document.querySelector('link[rel="preload"][as="image"]');
     return {
       dots: /[·•]/.test(document.body.innerText),
-      ambientLabel: document.querySelector('.hero-ambient')?.getAttribute('aria-hidden'),
-      planetAnimation: css('.hero-planet', 'animationName'),
-      auroraAnimation: css('.hero-aurora-a', 'animationName'),
-      streamAnimation: css('.hero-stream', 'animationName'),
-      orbitAnimation: css('.hero-orbit-ring-light', 'animationName'),
-      trackAnimation: css('.logo-track', 'animationName'),
-      cloneHidden: document.querySelector('.logo-strip-clone')?.getAttribute('aria-hidden'),
+      ambient: document.querySelector('.hero-ambient'),
+      meta: document.querySelector('.hero-meta'),
+      featureList: document.querySelector('.feature-list'),
+      glowHidden: document.querySelector('.hero-glow')?.getAttribute('aria-hidden'),
+      glowAnimation: css('.hero-glow', 'animationName'),
+      shotSrc: shot?.getAttribute('src'),
+      shotSrcset: shot?.getAttribute('srcset'),
+      shotSizes: shot?.getAttribute('sizes'),
+      shotWidth: shot?.getAttribute('width'),
+      shotHeight: shot?.getAttribute('height'),
+      shotFetchPriority: shot?.getAttribute('fetchpriority'),
+      shotLoaded: Boolean(shot && shot.complete && shot.naturalWidth > 0),
+      shotAnimation: css('.hero-shot', 'animationName'),
+      preloadHref: preload?.getAttribute('href'),
+      preloadSrcset: preload?.getAttribute('imagesrcset'),
+      preloadSizes: preload?.getAttribute('imagesizes'),
+      stripCount: document.querySelectorAll('.logo-strip').length,
+      marquee: document.querySelector('.logo-marquee'),
+      stripAnimation: css('.logo-strip', 'animationName'),
+      liAnimations: [...document.querySelectorAll('.logo-strip li')].map((li) => getComputedStyle(li).animationName),
     };
   });
   expect(live.dots).toBe(false);
-  expect(live.ambientLabel).toBe('true');
-  expect(live.planetAnimation).toBe('planet-float');
-  expect(live.auroraAnimation).toBe('aurora-a');
-  expect(live.streamAnimation).toBe('jet-stream');
-  expect(live.orbitAnimation).toBe('orbit-travel');
-  expect(live.trackAnimation).toBe('logo-glide');
-  expect(live.cloneHidden).toBe('true');
+  expect(live.ambient).toBeNull();
+  expect(live.meta).toBeNull();
+  expect(live.featureList).toBeNull();
+  expect(live.glowHidden).toBe('true');
+  expect(live.glowAnimation).toBe('none');
+  expect(live.shotSrc).toBe('screenshots/tasks-960.webp');
+  expect(live.shotWidth).toBe('1440');
+  expect(live.shotHeight).toBe('900');
+  expect(live.shotFetchPriority).toBe('high');
+  expect(live.shotLoaded).toBe(true);
+  expect(live.shotAnimation).toBe('hero-settle');
+  expect(live.preloadHref).toBe('screenshots/tasks-960.webp');
+  expect(live.preloadSrcset).toContain('screenshots/tasks.webp 1440w');
+  expect(live.preloadSrcset).toBe(live.shotSrcset);
+  expect(live.preloadSizes).toBe(live.shotSizes);
+  expect(live.stripCount).toBe(1);
+  expect(live.marquee).toBeNull();
+  expect(live.stripAnimation).toBe('none');
+  expect(live.liAnimations.every((name) => name === 'none')).toBe(true);
 
   await scrollInstant(page, 240);
-  await page.waitForFunction(() => {
-    const shift = document.querySelector('.hero').style.getPropertyValue('--hero-shift');
-    return parseFloat(shift) > 0;
-  }, null, { timeout: 5_000 });
-  const shift = await page.evaluate(() => document.querySelector('.hero').style.getPropertyValue('--hero-shift'));
-  expect(parseFloat(shift)).toBeGreaterThan(0);
+  await page.waitForTimeout(120);
+  const scrolled = await page.evaluate(() => ({
+    heroShift: document.querySelector('.hero').style.getPropertyValue('--hero-shift'),
+    heroStyle: document.querySelector('.hero').getAttribute('style'),
+    glowStyle: document.querySelector('.hero-glow').getAttribute('style'),
+    shotStyle: document.querySelector('.hero-shot').getAttribute('style'),
+  }));
+  expect(scrolled.heroShift).toBe('');
+  expect(scrolled.heroStyle).toBeNull();
+  expect(scrolled.glowStyle).toBeNull();
+  expect(scrolled.shotStyle).toBeNull();
 
   const reduced = await browser.newPage({
     viewport: { width: 1440, height: 900 },
@@ -162,30 +194,92 @@ test('fondo ambiental vivo sin puntos y congelado con movimiento reducido', asyn
   });
   await openLanding(reduced);
   const frozen = await reduced.evaluate(() => {
-    const css = (selector, prop) => getComputedStyle(document.querySelector(selector))[prop];
+    const css = (selector, prop) => {
+      const el = document.querySelector(selector);
+      return el ? getComputedStyle(el)[prop] : null;
+    };
     return {
-      planet: css('.hero-planet', 'animationName'),
-      aurora: css('.hero-aurora-a', 'animationName'),
-      stream: css('.hero-stream', 'animationName'),
-      orbit: css('.hero-orbit-ring-light', 'animationName'),
-      track: css('.logo-track', 'animationName'),
-      clone: css('.logo-strip-clone', 'display'),
-      grid: css('.logo-strip', 'display'),
-      planetShift: document.querySelector('.hero').style.getPropertyValue('--hero-shift'),
+      glow: css('.hero-glow', 'animationName'),
+      eyebrow: css('.hero-eyebrow', 'animationName'),
+      title: css('#hero-title', 'animationName'),
+      shot: css('.hero-shot', 'animationName'),
+      shotOpacity: css('.hero-shot', 'opacity'),
+      stripDisplay: css('.logo-strip', 'display'),
+      stripAnimation: css('.logo-strip', 'animationName'),
+      logoOpacity: css('.logo-strip li', 'opacity'),
     };
   });
   expect(frozen).toEqual({
-    planet: 'none',
-    aurora: 'none',
-    stream: 'none',
-    orbit: 'none',
-    track: 'none',
-    clone: 'none',
-    grid: 'grid',
-    planetShift: '',
+    glow: 'none',
+    eyebrow: 'none',
+    title: 'none',
+    shot: 'none',
+    shotOpacity: '1',
+    stripDisplay: 'flex',
+    stripAnimation: 'none',
+    logoOpacity: '1',
   });
   await reduced.close();
   await page.close();
+});
+
+test('tema claro editorial: blanco, tinta, azul de acción y metadatos coherentes', async ({ page }) => {
+  await openLanding(page);
+  const landing = await page.evaluate(() => {
+    const css = (selector, prop) => {
+      const el = document.querySelector(selector);
+      return el ? getComputedStyle(el)[prop] : null;
+    };
+    return {
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      htmlBg: css('html', 'backgroundColor'),
+      metaScheme: document.querySelector('meta[name="color-scheme"]')?.content,
+      metaTheme: document.querySelector('meta[name="theme-color"]')?.content,
+      ink: css('#hero-title', 'color'),
+      primaryBtnBg: css('#hero-download', 'backgroundColor'),
+      primaryBtnColor: css('#hero-download', 'color'),
+      headerBg: css('.site-head', 'backgroundColor'),
+      productBg: css('.product', 'backgroundColor'),
+      installBg: css('.install', 'backgroundColor'),
+      finalBg: css('.final-cta', 'backgroundColor'),
+      finalHeading: css('#final-title', 'color'),
+      link: css('.hero-docs a', 'color'),
+      footerBg: css('.site-foot', 'backgroundColor'),
+    };
+  });
+  expect(landing).toEqual({
+    colorScheme: 'light',
+    htmlBg: 'rgb(255, 255, 255)',
+    metaScheme: 'light',
+    metaTheme: '#ffffff',
+    ink: 'rgb(29, 29, 31)',
+    primaryBtnBg: 'rgb(0, 113, 227)',
+    primaryBtnColor: 'rgb(255, 255, 255)',
+    headerBg: 'rgba(255, 255, 255, 0.8)',
+    productBg: 'rgb(245, 245, 247)',
+    installBg: 'rgb(245, 245, 247)',
+    finalBg: 'rgb(0, 0, 0)',
+    finalHeading: 'rgb(245, 245, 247)',
+    link: 'rgb(0, 102, 204)',
+    footerBg: 'rgb(245, 245, 247)',
+  });
+
+  await page.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  const docs = await page.evaluate(() => {
+    const card = document.querySelector('.docs-contact-card');
+    return {
+      metaScheme: document.querySelector('meta[name="color-scheme"]')?.content,
+      metaTheme: document.querySelector('meta[name="theme-color"]')?.content,
+      htmlBg: getComputedStyle(document.documentElement).backgroundColor,
+      cardBg: card ? getComputedStyle(card).backgroundColor : null,
+    };
+  });
+  expect(docs).toEqual({
+    metaScheme: 'light',
+    metaTheme: '#ffffff',
+    htmlBg: 'rgb(255, 255, 255)',
+    cardBg: 'rgb(245, 245, 247)',
+  });
 });
 
 test('inglés detectado por locale, cambio sin recarga y sin desbordes', async ({ browser }) => {
@@ -988,6 +1082,60 @@ test('un frame ausente no invalida los demás ni la reproducción', async ({ bro
   await expect(page.locator('[data-cinema]')).toHaveClass(/is-ready/);
   await expect(page.locator('[data-cinema]')).not.toHaveClass(/demo-disabled/);
   await expect(page.locator('.cinema-chapters')).toBeVisible();
+  await context.close();
+});
+
+test('el vídeo de cierre muestra el póster hasta que reproduce y se disuelve sin hueco negro', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
+  const page = await context.newPage();
+  const videoRequests = [];
+  page.on('request', (request) => {
+    if (/\/assets\/jet-loop\.(mp4|webm)(?:$|\?)/.test(request.url())) videoRequests.push(request.url());
+  });
+  await openLanding(page);
+  expect(videoRequests).toEqual([]);
+  const initial = await page.evaluate(() => {
+    const media = document.querySelector('.final-cta-media');
+    const poster = document.querySelector('.final-cta-poster');
+    const video = document.querySelector('.final-cta-video');
+    return {
+      playing: media.classList.contains('is-playing'),
+      posterOpacity: getComputedStyle(poster).opacity,
+      posterZ: Number(getComputedStyle(poster).zIndex),
+      videoZ: Number(getComputedStyle(video).zIndex),
+      preload: video.getAttribute('preload'),
+      loop: video.loop,
+      muted: video.muted,
+      playsInline: video.hasAttribute('playsinline'),
+    };
+  });
+  expect(initial.playing).toBe(false);
+  expect(initial.posterOpacity).toBe('1');
+  expect(initial.posterZ).toBeGreaterThan(initial.videoZ);
+  expect(initial.preload).toBe('none');
+  expect(initial.loop).toBe(true);
+  expect(initial.muted).toBe(true);
+  expect(initial.playsInline).toBe(true);
+
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.querySelector('.final-cta').scrollIntoView({ block: 'center' });
+  });
+  await expect(page.locator('.final-cta-media')).toHaveClass(/is-playing/, { timeout: 15_000 });
+  await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.querySelector('.final-cta-poster')).opacity))).toBeLessThan(0.05);
+  const playing = await page.evaluate(() => {
+    const video = document.querySelector('.final-cta-video');
+    return { paused: video.paused, loop: video.loop, readyState: video.readyState };
+  });
+  expect(playing.paused).toBe(false);
+  expect(playing.loop).toBe(true);
+  expect(videoRequests.length).toBeGreaterThan(0);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.final-cta-media')).not.toHaveClass(/is-playing/);
+  await expect(page.locator('.final-cta-video')).toBeHidden();
+  await expect(page.locator('.final-cta-poster')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.querySelector('.final-cta-poster')).opacity))).toBeGreaterThan(0.95);
   await context.close();
 });
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light" />
   <title>JET equipo y terminal</title>
   <meta name="description" content="Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows, macOS y Linux" />
-  <meta name="theme-color" content="#0d0e11" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="JET equipo y terminal" />
@@ -27,6 +27,7 @@
   <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="screenshots/tasks-960.webp" imagesrcset="screenshots/tasks-480.webp 480w, screenshots/tasks-960.webp 960w, screenshots/tasks.webp 1440w" imagesizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 96px), 1040px" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {
@@ -127,26 +128,7 @@
 
     <!-- ───────────────────────── HERO ───────────────────────── -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-ambient" aria-hidden="true">
-        <div class="hero-ambient-inner">
-          <div class="hero-aurora hero-aurora-a"></div>
-          <div class="hero-aurora hero-aurora-b"></div>
-          <div class="hero-stream"></div>
-          <div class="hero-planet">
-            <div class="hero-planet-body"></div>
-            <div class="hero-orbit" aria-hidden="true">
-              <div class="hero-orbit-plane hero-orbit-plane-a">
-                <span class="hero-orbit-ring"></span>
-                <span class="hero-orbit-ring hero-orbit-ring-light"></span>
-              </div>
-              <div class="hero-orbit-plane hero-orbit-plane-b">
-                <span class="hero-orbit-ring"></span>
-                <span class="hero-orbit-ring hero-orbit-ring-light hero-orbit-ring-light-reverse"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow"><span data-lang="es">Gratis, sin cuenta, beta abierta</span><span data-lang="en">Free, no account, open beta</span></p>
         <h1 id="hero-title"><span data-lang="es">Tus agentes, tu equipo y tu terminal en una ventana</span><span data-lang="en">Your agents, your team, and your terminal in one window</span></h1>
@@ -160,71 +142,66 @@
         <p class="hero-docs"><a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a></p>
         <p class="hero-trust"><span data-lang="es">Firma GPG verificada, SHA-256 por artefacto, MPL-2.0</span><span data-lang="en">Verified GPG signature, per-artifact SHA-256, MPL-2.0</span></p>
       </div>
+      <figure class="hero-shot">
+        <img src="screenshots/tasks-960.webp" srcset="screenshots/tasks-480.webp 480w, screenshots/tasks-960.webp 960w, screenshots/tasks.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 96px), 1040px" alt="Tablero de tareas de JET con tareas, prioridades y responsables" data-alt-es="Tablero de tareas de JET con tareas, prioridades y responsables" data-alt-en="JET task board with tasks, priorities, and assignees" width="1440" height="900" fetchpriority="high" decoding="async" />
+      </figure>
     </section>
 
     <!-- ─────────────────────── PRODUCTO ─────────────────────── -->
     <section id="producto" class="product" aria-labelledby="product-title">
       <header class="section-head product-head" data-reveal data-stagger>
-        <p class="eyebrow"><span data-lang="es">Producto</span><span data-lang="en">Product</span></p>
         <h2 id="product-title"><span data-lang="es">Todo el flujo en una sola ventana</span><span data-lang="en">Your entire workflow in one window</span></h2>
         <p class="section-lede"><span data-lang="es">La demo recorre tablero, chat, detalle y GitHub; la terminal PTY vive abajo en todo momento</span><span data-lang="en">The demo walks through board, chat, detail, and GitHub; the PTY terminal stays docked below at all times.</span></p>
       </header>
 
-      <!-- Escena cinematográfica: Canvas + frames reales + GSAP scrub -->
+      <!-- Escena cinematográfica: frames reales + GSAP scrub en un marco redondeado -->
       <div class="cinema" data-cinema data-reveal>
         <div class="cinema-stage">
-          <img class="cinema-fallback" src="screenshots/tasks.webp" srcset="screenshots/tasks-480.webp 480w, screenshots/tasks-960.webp 960w, screenshots/tasks.webp 1440w" sizes="100vw" alt="Tablero de tareas de JET" data-alt-es="Tablero de tareas de JET" data-alt-en="JET task board" width="1440" height="900" loading="lazy" />
+          <img class="cinema-fallback" src="screenshots/tasks.webp" srcset="screenshots/tasks-480.webp 480w, screenshots/tasks-960.webp 960w, screenshots/tasks.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) calc(100vw - 96px), 1104px" alt="Tablero de tareas de JET" data-alt-es="Tablero de tareas de JET" data-alt-en="JET task board" width="1440" height="900" loading="lazy" />
           <canvas id="cinema-canvas" aria-hidden="true"></canvas>
           <p class="sr-only"><span data-lang="es">Secuencia de cuatro vistas de JET: tablero, chat, detalle y GitHub</span><span data-lang="en">Four JET views: board, chat, detail, and GitHub</span></p>
           <div class="cinema-light" aria-hidden="true"></div>
+        </div>
+        <div class="cinema-bar">
           <div class="cinema-copy">
             <span class="cinema-index" data-cinema-index>01 / 04</span>
             <p class="cinema-title" data-cinema-title><span data-lang="es">Tablero</span><span data-lang="en">Board</span></p>
             <p class="cinema-caption" data-cinema-caption><span data-lang="es">Tareas, prioridades y responsables</span><span data-lang="en">Tasks, priorities, and assignees</span></p>
           </div>
-          <div class="cinema-progress" aria-hidden="true"><span data-cinema-progress></span></div>
-          <button class="cinema-play" type="button" data-cinema-play aria-label="Reproducir demo" aria-controls="cinema-canvas">
-            <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" /></svg>
-            <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5h3v11H4zm5 0h3v11H9z" /></svg>
-            <span data-cinema-play-label>Demo</span>
-          </button>
+          <div class="cinema-meta">
+            <div class="cinema-progress" aria-hidden="true"><span data-cinema-progress></span></div>
+            <button class="cinema-play" type="button" data-cinema-play aria-label="Reproducir demo" aria-controls="cinema-canvas">
+              <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" /></svg>
+              <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5h3v11H4zm5 0h3v11H9z" /></svg>
+              <span data-cinema-play-label>Demo</span>
+            </button>
+          </div>
         </div>
       </div>
 
-<ol class="cinema-chapters" aria-label="Capítulos de la demo" data-aria-es="Capítulos de la demo" data-aria-en="Demo chapters">
+      <ol class="cinema-chapters" aria-label="Capítulos de la demo" data-aria-es="Capítulos de la demo" data-aria-en="Demo chapters">
         <li class="is-active"><button type="button" class="cinema-chapter" data-chapter="0" aria-current="step"><span>01</span><span data-lang="es">Tablero</span><span data-lang="en">Board</span></button></li>
         <li><button type="button" class="cinema-chapter" data-chapter="1"><span>02</span>Chat</button></li>
         <li><button type="button" class="cinema-chapter" data-chapter="2"><span>03</span><span data-lang="es">Detalle</span><span data-lang="en">Detail</span></button></li>
         <li><button type="button" class="cinema-chapter" data-chapter="3"><span>04</span>GitHub</button></li>
       </ol>
 
-      <div class="logo-marquee" data-reveal>
-        <div class="logo-track">
-          <ul class="logo-strip" aria-label="Herramientas conectadas" data-aria-es="Herramientas conectadas" data-aria-en="Connected tools">
-            <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
-          </ul>
-          <ul class="logo-strip logo-strip-clone" aria-hidden="true">
-            <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
-            <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
-          </ul>
-        </div>
+      <div class="logo-section" data-reveal>
+        <p class="logo-label"><span data-lang="es">Conecta con tus herramientas</span><span data-lang="en">Connects with your tools</span></p>
+        <ul class="logo-strip" aria-label="Herramientas conectadas" data-aria-es="Herramientas conectadas" data-aria-en="Connected tools">
+          <li><svg aria-hidden="true"><use href="#logo-opencode" transform="translate(2 2) scale(0.8333)"/></svg><span>OpenCode</span></li>
+          <li><svg aria-hidden="true"><use href="#logo-claude" transform="translate(2 2) scale(0.8333)"/></svg><span>Claude Code</span></li>
+          <li><svg aria-hidden="true"><use href="#logo-cursor" transform="translate(2 2) scale(0.8333)"/></svg><span>Cursor</span></li>
+          <li><svg aria-hidden="true"><use href="#logo-codex" transform="translate(-0.02 -0.01) scale(1.2012)"/></svg><span>Codex</span></li>
+          <li><svg aria-hidden="true"><use href="#logo-gemini" transform="translate(2 2) scale(0.8333)"/></svg><span>Gemini</span></li>
+          <li><svg aria-hidden="true"><use href="#logo-github" transform="translate(2 2) scale(0.8333)"/></svg><span>GitHub</span></li>
+        </ul>
       </div>
-
     </section>
 
     <!-- ─────────────────────── DESCARGAR ─────────────────────── -->
     <section id="descargar" class="download" aria-labelledby="download-title">
       <header class="section-head" data-reveal data-stagger>
-        <p class="eyebrow"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></p>
         <h2 id="download-title"><span data-lang="es">JET para tu sistema</span><span data-lang="en">JET for your system</span></h2>
         <p class="section-lede"><span data-lang="es">Binarios nativos para Linux, macOS y Windows</span><span data-lang="en">Native binaries for Linux, macOS, and Windows</span></p>
       </header>
@@ -316,7 +293,6 @@ sha256sum -c SHA256SUMS</code></pre>
     <!-- ─────────────────────── INSTALAR ─────────────────────── -->
     <section id="instalar" class="install" aria-labelledby="install-title">
       <header class="section-head" data-reveal data-stagger>
-        <p class="eyebrow"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></p>
         <h2 id="install-title"><span data-lang="es">Instala desde la terminal</span><span data-lang="en">Install from the terminal</span></h2>
         <p class="section-lede"><span data-lang="es">Un comando por plataforma; el instalador verifica la firma y el SHA-256</span><span data-lang="en">One command per platform; the installer verifies the signature and SHA-256</span></p>
       </header>
@@ -390,7 +366,6 @@ powershell -File jet-windows.ps1</code></pre>
     <!-- ─────────────────────── CIERRE ─────────────────────── -->
     <section class="final-cta" aria-labelledby="final-title">
       <div class="final-cta-copy" data-reveal data-stagger>
-        <p class="eyebrow"><span data-lang="es">Sin cuenta, sin servidor</span><span data-lang="en">No account, no server</span></p>
         <h2 id="final-title"><span data-lang="es">Lleva tus agentes a una sola ventana</span><span data-lang="en">Bring your agents into one window</span></h2>
         <p class="section-lede"><span data-lang="es">Descarga JET, abre tu repositorio y empieza la primera tarea.</span><span data-lang="en">Download JET, open your repository, and start your first task.</span></p>
         <div class="final-cta-actions">

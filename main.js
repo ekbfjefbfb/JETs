@@ -6,8 +6,6 @@
 
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduceMotion = motionQuery.matches;
-  var hero = document.querySelector(".hero");
-  var heroAmbientInner = document.querySelector(".hero-ambient-inner");
 
   /* ── Idioma: detección en <head> (español para es-*, inglés para el resto) ── */
   var I18N = {
@@ -128,12 +126,6 @@
       var p = Math.max(0, Math.min(1, y / scrollMax));
       scrollBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
     }
-    if (hero && !reduceMotion) {
-      // Parallax suave del fondo: el planeta se queda atrás mientras el
-      // contenido sube. Solo una variable CSS, sin recalcular layout.
-      var shift = Math.min(y, window.innerHeight * 1.2) * 0.08;
-      hero.style.setProperty("--hero-shift", shift.toFixed(1) + "px");
-    }
   }
 
   function requestScrollUI() {
@@ -143,60 +135,6 @@
   window.requestAnimationFrame(syncScrollUI);
   window.addEventListener("scroll", requestScrollUI, { passive: true });
   window.addEventListener("resize", requestScrollUI, { passive: true });
-
-  /* ── Fondo del hero: parallax de puntero con interpolación suave ── */
-  var pointerTargetX = 0;
-  var pointerTargetY = 0;
-  var pointerX = 0;
-  var pointerY = 0;
-  var pointerFrame = 0;
-
-  function stepHeroPointer() {
-    pointerFrame = 0;
-    if (reduceMotion || !heroAmbientInner) {
-      pointerX = 0;
-      pointerY = 0;
-      pointerTargetX = 0;
-      pointerTargetY = 0;
-      if (heroAmbientInner) { heroAmbientInner.style.transform = ""; }
-      return;
-    }
-    pointerX += (pointerTargetX - pointerX) * 0.12;
-    pointerY += (pointerTargetY - pointerY) * 0.12;
-    heroAmbientInner.style.transform =
-      "translate3d(" + pointerX.toFixed(2) + "px," + pointerY.toFixed(2) + "px,0)";
-    if (Math.abs(pointerTargetX - pointerX) > 0.05 || Math.abs(pointerTargetY - pointerY) > 0.05) {
-      pointerFrame = window.requestAnimationFrame(stepHeroPointer);
-    }
-  }
-
-  function requestHeroPointer() {
-    if (!pointerFrame) { pointerFrame = window.requestAnimationFrame(stepHeroPointer); }
-  }
-
-  var heroRect = null;
-  function measureHeroRect() { heroRect = hero ? hero.getBoundingClientRect() : null; }
-  window.addEventListener("scroll", function () { heroRect = null; }, { passive: true });
-  window.addEventListener("resize", function () { heroRect = null; }, { passive: true });
-
-  if (hero && heroAmbientInner && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    hero.addEventListener("pointerenter", measureHeroRect);
-    hero.addEventListener("pointermove", function (event) {
-      if (reduceMotion) { return; }
-      var rect = heroRect || hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) { return; }
-      var nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      var ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      pointerTargetX = Math.max(-1, Math.min(1, nx)) * 14;
-      pointerTargetY = Math.max(-1, Math.min(1, ny)) * 10;
-      requestHeroPointer();
-    });
-    hero.addEventListener("pointerleave", function () {
-      pointerTargetX = 0;
-      pointerTargetY = 0;
-      requestHeroPointer();
-    });
-  }
 
   /* ── Reveal al hacer scroll (control milimétrico del usuario) ── */
   var revealEls = document.querySelectorAll("[data-reveal]");
@@ -298,16 +236,6 @@
     reduceMotion = motionQuery.matches;
     setupReveals();
     if (reduceMotion) {
-      pointerX = 0;
-      pointerY = 0;
-      pointerTargetX = 0;
-      pointerTargetY = 0;
-      if (pointerFrame) {
-        window.cancelAnimationFrame(pointerFrame);
-        pointerFrame = 0;
-      }
-      if (heroAmbientInner) { heroAmbientInner.style.transform = ""; }
-      if (hero) { hero.style.setProperty("--hero-shift", "0px"); }
       lazyVideos.forEach(function (video) {
         video.pause();
         var card = video.closest(".final-cta-media");

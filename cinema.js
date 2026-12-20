@@ -117,24 +117,13 @@
     var rect = stage.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
-
-    var side = Math.max(28, Math.min(W * 0.075, 100));
-    var top = Math.max(42, H * 0.09);
-    var bottom = Math.max(72, H * 0.15);
-    var maxW = W - side * 2;
-    var maxH = H - top - bottom;
-    var frameW = Math.min(maxW, maxH * 1.6);
-    var frameH = frameW / 1.6;
-    frameRect = {
-      x: (W - frameW) / 2,
-      y: top + (maxH - frameH) / 2,
-      w: frameW,
-      h: frameH,
-    };
-    frameWindow.style.width = frameRect.w + "px";
-    frameWindow.style.height = frameRect.h + "px";
-    frameWindow.style.left = frameRect.x + "px";
-    frameWindow.style.top = frameRect.y + "px";
+    // Los frames llenan el marco redondeado: sin padding interior, el paso de
+    // fallback estático a capas animadas no mueve ni recorta la captura.
+    frameRect = { x: 0, y: 0, w: W, h: H };
+    frameWindow.style.width = W + "px";
+    frameWindow.style.height = H + "px";
+    frameWindow.style.left = "0px";
+    frameWindow.style.top = "0px";
     render(progress);
   }
 
@@ -210,10 +199,10 @@
   function render(p) {
     if (!W || !H) { return; }
     p = Math.max(0, Math.min(1, p));
-    // La luz recorre la escena y la ventana se abre con el scroll: solo
+    // La luz recorre la escena y el encuadre se asienta con el scroll: solo
     // transform directo, sin invalidar estilo del subtree con variables.
     sweepEl.style.transform = "translate3d(" + ((p * 282) - 100).toFixed(1) + "%, 0, 0)";
-    frameWindow.style.transform = "scale(" + (0.955 + Math.min(1, p / 0.3) * 0.045).toFixed(4) + ")";
+    frameWindow.style.transform = "scale(" + (1.015 - Math.min(1, p / 0.3) * 0.015).toFixed(4) + ")";
     var scaled = p * (FRAME_COUNT - 1);
     var frameIndex = Math.floor(scaled);
     var nextFrameIndex = Math.min(FRAME_COUNT - 1, frameIndex + 1);
@@ -347,7 +336,7 @@
       scrollTrigger: {
         trigger: cinema,
         start: "top top+=72",
-        end: "+=75%",
+        end: "+=60%",
         scrub: 0.15,
         invalidateOnRefresh: true,
         onScrubComplete: function () {
