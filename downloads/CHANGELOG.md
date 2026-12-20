@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.1.35 — 2026-12-20
+
+### Espacio profundo neutro sin azul, bienvenida limpia y materiales nativos
+
+- **Fuera el tinte azul y los cruces de color**: toda la escalera de superficies pasa a obsidiana
+  **neutra pura** (`#080809` base, `#0E0E0F` fondo, `#141415` superficie, `#1A1A1B` tarjeta,
+  `#2D2D2F` elevado) con texto `#F0F0F0`/`#CCCCCE`/`#B8B8BA`/`#A0A0A2`. Ninguna superficie, chrome,
+  tarjeta ni terminal lleva tinte azul; el color semántico queda reservado al Registro, estados y
+  ANSI del PTY, siempre con etiqueta textual. Foco neutro `#848484` y borde de control `#848486`.
+- **Bienvenida limpia y nativa**: se eliminan el logo/icono central y la marca `JET` de arriba a la
+  izquierda; el chrome de bienvenida solo conserva los controles de ventana. El fondo es espacio
+  profundo monocromo full-bleed `#020203 → #080809`, sin nebulosas ni azul/violeta: 340 estrellas
+  blancas/grises deterministas (230 de campo + 110 de polvo galáctico), una bruma plateada apenas
+  perceptible, parpadeo y flotación lentos, y parallax de puntero suavizado de ≤4.5 px entre capas;
+  con `JET_REDUCE_MOTION` queda completamente estático y sin repintados periódicos. Título 34 px,
+  subtítulo 15.5 px y una sola CTA perla.
+- **Piel de tarjetas y píldoras**: las tarjetas recientes dejan el vidrio claro y pasan a material
+  grafito elevado neutro en dos niveles (74/62 px, radio 16), con filo interior translúcido muy
+  sutil, sombra suave y hover de 160 ms que aclara la superficie y despliega la ruta real del
+  proyecto sin mover el layout; la píldora tonal `Elegir otra carpeta` comparte ese material. La CTA
+  perla eleva 0.9 px y crece su sombra al hover. Todo mantiene contraste AAA y transiciones de
+  120–160 ms.
+- **Terminal cohesionada**: el fondo del PTY vuelve a ser el mismo negro grafito neutro de la base
+  de JET (`#080809`), y su barra de sesión comparte exactamente ese fondo; desaparecen la banda
+  elevada y el hairline que competían con el contenido. Se conservan el texto base `#EEF1F6`, el
+  cursor `#7CBAFF`, los 15 colores ANSI ≥7:1, el suelo por celda de 7:1 y el tema `jet` de OpenCode
+  en grises neutros.
+- **Documentación e investigación**: `docs/ui-ux.md`, `docs/ux-research-2026.md` y `docs/QA.md`
+  actualizados con las fuentes Apple HIG (Dark Mode, Materials, Color) y WWDC19 sobre jerarquía
+  base/elevada en grises neutros, contrato de contraste ≥7:1 y uso sobrio del color.
+- Verificado con `fmt --check`, `clippy --workspace --all-targets -D warnings`, suite completa del
+  workspace (**744 pasados / 7 ignorados / 0 fallos**) y capturas Xvfb de bienvenida sin logo/marca,
+  espacio monocromo, hover con ruta, tarjetas grafito, tablero, Registro y terminal cohesionada.
+
 ## 0.1.34 — 2026-12-20
 
 ### Claridad de paleta, cielo estrellado full-bleed y hover que despliega detalle
