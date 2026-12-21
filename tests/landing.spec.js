@@ -1784,27 +1784,32 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
     document.documentElement.style.scrollBehavior = 'auto';
     window.scrollTo(0, 700);
   });
+  // El navegador serializa scaleX(0.1480) como scaleX(0.148): se compara el
+  // número, no el texto.
   await page.waitForFunction(() => {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const expected = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
-    return window.scrollY === 700 && document.querySelector('.scroll-progress').style.transform === expected;
+    const expected = Math.min(1, Math.max(0, window.scrollY / max));
+    const match = document.querySelector('.scroll-progress').style.transform.match(/^scaleX\(([\d.]+)\)$/);
+    return window.scrollY === 700 && match && Math.abs(Number(match[1]) - expected) < 0.0002;
   });
   const beforeProgress = await page.evaluate(() => {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const transform = document.querySelector('.scroll-progress').style.transform;
     return {
       height: document.documentElement.scrollHeight,
-      transform: document.querySelector('.scroll-progress').style.transform,
-      expected: `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`,
+      value: Number(transform.match(/scaleX\(([\d.]+)\)/)?.[1]),
+      expectedValue: Math.min(1, Math.max(0, window.scrollY / max)),
     };
   });
-  expect(beforeProgress.transform).toBe(beforeProgress.expected);
+  expect(Math.abs(beforeProgress.value - beforeProgress.expectedValue)).toBeLessThan(0.0002);
   await page.evaluate(() => { document.querySelector('.verify-guide').open = true; });
   await page.waitForFunction((heightBefore) => {
     const height = document.documentElement.scrollHeight;
     if (height <= heightBefore) return false;
     const max = Math.max(1, height - window.innerHeight);
-    const expected = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
-    return document.querySelector('.scroll-progress').style.transform === expected;
+    const expected = Math.min(1, Math.max(0, window.scrollY / max));
+    const match = document.querySelector('.scroll-progress').style.transform.match(/^scaleX\(([\d.]+)\)$/);
+    return match && Math.abs(Number(match[1]) - expected) < 0.0002;
   }, beforeProgress.height);
   const afterProgress = await page.evaluate(() => {
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);

@@ -683,7 +683,7 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 4px 0;
+  padding: 20px 4px 6px;
   color: var(--text);
   text-align: left;
 }
@@ -1013,22 +1013,6 @@ section {
 .download-card-link:active {
   background: rgba(255, 255, 255, 0.09);
   color: var(--link-active);
-}
-.download-card.is-recommended .download-card-link {
-  justify-content: center;
-  padding: 0 16px;
-  background: var(--accent);
-  color: #ffffff;
-  text-align: center;
-}
-.download-card.is-recommended .download-card-link:hover,
-.download-card.is-recommended .download-card-link:focus-visible {
-  background: var(--accent-hover);
-  color: #ffffff;
-}
-.download-card.is-recommended .download-card-link:active {
-  background: var(--accent-active);
-  transform: scale(0.98);
 }
 .download-more summary {
   display: flex;
