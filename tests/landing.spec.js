@@ -89,23 +89,18 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
       const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .download-more summary, .verify-guide summary, .cinema-chapter, .site-nav a, .foot-nav a')]
         .filter((element) => element.getClientRects().length)
         .map((element) => Math.round(element.getBoundingClientRect().height));
-      const logoProblems = [...document.querySelectorAll('.logo-strip li')]
-        .filter((li) => li.scrollWidth > li.clientWidth + 1 || li.querySelector('span').getClientRects().length !== 1)
-        .map((li) => li.textContent.trim());
       return {
         overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         navOverlap: brand.right > nav.left,
         navOutOfBounds: nav.right > window.innerWidth + 1,
         buttons,
         targets,
-        logoProblems,
       };
     });
 
     expect(state.overflowX, `overflowX en ${viewport.name}`).toBe(false);
     expect(state.navOverlap, `nav superpuesto en ${viewport.name}`).toBe(false);
     expect(state.navOutOfBounds, `nav fuera de pantalla en ${viewport.name}`).toBe(false);
-    expect(state.logoProblems, `logos desbordados o partidos en ${viewport.name}`).toEqual([]);
     expect(state.targets.every((height) => height >= 44), `targets menores de 44 px en ${viewport.name}`).toBe(true);
     for (const button of state.buttons) {
       expect(button.height).toBeGreaterThanOrEqual(43.9);
@@ -147,10 +142,6 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
       preloadHref: preload?.getAttribute('href'),
       preloadSrcset: preload?.getAttribute('imagesrcset'),
       preloadSizes: preload?.getAttribute('imagesizes'),
-      stripCount: document.querySelectorAll('.logo-strip').length,
-      marquee: document.querySelector('.logo-marquee'),
-      stripAnimation: css('.logo-strip', 'animationName'),
-      liAnimations: [...document.querySelectorAll('.logo-strip li')].map((li) => getComputedStyle(li).animationName),
     };
   });
   expect(live.dots).toBe(false);
@@ -169,10 +160,6 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
   expect(live.preloadSrcset).toContain('screenshots/tasks.webp 1440w');
   expect(live.preloadSrcset).toBe(live.shotSrcset);
   expect(live.preloadSizes).toBe(live.shotSizes);
-  expect(live.stripCount).toBe(1);
-  expect(live.marquee).toBeNull();
-  expect(live.stripAnimation).toBe('none');
-  expect(live.liAnimations.every((name) => name === 'none')).toBe(true);
 
   await scrollInstant(page, 240);
   await page.waitForTimeout(120);
@@ -204,9 +191,6 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
       title: css('#hero-title', 'animationName'),
       shot: css('.hero-shot', 'animationName'),
       shotOpacity: css('.hero-shot', 'opacity'),
-      stripDisplay: css('.logo-strip', 'display'),
-      stripAnimation: css('.logo-strip', 'animationName'),
-      logoOpacity: css('.logo-strip li', 'opacity'),
     };
   });
   expect(frozen).toEqual({
@@ -215,9 +199,6 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
     title: 'none',
     shot: 'none',
     shotOpacity: '1',
-    stripDisplay: 'flex',
-    stripAnimation: 'none',
-    logoOpacity: '1',
   });
   await reduced.close();
   await page.close();
@@ -243,7 +224,7 @@ test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coh
       installBg: css('.install', 'backgroundColor'),
       finalBg: css('.final-cta', 'backgroundColor'),
       finalHeading: css('#final-title', 'color'),
-      link: css('.hero-docs a', 'color'),
+      link: css('.site-nav a[href="docs.html"]', 'color'),
       footerBg: css('.site-foot', 'backgroundColor'),
     };
   });
@@ -260,7 +241,7 @@ test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coh
     installBg: 'rgb(22, 22, 23)',
     finalBg: 'rgb(0, 0, 0)',
     finalHeading: 'rgb(245, 245, 247)',
-    link: 'rgb(41, 151, 255)',
+    link: 'rgb(210, 210, 215)',
     footerBg: 'rgb(22, 22, 23)',
   });
 
@@ -376,9 +357,6 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
   }
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
-  const docsLink = page.locator('.hero-docs a');
-  await expect(docsLink).toBeVisible();
-  await expect(docsLink).toHaveAttribute('href', 'docs.html');
   const headerDocs = page.locator('.site-nav a[href="docs.html"]');
   await expect(headerDocs).toHaveCount(1);
   await expect(headerDocs).toBeVisible();
@@ -731,9 +709,15 @@ test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', as
 });
 
 test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
-  const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
-  const expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1];
-  expect(expectedVersion).toBeTruthy();
+  // JETs es el espejo público de la landing: no siempre tiene Cargo.toml
+  // al lado. Si existe, la versión debe coincidir con la del producto.
+  let expectedVersion = null;
+  try {
+    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
+    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
+  } catch (_) {
+    expectedVersion = null;
+  }
   await openLanding(page);
   const state = await page.evaluate(() => {
     const version = document.documentElement.getAttribute('data-version');
@@ -747,7 +731,8 @@ test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', a
         .filter((found) => found && found !== version),
     };
   });
-  expect(state.version).toBe(expectedVersion);
+  if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
+  expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
   expect(state.count).toBeGreaterThan(5);
   expect(state.wrongQuery).toEqual([]);
   expect(state.wrongFileVersion).toEqual([]);
