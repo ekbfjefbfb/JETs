@@ -2,8 +2,7 @@
 
 ## 1. Decisión tecnológica
 
-JET es una aplicación **Rust nativa**: núcleo, UI, estado, Git, GitHub, sync y PTY. La interfaz usa
-`eframe/egui` sobre OpenGL, sin WebView, sin navegador, sin servidor HTTP y sin runtime JavaScript.
+JET es una aplicación **Rust nativa**: núcleo, UI, estado, Git, GitHub, sync y PTY. La interfaz usa `eframe/egui` sobre OpenGL, sin WebView, sin navegador, sin servidor HTTP y sin runtime JavaScript.
 
 | Restricción | Decisión |
 | --- | --- |
@@ -121,12 +120,10 @@ El CLI y la app enlazan la **misma** biblioteca `jet-core`; no hay dos implement
 2. Tareas:
    - timestamps más nuevos ganan para campos operativos;
    - las notas siempre se unen por id;
-   - **done es terminal**: si una de las copias cerró la tarea, el resultado queda cerrado y conserva
-     los metadatos de cierre;
+   - **done es terminal**: si una de las copias cerró la tarea, el resultado queda cerrado y conserva los metadatos de cierre;
    - empates se resuelven por serialización canónica, sin depender del orden de llegada.
 3. Eventos: unión por id y orden descendente por fecha; se descartan eventos internos del propio sync.
-4. El contexto se regenera de forma determinista; no incluye marcas temporales volátiles que provoquen
-   commits en cada tick.
+4. El contexto se regenera de forma determinista; no incluye marcas temporales volátiles que provoquen commits en cada tick.
 
 ### Concurrencia y durabilidad
 
@@ -143,8 +140,7 @@ El CLI y la app enlazan la **misma** biblioteca `jet-core`; no hay dos implement
 
 - `git rev-parse --show-toplevel` resuelve el repo desde cualquier subdirectorio.
 - Se detecta `origin`, identidad y rama. Si no hay estado local, se crea con la identidad actual.
-- Se añade un bloque idempotente en `.git/info/exclude`:
-  `.team/`, `.opencode/skills/jet-team/`, `.claude/skills/jet-team/`.
+- Se añade un bloque idempotente en `.git/info/exclude`: `.team/`, `.opencode/skills/jet-team/`, `.claude/skills/jet-team/`.
 
 ### Fetch + merge
 
@@ -158,9 +154,7 @@ TeamState::merge(local, remote)  → estado local actualizado
 generate_context(state)          → TEAM_CONTEXT.md
 ```
 
-Antes de fusionar se comprueba `state.project`: si el remoto pertenece a otro proyecto, JET
-no mezcla, no publica y devuelve el estado local con un mensaje explícito. Esto evita que dos
-repositorios que comparten `origin` por error contaminen sus bandejas.
+Antes de fusionar se comprueba `state.project`: si el remoto pertenece a otro proyecto, JET no mezcla, no publica y devuelve el estado local con un mensaje explícito. Esto evita que dos repositorios que comparten `origin` por error contaminen sus bandejas.
 
 Si `origin/team-sync` no existe, se usa árbol vacío y el primer commit lo crea.
 
@@ -180,13 +174,11 @@ git push --no-verify origin <commit>:refs/heads/team-sync
 - La rama activa, el índice normal y los archivos de trabajo no se modifican.
 - Si el push es rechazado por carrera, se reintenta fetch + merge + commit (hasta 3 veces).
 - Si no hay cambios semánticos, no se crea commit.
-- Los atajos de autenticación interactivos están deshabilitados; cada operación tiene timeout y mata el
-  grupo de procesos completo en Unix.
+- Los atajos de autenticación interactivos están deshabilitados; cada operación tiene timeout y mata el grupo de procesos completo en Unix.
 
 ### Actividad del repositorio
 
-- Se asegura una lista explícita de refs `refs/heads` y `refs/remotes/origin`; se excluye la rama interna
-  `team-sync`. Esto evita realimentar el Registro con los propios commits de sincronización.
+- Se asegura una lista explícita de refs `refs/heads` y `refs/remotes/origin`; se excluye la rama interna `team-sync`. Esto evita realimentar el Registro con los propios commits de sincronización.
 - Commits: máx. 40, IDs deterministas `git-commit-<sha>`, autor, fecha y enlace GitHub si aplica.
 - Ramas: cabezas recientes (máx. 10), IDs `git-branch-<sha>-<branch>`.
 - PRs: `gh pr list` si está instalado/autenticado. Es opcional y nunca bloquea el sync de estado.
@@ -212,14 +204,11 @@ git push --no-verify origin <commit>:refs/heads/team-sync
 - Tipografía Geist Sans para la UI, JetBrains Mono para IDs y metadatos y OpenMono para la terminal, la misma que usa OpenCode en su TUI; todas incluidas en el binario bajo SIL Open Font License 1.1.
 - Tareas como lista plana estilo Linear: filas de 68 px, glifo de estado, título y contexto a todo el ancho, chevron y acciones solo en hover. Sin tarjetas, contadores duplicados ni botones permanentes por fila.
 - Los estados se distinguen por texto, peso, posición y contraste (también para daltonismo).
-- La configuración vive en un panel breve: identidad, alias, rol, skill automática y datos del proyecto.
-  Guardar aplica la identidad/alias y re-filtra la bandeja sin reiniciar la aplicación. El remoto
-  Git/GitHub se gestiona desde el chip del encabezado.
+- La configuración vive en un panel breve: identidad, alias, rol, skill automática y datos del proyecto. Guardar aplica la identidad/alias y re-filtra la bandeja sin reiniciar la aplicación. El remoto Git/GitHub se gestiona desde el chip del encabezado.
 
 ### UI nativa
 
-La capa visual es **egui/OpenGL**, dentro del mismo binario que el núcleo. No hay WebView, TypeScript,
-servidor HTTP ni una segunda UI. La terminal se renderiza sobre el PTY real.
+La capa visual es **egui/OpenGL**, dentro del mismo binario que el núcleo. No hay WebView, TypeScript, servidor HTTP ni una segunda UI. La terminal se renderiza sobre el PTY real.
 
 ### Ciclo de datos
 
@@ -240,13 +229,10 @@ UI refresh ◀── GithubEvent::Finished ◀── GithubWorker (gh api: cuent
 
 ### Terminal
 
-- Los agentes, el shell y `gh auth login` se lanzan siempre en el **PTY integrado**, visible en
-  el panel inferior de JET. El campo `use_system_terminal` ya no existe: las configuraciones
-  antiguas que lo incluyan se descartan al cargar.
+- Los agentes, el shell y `gh auth login` se lanzan siempre en el **PTY integrado**, visible en el panel inferior de JET. El campo `use_system_terminal` ya no existe: las configuraciones antiguas que lo incluyan se descartan al cargar.
 - No queda ningún código que abra una terminal externa desde la app.
 - Emulación VT100 con scrollback, colores ANSI de 16/256/truecolor, soporte bold/italic/underline.
-- El widget calcula celdas en base a la fuente monoespaciada embebida y llama `resize()` al PTY cuando
-  cambia el área; el shell recibe `SIGWINCH`.
+- El widget calcula celdas en base a la fuente monoespaciada embebida y llama `resize()` al PTY cuando cambia el área; el shell recibe `SIGWINCH`.
 - Foco de teclado con `EventFilter` que evita que Tab/flechas/Esc muevan el foco fuera del terminal.
 - Selección con ratón: al soltar se copia al portapapeles del sistema.
 - Clic derecho: Copiar/Pegar/Seleccionar todo; clic central pega; doble clic selecciona palabra.
@@ -268,41 +254,20 @@ UI refresh ◀── GithubEvent::Finished ◀── GithubWorker (gh api: cuent
 
 ## 7. IA local
 
-- `TEAM_CONTEXT.md` enumera mis tareas, el trabajo del equipo, ramas, hotspots, bloqueos, completadas,
-  equipo y **últimos eventos**.
+- `TEAM_CONTEXT.md` enumera mis tareas, el trabajo del equipo, ramas, hotspots, bloqueos, completadas, equipo y **últimos eventos**.
 - `AGENTS.md`, `CLAUDE.md` y `GEMINI.md` contienen un bloque administrado por JET con el protocolo obligatorio.
-- La skill canónica vive en `.team/skills/jet-team/SKILL.md` y se replica en `.opencode` y `.claude`;
-  cubre las 22 herramientas MCP, recursos, prompts, ciclo de tarea, bloqueos, evidencia y recuperación.
+- La skill canónica vive en `.team/skills/jet-team/SKILL.md` y se replica en `.opencode` y `.claude`; cubre las 31 herramientas MCP, recursos, prompts, ciclo de tarea, bloqueos, evidencia y recuperación.
 - El CLI se invoca desde `.team/bin/jet` (alias de `team`).
-- **Servidor MCP local (stdio)**: `jet mcp` implementa JSON-RPC 2.0 completo, handshake clásico
-  `initialize` y descubrimiento moderno `server/discover` (2025-11-25/2026-07-28), `tools/list`,
-  `tools/call`, `resources/list`, `resources/templates/list`, `resources/read`, `prompts/list` y
-  `prompts/get`. Expone 22 herramientas `jet_*`, 5 recursos (`jet://context`, `jet://status`,
-  `jet://team`, `jet://locks`, `jet://skill`), la plantilla `jet://task/{id}` y 3 prompts (`start_task`,
-  `close_task`, `create_task`). Valida argumentos contra JSON Schema, devuelve errores JSON-RPC
-  correctos, soporta batches y no bloquea las mutaciones esperando a Git: `jet_sync` es explícito.
-  Reutiliza `jet-core::Workspace`; no duplica reglas ni estado.
-- **Conexión automática**: `jet-core::integrations` escribe `.mcp.json`, `opencode.json`,
-  `.cursor/mcp.json`, la regla `.cursor/rules/jet.mdc`, las instrucciones de Copilot, el hook
-  `SessionStart` de Claude Code, `.gemini/settings.json` + `GEMINI.md`, `.codex/config.toml` y
-  `.devin/mcp_config.json`. Es idempotente, preserva configuración ajena (incluido un
-  `[mcp_servers.jet]` manual de Codex) y oculta en `.git/info/exclude` solo los archivos que genera JET.
-  `jet doctor` verifica que cada skill esté al día y que cada configuración MCP apunte a JET.
-- **GitHub silencioso**: `GithubWorker` reutiliza el `Workspace` abierto (no lo reabre), refresca
-  cada 180 s sin mostrar spinner, vincula la cuenta, importa issues asignados y enlaza PRs por
-  rama. Los fallos de colaboradores/invitaciones son advertencias, no desconexiones; cuenta y
-  repositorio se reintentan una vez antes de reportar error.
-- `jet connect` muestra el estado de cada conexión y detecta qué clientes están instalados;
-  `jet brief` produce el contexto compacto que consume el hook.
-- `jet list`, `jet create`, `jet take`, `jet log`, `jet done`, etc. reenvían al binario local `team` antes
-  de abrir la GUI, así que la app y los agentes usan el mismo estado y las mismas reglas.
-- La barra de la terminal detecta **OpenCode** y **Claude** y los abre en el PTY real con un clic; no es
-  un mock ni una segunda app.
+- **Servidor MCP local (stdio)**: `jet mcp` implementa JSON-RPC 2.0 completo, handshake clásico `initialize` y descubrimiento moderno `server/discover` (2025-11-25/2026-07-28), `tools/list`, `tools/call`, `resources/list`, `resources/templates/list`, `resources/read`, `prompts/list` y `prompts/get`. Expone 31 herramientas `jet_*`, 5 recursos (`jet://context`, `jet://status`, `jet://team`, `jet://locks`, `jet://skill`), la plantilla `jet://task/{id}` y 3 prompts (`start_task`, `close_task`, `create_task`). Valida argumentos contra JSON Schema, devuelve errores JSON-RPC correctos, soporta batches y no bloquea las mutaciones esperando a Git: `jet_sync` es explícito. Reutiliza `jet-core::Workspace`; no duplica reglas ni estado.
+- **Conexión automática**: `jet-core::integrations` escribe `.mcp.json`, `opencode.json`, `.cursor/mcp.json`, la regla `.cursor/rules/jet.mdc`, las instrucciones de Copilot, el hook `SessionStart` de Claude Code, `.gemini/settings.json` + `GEMINI.md`, `.codex/config.toml` y `.devin/mcp_config.json`. Es idempotente, preserva configuración ajena (incluido un `[mcp_servers.jet]` manual de Codex) y oculta en `.git/info/exclude` solo los archivos que genera JET. `jet doctor` verifica que cada skill esté al día y que cada configuración MCP apunte a JET.
+- **GitHub silencioso**: `GithubWorker` reutiliza el `Workspace` abierto (no lo reabre), refresca cada 180 s sin mostrar spinner, vincula la cuenta, importa issues asignados y enlaza PRs por rama. Los fallos de colaboradores/invitaciones son advertencias, no desconexiones; cuenta y repositorio se reintentan una vez antes de reportar error.
+- `jet connect` muestra el estado de cada conexión y detecta qué clientes están instalados; `jet brief` produce el contexto compacto que consume el hook.
+- `jet list`, `jet create`, `jet take`, `jet log`, `jet done`, etc. reenvían al binario local `team` antes de abrir la GUI, así que la app y los agentes usan el mismo estado y las mismas reglas.
+- La barra de la terminal detecta **OpenCode** y **Claude** y los abre en el PTY real con un clic; no es un mock ni una segunda app.
 - La IA puede:
   - leer tareas (`jet_status`, `jet_list_tasks`, `jet_get_task`, `jet_context`);
   - crear y repartir tareas (`jet_create_task`);
-  - tomar tareas propias (`jet_take_task`), registrar avances (`jet_log_task`) y cerrarlas
-    (`jet_complete_task`);
+  - tomar tareas propias (`jet_take_task`), registrar avances (`jet_log_task`) y cerrarlas (`jet_complete_task`);
   - no modificar las tareas de otros sin `force`.
 - El watcher hace que la acción de la IA en la terminal se refleje en la UI en el mismo segundo.
 
@@ -310,11 +275,7 @@ UI refresh ◀── GithubEvent::Finished ◀── GithubWorker (gh api: cuent
 
 - v1 usa Git como bus de sincronización: no hay servidor central, base de datos ni OAuth.
 - Sin autenticación propia; permisos de escritura Git = permisos de estado.
-- No hay merge por campo con CRDT: el estado es pequeño y la política exclusiva "done terminal + notas
-  unidas" resuelve los casos reales de un equipo. Un CRDT podría sustituir el merge sin cambiar la UI.
-- El MCP es **local y por stdio**: no abre puertos ni acepta conexiones remotas. Un transporte HTTP
-  con OAuth sería una extensión para equipos distribuidos, no un requisito de la v1.
-- Si dos proyectos comparten `origin` por error, JET compara `state.project` antes de fusionar y se
-  niega a mezclar estados ajenos; el remoto no se sobrescribe.
-- Las notificaciones de escritorio, selector nativo de carpeta y edición de identidad desde UI son
-  extensiones naturales, no bloqueantes para v1.
+- No hay merge por campo con CRDT: el estado es pequeño y la política exclusiva "done terminal + notas unidas" resuelve los casos reales de un equipo. Un CRDT podría sustituir el merge sin cambiar la UI.
+- El MCP es **local y por stdio**: no abre puertos ni acepta conexiones remotas. Un transporte HTTP con OAuth sería una extensión para equipos distribuidos, no un requisito de la v1.
+- Si dos proyectos comparten `origin` por error, JET compara `state.project` antes de fusionar y se niega a mezclar estados ajenos; el remoto no se sobrescribe.
+- Las notificaciones de escritorio, selector nativo de carpeta y edición de identidad desde UI son extensiones naturales, no bloqueantes para v1.

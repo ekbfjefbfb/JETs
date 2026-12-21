@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.1.43 — 2026-12-21
+
+### Flujo de Presupuesto sin saltos y Tablero/Registro más ligeros
+
+- **Volver al detalle de origen**: al abrir Presupuesto desde la tarjeta del detalle o desde `Más`
+  con el detalle abierto y cerrarlo (X, `Esc`, fondo o `Cerrar`), la app vuelve al mismo detalle con
+  su tarea, scroll y nota a medio escribir intactos. Si el modal se abrió desde `Más` sin detalle,
+  se queda en el tablero.
+- **Errores de lectura sin bucle**: si `snapshot_for` falla, el modal se cierra, conserva el
+  borrador, devuelve al detalle de origen y muestra un único toast de error en vez de quedarse
+  atrapado notificando en cada frame.
+- **Atajo de modelo claro**: cuando el atajo de una hora ya está activo, la banda de corte muestra
+  su caducidad (`hasta HH:MM UTC`), el botón `Seguir con …` queda deshabilitado y explica por qué;
+  ya no duplica decisiones ni registros. El tope mensual duro conserva su motivo propio.
+- **Tablero más escaneable**: las filas `En curso` dejan de repetir el último avance en una segunda
+  línea truncada; solo `Bloqueada` muestra su motivo, porque es una acción pendiente. El resto
+  queda en una línea de 52 px; las notas siguen en el detalle y el tooltip.
+- **Registro por tandas**: ventana inicial de 80 eventos recientes y `Cargar más eventos` en
+  bloques de 200; hora en `FAINT`, autor en `DIM` y mensaje en texto principal para que el mensaje
+  domine y el resto acompañe.
+- **Evidencia web**: NN/g *Minimize Cognitive Load to Maximize Usability*, *Progressive
+  Disclosure*, *10 Usability Heuristics* y *Memory Recognition and Recall* (consultadas
+  2026-12-21), citadas en `docs/ui-ux.md`.
+- **Verificación**: 781 tests verdes / 7 ignorados; fmt y clippy `-D warnings` limpios.
+- **Cabecera estilo Vercel (solo app)**: hairline inferior de 1 px en la barra superior de la app,
+  sin marcos ni sombras; la landing no cambia.
+- **Auditoría de agentes JET**: `jet doctor` 28/28 en verde; skills `jet-team`, `jet-relentless`,
+  `jet-web`, `jet-security` y `openui` instaladas en proyecto y global (OpenCode, Claude Code,
+  Codex/`.agents`); Playwright MCP registrado junto a `jet` en OpenCode, Claude Code, Cursor,
+  Gemini, Codex, Copilot/VS Code y Devin; `jet browser install` disponible.
+- **Cinco skills nuevos para agentes implacables**: `jet-devil-advocate` (interroga la idea y obliga
+  a elegir camino antes de escribir código), `jet-visual-clone` (clonado visual por ingeniería
+  inversa con captura contra captura en navegador), `jet-empathy-audit` (deuda de empatía y
+  accesibilidad real con teclado, lector, 3G y pantallas diminutas), `jet-friction-hunter`
+  (reseñas 1–2★ de competidores → tickets propios) y `jet-living-tutorial` (guía viva tras cada
+  función compleja con el porqué del historial Git y ejemplos ejecutables).
+- **Skill `ephemeral-runtime` (Código Efímero / Just-in-Time)**: genera vistas, informes, cruces y
+  scripts ad-hoc solo en `/tmp/ephemeral-session/<id>` sin contaminar el repo; consulta el esquema
+  en vivo en solo lectura (`SELECT` y transacción read-only), valida estáticamente (tipos/AST,
+  allowlist SQL, CSP), sirve en `127.0.0.1` y abre el resultado en navegador real con Playwright
+  MCP (snapshot, interacción, consola, red y captura); limpia al cerrar y solo promueve a PR con
+  tests si el usuario lo pide explícitamente. `openui` se conserva como skill de UI generativa.
+- **Motor efímero nativo y panel lateral**: CLI `jet ephemeral init|serve|list|open|focus|export|close|clean`,
+  MCP `jet_ephemeral` (31 herramientas) y panel lateral no modal `Más → Vista efímera` que se abre
+  solo cuando un agente sirve una sesión nueva. Muestra `preview.png`, los archivos temporales y la
+  señal «El agente está mirando: …» con el rectángulo de foco normalizado sobre la captura; botones
+  Abrir en navegador, Exportar .zip y Cerrar y limpiar. El servidor estático propio sirve solo
+  `127.0.0.1` con CSP estricta, bloquea traversal y métodos de escritura; la exportación ZIP/carpeta
+  sale fuera del repo y la limpieza mata el grupo de procesos y borra la sesión temporal.
+- **Evidencia web de `ephemeral-runtime`**: MDN `<iframe>` sandbox y `Content-Security-Policy`,
+  PostgreSQL `SET TRANSACTION`, WebContainers Introduction y E2B Docs (consultadas 2026-12-21),
+  citadas en `docs/ui-ux.md`.
+
 ## 0.1.42 — 2026-12-21
 
 ### Presupuesto a prueba de producción: teclado, borradores y snapshot cacheado

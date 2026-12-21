@@ -85,7 +85,9 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   agente por un clic accidental cuando la persona está cansada. Alt+F4 respeta la misma regla.
 - **Barra unificada de 46 px:** marca `JET`, proyecto (si no se llama JET), buscador, herramientas y
   controles de ventana; el archivo abierto aparece solo en Archivos. La rama y la presencia no
-  compiten en la cabecera: viven en el detalle y en Equipo.
+  compiten en la cabecera: viven en el detalle y en Equipo. Un hairline inferior de 1 px
+  (`BG_DEEP → BORDER` al 42 %) cierra la barra como en la cabecera de Vercel, solo en la app
+  nativa; la landing conserva su propio tratamiento web.
 - **Iconografía ProIcons (MIT):** set lineal oficial descargado del repositorio de ProCode;
   rejilla 24×24 con 2 px de padding, trazo 1.5 px centrado, cabos y uniones redondos, geometría
   suave sin esquinas duras ni rellenos obstructivos. Menús a 18 px, chrome a 16–18 px y
@@ -168,23 +170,36 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 - **Sin glifo de estado por fila.** El estado se deduce de la sección, las métricas y el contexto;
   no se repite con círculos, cuadrados ni checks. La fila entera se puede arrastrar desde el cuerpo
   de una tarea propia; no hay asa de dos líneas.
-- **Fila compacta** (52 px normal y 64 px bloqueada en ancho; en estrecho se adapta a dos líneas)
-  en cualquier ancho. Una tarea bloqueada enseña su motivo en lugar del título secundario; el resto
-  reserva la segunda línea para el detalle. Las completadas reutilizan la misma anatomía de fila
-  editorial con acción `Reabrir` contenida.
+- **Fila compacta de una sola línea** (52 px normal y 64 px bloqueada en ancho; en estrecho se adapta
+  a dos líneas). Solo una tarea bloqueada enseña su motivo en la fila; las tareas en curso y el
+  resto no repiten avances largos: el contexto y las notas viven en el detalle y su tooltip. Las
+  completadas reutilizan la misma anatomía de fila editorial con acción `Reabrir` contenida.
 - **Una tarea creada con agente se entrega:** al crear una tarea propia con OpenCode o Claude Code, JET
   la toma, abre o cambia a la sesión del agente, la titula `Agente · ID`, escribe el prompt con
   contexto, rama y archivos, expande la terminal y le da el foco. El detalle muestra «Ver terminal»
   mientras el agente trabaja. La sesión es un PTY completo, sin restricciones para leer, probar,
   escribir o interactuar.
 - Las tareas completadas reutilizan la misma anatomía con el título atenuado y
-  `por persona · hace X` a la derecha. El Registro usa filas de 48 px (58 px en compacto): hora en
-  mono, tipo de evento con color semántico y etiqueta textual, autor y mensaje en texto principal
-  `#F0F2F6`, con hover tonal redondeado. Los filtros `Todo`, `Equipo` y `GitHub` son píldoras
-  suaves de 44 px de objetivo (32 px visuales); el activo usa superficie elevada y texto principal,
-  sin subrayados ni bordes duros.
+  `por persona · hace X` a la derecha. El Registro usa filas de 48 px (58 px en compacto) con una
+  ventana inicial de 80 eventos recientes y `Cargar más eventos` en bloques de 200, para no volcar
+  cientos de filas de golpe. Hora en mono `FAINT`, tipo de evento con color semántico y etiqueta
+  textual, autor en `DIM` y mensaje en texto principal `#F0F0F0`: el mensaje manda y los metadatos
+  acompañan. Los filtros `Todo`, `Equipo` y `GitHub` son píldoras suaves de 44 px de objetivo
+  (32 px visuales); el activo usa superficie elevada y texto principal, sin subrayados ni bordes
+  duros.
 - Un clic en una fila abre el detalle. Clic derecho abre las acciones. El menú ofrece únicamente
   transiciones válidas para el estado actual.
+- **Base de investigación para reducir carga mental (consultada 2026-12-21):**
+  [NN/g, *Minimize Cognitive Load to Maximize Usability*](https://www.nngroup.com/articles/minimize-cognitive-load/)
+  distingue la carga intrínseca de la extrínseca (ruido visual y repetición que no ayuda a decidir);
+  [NN/g, *Progressive Disclosure*](https://www.nngroup.com/articles/progressive-disclosure/)
+  recomienda mostrar primero lo esencial y revelar el resto bajo demanda, con dos niveles como
+  máximo; [NN/g, *10 Usability Heuristics*](https://www.nngroup.com/articles/ten-usability-heuristics/)
+  pide diseño estético y minimalista (cada dato extra compite con lo relevante) y
+  [NN/g, *Memory Recognition and Recall*](https://www.nngroup.com/articles/recognition-and-recall/)
+  explica que mostrar cues reduce el esfuerzo frente a obligar a recordar. Por eso las filas en
+  curso no repiten notas, el motivo solo aparece cuando bloquea una acción y el Registro entrega
+  los eventos recientes por tandas.
 
 ## Detalle e inspectores
 
@@ -541,9 +556,10 @@ se puede comprobar. `Ajustes` incluye una sección **Ecosistema** con siete fila
 - **Sync**: al día, sincronizando, desactivada o con error.
 
 `Conectar todo` ejecuta la misma operación que `team connect --global`: copia el CLI, registra el MCP
-en OpenCode, Claude Code, Cursor, Gemini, Codex y VS Code, instala las cuatro skills en las tres
-rutas globales y escribe el bloque gestionado de `AGENTS.md`/`CLAUDE.md`. Es idempotente y preserva
-la configuración previa del usuario. Al terminar, las filas pasan a `Conectado` sin recargar.
+en OpenCode, Claude Code, Cursor, Gemini, Codex y VS Code, instala todas las skills del catálogo
+(incluidas `openui` y `ephemeral-runtime`) en las tres rutas globales y escribe el bloque gestionado
+de `AGENTS.md`/`CLAUDE.md`. Es idempotente y preserva la configuración previa del usuario. Al
+terminar, las filas pasan a `Conectado` sin recargar.
 
 La sección vive en Ajustes, no en el tablero: el trabajo diario no carga con configuración. El
 estado se refresca al abrir Ajustes y persiste entre reinicios porque se lee del perfil real, no de
@@ -551,6 +567,71 @@ un flag de la UI. En Windows el CLI global se instala como `team.exe`. Las rutas
 skills respetan `XDG_CONFIG_HOME` cuando es absoluto; si no, usan `$HOME/.config`. VS Code usa su
 ruta real por sistema: `.config/Code/User` en Linux, `Library/Application Support/Code/User` en
 macOS y `AppData/Roaming/Code/User` en Windows.
+
+## Código efímero Just-in-Time (skill `ephemeral-runtime`)
+
+La mayoría de vistas administrativas, filtros, exportadores, gráficas y cruces
+de datos son de un solo uso; convertirlos en código permanente crea deuda de
+mantenimiento sin aportar valor duradero. JET añade la skill
+**`ephemeral-runtime`** (Zero-Repo Footprint) sin retirar `openui`: `openui`
+sigue siendo la vía para UI generativa permanente y `ephemeral-runtime` cubre
+las herramientas ad-hoc que nacen y mueren en una sesión.
+
+- **Cero huella en el repo:** el código se genera exclusivamente en
+  `/tmp/ephemeral-session/<id>/`; no se escribe en `src/`, no se instala nada en
+  el proyecto y no se ejecuta `git add/commit/push`. Al cerrar se compara
+  `git status --porcelain` con la foto inicial.
+- **Esquema en vivo y solo lectura:** lee `schema.prisma`, `models.py`,
+  migraciones o catálogo real; ejecuta solo `SELECT` con parámetros enlazados y
+  transacción de solo lectura (`BEGIN TRANSACTION READ ONLY` en PostgreSQL,
+  `mode=ro`/`PRAGMA query_only` en SQLite), con límite de filas y sin exponer
+  secretos ni PII.
+- **Validación antes de servir:** typecheck/lint/AST, allowlist de SQL, bloqueo
+  de `eval`, llamadas externas y escrituras; CSP restrictivo sin
+  `unsafe-inline`/`unsafe-eval`. Si se incrusta, `<iframe sandbox>` en origen
+  separado y nunca `allow-scripts` + `allow-same-origin` juntos.
+- **Navegador real:** se sirve en `127.0.0.1:<puerto libre>` y se abre en
+  Chromium real vía Playwright MCP (`browser_navigate` headed, snapshot, clics,
+  consola, red y captura), no solo como archivo o componente abstracto. `jet
+  preview` sigue siendo para el frontend permanente del repo; el efímero no
+  escribe `.team/preview.*`.
+- **Limpieza y promoción:** al cerrar se mata el servidor y su grupo, se borra
+  la sesión temporal y se libera el puerto. Solo una orden explícita («promover
+  a permanente» / «Fijar esta herramienta») crea tarea, rama, tests, PR y
+  verificación real; nunca se promociona en silencio.
+- **Motor nativo en JET:** `jet ephemeral init|serve|list|open|focus|export|close|clean`
+  (CLI) y `jet_ephemeral` (MCP) gestionan el ciclo de vida sin abrir workspace
+  ni tocar `.team/`. El servidor estático propio escucha en `127.0.0.1`, aplica
+  CSP estricta y bloquea traversal y métodos distintos de `GET`/`HEAD`; la
+  exportación produce un ZIP o carpeta fuera del repo.
+- **Panel lateral Vista efímera:** inspector no modal accesible desde
+  `Más → Vista efímera`; se abre automáticamente cuando un agente sirve una
+  sesión nueva (el agente puede abrir el panel y mirar sin pedir permiso). Muestra
+  la captura `preview.png`, los archivos temporales, el estado y el foco del
+  agente: una señal serena «El agente está mirando: …» con un rectángulo
+  normalizado dibujado sobre la captura, para que la persona vea exactamente
+  dónde está mirando la IA y lo confirme con respeto, sin spinners ni adornos.
+  Acciones: Abrir en navegador, Exportar .zip (diálogo nativo) y Cerrar y
+  limpiar (mata el servidor y borra `/tmp/ephemeral-session/<id>`). El panel
+  comparte la cortina animada, el foco y `Esc` de los demás inspectores; el
+  estado de foco/observación se refresca cada segundo.
+
+Fuentes consultadas (2026-12-21):
+
+- [MDN, `<iframe>`: sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe):
+  sin `allow-same-origin` el contenido recibe un origen especial; combinar
+  `allow-scripts` y `allow-same-origin` en el mismo origen permite quitar el
+  sandbox.
+- [MDN, `Content-Security-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy):
+  directivas `default-src`, `script-src`, `connect-src` y `object-src`;
+  restricción de scripts inline, `eval` y conexiones externas.
+- [PostgreSQL, `SET TRANSACTION`](https://www.postgresql.org/docs/current/sql-set-transaction.html):
+  `READ ONLY` prohíbe `INSERT/UPDATE/DELETE/MERGE`, DDL y `GRANT/REVOKE`; es
+  una noción de alto nivel que conviene reforzar con un rol sin escritura.
+- [WebContainers, Introduction](https://webcontainers.io/guides/introduction):
+  runtime Node.js client-side dentro de la pestaña del navegador.
+- [E2B Docs](https://e2b.dev/docs): sandboxes aislados para ejecutar código de
+  agentes, con pausa y destrucción.
 
 ## Hábito sin adicción
 

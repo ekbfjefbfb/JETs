@@ -15,11 +15,10 @@ Fecha de validación: 2026-11-27. Linux Ubuntu 22.04, Rust 1.100, X11 + XTest y 
 | Clippy `-D warnings` | **OK** |
 | Flujo UI real (X11 + XTest) | **OK** (capturas y auditoría) |
 | Dos clones sincronizados | **OK** (test automatizado + prueba UI) |
-| MCP real por stdio | **OK** (22 herramientas, 5 recursos, 3 prompts y `server/discover`) |
+| MCP real por stdio | **OK** (31 herramientas, 5 recursos, 3 prompts y `server/discover`) |
 | Conexión automática de clientes | **OK** (10 integraciones: Claude, OpenCode, Cursor, Copilot, Codex, Gemini, Devin y hook) |
 
-La revisión visual completa, con principios HIG/Nielsen y veredicto por pantalla, vive en
-`docs/UI-AUDIT.md`. La especificación vigente de interacción vive en `docs/ui-ux.md`.
+La revisión visual completa, con principios HIG/Nielsen y veredicto por pantalla, vive en `docs/UI-AUDIT.md`. La especificación vigente de interacción vive en `docs/ui-ux.md`.
 
 ## 2. Pruebas automatizadas
 
@@ -70,24 +69,19 @@ Cobertura funcional relevante:
   - limpieza de ruido de versiones anteriores.
 - Skill/agente:
   - instalación canónica en `.team/skills`, `.opencode` y `.claude`;
-  - protocolo con las 22 herramientas, 5 recursos, 3 prompts, ciclo de tarea y Definition of Done;
+  - protocolo con las 31 herramientas, 5 recursos, 3 prompts, ciclo de tarea y Definition of Done;
   - wrapper ejecutable;
   - contexto con tareas/bloqueos/comandos;
   - JSON estable y determinista.
 - MCP e integraciones:
-  - `initialize`, `server/discover`, `tools/list`, `tools/call`, `resources/list`,
-    `resources/templates/list`, `resources/read`, `prompts/list` y `prompts/get`;
-  - 22 herramientas con esquema estricto, anotaciones y validación de argumentos;
+  - `initialize`, `server/discover`, `tools/list`, `tools/call`, `resources/list`, `resources/templates/list`, `resources/read`, `prompts/list` y `prompts/get`;
+  - 31 herramientas con esquema estricto, anotaciones y validación de argumentos;
   - errores JSON-RPC `-32700/-32600/-32601/-32602/-32603`, notificaciones sin respuesta y batch;
-  - recursos `jet://context`, `jet://status`, `jet://team`, `jet://locks`, `jet://skill`
-    y plantilla `jet://task/{id}`; prompts `start_task`, `close_task` y `create_task`;
+  - recursos `jet://context`, `jet://status`, `jet://team`, `jet://locks`, `jet://skill` y plantilla `jet://task/{id}`; prompts `start_task`, `close_task` y `create_task`;
   - ciclo crear → tomar → registrar → completar por stdio;
   - sync explícito con `jet_sync`; eventos, bloqueos, invitación y roles por MCP;
-  - `jet connect` escribe `.mcp.json`, `opencode.json`, `.cursor/mcp.json`,
-    regla de Cursor, instrucciones de Copilot, hook `SessionStart`, `.gemini/settings.json`,
-    `GEMINI.md`, `.codex/config.toml` y `.devin/mcp_config.json` (10 integraciones);
-  - configuración idempotente que preserva claves ajenas, respeta un `[mcp_servers.jet]` manual
-    de Codex y no ensucia el worktree;
+  - `jet connect` escribe `.mcp.json`, `opencode.json`, `.cursor/mcp.json`, regla de Cursor, instrucciones de Copilot, hook `SessionStart`, `.gemini/settings.json`, `GEMINI.md`, `.codex/config.toml` y `.devin/mcp_config.json` (10 integraciones);
+  - configuración idempotente que preserva claves ajenas, respeta un `[mcp_servers.jet]` manual de Codex y no ensucia el worktree;
   - `jet doctor` comprueba skills al día, 6 configuraciones MCP y las instrucciones por cliente;
   - JSONC inválido se omite sin sobrescribirlo;
   - `state.project` impide fusionar el estado de otro proyecto.
@@ -98,13 +92,12 @@ Cobertura funcional relevante:
 
 ## 3. Pruebas UI manuales (Xvfb + XTest)
 
-Se ejecutó la app real con `DISPLAY=:99` y se automatizaron ratón/teclado con XTest, además de
-comprobar el estado con el CLI. Cada pantalla se revisó por captura.
+Se ejecutó la app real con `DISPLAY=:99` y se automatizaron ratón/teclado con XTest, además de comprobar el estado con el CLI. Cada pantalla se revisó por captura.
 
 | Escenario | Resultado |
 | --- | --- |
 | Arranque en repo | shell unificado, archivo activo, rama, identidad y sync visibles sin franjas extra |
-| Pantalla de bienvenida | sin tarjeta ni degradado; una CTA, `Reciente` solo con repo Git válido y error en ruta inválida |
+| Pantalla de bienvenida | sin logo ni marca JET; cielo monocromo oscuro full-bleed, CTA perla, tarjetas grafito con hover que despliega la ruta, teclado (`Enter`/`Ctrl+O`), error en panel suave y estático con reducir movimiento |
 | Foco en formularios | el foco queda atrapado en la capa del modal; 32 Tab no alcanzan el fondo; `Esc` cierra y devuelve el foco al disparador; `Enter` activa el control enfocado |
 | Teclado en menús | `Tab` cierra el menú; flechas mueven el foco entre acciones; `Enter` ejecuta la acción enfocada |
 | Atajos visibles | Ajustes → `Ver atajos` muestra Ctrl/Cmd+N, Ctrl/Cmd+Enter, Ctrl/Cmd+R, Ctrl/Cmd+1/2/3 y Esc |
@@ -126,11 +119,11 @@ comprobar el estado con el CLI. Cada pantalla se revisó por captura.
 | Filas estrechas | por debajo de 720 px el contexto admite dos líneas y los metadatos bajan; sin solapamientos |
 | Detalle de tarea | inspector de 620 px, prioridad y rama en línea secundaria, una CTA, contexto, archivos, avances y nota |
 | Archivos | explorador Git plegable, paleta de búsqueda centrada, resaltado, metadatos, bloqueos, copiar y vuelta al inicio al cambiar de archivo |
-| Archivos sin editor | no hay acción de abrir fuera ni edición; Copiar es la única acción del visor |
+| Archivos sin editor | no hay acción de abrir fuera, edición, buscador interno ni botones de copiar; el visor solo lee y pliega símbolos |
 | Quick Open | el buscador centrado o Ctrl/Cmd+P abre la paleta, ↑/↓ recorre, Enter abre, Esc o clic fuera cierran y el árbol revela el archivo |
 | Archivos grandes | solo se maquetan las líneas visibles; 20 000 líneas y 1,5 MB no bloquean la UI |
 | Completadas | misma anatomía que Tareas: check, título atenuado, contexto y `por persona · tiempo` |
-| Registro | filas de 44 px con hora, punto de tipo, autor y mensaje; filtros Todo/Equipo/GitHub de 28 px |
+| Registro | filas de 48/58 px con hora, tipo semántico, autor y mensaje; filtros en píldoras suaves de 44 px |
 | Chat de equipo | apertura y cierre con el icono del rail, panel redimensionable de 340 px, sin aspa; reordena solo el tablero |
 | Cierre del chat | icono del rail, `Esc` o modal; el borrador y el foco no se pierden y la terminal mantiene su ancho |
 | Terminal PTY | prompt real, `stty size`, `ls`, clear, historial con flecha ↑, selección/copia y colores ANSI nativos |
@@ -146,7 +139,7 @@ comprobar el estado con el CLI. Cada pantalla se revisó por captura.
 | Sync remoto | tareas y completados viajan por `team-sync`; worktree limpio |
 | Error de red | el clon abre sin esperar red, rol provisional Developer y sync en segundo plano |
 | UI soak | app real con worker de GitHub: log sin errores y sin repintado continuo innecesario |
-| Paleta y contraste | monocroma cálida, texto principal 16.4:1 y terciario 5.8:1; color solo para presencia |
+| Paleta y contraste | obsidiana neutra sin tinte azul con cuerpo Medium, texto principal ≥16:1, metatexto ≥7:1, semánticos de Registro/estado ≥7:1 y ANSI de terminal ≥7:1 sobre `#080809` |
 | Nativo, sin web | sin `web/`, sin servidor HTTP y sin navegador; solo egui + OpenGL + PTY |
 | CLI externo con app abierta | el watcher actualiza tablero, rail y contador sin reiniciar |
 | Portapapeles | selección con ratón copia automáticamente; Ctrl+Shift+V pega en el PTY |
