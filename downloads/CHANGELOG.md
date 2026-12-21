@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.39 — 2026-12-21
+
+### OpenCode con su TUI por defecto, Archivos con ramas/colores, Quick Open y divisores de terminal
+
+- **OpenCode por defecto**: JET deja de instalar e inyectar el tema `jet`; OpenCode usa su TUI y su
+  tema por defecto. El ajuste de OpenCode solo aplica movimiento reducido/modo calma en sesiones
+  lanzadas desde JET y nunca toca `cli.json`.
+- **Archivos**: árbol con guías de rama mínimas (verticales y codo por ancestro), iconos de archivo
+  con color por lenguaje (paleta más viva en árbol, búsqueda y cabecera del visor) y división
+  hairline mínima tras el rail, entre explorador y visor y en el divisor de la terminal, como el
+  chat. Quick Open rediseñado: tarjeta de 680 px radio 16 con sombra, lupa, tecla Esc visible, filas
+  de 44 px con icono coloreado, carpeta alineada a la derecha y resultado activo en pastilla
+  elevada. Los paneles laterales (detalle de tarea) comparten el oscuro del chat con hairline en
+  vez de superficie gris.
+- **Terminal**: divisores hairline mínimos estilo VS Code entre tablero y terminal y bajo la barra
+  de sesión (sin invadir el PTY); pestañas de sesión como chips pastilla con sombra; el resto del
+  PTY conserva su paleta ANSI validada.
+- **Atención en rojo, Más al hover y auditoría real del Presupuesto**:
+  - Atención y avisos de Presupuesto en coral de riesgo; Más se abre al pasar el ratón (300 px) y
+    el resumen flotante de tarea pasa a 300 px.
+  - El aro de foco solo aparece con teclado: sin aro blanco en el chip `Resumen`.
+  - Auditoría real: `team budget status --json` sobre JET (8 filas sin precio, `—` honesto, export
+    CSV/JSON de 33 405 registros) y flujo temporal con límite $1: 0.75 $ sin aviso, 1.20 $ corte
+    `task`/`suggest_cheaper`, `guard` Cursor deniega, `raise` +$1 deja límite $2 sin corte,
+    emergencia/resume, override y export CSV/JSON; `format_tokens` muestra `2.00B`.
+  - Verificado en Xvfb: hover Más, chips sin aro, aviso rojo al 90 %, árbol con ramas/colores,
+    Quick Open y divisores de terminal.
+- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings` limpios.
+
 ## 0.1.38 — 2026-12-21
 
 ### Chips consistentes en filtros, pestañas y alcance

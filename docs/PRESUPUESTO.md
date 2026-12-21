@@ -156,9 +156,11 @@ trabajo caro y respetar el corte; nunca debe rodearlo.
   resumen compacta (hoy, tarea actual, restante, tokens sin precio y
   aviso/corte) y al hacer clic abre el modal. También está en el menú «…» de la
   tarea. Si solo hay tokens sin precio, el importe es `—`, nunca `$0.00`.
-- **Menú «Más»**: entrada «Presupuesto» que abre el modal de uso; todos los
-  menús y kebabs comparten iconos ProIcons, filas compactas (38 px) y apertura
-  suave anclada al botón, sin desbordar la pantalla ni saltar.
+- **Menú «Más»**: entrada «Presupuesto» que abre el modal de uso; el menú
+  desplegable se abre al pasar el ratón (o al clic/teclado), mide 300 px y se
+  cierra con suavidad al salir. Todos los menús y kebabs comparten iconos
+  ProIcons, filas compactas (38 px) y apertura suave anclada al botón, sin
+  desbordar la pantalla ni saltar.
 - **Modal «Presupuesto de agentes»**: tres tarjetas de métricas de altura fija
   (tokens en `M`/`B`/`T`, identificador de tarea como etiqueta), barra de
   límite, aviso discreto, banda de corte con acciones de un clic, pestañas
