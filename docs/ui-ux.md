@@ -201,7 +201,10 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   hairline y el chevron se desplaza 1.6 px; al pulsar se abre el modal. Su popover lateral (324 px)
   entra deslizándose y con fundido en 140 ms y sale en 110 ms; muestra proyecto y fecha de precios,
   Hoy, Tarea actual, restante, barra, tokens sin precio, aviso/corte y la pista de clic. Respeta
-  `JET_REDUCE_MOTION`.
+  `JET_REDUCE_MOTION`. La tarjeta es un control de teclado: `Tab` muestra el foco neutro, `Enter` o
+  `Espacio` abren el modal y el popover también aparece con el foco para lectores de pantalla.
+  Las fotos de gasto se cachean 500 ms (clave proyecto·tarea·agente) y se invalidan al mutar la
+  política, el corte o el gasto; las animaciones de hover no consultan SQLite en cada frame.
 - Ajustes muestra **Identidad** y **Preferencias**; **Ecosistema** y **Atajos** quedan bajo **Avanzado**, plegado por defecto: `Ctrl/Cmd+N`, `Ctrl/Cmd+Enter`,
   `Ctrl/Cmd+R`, `Ctrl/Cmd+1/2/3/4`, `Ctrl/Cmd+P`, `F6` y `Esc`.
 - Los inspectores se cierran con `Esc` o con `Cerrar`; el foco vuelve al disparador. No se cierran
@@ -246,6 +249,14 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   regla, nota y fecha a la derecha; estado vacío HIG cuando aún no hay decisiones.
 - **Resumen compacto** en Políticas e Historial: anillo pequeño, restante, límite y píldora de
   estado en una franja de 56 px; mantiene contexto sin repetir el dashboard.
+- **Borrador de política sin guardar**: si se cierra, `Esc`, cambio de proyecto o salida con campos
+  modificados, el borrador (campos, roles, acción y pestaña `Políticas`) se conserva en
+  `.team/drafts.json` sin errores ni avisos transitorios; al reabrir se restaura sobre el contexto
+  de la tarea actual. Un formulario idéntico a la política vigente no crea borrador y se descarta;
+  guardar con éxito limpia el borrador en disco de inmediato.
+- **Acciones honestas**: los botones deshabilitados (como seguir con otro modelo cuando el tope
+  mensual es duro) explican el motivo al hover; guardar, restablecer, exportar, subir límite,
+  cambiar modelo y emergencia comparten la misma validación y el mismo pie fijo.
 
 ## Chat
 

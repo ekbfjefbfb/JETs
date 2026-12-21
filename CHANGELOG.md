@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.42 — 2026-12-21
+
+### Presupuesto a prueba de producción: teclado, borradores y snapshot cacheado
+
+- **Rendimiento real**: detalle y modal comparten una foto de Presupuesto cacheada 500 ms por
+  proyecto·tarea·agente; el hover, los cambios de pestaña y las microanimaciones ya no abren SQLite
+  en cada frame. Cualquier acción que cambia política, límite, modelo o emergencia invalida la
+  caché propia y la del detalle para refrescar en el siguiente frame; también caduca al cambiar
+  de proyecto, tarea o agente.
+- **Tarjeta accesible por teclado**: sigue el foco `Tab` con anillo neutro, se activa con `Enter`
+  o `Espacio` y muestra su popover también al recibir foco, sin depender del ratón. Hover, foco y
+  pulsado animan la misma superficie.
+- **Borradores de política**: los cambios sin guardar en Políticas sobreviven a cerrar el modal,
+  `Esc`, abrir otro modal, cambiar de proyecto y salir de la app; se guardan en
+  `.team/drafts.json` sin errores/avisos transitorios y se restauran en la pestaña `Políticas` al
+  reabrir. Los formularios idénticos a la política vigente no generan borrador y guardar con éxito
+  limpia el borrador anterior en disco.
+- **Acciones más claras**: el botón de cambiar de modelo deshabilitado por tope mensual explica el
+  motivo; guardar/resetear/exportar se mantienen en el pie fijo y la invalidación de caché ya cubre
+  subir límite, cambio de modelo y emergencia.
+- **Pruebas añadidas**: caché reutilizada/invalidada y aislada por proyecto/tarea/agente, motor de
+  animación con tiempo real y delta acotado tras inactividad, borradores (sucio/limpio, no
+  transitorios, ida y vuelta a disco y restauración en app nueva). Total 772 tests verdes / 7
+  ignorados; fmt y clippy `-D warnings` limpios. Verificado en Xvfb: foco de teclado con anillo +
+  popover, apertura con Enter, edición de política, cierre con `Esc`, reapertura con borrador
+  restaurado, guardado y reset con pie fijo.
+
 ## 0.1.41 — 2026-12-21
 
 ### Presupuesto: tarjeta rica en el detalle, modal a fondo y microanimaciones de entrada/salida

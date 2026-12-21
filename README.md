@@ -109,7 +109,7 @@ La suite cubre:
 
 ## Versión y enlaces de descarga
 
-`<html data-version="0.1.41">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
+`<html data-version="0.1.42">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
 
 ## Presupuesto de rendimiento
 
@@ -152,7 +152,3 @@ Reglas aplicadas:
   captura. Fuera de ahí la superficie es sólida; sin canvas, sin partículas, sin estrellas y sin
   puntos ni separadores con punto medio. La jerarquía la llevan la tipografía, los marcos, los
   hairlines y el azul contenido; el movimiento solo compone `transform`, `opacity` o `clip-path`.
-
-## Documentación
-
-Todas las guías, en un solo índice: [docs/README.md](docs/README.md).
