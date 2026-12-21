@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "project": "JETs",
+  "project_id": "github:ekbfjefbfb/jets",
+  "created_at": "2026-12-17T22:51:44.411948124Z",
+  "updated_at": "2026-12-21T02:42:08.906882210Z",
+  "developers": {
+    "ekbfjefbfb": {
+      "id": "ekbfjefbfb",
+      "name": "ekbfjefbfb",
+      "email": "orbelinanavarro2@gmail.com",
+      "aliases": [
+        "ekbfjefbfb",
+        "orbelinanavarro2"
+      ],
+      "role": "lead",
+      "role_updated_at": "2026-12-17T23:53:34.726302113Z",
+      "role_provisional": false,
+      "joined_at": "2026-12-17T22:51:44.439859700Z",
+      "last_seen": "2026-12-21T02:42:08.906881248Z"
+    }
+  },
+  "tasks": {},
+  "evidence": {},
+  "integrations": {},
+  "events": [
+    {
+      "id": "git-commit-15380519c43e8f8be74aa1fda5985820b073bfe9",
+      "at": "2026-12-21T02:14:50Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "15380519: release: publicar JET 0.1.38 con chips de radio y sombra",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/15380519c43e8f8be74aa1fda5985820b073bfe9"
+    },
+    {
+      "id": "git-branch-15380519c43e8f8b-origin-main",
+      "at": "2026-12-21T02:14:50Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/main (15380519)"
+    },
+    {
+      "id": "git-branch-15380519c43e8f8b-main",
+      "at": "2026-12-21T02:14:50Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (15380519)"
+    },
+    {
+      "id": "git-commit-53764f61b35a87387a5fde7013c9b9cb64879f99",
+      "at": "2026-12-21T01:58:15Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "53764f61: docs(landing): quitar texto innecesario y duplicados",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/53764f61b35a87387a5fde7013c9b9cb64879f99"
+    },
+    {
+      "id": "git-commit-7a688d17f96934039a2cbdf5a35cf7dce2891543",
+      "at": "2026-12-20T21:15:52Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7a688d17: release: publicar JET 0.1.37 con pulido de UI",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/7a688d17f96934039a2cbdf5a35cf7dce2891543"
+    },
+    {
+      "id": "git-commit-ee9e37221d5e22f10abe44564d5ae5eae98757e4",
+      "at": "2026-12-20T19:25:23Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ee9e3722: release: publicar JET 0.1.36 con Presupuesto de agentes",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ee9e37221d5e22f10abe44564d5ae5eae98757e4"
+    },
+    {
+      "id": "git-commit-e7dbbdba1a26807954c322ddd97ba4c841004089",
+      "at": "2026-12-20T18:54:03Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e7dbbdba: feat(landing): tema oscuro editorial y segmentados elevados",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/e7dbbdba1a26807954c322ddd97ba4c841004089"
+    },
+    {
+      "id": "git-commit-e2a41171b8f5db584e9d7edf21d6862ab7abb26d",
+      "at": "2026-12-20T16:15:20Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e2a41171: release: publicar JET 0.1.35",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/e2a41171b8f5db584e9d7edf21d6862ab7abb26d"
+    },
+    {
+      "id": "git-commit-f452508465ff169bd8a8b0ee9ba1bb1adb2fb291",
+      "at": "2026-12-20T15:43:52Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f4525084: release: publicar JET 0.1.34",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f452508465ff169bd8a8b0ee9ba1bb1adb2fb291"
+    },
+    {
+      "id": "git-commit-888569879eb0feb72ed72a3cc36983b90617fc90",
+      "at": "2026-12-20T05:51:23Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "88856987: release: publicar JET 0.1.33",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/888569879eb0feb72ed72a3cc36983b90617fc90"
+    },
+    {
+      "id": "git-commit-ff527f56947c5511c3d631f0abe002c53bf26492",
+      "at": "2026-12-20T05:02:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ff527f56: release: publicar JET 0.1.32",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ff527f56947c5511c3d631f0abe002c53bf26492"
+    },
+    {
+      "id": "git-commit-9578eac8a76c9b59699ed58f2a082b0b19b0b1ec",
+      "at": "2026-12-20T04:37:43Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "9578eac8: release: publicar JET 0.1.31",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/9578eac8a76c9b59699ed58f2a082b0b19b0b1ec"
+    },
+    {
+      "id": "git-commit-f711c86aa5b4cf505fd8f94a1a08f3d88283c4ce",
+      "at": "2026-12-20T04:04:19Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f711c86a: feat(landing): más ancho útil y menos margen lateral",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f711c86aa5b4cf505fd8f94a1a08f3d88283c4ce"
+    },
+    {
+      "id": "git-commit-e4848c6b9d3fd2832b3dabe19a2fb03a28d4b8b0",
+      "at": "2026-12-20T03:23:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e4848c6b: release: publicar JET 0.1.30",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/e4848c6b9d3fd2832b3dabe19a2fb03a28d4b8b0"
+    },
+    {
+      "id": "git-commit-d7b107a00d1b00292827ef11d87ae789d81c4e57",
+      "at": "2026-12-20T03:11:55Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d7b107a0: feat(landing): tema claro Apple y acabado sin líneas",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d7b107a00d1b00292827ef11d87ae789d81c4e57"
+    },
+    {
+      "id": "git-commit-c4e69882102c7d528594edc6136db4cbca98a3dc",
+      "at": "2026-12-20T01:51:17Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c4e69882: feat(landing): scroll fluido, bucle sin corte y hero sin ruido",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/c4e69882102c7d528594edc6136db4cbca98a3dc"
+    },
+    {
+      "id": "git-commit-d0865ba1a4a7b353e1afc8473adfbdef1c93e766",
+      "at": "2026-12-19T00:34:15Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d0865ba1: release: publicar JET 0.1.28",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d0865ba1a4a7b353e1afc8473adfbdef1c93e766"
+    },
+    {
+      "id": "git-commit-6dd0158c902f2b115581a460b393b231a4c4d82f",
+      "at": "2026-12-18T23:59:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6dd0158c: feat(landing): docs con jerarquía editorial en dos columnas",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6dd0158c902f2b115581a460b393b231a4c4d82f"
+    },
+    {
+      "id": "git-commit-6aef855fcb07027f8189df49435661a000e524b6",
+      "at": "2026-12-18T23:45:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6aef855f: release: publicar JET 0.1.27",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6aef855fcb07027f8189df49435661a000e524b6"
+    },
+    {
+      "id": "git-commit-403a8a1a664670b2af936c2d4ce4c96a1296508a",
+      "at": "2026-12-18T23:20:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "403a8a1a: feat(landing): docs a todo el ancho y sin líneas innecesarias",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/403a8a1a664670b2af936c2d4ce4c96a1296508a"
+    },
+    {
+      "id": "git-commit-08a31da242a91df7eb03c87f64d29878faece19d",
+      "at": "2026-12-18T23:12:23Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "08a31da2: feat(landing): botones de terminal con chip contenido y jerarquía",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/08a31da242a91df7eb03c87f64d29878faece19d"
+    },
+    {
+      "id": "git-commit-6e4064bae982efc53745fb08dafdb20eb24dcb4d",
+      "at": "2026-12-18T22:58:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6e4064ba: release: publicar JET 0.1.26",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6e4064bae982efc53745fb08dafdb20eb24dcb4d"
+    },
+    {
+      "id": "git-commit-25d930c4daadff0f689bc7b333ee3a376e489622",
+      "at": "2026-12-18T22:05:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "25d930c4: feat(landing): espacio útil y privacidad explícita en la documentación",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/25d930c4daadff0f689bc7b333ee3a376e489622"
+    },
+    {
+      "id": "git-commit-d1c2c0dfda1f8807a4fe4a8c34ac1b152af45741",
+      "at": "2026-12-18T21:09:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d1c2c0df: feat(landing): jerarquía editorial de la documentación",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d1c2c0dfda1f8807a4fe4a8c34ac1b152af45741"
+    },
+    {
+      "id": "git-commit-de07c0199560c40bace88d48bf780ff9a0a0c1be",
+      "at": "2026-12-18T20:53:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "de07c019: feat(landing): documentación en cabecera y UX editorial de docs",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/de07c0199560c40bace88d48bf780ff9a0a0c1be"
+    },
+    {
+      "id": "git-commit-b71c111731631ef2ca66293e277282ce0152241c",
+      "at": "2026-12-18T20:23:37Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "b71c1117: release: publicar JET 0.1.25",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/b71c111731631ef2ca66293e277282ce0152241c"
+    },
+    {
+      "id": "git-commit-b86a77d61617c99842088009f0e28b513de5a92f",
+      "at": "2026-12-18T19:50:03Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "b86a77d6: feat(landing): documentación bilingüe en docs.html y enlace desde el hero",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/b86a77d61617c99842088009f0e28b513de5a92f"
+    },
+    {
+      "id": "git-commit-5180d0217a2844e13ef43b72fbb291dc42e5fbe5",
+      "at": "2026-12-18T18:38:51Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "5180d021: release: publicar JET 0.1.24",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/5180d0217a2844e13ef43b72fbb291dc42e5fbe5"
+    },
+    {
+      "id": "git-commit-2fc8fb6015a9ac3c8c401b0fbd99cf27bf985316",
+      "at": "2026-12-18T17:46:30Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "2fc8fb60: feat(landing): bilingüe ES/EN automático, jerarquía editorial y carga optimizada",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/2fc8fb6015a9ac3c8c401b0fbd99cf27bf985316"
+    },
+    {
+      "id": "git-commit-7cb25c02ca6cec47fdab492148061e8c7a1b9ab0",
+      "at": "2026-12-18T16:31:13Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7cb25c02: feat(landing): firma JET con estela y órbitas, foco y jerarquía pulidos",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/7cb25c02ca6cec47fdab492148061e8c7a1b9ab0"
+    },
+    {
+      "id": "git-commit-5e7bed36d2e24fffd1e7bcc48befc3fd81372bd3",
+      "at": "2026-12-18T16:24:45Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "5e7bed36: release: publicar JET 0.1.23",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/5e7bed36d2e24fffd1e7bcc48befc3fd81372bd3"
+    },
+    {
+      "id": "git-commit-c735b6f5ba4f26a7f6c83c57ce327a17a2e73be6",
+      "at": "2026-12-18T15:42:07Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c735b6f5: feat(landing): fondo vivo, movimiento seda y cierre en tarjeta",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/c735b6f5ba4f26a7f6c83c57ce327a17a2e73be6"
+    },
+    {
+      "id": "git-commit-cba8e7f1ee30314d609ecbee925aafabe5fa967c",
+      "at": "2026-12-18T15:30:47Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "cba8e7f1: release: publicar JET 0.1.22",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/cba8e7f1ee30314d609ecbee925aafabe5fa967c"
+    },
+    {
+      "id": "git-commit-690ae3443126ed9c095b9557eb75750192fb626a",
+      "at": "2026-12-18T04:54:52Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "690ae344: release: publicar JET 0.1.21",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/690ae3443126ed9c095b9557eb75750192fb626a"
+    },
+    {
+      "id": "git-commit-13fa991cf079c5e7649a16d6c9623151cac552b7",
+      "at": "2026-12-18T04:35:04Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "13fa991c: release: publicar JET 0.1.20",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/13fa991cf079c5e7649a16d6c9623151cac552b7"
+    },
+    {
+      "id": "git-commit-1a048cbfbf43974c46703779cd793c0ff2c7fd03",
+      "at": "2026-12-18T03:57:59Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1a048cbf: feat(landing): hero claro, contraste AAA, sin dots y vídeo perezoso",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/1a048cbfbf43974c46703779cd793c0ff2c7fd03"
+    },
+    {
+      "id": "git-commit-bf10e390e3864a7201a89e9ec2e8cab74aae4727",
+      "at": "2026-12-18T03:41:35Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "bf10e390: release: publicar JET 0.1.19",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/bf10e390e3864a7201a89e9ec2e8cab74aae4727"
+    },
+    {
+      "id": "git-commit-300d3ba17b23de535cdb726a301cbca8066ea3da",
+      "at": "2026-12-18T03:02:21Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "300d3ba1: release: publicar JET 0.1.18",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/300d3ba17b23de535cdb726a301cbca8066ea3da"
+    },
+    {
+      "id": "git-commit-7991a9a42d16d8f4d31f043e0e12480dd76a8cfa",
+      "at": "2026-12-18T02:19:59Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7991a9a4: release: publicar JET 0.1.17",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/7991a9a42d16d8f4d31f043e0e12480dd76a8cfa"
+    },
+    {
+      "id": "git-commit-1256f8d5c7c4afc7b23aadc40460031bdf845d6b",
+      "at": "2026-12-18T01:54:05Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1256f8d5: release: publicar JET 0.1.16",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/1256f8d5c7c4afc7b23aadc40460031bdf845d6b"
+    },
+    {
+      "id": "git-commit-d2dc73d377af0d53ce8f4f3662487afc407022b9",
+      "at": "2026-12-18T01:23:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d2dc73d3: release: publicar JET 0.1.15",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d2dc73d377af0d53ce8f4f3662487afc407022b9"
+    },
+    {
+      "id": "git-commit-f15bcd0d7d06e446913858fafc52d2c85d60d199",
+      "at": "2026-12-18T00:29:30Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f15bcd0d: release: publicar JET 0.1.14",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f15bcd0d7d06e446913858fafc52d2c85d60d199"
+    },
+    {
+      "id": "423985ca-f9fd-4483-8649-29a35f0ef7f7",
+      "at": "2026-12-17T22:51:44.439859700Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "developer_joined",
+      "message": "ekbfjefbfb se unió al espacio de equipo"
+    },
+    {
+      "id": "git-commit-657ae26903de4d56a4f8107f4bb23d6f65b57619",
+      "at": "2026-12-17T21:37:21Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "657ae269: release: publicar JET 0.1.12",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/657ae26903de4d56a4f8107f4bb23d6f65b57619"
+    },
+    {
+      "id": "git-branch-657ae26903de4d56-origin-main",
+      "at": "2026-12-17T21:37:21Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/main (657ae269)"
+    },
+    {
+      "id": "git-branch-657ae26903de4d56-main",
+      "at": "2026-12-17T21:37:21Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (657ae269)"
+    },
+    {
+      "id": "git-commit-7b5e955c1251ca573d48cb722b09ef0cff2705b0",
+      "at": "2026-12-16T04:07:57Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7b5e955c: feat(landing): explicar el aviso de SmartScreen en Windows",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/7b5e955c1251ca573d48cb722b09ef0cff2705b0"
+    },
+    {
+      "id": "git-commit-8d2f2b943c54bc90a7ffb2ba98256d8c7e6ee7e0",
+      "at": "2026-12-16T03:37:55Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "8d2f2b94: release: publicar JET 0.1.11",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/8d2f2b943c54bc90a7ffb2ba98256d8c7e6ee7e0"
+    },
+    {
+      "id": "git-commit-6044c1f7dd0d03b3390d009c49fd6236fc72c129",
+      "at": "2026-12-16T03:20:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6044c1f7: perf(landing): movimiento sensorial solo compuesto y restauración sin parpadeo",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6044c1f7dd0d03b3390d009c49fd6236fc72c129"
+    },
+    {
+      "id": "git-commit-6e48653974d835aa989c4f16ba27dacbadf38edb",
+      "at": "2026-12-16T01:51:36Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6e486539: release: publicar JET 0.1.10",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6e48653974d835aa989c4f16ba27dacbadf38edb"
+    },
+    {
+      "id": "git-commit-db96bc8966a9f7b457333b802fb8aabd2c006b5f",
+      "at": "2026-12-16T01:06:37Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "db96bc89: release: publicar JET 0.1.9",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/db96bc8966a9f7b457333b802fb8aabd2c006b5f"
+    },
+    {
+      "id": "git-commit-2dd568fe1898818ee7298be08b77afd65717549b",
+      "at": "2026-12-15T23:45:35Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "2dd568fe: release: publicar JET 0.1.8",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/2dd568fe1898818ee7298be08b77afd65717549b"
+    },
+    {
+      "id": "git-commit-cab253d2e5ca8c974f878518873e6d91d7586749",
+      "at": "2026-12-15T22:43:18Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "cab253d2: release: publicar JET 0.1.7",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/cab253d2e5ca8c974f878518873e6d91d7586749"
+    },
+    {
+      "id": "git-commit-10414783de7b5e3558a25d55ab928899ca771bba",
+      "at": "2026-12-13T17:59:04Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "10414783: fix(landing): correo de contacto correcto, sin punto pulsante y versión de prueba derivada",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/10414783de7b5e3558a25d55ab928899ca771bba"
+    },
+    {
+      "id": "git-commit-59989b7f982c7e2fd71cac23a2822160ddc94b0e",
+      "at": "2026-12-13T16:38:38Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "59989b7f: release: publicar JET 0.1.6 con CRT estático",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/59989b7f982c7e2fd71cac23a2822160ddc94b0e"
+    },
+    {
+      "id": "git-commit-852323a377ac4d7beff368c9f461e559adbbbaaf",
+      "at": "2026-12-12T18:56:37Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "852323a3: docs(descargas): corregir el nombre del AppImage en 0.1.5",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/852323a377ac4d7beff368c9f461e559adbbbaaf"
+    },
+    {
+      "id": "git-commit-64982ac71144e3d5c03192b6883f2bfc5ba8b0f0",
+      "at": "2026-12-12T18:47:42Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "64982ac7: release: publicar JET 0.1.5",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/64982ac71144e3d5c03192b6883f2bfc5ba8b0f0"
+    },
+    {
+      "id": "git-commit-d833271f39f5557776d355900971f8d37375b558",
+      "at": "2026-12-12T16:11:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d833271f: fix(landing): continuidad sin recargas y estados de interacción veraces",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d833271f39f5557776d355900971f8d37375b558"
+    },
+    {
+      "id": "git-commit-38e5a400a5fd0294623865b112f067fe1be18d5e",
+      "at": "2026-12-10T23:07:45Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "38e5a400: fix(landing): jerarquía del bloque Producto y feedback en cada control",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/38e5a400a5fd0294623865b112f067fe1be18d5e"
+    },
+    {
+      "id": "git-commit-4c4bc2c19e836368a7855e40a8acba28349277c2",
+      "at": "2026-12-10T18:30:19Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "4c4bc2c1: feat(landing): mínimo extremo, jerarquía nativa y logos normalizados",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/4c4bc2c19e836368a7855e40a8acba28349277c2"
+    },
+    {
+      "id": "git-commit-56a89f392fdd783788b6155ec471e0db564586e5",
+      "at": "2026-12-10T17:55:54Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "56a89f39: feat(landing): rediseño UI/UX monocromo con divulgación progresiva",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/56a89f392fdd783788b6155ec471e0db564586e5"
+    },
+    {
+      "id": "git-commit-fadd37f6645d8162155f2d3f99702356dd391db9",
+      "at": "2026-12-10T16:16:39Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "fadd37f6: docs(security): contacto alternativo y fuente MPL en descargas",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/fadd37f6645d8162155f2d3f99702356dd391db9"
+    },
+    {
+      "id": "git-commit-bbd13859d97babef5f01a76a1b4c5ee8dbe43101",
+      "at": "2026-12-10T16:11:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "bbd13859: release(0.1.4): assets con licencia MPL y paquete de confianza",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/bbd13859d97babef5f01a76a1b4c5ee8dbe43101"
+    },
+    {
+      "id": "git-commit-c5b9b49dbe7355552d334003a6d0369c2f7ae573",
+      "at": "2026-12-10T16:06:36Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c5b9b49d: docs(trust): espejo completo de confianza, seguridad y marketing",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/c5b9b49dbe7355552d334003a6d0369c2f7ae573"
+    },
+    {
+      "id": "git-commit-870f7e24ea2acc34ef2ee493793a36844c89b692",
+      "at": "2026-12-10T15:57:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "870f7e24: release: JET 0.1.4 firmado y landing actualizada",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/870f7e24ea2acc34ef2ee493793a36844c89b692"
+    },
+    {
+      "id": "git-commit-abf2b7ce10dcf6827b1fc14c4f1f9e7e30500868",
+      "at": "2026-12-10T15:33:14Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "abf2b7ce: release(0.1.3): firma GPG, clave pública e instaladores endurecidos",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/abf2b7ce10dcf6827b1fc14c4f1f9e7e30500868"
+    },
+    {
+      "id": "git-commit-bb2033a18b0f8b8cf8f1b6bd10b78d97b2c0404e",
+      "at": "2026-12-07T21:35:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "bb2033a1: feat(downloads): firma GPG de producción para 0.1.2",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/bb2033a18b0f8b8cf8f1b6bd10b78d97b2c0404e"
+    },
+    {
+      "id": "git-branch-bb2033a18b0f8b8c-backup-signing-0-1-2",
+      "at": "2026-12-07T21:35:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama backup/signing-0.1.2 (bb2033a1)"
+    },
+    {
+      "id": "git-commit-903d9dc44c047f059532f7dac26064a1bbd957e4",
+      "at": "2026-12-03T22:19:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "903d9dc4: release: JET 0.1.3 con checksums",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/903d9dc44c047f059532f7dac26064a1bbd957e4"
+    },
+    {
+      "id": "git-commit-dda31483dc4bb096f313dbe844db816e89eeaccd",
+      "at": "2026-12-03T01:31:59Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "dda31483: fix(0.1.2): XDG y VS Code por sistema operativo",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/dda31483dc4bb096f313dbe844db816e89eeaccd"
+    },
+    {
+      "id": "git-commit-303f8e37bea87ee6518408f622578da9c2747e4b",
+      "at": "2026-12-02T22:26:50Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "303f8e37: fix(0.1.2): guardas de autopiloto y CLI sin recursión",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/303f8e37bea87ee6518408f622578da9c2747e4b"
+    },
+    {
+      "id": "git-commit-22ca439400357b11a335e89f5d2033403e37f974",
+      "at": "2026-12-02T21:45:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "22ca4394: fix(0.1.2): ecosistema sin falsos verdes",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/22ca439400357b11a335e89f5d2033403e37f974"
+    },
+    {
+      "id": "git-commit-78d96f2433f15b9c18eb9a4ee1d7f8e81172a8d3",
+      "at": "2026-12-02T21:32:05Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "78d96f24: feat(0.1.2): ecosistema real y Conectar todo en Ajustes",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/78d96f2433f15b9c18eb9a4ee1d7f8e81172a8d3"
+    },
+    {
+      "id": "git-commit-c43fc9ffc95dd62d80c5eeea0362085c05721633",
+      "at": "2026-12-02T20:49:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c43fc9ff: feat(0.1.2): autopiloto con presupuesto y agentes PTY directos",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/c43fc9ffc95dd62d80c5eeea0362085c05721633"
+    },
+    {
+      "id": "git-commit-1a11b4c76df8994020ab7211db4827bcaaeb888c",
+      "at": "2026-12-02T19:52:19Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1a11b4c7: feat(0.1.2): siguiente acción supervisada y esqueleto de carga",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/1a11b4c76df8994020ab7211db4827bcaaeb888c"
+    },
+    {
+      "id": "git-commit-28b84d97bf82cc79eceadfe34dc3b15eeb2ba790",
+      "at": "2026-12-02T19:03:36Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "28b84d97: fix(0.1.2): PTY sin falso error y Continuar en tareas en curso",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/28b84d97bf82cc79eceadfe34dc3b15eeb2ba790"
+    },
+    {
+      "id": "git-commit-ee2a4c977c076f44577d504ad27e22650c4bd7c6",
+      "at": "2026-12-02T18:21:10Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ee2a4c97: release(0.1.2): rediseño compacto y terminal única",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ee2a4c977c076f44577d504ad27e22650c4bd7c6"
+    },
+    {
+      "id": "git-commit-bf1b341fb3f3ec7d11f90718f69c1203ca0232a3",
+      "at": "2026-12-02T16:02:56Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "bf1b341f: fix(terminal): binarios con PTY integrado abajo",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/bf1b341fb3f3ec7d11f90718f69c1203ca0232a3"
+    },
+    {
+      "id": "git-commit-361f8711b08031871bd31985a313453591485983",
+      "at": "2026-12-02T03:43:10Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "361f8711: docs(beta): comandos PowerShell y CMD para descargar y abrir",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/361f8711b08031871bd31985a313453591485983"
+    },
+    {
+      "id": "git-commit-d5fe7fbc5c2d0f2e936ec526fef908c0bdc03c93",
+      "at": "2026-12-02T03:41:04Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "d5fe7fbc: docs(beta): cómo abrir JET en Windows",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d5fe7fbc5c2d0f2e936ec526fef908c0bdc03c93"
+    },
+    {
+      "id": "git-commit-63ed5602000f220f9b6da844ffef98055dabbb41",
+      "at": "2026-12-02T02:21:40Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "63ed5602: feat(windows): JET-Setup.exe completo y landing sincronizada",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/63ed5602000f220f9b6da844ffef98055dabbb41"
+    },
+    {
+      "id": "git-commit-a40968c22353e81f6a9872cdd0bf532ad0da9ace",
+      "at": "2026-12-02T02:07:14Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "a40968c2: docs(beta): versión completa de Windows y comandos de terminal",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/a40968c22353e81f6a9872cdd0bf532ad0da9ace"
+    },
+    {
+      "id": "git-commit-a70a314c89bc88525551661dcc62c6e4ec16136f",
+      "at": "2026-12-02T01:57:35Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "a70a314c: feat(downloads): jet.exe directo para Windows",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/a70a314c89bc88525551661dcc62c6e4ec16136f"
+    },
+    {
+      "id": "git-commit-a373ea9f536351df6d04a9104a3d4c2c7e76be03",
+      "at": "2026-12-02T01:51:23Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "a373ea9f: fix(landing): botón Descargar con paquete directo por sistema",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/a373ea9f536351df6d04a9104a3d4c2c7e76be03"
+    },
+    {
+      "id": "git-commit-d88f320e93c66c238f7e99582e1ce2b8b63db3e9",
+      "at": "2026-12-02T01:41:54Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "d88f320e: docs: SHA256SUMS versionado y fuente solo para macOS",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/d88f320e93c66c238f7e99582e1ce2b8b63db3e9"
+    },
+    {
+      "id": "git-commit-55fe91df09f08c8d26294bbca403e8beff971a9e",
+      "at": "2026-12-02T01:39:36Z",
+      "actor_id": "jet-release",
+      "actor_name": "JET Release",
+      "kind": "repo_commit",
+      "message": "55fe91df: test(downloads): validar enlaces con ?v=0.1.2",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/55fe91df09f08c8d26294bbca403e8beff971a9e"
+    }
+  ]
+}
