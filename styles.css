@@ -370,7 +370,7 @@ section {
 }
 .section-head h2 {
   color: var(--text);
-  font-size: clamp(30px, 4vw, 52px);
+  font-size: clamp(24px, 3vw, 44px);
   line-height: 1.07;
   letter-spacing: -0.035em;
   font-weight: 600;
@@ -1392,9 +1392,9 @@ section {
 
 .auth-guide {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   max-width: 760px;
   margin: clamp(28px, 3.5vw, 40px) auto 0;
 }
@@ -1425,7 +1425,7 @@ section {
 .final-cta h2 {
   margin: 0 0 16px;
   color: var(--on-dark);
-  font-size: clamp(30px, 4vw, 54px);
+  font-size: clamp(24px, 3vw, 46px);
   line-height: 1.07;
   letter-spacing: -0.038em;
   font-weight: 600;
@@ -1618,7 +1618,7 @@ section {
   .hero-shot img { border-radius: var(--radius-md); }
 
   .section-head { margin-bottom: 36px; }
-  .section-head h2 { font-size: 30px; }
+  .section-head h2 { font-size: 24px; }
 
   .cinema-stage { border-radius: var(--radius-md); }
   .cinema-bar {
