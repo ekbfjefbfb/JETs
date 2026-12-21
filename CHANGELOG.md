@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.1.41 — 2026-12-21
+
+### Presupuesto: tarjeta rica en el detalle, modal a fondo y microanimaciones de entrada/salida
+
+- **Tarjeta de Presupuesto en el detalle**: cabecera `Presupuesto ›` con chevron que se desliza al
+  pasar el cursor, coste semántico, línea de límite/restante/porcentaje, barra de progreso con
+  marca del umbral de aviso, tokens sin precio y aviso/corte con icono. El fondo y el borde
+  hairline se animan al hover y el pulsado añade una respuesta tonal. Sigue siendo compacta: no
+  crece ni compite con el contexto de la tarea.
+- **Popover animado**: al pasar el cursor aparece a la izquierda de la tarjeta (324 px) con
+  fundido y deslizamiento de entrada (140 ms) y salida (110 ms); muestra proyecto y fecha de
+  precios, Hoy, Tarea actual, restante, barra, tokens sin precio, aviso/corte y la pista de clic.
+- **Entrada y salida de la tarjeta**: el detalle se repliega como cortina manteniendo el contenido
+  visible mientras se desvanece; la tarjeta aparece con fundido y la barra se llena desde 0 hasta
+  su porcentaje real en 420 ms, y se repliega al cerrar. Funciona también tras inactividad porque
+  las animaciones de estado usan tiempo real con delta acotado, no un salto de frame.
+- **Modal de Presupuesto rediseñado sin agrandarlo (760×670)**: pestañas fijas arriba, resumen con
+  tarjeta principal de límite activo + anillo de porcentaje real, fichas Hoy/Tarea actual, avisos
+  y bandas de corte con icono y acciones, desglose editorial por agente/modelo con % del mes,
+  estados vacíos HIG, Políticas en columnas compactas con pie fijo (`Restablecer borrador` /
+  `Guardar política`), Historial como línea de tiempo con iconos semánticos y resumen compacto de
+  56 px en las pestañas secundarias.
+- **Documento**: `docs/ui-ux.md` actualizado con la tarjeta, el modal y las nuevas duraciones;
+  `JET_REDUCE_MOTION=1` mantiene los estados finales instantáneos.
+- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings` limpios; capturas
+  Xvfb de la tarjeta en estados sano, aviso, corte, emergencia, sin límite y vacío, del modal en
+  Resumen/Políticas/Historial y grabación de entrada/salida con barra y popover animados.
+
 ## 0.1.40 — 2026-12-21
 
 ### Un solo divisor en la terminal e iconos de estado limpios en las tareas

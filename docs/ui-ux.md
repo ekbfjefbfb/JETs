@@ -195,6 +195,13 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   trunca en el inspector. Las acciones excepcionales viven en el menú de la fila.
 - Secciones: Contexto, Archivos, Avances y Nueva nota. El texto completo se conserva; la lista solo
   muestra una vista previa medida.
+- **Tarjeta de Presupuesto en el detalle**: superficie tonal compacta con cabecera `Presupuesto ›`
+  y coste semántico, línea `de $X · restan $Y · Z % usado`, barra de 4 px con marca discreta del
+  umbral de aviso y aviso/corte con icono. Al pasar el cursor se eleva el tono, aparece un borde
+  hairline y el chevron se desplaza 1.6 px; al pulsar se abre el modal. Su popover lateral (324 px)
+  entra deslizándose y con fundido en 140 ms y sale en 110 ms; muestra proyecto y fecha de precios,
+  Hoy, Tarea actual, restante, barra, tokens sin precio, aviso/corte y la pista de clic. Respeta
+  `JET_REDUCE_MOTION`.
 - Ajustes muestra **Identidad** y **Preferencias**; **Ecosistema** y **Atajos** quedan bajo **Avanzado**, plegado por defecto: `Ctrl/Cmd+N`, `Ctrl/Cmd+Enter`,
   `Ctrl/Cmd+R`, `Ctrl/Cmd+1/2/3/4`, `Ctrl/Cmd+P`, `F6` y `Esc`.
 - Los inspectores se cierran con `Esc` o con `Cerrar`; el foco vuelve al disparador. No se cierran
@@ -221,6 +228,24 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   recorren solo sus controles; si el foco intenta alcanzar el fondo, vuelve al primer campo.
 - Completar una tarea y archivar un proyecto piden confirmación explícita. Un error conserva el
   contenido del formulario.
+
+### Presupuesto de agentes
+
+- Modal de 760×670 px, sin crecer: pestañas fijas arriba (`Resumen`, `Políticas`, `Historial`) y
+  marca de actualización a la derecha para que la navegación no salte entre vistas.
+- **Resumen**: tarjeta principal con el límite que más aprieta, importe restante grande, píldora
+  de estado (`Dentro del límite`, `Aviso`, `Corte activo`, `Corte de emergencia`) y anillo de
+  progreso con porcentaje real; dos fichas compactas `Hoy` y `Tarea actual` con chips de tarea;
+  aviso o banda de corte con icono y acciones; desglose editorial por agente y modelo con columnas
+  alineadas, porcentaje del mes, `sin precio` honesto y hairlines; exportación a CSV/JSON y
+  `Cerrar` alineado a la derecha. Si no hay consumo, estado vacío HIG con placa, título y detalle.
+- **Políticas**: formulario compacto en columnas (tres límites, aviso y modelo barato, cuatro
+  agentes), acciones de corte con explicación de la elegida, permisos por rol y tarjeta de
+  emergencia con icono; `Restablecer borrador` y `Guardar política` viven en un pie fijo.
+- **Historial**: línea de tiempo con placa de icono semántica, tipo de decisión, actor, tarea,
+  regla, nota y fecha a la derecha; estado vacío HIG cuando aún no hay decisiones.
+- **Resumen compacto** en Políticas e Historial: anillo pequeño, restante, límite y píldora de
+  estado en una franja de 56 px; mantiene contexto sin repetir el dashboard.
 
 ## Chat
 
@@ -565,14 +590,21 @@ y [Nielsen Norman Group, *Progressive Disclosure*](https://www.nngroup.com/artic
 | Superficie | Duración | Curva |
 | --- | --- | --- |
 | Hover de fila, pestaña, botón | 120 ms | cubic-out |
+| Entrada de tarjeta lateral / detalle | 220 ms | Quint out |
+| Salida de tarjeta lateral / detalle | 150 ms | ease-in |
+| Relleno de la barra de Presupuesto | 420 ms | lineal con ease-out de entrada |
+| Popover de Presupuesto (entrada / salida) | 140 / 110 ms | cubic-out |
 | Apertura del chat | 180 ms | cubic-out |
 | Toast | 160 ms de entrada, 420 ms de salida | cubic-out |
 | Cambio de pestaña | 160 ms | lineal corta |
 
 - El hilo del chat usa scroll suave solo si la preferencia de movimiento lo permite; los saltos
-  explícitos al mensaje más reciente son inmediatos. `JET_REDUCE_MOTION=1` desactiva el movimiento
-  no esencial en cualquier plataforma. La detección automática de la preferencia del sistema está
-  implementada para GNOME en Linux; Windows y macOS aún requieren esa variable.
+  explícitos al mensaje más reciente son inmediatos. Las animaciones de estado de JET avanzan con
+  el tiempo real y acotan el delta de un frame tardío, para que la entrada y la salida sigan siendo
+  suaves tras un rato de inactividad. `JET_REDUCE_MOTION=1` desactiva el movimiento no esencial en
+  cualquier plataforma y deja los estados finales al instante. La detección automática de la
+  preferencia del sistema está implementada para GNOME en Linux; Windows y macOS aún requieren esa
+  variable.
 - Referencia de accesibilidad: [W3C, Animation from Interactions (2.3.3)](
   https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), recomienda
   desactivar el movimiento no esencial o respetar la preferencia de movimiento reducido. Se usa
