@@ -1,4 +1,6 @@
 const { test: baseTest, expect } = require('@playwright/test');
+
+const BASE = `http://127.0.0.1:${process.env.JET_LANDING_PORT || 4173}`;
 const axePath = require.resolve('axe-core/axe.min.js');
 
 const test = baseTest.extend({
@@ -245,7 +247,7 @@ test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coh
     footerBg: 'rgb(22, 22, 23)',
   });
 
-  await page.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/docs.html`, { waitUntil: 'networkidle' });
   const docs = await page.evaluate(() => {
     const card = document.querySelector('.docs-contact-card');
     return {
@@ -353,10 +355,10 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   const canGrantClipboard = browserName === 'chromium';
   if (canGrantClipboard) {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:4173' });
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   }
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'networkidle' });
   const headerDocs = page.locator('.site-nav a[href="docs.html"]');
   await expect(headerDocs).toHaveCount(1);
   await expect(headerDocs).toBeVisible();
@@ -521,7 +523,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     const ctx = await browser.newContext({ viewport, locale: 'en-US' });
     const p = await ctx.newPage();
-    await p.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+    await p.goto(`${BASE}/docs.html`, { waitUntil: 'networkidle' });
     const state = await p.evaluate(() => {
       const budget = document.getElementById('presupuesto');
       const pre = budget.querySelector('pre');
@@ -727,7 +729,7 @@ test('la demo aprovecha los callbacks de 60 Hz sin un tope de 30 fps', async ({ 
 
 test('tabs por teclado, copia y foco de bloques de código', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'chromium') {
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:4173' });
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   }
   await openLanding(page);
   await page.locator('#instalar').scrollIntoViewIfNeeded();
@@ -780,7 +782,7 @@ test('detección de plataforma, descarga y pestaña de instalación por sistema'
       Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: () => touch });
     }, item);
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+    await page.goto(BASE, { waitUntil: 'networkidle' });
     const state = await page.evaluate(() => ({
       label: document.getElementById('reco-label').textContent,
       href: document.getElementById('reco-download').getAttribute('href'),
@@ -823,9 +825,15 @@ test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', as
 });
 
 test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
-  const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
-  const expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1];
-  expect(expectedVersion).toBeTruthy();
+  // El espejo público no siempre tiene Cargo.toml al lado: si existe, la
+  // versión debe coincidir con la del producto; si no, basta el formato.
+  let expectedVersion = null;
+  try {
+    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
+    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
+  } catch (_) {
+    expectedVersion = null;
+  }
   await openLanding(page);
   const state = await page.evaluate(() => {
     const version = document.documentElement.getAttribute('data-version');
@@ -839,7 +847,8 @@ test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', a
         .filter((found) => found && found !== version),
     };
   });
-  expect(state.version).toBe(expectedVersion);
+  if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
+  expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
   expect(state.count).toBeGreaterThan(5);
   expect(state.wrongQuery).toEqual([]);
   expect(state.wrongFileVersion).toEqual([]);
@@ -888,7 +897,7 @@ test('la última elección durante la carga manda sobre demo y scrub', async ({ 
     await anchorGate;
     await route.continue();
   });
-  await page.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.gsap && window.ScrollTrigger);
   await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await anchorRequest;
@@ -910,7 +919,7 @@ test('la última elección durante la carga manda sobre demo y scrub', async ({ 
     await reducedGate;
     await route.continue();
   });
-  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'domcontentloaded' });
+  await reduced.goto(BASE, { waitUntil: 'domcontentloaded' });
   await reduced.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await reducedRequest;
   await reduced.locator('.cinema-chapter[data-chapter="2"]').click();
@@ -972,7 +981,7 @@ test('el fallback de copiado conserva foco y etiqueta accesible original', async
 test('reduced-motion inicial y cambio en caliente detienen el motion', async ({ browser, page }) => {
   const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'es-ES' });
   const reduced = await reducedContext.newPage();
-  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await reduced.goto(BASE, { waitUntil: 'networkidle' });
   await reduced.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await reduced.waitForTimeout(400);
   const reducedState = await reduced.evaluate(() => ({
@@ -1092,7 +1101,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   const noGsapContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await noGsapContext.route('**/vendor/*.js', (route) => route.abort());
   const noGsap = await noGsapContext.newPage();
-  await noGsap.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await noGsap.goto(BASE, { waitUntil: 'networkidle' });
   await noGsap.locator('[data-cinema]').scrollIntoViewIfNeeded();
   // La escena está lista cuando cargan los anclajes: esperar la señal real
   // evita que un Firefox lento convierta una carga válida en un falso fallo.
@@ -1112,7 +1121,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
   const noImagesContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await noImagesContext.route('**/screenshots/**/*.webp', (route) => route.abort());
   const noImages = await noImagesContext.newPage();
-  await noImages.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await noImages.goto(BASE, { waitUntil: 'networkidle' });
   await noImages.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await noImages.waitForTimeout(700);
   const noImagesState = await noImages.evaluate(() => ({
@@ -1139,7 +1148,7 @@ test('fallbacks sin GSAP, sin imágenes y sin JavaScript', async ({ browser }) =
 
   const noJsContext = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false, locale: 'es-ES' });
   const noJs = await noJsContext.newPage();
-  await noJs.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await noJs.goto(BASE, { waitUntil: 'networkidle' });
   const noJsState = await noJs.evaluate(() => ({
     heroOpacity: getComputedStyle(document.querySelector('.hero-copy')).opacity,
     heroHref: document.getElementById('hero-download').getAttribute('href'),
@@ -1159,7 +1168,7 @@ test('un frame ausente no invalida los demás ni la reproducción', async ({ bro
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
   await context.route('**/screenshots/sequence/frame-002.webp', (route) => route.abort());
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'networkidle' });
   await page.locator('[data-cinema]').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('[data-cinema]').classList.contains('can-play'));
   await page.evaluate(() => document.querySelector('[data-cinema-play]').click());
@@ -1286,7 +1295,7 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   });
   page.on('request', (request) => {
     const url = request.url();
-    if (/^https?:\/\//.test(url) && !url.startsWith('http://127.0.0.1:4173')) remote.push(url);
+    if (/^https?:\/\//.test(url) && !url.startsWith(BASE)) remote.push(url);
   });
 
   await openLanding(page);
@@ -1356,7 +1365,7 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   await expect(page.locator('.foot-nav a[href="docs.html"]')).toBeVisible();
 
   const docsPage = await page.context().newPage();
-  await docsPage.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  await docsPage.goto(`${BASE}/docs.html`, { waitUntil: 'networkidle' });
   const docsLink = docsPage.locator('.foot-nav a[href="state-of-harness.html"]');
   await expect(docsLink).toBeVisible();
   await Promise.all([docsPage.waitForURL('**/state-of-harness.html'), docsLink.click()]);
@@ -1424,7 +1433,7 @@ test('State of Harness: responsive, targets de 44 px y reduced-motion', async ({
     for (const viewport of viewports) {
       if (lang === 'en' && !['320', '390', '1440'].includes(viewport.name)) continue;
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/state-of-harness.html`, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       const state = await page.evaluate(() => {
         const brand = document.querySelector('.brand').getBoundingClientRect();
@@ -1460,7 +1469,7 @@ test('State of Harness: responsive, targets de 44 px y reduced-motion', async ({
 
   const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-ES', reducedMotion: 'reduce' });
   const page = await reduced.newPage();
-  await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/state-of-harness.html`, { waitUntil: 'networkidle' });
   const state = await page.evaluate(() => ({
     reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     revealed: [...document.querySelectorAll('[data-reveal]')].every((element) => element.classList.contains('is-visible')),
@@ -1479,7 +1488,7 @@ test('State of Harness: axe WCAG 2.1 AA, metadatos y semántica', async ({ brows
     { width: 1440, height: 1000, locale: 'en-US', lang: 'en' },
   ]) {
     const page = await browser.newPage({ viewport: { width: config.width, height: config.height }, locale: config.locale });
-    await page.goto('http://127.0.0.1:4173/state-of-harness.html', { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}/state-of-harness.html`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await settleReveals(page);
     await page.addScriptTag({ path: axePath });
@@ -1716,7 +1725,7 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
   expect(navAfter.indicatorOpacity).toBe('1');
   expect(navAfter.indicatorTransform).toBe('matrix(1, 0, 0, 1, 0, 0)');
 
-  await page.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/docs.html`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(450);
   const docsNav = await page.evaluate(() => {
@@ -1812,7 +1821,7 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
 
   const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'es-ES' });
   const reduced = await reducedContext.newPage();
-  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await reduced.goto(BASE, { waitUntil: 'networkidle' });
   await reduced.evaluate(() => document.fonts.ready);
   await reduced.locator('.verify-guide summary').click();
   await reduced.locator('[data-platform-card="linux"] summary').click();

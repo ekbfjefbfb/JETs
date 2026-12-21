@@ -1,4 +1,6 @@
 const { test: baseTest, expect } = require('@playwright/test');
+
+const BASE = `http://127.0.0.1:${process.env.JET_LANDING_PORT || 4173}`;
 const axePath = require.resolve('axe-core/axe.min.js');
 
 const test = baseTest.extend({
@@ -18,7 +20,7 @@ const viewports = [
   { width: 844, height: 390, name: 'landscape' },
 ];
 
-const URL = 'http://127.0.0.1:4173/state-of-harness.html';
+const URL = `${BASE}/state-of-harness.html`;
 const SOURCES = [
   'https://www.harness-hub.org/reports/state-of-harness-2026-10.pdf',
   'https://stackpulsar.com/blog/ai-coding-agent-observability-2026/',
@@ -88,7 +90,7 @@ test('State of Harness: publicada desde 0.1.36, bilingüe, honesta y con uso rea
   });
   page.on('request', (request) => {
     const url = request.url();
-    if (/^https?:\/\//.test(url) && !url.startsWith('http://127.0.0.1:4173')) remote.push(url);
+    if (/^https?:\/\//.test(url) && !url.startsWith(BASE)) remote.push(url);
   });
 
   await openPage(page, 'es-ES');
@@ -245,10 +247,10 @@ test('State of Harness: publicada desde 0.1.36, bilingüe, honesta y con uso rea
 
   // El enlace del pie de landing y documentación sigue llevando a la página.
   const landing = await page.context().newPage();
-  await landing.goto('http://127.0.0.1:4173/index.html', { waitUntil: 'networkidle' });
+  await landing.goto(`${BASE}/index.html`, { waitUntil: 'networkidle' });
   await expect(landing.locator('.foot-nav a[href="state-of-harness.html"]')).toBeVisible();
   const docs = await page.context().newPage();
-  await docs.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  await docs.goto(`${BASE}/docs.html`, { waitUntil: 'networkidle' });
   await expect(docs.locator('a[href="state-of-harness.html"]').first()).toBeVisible();
   await landing.close();
   await docs.close();

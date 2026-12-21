@@ -1,5 +1,11 @@
 const { defineConfig } = require('@playwright/test');
 
+// Puerto único por ejecución: dos suites concurrentes ya no comparten
+// servidor ni se pisan los resultados. Los workers lo heredan por entorno.
+const port = Number(process.env.JET_LANDING_PORT) || 4173 + (process.pid % 400);
+process.env.JET_LANDING_PORT = String(port);
+const baseURL = `http://127.0.0.1:${port}`;
+
 module.exports = defineConfig({
   testDir: './tests',
   timeout: 90_000,
@@ -14,7 +20,7 @@ module.exports = defineConfig({
     ['html', { open: 'never' }],
   ],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     headless: true,
     locale: 'es-ES',
     trace: 'off',
@@ -23,7 +29,8 @@ module.exports = defineConfig({
   },
   webServer: {
     command: 'node tests/server.js',
-    url: 'http://127.0.0.1:4173',
+    url: baseURL,
+    env: { ...process.env, PORT: String(port) },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },
