@@ -1186,11 +1186,12 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   await expect(page.locator('h1')).toHaveText('State of Harness');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(80);
-  await expect(page.locator('.soh-hero-meta')).toContainText('Presupuesto de agentes: en desarrollo');
-  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['En desarrollo', 'En desarrollo']);
+  await expect(page.locator('.soh-hero-meta')).toContainText('Presupuesto de agentes: disponible');
+  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['Disponible', 'Disponible desde JET 0.1.36']);
   await expect(page.locator('.soh-preview-caption')).toContainText('Mockup de Presupuesto de agentes con cifras de ejemplo');
-  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Estado: en desarrollo');
-  await expect(page.locator('.soh-feature-disclaimer')).toContainText('todavía no está en la versión pública de JET');
+  await expect(page.locator('.soh-preview-caption')).toContainText('disponible desde JET 0.1.36');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Disponible desde JET 0.1.36');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('ya está en la versión pública de JET');
   expect((await page.locator('.soh-metrics dt').allInnerTexts()).map((text) => text.toLowerCase())).toEqual(['hoy', 'tarea actual', 'restante del límite']);
   expect(await page.locator('.soh-metric-value').allInnerTexts()).toEqual(['$4.82', '$1.20', '$18.40']);
   const breakdown = (await page.locator('.soh-breakdown-list li').allInnerTexts()).map((text) => text.replace(/\s+/g, ' ').trim());
@@ -1269,13 +1270,14 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   expect(en.marker).toBe(true);
   expect(en.title).toBe('State of Harness | JET');
   expect(en.h1).toBe('State of Harness');
-  expect(en.statuses).toEqual(['In development', 'In development']);
+  expect(en.statuses).toEqual(['Available', 'Available since JET 0.1.36']);
   expect(en.description).toContain('what agents spend');
   expect(en.ogLocale).toBe('en_US');
   expect(en.toggle).toBe('Switch language to Spanish');
-  expect(en.disclaimer).toContain('Status: in development');
-  expect(en.disclaimer).toContain("not in JET's public release yet");
+  expect(en.disclaimer).toContain('Available since JET 0.1.36');
+  expect(en.disclaimer).toContain("in JET's public release");
   expect(en.caption).toContain('mockup with sample figures');
+  expect(en.caption).toContain('available since JET 0.1.36');
   expect(en.sources).toContain('December 20, 2026');
   for (const fragment of [
     'Agent Budget', 'Local metering', 'OpenCode', 'Claude Code', 'Codex', 'Cursor', 'SQLite',
