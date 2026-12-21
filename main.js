@@ -112,7 +112,12 @@
   }
   measureScroll();
   if ("ResizeObserver" in window) {
-    new ResizeObserver(measureScroll).observe(document.body);
+    // Cambiar de pestaña o abrir un desplegable altera la altura sin emitir
+    // resize/scroll: recalcula el máximo y repinta la barra en el mismo frame.
+    new ResizeObserver(function () {
+      measureScroll();
+      requestScrollUI();
+    }).observe(document.body);
   }
   window.addEventListener("resize", measureScroll, { passive: true });
   window.addEventListener("load", measureScroll);

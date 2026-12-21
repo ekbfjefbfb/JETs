@@ -30,10 +30,10 @@
 
 /* ============================================================
    JET — Landing
-   Tema claro editorial · Principios Apple HIG
-   Claridad, deferencia y profundidad: superficies blancas y grises
-   neutras, tinta casi negra, azul de acción contenido, hairlines,
-   objetivos de 44 px y movimiento breve con propósito.
+   Tema oscuro editorial · Principios Apple HIG
+   Claridad, deferencia y profundidad: negro y grafito, tinta clara,
+   azul de acción contenido, hairlines, objetivos de 44 px y
+   movimiento breve con propósito.
    ============================================================ */
 
 :root {
@@ -59,6 +59,8 @@
   --accent-hover: #0066cc;
   --accent-active: #005bb5;
   --link: #2997ff;
+  --link-hover: #64b5ff;
+  --link-active: #4aa8ff;
   --focus: #2997ff;
   --on-dark: #f5f5f7;
   --on-dark-muted: #a1a1a6;
@@ -224,6 +226,7 @@ code, pre {
   opacity: 0.9;
   transform: scaleX(0);
   transform-origin: left center;
+  will-change: transform;
 }
 
 .brand {
@@ -263,10 +266,34 @@ code, pre {
 }
 .site-nav a:hover,
 .site-nav a:focus-visible { color: var(--text); }
+/* Indicador sin cambio de peso: el ancho del enlace no salta al activarse. */
+.site-nav a:not(.head-cta)::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: center;
+  pointer-events: none;
+  transition: opacity var(--base) var(--ease-out),
+              transform var(--panel) var(--ease-silk);
+}
+.site-nav a:not(.head-cta):hover::after,
+.site-nav a:not(.head-cta):focus-visible::after {
+  opacity: 0.45;
+  transform: scaleX(0.8);
+}
 .site-nav a.is-current,
-.site-nav a[aria-current="page"] {
-  color: var(--text);
-  font-weight: 600;
+.site-nav a[aria-current="page"] { color: var(--text); }
+.site-nav a.is-current::after,
+.site-nav a[aria-current="page"]::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .site-nav .head-cta {
@@ -281,7 +308,8 @@ code, pre {
   white-space: nowrap;
   transition: background var(--fast) var(--ease-out),
               border-color var(--fast) var(--ease-out),
-              color var(--fast) var(--ease-out);
+              color var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .site-nav .head-cta:hover,
 .site-nav .head-cta:focus-visible {
@@ -292,6 +320,7 @@ code, pre {
 .site-nav .head-cta:active {
   background: var(--accent-active);
   border-color: var(--accent-active);
+  transform: scale(0.96);
 }
 
 /* ───────────────────────── Layout base ───────────────────────── */
@@ -458,8 +487,10 @@ section {
   transition: background var(--fast) var(--ease-out),
               border-color var(--fast) var(--ease-out),
               color var(--fast) var(--ease-out),
-              box-shadow var(--fast) var(--ease-out);
+              box-shadow var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
+.btn:active { transform: scale(0.97); }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -488,11 +519,14 @@ section {
 }
 .btn-ghost:hover,
 .btn-ghost:focus-visible {
-  color: var(--accent-hover);
+  color: var(--link-hover);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.btn-ghost:active { color: var(--accent-active); }
+.btn-ghost:active {
+  color: var(--link-active);
+  transform: scale(0.98);
+}
 
 .demo-play-icon {
   width: 0;
@@ -696,7 +730,7 @@ section {
   height: 2px;
   overflow: hidden;
   border-radius: 2px;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.16);
 }
 .cinema-progress span {
   display: block;
@@ -706,6 +740,7 @@ section {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
+  will-change: transform;
 }
 .cinema-play {
   display: none;
@@ -722,10 +757,11 @@ section {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   transition: background var(--fast) var(--ease-out),
               border-color var(--fast) var(--ease-out),
-              box-shadow var(--fast) var(--ease-out);
+              box-shadow var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .cinema.can-play .cinema-play { display: inline-flex; }
 .cinema-play svg {
@@ -737,10 +773,13 @@ section {
 .cinema-play.is-playing .play-icon { display: none; }
 .cinema-play.is-playing .pause-icon { display: block; }
 .cinema-play:hover {
-  background: var(--bg-alt);
+  background: var(--surface-2);
   border-color: var(--line-strong);
 }
-.cinema-play:active { background: var(--surface-2); }
+.cinema-play:active {
+  background: #3a3a3c;
+  transform: scale(0.97);
+}
 
 .cinema.is-changing .cinema-index,
 .cinema.is-changing .cinema-title,
@@ -762,9 +801,10 @@ section {
   padding: 4px;
   gap: 2px;
   list-style: none;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-pill);
   background: var(--track);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 .cinema-chapters li { min-width: 0; }
 .cinema-chapter {
@@ -788,7 +828,8 @@ section {
   cursor: pointer;
   transition: background var(--fast) var(--ease-out),
               color var(--fast) var(--ease-out),
-              box-shadow var(--fast) var(--ease-out);
+              box-shadow var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .cinema-chapter span:first-child {
   font-family: "Geist Mono", monospace;
@@ -799,12 +840,14 @@ section {
 .cinema-chapters li.is-active .cinema-chapter {
   background: #3a3a3c;
   color: var(--text);
-  font-weight: 600;
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.12),
-    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    0 1px 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.cinema-chapter:active { color: var(--text); }
+.cinema-chapter:active {
+  color: var(--text);
+  transform: scale(0.97);
+}
 .cinema-chapters li.is-active .cinema-chapter:active { color: var(--text); }
 
 /* ─────────────────────── Descargar ─────────────────────── */
@@ -822,6 +865,7 @@ section {
   padding: clamp(24px, 3.2vw, 38px);
   border-radius: var(--radius-xl);
   background: var(--bg-alt);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
 }
 .download-reco-copy { min-width: 0; }
 .download-reco-label {
@@ -867,13 +911,31 @@ section {
   padding: 26px;
   border-radius: var(--radius-lg);
   background: var(--bg-alt);
-  transition: background var(--base) var(--ease-out);
-}
-.download-card:hover {
-  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  transition: background var(--base) var(--ease-out),
+              box-shadow var(--base) var(--ease-out),
+              transform var(--base) var(--ease-out);
 }
 .download-card.is-recommended {
   background: #0d1a2b;
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.22);
+}
+@media (hover: hover) {
+  .download-card:hover {
+    background: var(--surface-2);
+    box-shadow:
+      inset 0 0 0 1px var(--line-soft),
+      0 14px 36px -24px rgba(0, 0, 0, 0.9);
+  }
+  .download-card.is-recommended:hover {
+    background: #11243c;
+    box-shadow:
+      inset 0 0 0 1px rgba(41, 151, 255, 0.38),
+      0 14px 36px -24px rgba(0, 0, 0, 0.9);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .download-card:hover { transform: translate3d(0, -2px, 0); }
 }
 .download-card-head {
   display: flex;
@@ -892,13 +954,14 @@ section {
 .download-card-badge {
   padding: 3px 9px;
   border-radius: var(--radius-pill);
-  background: #e8f2fd;
-  color: #005bb5;
+  background: rgba(41, 151, 255, 0.18);
+  color: #8ac8ff;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.28);
 }
 .download-card-tag {
   margin-left: auto;
@@ -938,11 +1001,18 @@ section {
   font-weight: 500;
   text-decoration: none;
   text-align: left;
-  transition: color var(--fast) var(--ease-out);
+  transition: background var(--fast) var(--ease-out),
+              color var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .download-card-link:hover,
 .download-card-link:focus-visible {
-  color: var(--accent-hover);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--link-hover);
+}
+.download-card-link:active {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--link-active);
 }
 .download-card.is-recommended .download-card-link {
   justify-content: center;
@@ -958,6 +1028,7 @@ section {
 }
 .download-card.is-recommended .download-card-link:active {
   background: var(--accent-active);
+  transform: scale(0.98);
 }
 .download-more summary {
   display: flex;
@@ -984,6 +1055,14 @@ section {
 .download-more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
 .download-more summary:hover,
 .download-more summary:active { color: var(--text); }
+.download-more[open] > .download-card-alt,
+.verify-guide[open] .verify-guide-body {
+  animation: details-in 240ms var(--ease-out) both;
+}
+@keyframes details-in {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: none; }
+}
 .download-card-alt {
   display: flex;
   align-items: center;
@@ -997,9 +1076,12 @@ section {
               text-decoration-color var(--base) var(--ease-silk);
 }
 .download-card-alt:hover,
-.download-card-alt:focus-visible,
+.download-card-alt:focus-visible {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
 .download-card-alt:active {
-  color: var(--accent-hover);
+  color: var(--link-active);
   text-decoration-color: currentColor;
 }
 .download-card-caveat {
@@ -1060,8 +1142,9 @@ section {
   margin: 0 0 10px;
   padding: 14px 16px;
   overflow-x: auto;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
-  background: var(--bg-alt);
+  background: #0b0b0d;
   font-size: 12.5px;
   color: var(--text);
 }
@@ -1082,14 +1165,18 @@ section {
   min-height: 44px;
   color: var(--link);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 102, 204, 0.4);
+  text-decoration-color: rgba(41, 151, 255, 0.45);
   text-underline-offset: 3px;
   transition: color var(--fast) var(--ease-out),
               text-decoration-color var(--fast) var(--ease-out);
 }
 .install-cta a:hover,
+.install-cta a:focus-visible {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
 .install-cta a:active {
-  color: var(--accent-hover);
+  color: var(--link-active);
   text-decoration-color: currentColor;
 }
 
@@ -1104,8 +1191,10 @@ section {
   margin: 0 auto 28px;
   padding: 4px;
   gap: 2px;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-pill);
   background: var(--track);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 .install-tab {
   appearance: none;
@@ -1121,18 +1210,21 @@ section {
   cursor: pointer;
   transition: background var(--fast) var(--ease-out),
               color var(--fast) var(--ease-out),
-              box-shadow var(--fast) var(--ease-out);
+              box-shadow var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .install-tab:hover { color: var(--text); }
 .install-tab.is-active {
   background: #3a3a3c;
   color: var(--text);
-  font-weight: 600;
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.12),
-    0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    0 1px 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.install-tab:active { color: var(--text); }
+.install-tab:active {
+  color: var(--text);
+  transform: scale(0.97);
+}
 .install-tab.is-active:active { color: var(--text); }
 
 .install-panels {
@@ -1142,8 +1234,8 @@ section {
 }
 .install-panel { animation: panel-in 320ms var(--ease-out) both; }
 @keyframes panel-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
 }
 .install-panel[hidden] { display: none; }
 .install-desc {
@@ -1172,6 +1264,11 @@ section {
   line-height: 1.7;
   color: var(--text);
 }
+.install-panel pre {
+  border: 1px solid var(--line-soft);
+  background: #0b0b0d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
 .install-panel pre code,
 .docs-command pre code {
   white-space: pre-wrap;
@@ -1187,8 +1284,9 @@ section {
   max-width: 62ch;
   margin: 12px 0 0;
   padding: 14px 16px;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
-  background: var(--bg-alt);
+  background: var(--surface);
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.6;
@@ -1201,8 +1299,10 @@ section {
   min-height: 48px;
   margin: 0;
   padding: 13px 16px;
+  border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
-  background: var(--bg-alt);
+  background: #0b0b0d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   font-size: 13px;
   line-height: 1.6;
   color: var(--text);
@@ -1215,13 +1315,13 @@ section {
 @media (min-width: 700px) {
   /* En escritorio el comando manda: Copiar se integra en la esquina. */
   .panel-command { display: block; }
-  .panel-command pre { padding-right: 104px; }
+  .panel-command pre { padding-right: 116px; }
   .panel-command .copy-btn {
     position: absolute;
     top: 6px;
     right: 8px;
     height: 44px;
-    min-width: 44px;
+    min-width: 96px;
     padding: 0 14px;
     font-size: 12.5px;
   }
@@ -1231,7 +1331,7 @@ section {
 .copy-btn {
   position: relative;
   flex: 0 0 auto;
-  min-width: 44px;
+  min-width: 100px;
   height: 44px;
   padding: 0 16px;
   border: 0;
@@ -1241,7 +1341,8 @@ section {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: color var(--fast) var(--ease-out);
+  transition: color var(--fast) var(--ease-out),
+              transform var(--fast) var(--ease-out);
 }
 .copy-btn::before {
   content: "";
@@ -1262,6 +1363,9 @@ section {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
+.copy-btn:active {
+  transform: scale(0.95);
+}
 .copy-btn:active::before { background: var(--surface-2); }
 .copy-btn.is-copied { color: #ffffff; }
 .copy-btn.is-copied::before {
@@ -1274,6 +1378,7 @@ section {
   margin: 0;
   font-size: 12.5px;
   color: var(--muted);
+  transition: color var(--base) var(--ease-out);
 }
 .copy-feedback.is-visible { color: var(--text); }
 
@@ -1618,4 +1723,19 @@ section {
   .cinema-play { display: none !important; }
   .cinema.is-changing .cinema-copy * { animation: none; }
   .final-cta-video { display: none; }
+  .btn:active,
+  .btn-ghost:active,
+  .site-nav .head-cta:active,
+  .cinema-chapter:active,
+  .cinema-play:active,
+  .install-tab:active,
+  .copy-btn:active,
+  .download-card.is-recommended .download-card-link:active {
+    transform: none !important;
+  }
+  .install-panel,
+  .download-more[open] > .download-card-alt,
+  .verify-guide[open] .verify-guide-body {
+    animation: none !important;
+  }
 }

@@ -709,15 +709,9 @@ test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', as
 });
 
 test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
-  // JETs es el espejo público de la landing: no siempre tiene Cargo.toml
-  // al lado. Si existe, la versión debe coincidir con la del producto.
-  let expectedVersion = null;
-  try {
-    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
-    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
-  } catch (_) {
-    expectedVersion = null;
-  }
+  const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
+  const expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1];
+  expect(expectedVersion).toBeTruthy();
   await openLanding(page);
   const state = await page.evaluate(() => {
     const version = document.documentElement.getAttribute('data-version');
@@ -731,8 +725,7 @@ test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', a
         .filter((found) => found && found !== version),
     };
   });
-  if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
-  expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
+  expect(state.version).toBe(expectedVersion);
   expect(state.count).toBeGreaterThan(5);
   expect(state.wrongQuery).toEqual([]);
   expect(state.wrongFileVersion).toEqual([]);
@@ -1437,4 +1430,296 @@ test('State of Harness: axe WCAG 2.1 AA, metadatos y semántica', async ({ brows
     expect(state.canonical).toBe('https://jets-f5zj.onrender.com/state-of-harness.html');
     await page.close();
   }
+});
+
+function parseCssColor(color) {
+  const match = color.match(/rgba?\(([^)]+)\)/);
+  if (!match) throw new Error(`Color no reconocido: ${color}`);
+  const parts = match[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+  return { rgb: parts.slice(0, 3), alpha: parts.length > 3 ? parts[3] : 1 };
+}
+
+function compositeOver(foreground, background) {
+  return foreground.rgb.map((channel, index) => channel * foreground.alpha + background.rgb[index] * (1 - foreground.alpha));
+}
+
+function contrastRatio(first, second) {
+  const luminance = (rgb) => {
+    const [r, g, b] = rgb.map((value) => {
+      const channel = value / 255;
+      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = luminance(first);
+  const b = luminance(second);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+test('acabado visual: superficies oscuras, contraste compuesto y hover con tokens de enlace', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+
+  const surfaces = await page.evaluate(() => {
+    const css = (selector, prop) => {
+      const el = document.querySelector(selector);
+      return el ? getComputedStyle(el)[prop] : null;
+    };
+    const badge = document.querySelector('.download-card-badge:not([hidden])');
+    return {
+      installBg: css('.install', 'backgroundColor'),
+      panelPreBg: css('#panel-linux pre', 'backgroundColor'),
+      panelPreBorder: css('#panel-linux pre', 'borderTopColor'),
+      authBg: css('.copy-field-code', 'backgroundColor'),
+      authBorder: css('.copy-field-code', 'borderTopColor'),
+      caveatBg: css('.install-caveat', 'backgroundColor'),
+      cinemaTrack: css('.cinema-progress', 'backgroundColor'),
+      chaptersBorder: css('.cinema-chapters', 'borderTopColor'),
+      tabsBorder: css('.install-tabs', 'borderTopColor'),
+      cardBg: css('[data-platform-card="windows"]', 'backgroundColor'),
+      cardShadow: css('[data-platform-card="windows"]', 'boxShadow'),
+      recoShadow: css('.download-reco', 'boxShadow'),
+      recoCardBg: css('.download-card.is-recommended', 'backgroundColor'),
+      recoCardShadow: css('.download-card.is-recommended', 'boxShadow'),
+      cardLinkColor: css('.download-card:not(.is-recommended) .download-card-link', 'color'),
+      badgeBg: badge ? getComputedStyle(badge).backgroundColor : null,
+      badgeColor: badge ? getComputedStyle(badge).color : null,
+      badgeCardBg: badge ? getComputedStyle(badge.closest('.download-card')).backgroundColor : null,
+    };
+  });
+  expect(surfaces.installBg).toBe('rgb(22, 22, 23)');
+  expect(surfaces.panelPreBg).toBe('rgb(11, 11, 13)');
+  expect(surfaces.panelPreBorder).toBe('rgba(255, 255, 255, 0.08)');
+  expect(surfaces.authBg).toBe('rgb(11, 11, 13)');
+  expect(surfaces.authBorder).toBe('rgba(255, 255, 255, 0.08)');
+  expect(surfaces.caveatBg).toBe('rgb(29, 29, 31)');
+  expect(surfaces.cinemaTrack).toBe('rgba(255, 255, 255, 0.16)');
+  expect(surfaces.chaptersBorder).toBe('rgba(255, 255, 255, 0.08)');
+  expect(surfaces.tabsBorder).toBe('rgba(255, 255, 255, 0.08)');
+  expect(surfaces.cardBg).toBe('rgb(22, 22, 23)');
+  expect(surfaces.cardShadow).toContain('inset');
+  expect(surfaces.cardShadow).toContain('0.08');
+  expect(surfaces.recoShadow).toContain('inset');
+  expect(surfaces.recoShadow).toContain('0.08');
+  expect(surfaces.recoCardBg).toBe('rgb(13, 26, 43)');
+  expect(surfaces.recoCardShadow).toMatch(/41,\s*151,\s*255/);
+  expect(surfaces.cardLinkColor).toBe('rgb(41, 151, 255)');
+
+  // El fondo del badge es translúcido: se compone sobre la tarjeta antes de medir.
+  expect(surfaces.badgeBg).toBe('rgba(41, 151, 255, 0.18)');
+  expect(surfaces.badgeColor).toBe('rgb(138, 200, 255)');
+  const badgeBackground = compositeOver(parseCssColor(surfaces.badgeBg), parseCssColor(surfaces.badgeCardBg));
+  expect(contrastRatio(parseCssColor(surfaces.badgeColor).rgb, badgeBackground)).toBeGreaterThanOrEqual(7);
+
+  await page.locator('#hero-demo').hover();
+  await page.waitForTimeout(250);
+  expect(await page.locator('#hero-demo').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(100, 181, 255)');
+
+  const installCta = page.locator('.install-cta a').first();
+  await installCta.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const el = document.querySelector('.install-cta');
+    if (!el.classList.contains('is-visible')) return false;
+    const styles = getComputedStyle(el);
+    return styles.opacity === '1' && styles.transform === 'none';
+  });
+  await installCta.hover();
+  await page.waitForTimeout(300);
+  const ctaHover = await installCta.evaluate((el) => ({
+    color: getComputedStyle(el).color,
+    decoration: getComputedStyle(el).textDecorationColor,
+    background: getComputedStyle(el.closest('section')).backgroundColor,
+  }));
+  expect(ctaHover.color).toBe('rgb(100, 181, 255)');
+  expect(ctaHover.decoration).toBe('rgb(100, 181, 255)');
+  expect(contrastRatio(parseCssColor(ctaHover.color).rgb, parseCssColor(ctaHover.background).rgb)).toBeGreaterThanOrEqual(7);
+
+  const windowsCard = page.locator('[data-platform-card="windows"]');
+  await windowsCard.scrollIntoViewIfNeeded();
+  await windowsCard.locator('summary').click();
+  const alt = windowsCard.locator('.download-card-alt').first();
+  await expect(alt).toBeVisible();
+  expect(await windowsCard.locator('.download-more').evaluate((el) => getComputedStyle(el.querySelector('.download-card-alt')).animationName)).toBe('details-in');
+  await page.waitForFunction(() => {
+    const el = document.querySelector('[data-platform-card="windows"] .download-card-alt');
+    return el && el.getAnimations().length > 0 && el.getAnimations().every((animation) => animation.playState === 'finished');
+  });
+  await alt.hover();
+  await page.waitForTimeout(300);
+  const altHover = await alt.evaluate((el) => ({
+    color: getComputedStyle(el).color,
+    decoration: getComputedStyle(el).textDecorationColor,
+  }));
+  expect(altHover.color).toBe('rgb(100, 181, 255)');
+  expect(altHover.decoration).toBe('rgb(100, 181, 255)');
+
+  const hasHover = await page.evaluate(() => matchMedia('(hover: hover)').matches);
+  if (hasHover) {
+    const recoCard = page.locator('.download-card.is-recommended');
+    await page.mouse.move(0, 0);
+    await recoCard.scrollIntoViewIfNeeded();
+    await recoCard.hover();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.download-card.is-recommended')).transform === 'matrix(1, 0, 0, 1, 0, -2)');
+    expect(await recoCard.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(17, 36, 60)');
+
+    await page.mouse.move(0, 0);
+    await windowsCard.hover();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-platform-card="windows"]')).transform === 'matrix(1, 0, 0, 1, 0, -2)');
+    expect(await windowsCard.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(44, 44, 46)');
+  }
+});
+
+test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sincronizada', async ({ page, browser }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+
+  const navBefore = await page.evaluate(() => [...document.querySelectorAll('.site-nav a')].map((link) => link.getBoundingClientRect().width));
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.querySelector('#producto').scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+  await page.waitForFunction(() => document.querySelector('.site-nav a[href="#producto"]').classList.contains('is-current'));
+  await page.waitForTimeout(450);
+  const navAfter = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('.site-nav a')];
+    const active = document.querySelector('.site-nav a[href="#producto"]');
+    const pseudo = getComputedStyle(active, '::after');
+    return {
+      widths: links.map((link) => link.getBoundingClientRect().width),
+      color: getComputedStyle(active).color,
+      weight: getComputedStyle(active).fontWeight,
+      indicatorOpacity: pseudo.opacity,
+      indicatorTransform: pseudo.transform,
+    };
+  });
+  expect(navAfter.widths).toHaveLength(navBefore.length);
+  navAfter.widths.forEach((width, index) => expect(Math.abs(width - navBefore[index])).toBeLessThan(0.1));
+  expect(navAfter.color).toBe('rgb(245, 245, 247)');
+  expect(navAfter.weight).toBe('500');
+  expect(navAfter.indicatorOpacity).toBe('1');
+  expect(navAfter.indicatorTransform).toBe('matrix(1, 0, 0, 1, 0, 0)');
+
+  await page.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(450);
+  const docsNav = await page.evaluate(() => {
+    const current = document.querySelector('.site-nav a[aria-current="page"]');
+    if (!current) return null;
+    const pseudo = getComputedStyle(current, '::after');
+    return {
+      href: current.getAttribute('href'),
+      opacity: pseudo.opacity,
+      transform: pseudo.transform,
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    };
+  });
+  expect(docsNav).toEqual({ href: 'docs.html', opacity: '1', transform: 'matrix(1, 0, 0, 1, 0, 0)', overflowX: false });
+
+  await openLanding(page);
+  await page.locator('#instalar').scrollIntoViewIfNeeded();
+  const tabsBase = await page.evaluate(() => [...document.querySelectorAll('.install-tab')].map((tab) => ({
+    width: tab.getBoundingClientRect().width,
+    weight: getComputedStyle(tab).fontWeight,
+  })));
+  expect(tabsBase.every((tab) => tab.weight === '500')).toBe(true);
+
+  for (const platform of ['macos', 'windows', 'linux']) {
+    await page.locator(`#tab-${platform}`).click();
+    await page.waitForFunction((name) => document.querySelector('.install-tab[aria-selected="true"]').dataset.platform === name, platform);
+    const step = await page.evaluate(() => ({
+      widths: [...document.querySelectorAll('.install-tab')].map((tab) => tab.getBoundingClientRect().width),
+      weights: [...document.querySelectorAll('.install-tab')].map((tab) => getComputedStyle(tab).fontWeight),
+      visible: [...document.querySelectorAll('.install-panel')].filter((panel) => !panel.hidden).map((panel) => panel.dataset.panel),
+      animation: getComputedStyle(document.querySelector('.install-panel:not([hidden])')).animationName,
+    }));
+    expect(step.visible).toEqual([platform]);
+    expect(step.weights).toEqual(['500', '500', '500']);
+    step.widths.forEach((width, index) => expect(Math.abs(width - tabsBase[index].width)).toBeLessThan(0.2));
+    expect(step.animation).toBe('panel-in');
+  }
+
+  const copyStability = await page.evaluate(() => {
+    const button = document.querySelector('#panel-linux .copy-btn');
+    const label = button.querySelector('.copy-btn-text');
+    const before = button.getBoundingClientRect().width;
+    const original = label.innerHTML;
+    label.textContent = 'Reintenta';
+    const retry = button.getBoundingClientRect().width;
+    label.innerHTML = original;
+    const after = button.getBoundingClientRect().width;
+    return { before, retry, after, minWidth: getComputedStyle(button).minWidth };
+  });
+  expect(copyStability.before).toBeGreaterThanOrEqual(96);
+  expect(parseFloat(copyStability.minWidth)).toBeGreaterThanOrEqual(96);
+  expect(Math.abs(copyStability.retry - copyStability.before)).toBeLessThan(0.2);
+  expect(Math.abs(copyStability.after - copyStability.before)).toBeLessThan(0.2);
+
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 700);
+  });
+  await page.waitForFunction(() => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const expected = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+    return window.scrollY === 700 && document.querySelector('.scroll-progress').style.transform === expected;
+  });
+  const beforeProgress = await page.evaluate(() => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    return {
+      height: document.documentElement.scrollHeight,
+      transform: document.querySelector('.scroll-progress').style.transform,
+      expected: `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`,
+    };
+  });
+  expect(beforeProgress.transform).toBe(beforeProgress.expected);
+  await page.evaluate(() => { document.querySelector('.verify-guide').open = true; });
+  await page.waitForFunction((heightBefore) => {
+    const height = document.documentElement.scrollHeight;
+    if (height <= heightBefore) return false;
+    const max = Math.max(1, height - window.innerHeight);
+    const expected = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+    return document.querySelector('.scroll-progress').style.transform === expected;
+  }, beforeProgress.height);
+  const afterProgress = await page.evaluate(() => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const transform = document.querySelector('.scroll-progress').style.transform;
+    const value = Number(transform.match(/scaleX\(([\d.]+)\)/)?.[1]);
+    return {
+      height: document.documentElement.scrollHeight,
+      value,
+      expectedValue: Math.min(1, Math.max(0, window.scrollY / max)),
+    };
+  });
+  expect(afterProgress.height).toBeGreaterThan(beforeProgress.height);
+  expect(Math.abs(afterProgress.value - afterProgress.expectedValue)).toBeLessThan(0.0002);
+
+  const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'es-ES' });
+  const reduced = await reducedContext.newPage();
+  await reduced.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+  await reduced.evaluate(() => document.fonts.ready);
+  await reduced.locator('.verify-guide summary').click();
+  await reduced.locator('[data-platform-card="linux"] summary').click();
+  const reducedMotionState = await reduced.evaluate(() => ({
+    panel: getComputedStyle(document.querySelector('.install-panel:not([hidden])')).animationName,
+    verify: getComputedStyle(document.querySelector('.verify-guide-body')).animationName,
+    details: getComputedStyle(document.querySelector('[data-platform-card="linux"] .download-card-alt')).animationName,
+  }));
+  expect(reducedMotionState).toEqual({ panel: 'none', verify: 'none', details: 'none' });
+
+  const reducedReco = reduced.locator('.download-card.is-recommended');
+  await reduced.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  await reducedReco.scrollIntoViewIfNeeded();
+  await reducedReco.hover();
+  await reduced.waitForTimeout(350);
+  const reducedHover = await reducedReco.evaluate((el) => ({
+    background: getComputedStyle(el).backgroundColor,
+    transform: getComputedStyle(el).transform,
+  }));
+  const reducedHoverCapable = await reduced.evaluate(() => matchMedia('(hover: hover)').matches);
+  expect(reducedHover).toEqual({
+    background: reducedHoverCapable ? 'rgb(17, 36, 60)' : 'rgb(13, 26, 43)',
+    transform: 'none',
+  });
+  await reducedContext.close();
 });
