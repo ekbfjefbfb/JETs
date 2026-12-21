@@ -152,14 +152,14 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
   expect(live.featureList).toBeNull();
   expect(live.glowHidden).toBe('true');
   expect(live.glowAnimation).toBe('none');
-  expect(live.shotSrc).toBe('screenshots/tasks-960.webp');
+  expect(live.shotSrc).toBe('screenshots/tasks-2026-960.webp');
   expect(live.shotWidth).toBe('1440');
   expect(live.shotHeight).toBe('900');
   expect(live.shotFetchPriority).toBe('high');
   expect(live.shotLoaded).toBe(true);
   expect(live.shotAnimation).toBe('hero-settle');
-  expect(live.preloadHref).toBe('screenshots/tasks-960.webp');
-  expect(live.preloadSrcset).toContain('screenshots/tasks.webp 1440w');
+  expect(live.preloadHref).toBe('screenshots/tasks-2026-960.webp');
+  expect(live.preloadSrcset).toContain('screenshots/tasks-2026.webp 1440w');
   expect(live.preloadSrcset).toBe(live.shotSrcset);
   expect(live.preloadSizes).toBe(live.shotSizes);
 
