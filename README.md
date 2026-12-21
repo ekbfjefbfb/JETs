@@ -1,154 +1,420 @@
-# JET — Landing
+# JET Team Sync
 
-Landing estática de JET. No hace peticiones a servicios externos durante la navegación.
+Aplicación de escritorio **nativa en Rust** para coordinar equipos de desarrollo que trabajan con agentes de IA. Arriba vive el estado compartido del equipo; abajo, una **terminal real (PTY)** donde ejecutar `opencode`, `claude`, `git` o cualquier comando.
 
-## Servir localmente
+- Sin login, sin cuentas y sin backend propio.
+- Identidad y credenciales desde Git; **GitHub nativo** con cuenta `gh`, repositorio, colaboradores y errores visibles.
+- **Chat de equipo** en un panel derecho redimensionable: se abre y cierra con `Chat`, la X o `Esc`. Reordena solo el tablero; la terminal y el PTY conservan su ancho completo. Compositor con `Enviar` como texto, burbujas agrupadas por autor, separadores Hoy/Ayer, copiar mensaje con clic derecho y estado del agente que trabaja en cada tarea. Sus mensajes no contaminan el Registro. **Presencia** con avatares reales de GitHub y cursores en el tablero.
+- **OpenCode y Claude Code** a un clic, cada uno en su propia sesión PTY con pestañas para cambiar sin reiniciar.
+- **MCP automático para cualquier agente**: Claude Code, OpenCode, Cursor, VS Code/Copilot, Codex o Gemini descubren las herramientas `jet_*` al abrir el proyecto. Cero configuración y cero comandos que memorizar. El servidor atiende peticiones en paralelo: una verificación larga no bloquea `ping`, cada petición tiene timeout y `notifications/cancelled` corta la espera y mata el comando en curso.
+- **GitHub en ambos sentidos**: cuenta `gh`, issues como tareas, tareas como issues, PRs, comentarios y colaboradores reales, también desde MCP. La app vincula tu cuenta, importa tus issues y enlaza PRs por rama automáticamente.
+- `AGENTS.md` y `CLAUDE.md` administrados por JET; cualquier agente lee `.team/TEAM_CONTEXT.md` antes de tocar código.
+- Estado compartido en `.team/state.json`, sincronizado en una rama dedicada `team-sync`. El cierre no atribuye HEAD con cambios sin commitear: exige árbol limpio o un commit explícito que exista y pertenezca a la rama registrada.
+- Contexto para agentes en `.team/TEAM_CONTEXT.md` + skill instalada automáticamente para OpenCode y Claude Code.
+- Bandeja enfocada: cada persona ve **solo las tareas que le pertenecen**, con los bloqueos del resto visibles.
+- Equipo con roles: el **Jefe** invita por usuario de GitHub y asigna tareas; cada **Colaborador** ve solo su bandeja.
+- **Empezar con agente** lanza OpenCode/Claude Code directamente en el **PTY integrado** de abajo, escribe el prompt con contexto/rama/archivos y deja el agente visible en la fila de la tarea y en el chat. **Tomar sin agente** reserva la tarea para trabajarla a mano. Estado "Trabajando en…", sesión titulada `Agente · ID` y botón Detener; «Ver terminal» desde el detalle.
+- **Visor de archivos** de solo lectura con explorador Git, abierto desde `Archivos` en la cabecera o con `Ctrl/Cmd+4`, paleta de búsqueda centrada como Quick Open, guías de anidación, resaltado por lenguaje, números de línea, metadatos y bloqueos de tareas visibles. El buscador centrado de la cabecera (`Ctrl/Cmd+P`) abre el Quick Open y el chip de archivo salta al archivo de la tarea. Sin editor, sin buscador interno ni botones de copiar: lectura limpia con navegación por símbolos.
+- **Trabajo primero**: la lista muestra título, ID y estado; el contexto largo vive en el detalle y en el motivo de bloqueo. `Nueva tarea` es texto en la cabecera del tablero y la terminal integrada arranca plegada, sin ventanas externas.
+- **Menú `Más` mínimo**: Equipo, Completadas, Registro, GitHub y Ajustes. Crear, invitar, sincronizar y revisar cambios viven junto al elemento sobre el que actúan, no amontonados en un menú.
+- **Acción siguiente en la fila**: `Empezar`, `Continuar` o `Ver agente` viven en el menú contextual de cada tarea; la cabecera no compite con una CTA global. La persona conserva completar, fusionar y publicar.
+- **Atención con criterio**: la cabecera muestra `Atención N` solo cuando hay decisiones pendientes (agente sin cerrar, verify en rojo, sync caída, cuenta distinta). El panel ordena por riesgo y antigüedad, permite posponer y no interrumpe con modales automáticos.
+- **Continuidad**: se restauran la última pestaña y la tarea seleccionada; `.team/agent_sessions.json` registra las sesiones de agente y `jet resume <ID>` imprime el handoff con el siguiente comando. Detener cierra el PTY y su grupo; Reiniciar conserva tarea y prompt; cambiar de proyecto guarda los agentes como interrumpidos para reanudarlos al volver.
+- **Permisos explícitos**: los agentes piden permisos por defecto. La autonomía total (`--auto`/`--dangerously-skip-permissions`) es un toggle visible en Ajustes, apagado por defecto.
+- **Carga con esqueleto real**: al abrir un proyecto se ve la estructura del tablero (cabecera, contadores, cinco filas y terminal), no una rueda; estático con movimiento reducido.
+- **Autopiloto con presupuesto**: el botón de estado de la terminal muestra siempre el modo activo (`Manual`, `Supervisado 1/1` o `Autónomo 0/3`) y su menú marca el elegido con un check: Manual, Supervisado (una tarea y parada para revisar) y Autónomo (hasta 3 tareas, solo si el agente las cierra). Nunca fusiona ni publica; se detiene si un agente termina sin cerrar, si no queda trabajo o si se agota el presupuesto.
+- **Nota de estado por tarea y bloqueos con caducidad**: cada tarea activa escribe una nota en texto plano en `.team/tasks/<ID>.md` (y `.jet-task.md` en su worktree) con responsable, rama, archivos esperados, comandos exactos de prueba y último commit en verde; se regenera en cada mutación y se lee al retomar tras una caída. Los bloqueos de archivo caducan tras un TTL configurable (`JET_LOCK_TTL_SECS`, 2 h por defecto), se marcan `OBSOLETO` cuando la sesión deja de estar activa y dejan de bloquear; la evidencia guarda comando y código de salida exactos.
+- **Worktrees invisibles por tarea (cero fricción)**: al lanzar un agente, JET crea automáticamente un worktree y una rama propios en `.team/worktrees/<ID>` sin pedir comandos de Git; copia la configuración local ignorada (`.env`, `*.local`, …) sin arrastrar cachés, inyecta `JET_TASK_ID`, `JET_WORKTREE`, `JET_PORT` y un `PORT` libre por tarea para que los servidores locales no choquen, y al cerrar elimina el worktree si quedó limpio. Los huérfanos limpios se podan al abrir el proyecto; si hay cambios sin commitear se conservan y se avisa. El tablero, la revisión humana y la evidencia siguen siendo la capa de coordinación del equipo.
+- **Integración con rebase y fallback a agente**: al aprobar/completar una tarea con rama de trabajo, JET rebasa la rama sobre la base y avanza el checkout principal con fast-forward solo si está limpio y en la base; si hay conflicto aborta el rebase limpio, conserva la rama intacta, prepara el worktree y lanza una sesión de agente con el prompt de resolución (o devuelve el prompt vía `jet merge <ID>` / MCP `jet_merge_task`). Si el checkout base está sucio o en otra rama, bloquea sin tocar nada. El resultado queda visible en la tarjeta, en Completadas y en el detalle, y al completar se muestra `rama → base`, aviso de disponibilidad del checkout y `Ver cambios` con el diff real.
+- **Ecosistema en un vistazo**: Ajustes muestra App, CLI, MCP, Skills, GitHub, Agentes y Sync con su estado real; `Conectar todo` instala CLI, MCP, skills e instrucciones globales en un clic, preservando la configuración existente.
+- **Detección de trabajo en un clic**: el agente analiza código, tests y terminal y crea las tareas con contexto y agente sugerido. La skill también le obliga a crearlas cuando detecta un bug o deuda real.
+- **Invitación real**: valida la cuenta en GitHub antes de crear al colaborador; si no existe o falla la API, no queda ningún usuario fantasma. Cancelar no oculta una invitación tardía: si GitHub ya la recibió, JET lo avisa al cerrar el trabajo. Un Colaborador no puede autopromoverse ni reasignar/invitar a terceros.
+- **Sin menciones artificiales**: la coordinación usa perfil, rol y especialidad; la interfaz no exige arrobas ni nombres de usuario.
+- Selector nativo de carpeta y **pantalla de bienvenida Apple HIG centrada**: icono de la app, CTA perla, recientes en vidrio suave y fondo ambiental nativo (azul/verde agua/ámbar) que respeta reducir movimiento; continuar el proyecto más reciente, elegir otro o abrir uno nuevo sin relanzar la app.
+- **Presupuesto de agentes, local y de equipo**: daemon SQLite dentro de JET que lee hooks/transcripts de OpenCode, Claude Code, Codex y Cursor y atribuye consumo a tarea, repo, agente y modelo. Tarjeta nativa en el detalle de tarea (al pasar el ratón despliega hoy, tarea actual y restante; un clic abre el modal) y acceso desde «Más», sin números en la cabecera. Aviso discreto al 80 %, corte al 100 % con límites por tarea/repo/agente y tope duro mensual, interruptor de emergencia, desglose honesto por agente/modelo (si falta precio: tokens y `—`), historial de decisiones, export CSV/JSON, `jet budget`, `jet_budget` MCP, hooks bloqueantes en los cuatro agentes y acciones de un clic para subir límite o seguir con un modelo más barato. Ver [docs/PRESUPUESTO.md](docs/PRESUPUESTO.md).
+- **Navegador para agentes con Playwright MCP**: `jet connect` y `jet connect --global` registran junto al MCP `jet` el servidor `playwright` (`npx -y @playwright/mcp@latest --browser=chromium`) en todos los clientes, sin pisar una configuración propia. `jet preview --no-browser` levanta el dev server y la IA abre, pulsa, lee consola y captura el frontend real con las herramientas `browser_*`, con ventana headed visible; `jet browser install` descarga Chromium la primera vez. OpenUI y Playwright MCP se usan juntos para UI generativa verificada. Ver [docs/BROWSER-MCP.md](docs/BROWSER-MCP.md).
+- **Código efímero Just-in-Time y panel lateral**: `jet ephemeral init|serve|list|open|focus|pointer|snapshot|export|close|clean` y `jet_ephemeral` (MCP) generan vistas, informes o scripts ad-hoc en `/tmp/ephemeral-session/<id>` sin tocar el repo, los sirven en `127.0.0.1` con CSP estricta y los abren en navegador real. El panel lateral **Vista efímera** (icono de ojo en el rail y en `Más → Vista efímera`, se abre solo al servir o mover el ratón) es un navegador interno inmersivo: solo la captura real a gran tamaño con el rectángulo de foco y el cursor animado del agente, sin listas de archivos, texto explicativo, botón de abrir fuera ni overlays de texto; acciones mínimas Exportar .zip y Cerrar y limpiar. Para navegación real interactiva sin PNG, `jet ephemeral browser <id>` (o `jet_ephemeral {action:"browser"}`) abre un Chromium real con la extensión Chrome de JET embebida (iframe real, barra de dirección/búsqueda y recarga) que el usuario puede usar como un navegador interno; `jet ephemeral snapshot` actualiza `preview.png` con Chromium real y `serve` lo intenta automáticamente; `list` expone SHA-256, `preview_stale` y `export_drift`. El agente usa ratón y teclado reales con Playwright MCP y publica cada gesto con `jet ephemeral pointer`; `openui` se conserva para UI generativa.
+- **App nativa Rust**: UI, estado, Git, GitHub, sync y PTY en un solo binario. Sin WebView ni runtime JavaScript para la app; el servidor HTTP local solo sirve sesiones efímeras aisladas en `127.0.0.1`.
+- **Chrome neutro minimal**: acciones, pestañas, selección y documento abierto comparten un papel frío; sin azul decorativo. El color queda para información: presencia de personas, éxito, atención de agentes y riesgo, además de la sintaxis del visor y la **paleta ANSI nativa** de la terminal.
+- Los agentes se ven siempre en el **PTY integrado**, con sesión `Agente · ID`, prompt autónomo, estado «Trabajando en…» y «Detener». En la terminal, **Ctrl/Cmd+clic** abre las rutas en el visor de JET y los enlaces en el navegador (el hover lo anuncia), y el **ratón se reenvía a las TUI que lo piden** (OpenCode, htop, vim): clics, arrastre y rueda funcionan dentro; Shift+arrastre selecciona texto.
+- UI en **obsidiana neutra** con superficies grafito, texto sin blanco deslumbrante y contraste AA/AAA medido; radios suaves Apple HIG (6/10/14/16), chips pastilla con sombra, acciones primarias y CTA en píldora, secundarios tonales sin marcos duros y filas editoriales sin cajas. **Geist Sans** (13–15 px), **JetBrains Mono** para IDs y terminal (OpenMono como alternativa), barra única de 46 px, rail izquierdo de Archivos, terminal plegada en una barra de 44 px que se expande al lanzar o enfocar un agente, y movimiento de 120–180 ms con foco visible solo al navegar por teclado.
+- **Filtro por persona** en el rail de equipo y detalle accesible sin modos especiales: la información y las acciones viven en la misma superficie.
 
-Requiere Node.js 18 o superior.
+## Capturas
 
-```sh
-npm install
-npm run dev
-# http://127.0.0.1:4173
-```
-
-## QA
-
-En equipos con 4 GB de RAM, la pasada por defecto usa solo Chromium:
-
-```sh
-npm run test:install
-npm test
-```
-
-La validación opcional en Firefox y WebKit es más pesada:
-
-```sh
-npm run test:cross-browser
-```
-
-Para ejecutar los tres motores explícitamente:
-
-```sh
-npm run test:all
-```
-
-La suite cubre:
-
-- responsive en 320, 390, 768, 1024, 1440 y landscape;
-- scrub 01→04 y demo con play/pausa/repetir;
-- capítulos de la demo navegables (también con movimiento reducido);
-- teclado, tabs, copia por bloque, foco en el destino visible y restauración del foco/etiqueta en el fallback de copiado;
-- detección Linux/macOS/Windows/Android/iPad, pestaña de instalación alineada al SO y descarga recomendada;
-- opciones avanzadas de descarga plegadas bajo demanda;
-- versión única: todos los enlaces de descarga coinciden con `data-version`;
-- `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
-- hero estático de producto (captura real con `preload`, sin fondo animado ni parallax), franja de logos estática, scrollspy y ausencia de puntos decorativos;
-- tema claro editorial: blanco, tinta, azul de acción y metadatos `color-scheme`/`theme-color` coherentes en landing y documentación;
-- detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
-- documentación (`docs.html`): enlace real desde el hero, siete secciones con índice sticky y scrollspy (incluida Presupuesto de agentes), bilingüe, comandos reales copiables con etiqueta accesible propia y feedback local, límites conocidos, enlaces a State of Harness y a `docs/PRESUPUESTO.md`, axe sin violaciones y sin desbordes en 320, 390 y 1440;
-- State of Harness (`state-of-harness.html`): enlace desde el pie y las acciones rápidas de landing y documentación, ES/EN sin recarga con persistencia, Presupuesto de agentes disponible desde JET 0.1.36 con mockup de cifras de ejemplo, sección de uso real (`jet connect`, `jet budget`, política, exportación), límites conocidos, fuentes públicas citadas, sin peticiones remotas, sin desbordes en 320/390/768/1024/1440/landscape, targets de 44 px, hover/focus de enlaces con contraste, `prefers-reduced-motion` y axe AA en ambos idiomas;
-- clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
-- elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
-- axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
-- presupuesto de rendimiento con 4G y CPU 4× en Chromium.
-
-## Breakpoints
-
-| Ancho | Comportamiento |
+| Tareas | Chat |
 | --- | --- |
-| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con barra inferior (copy, progreso y play) y capítulos en rejilla 2×2; logos en rejilla |
-| ≤760 | Hero de una columna, captura del hero a ancho completo con radios menores; descarga en una columna; capítulos de la demo en 2×2 |
-| 768 | Hero de una columna; descarga aún en una columna (corte en 900); cinema con barra bajo el marco |
-| 1024 | Hero centrado con captura de producto hasta 1040 px; cinema de escritorio |
-| 1440 | Ancho editorial máximo (1200 px) y validación principal del cinema |
-| Landscape | Hero compacto para conservar CTA y demo sobre el fold |
+| ![Tareas](docs/screenshots/tasks.png) | ![Chat](docs/screenshots/chat.png) |
 
-## Contrato de motion
+| Completadas | Registro |
+| --- | --- |
+| ![Completadas](docs/screenshots/completed.png) | ![Registro](docs/screenshots/logs.png) |
 
-- El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15` sobre un recorrido de `+=60%`. El escenario es un marco redondeado con los fotogramas a sangre; el progreso asienta el encuadre (`1.015 → 1`) y mueve un barrido de luz. El título, el capítulo y la barra de progreso viven bajo el marco en `.cinema-bar`.
-- El frame final termina visible, sin pin ni scroll-jacking.
-- El hero es estático y producto primero: ceja azul, titular, entrada, dos CTAs, enlace discreto a documentación, línea de confianza y una captura real de la app (`screenshots/tasks-960.webp` con `srcset` 480/960/1440, `fetchpriority="high"` y `preload`). Solo un lavado estático azul/neutro muy sutil detrás; sin planeta, auroras, órbitas, estela, parallax de puntero ni `--hero-shift`.
-- La captura del hero se anima al entrar con opacidad y un desplazamiento corto (`hero-settle`); los reveals de sección son opacidad y un desplazamiento mínimo; nunca desplazan el layout.
-- La franja de herramientas es una lista estática (`ul.logo-strip`) con los seis logos, sin copia ni marquesina; los logos se reparten centrados y pasan a rejilla en móvil.
-- La navegación marca la sección visible con `aria-current="location"` y un subrayado que sigue al scroll.
-- El vídeo del cierre vive en una tarjeta junto al texto, con `preload="none"` y reproducción solo cuando entra en pantalla; con movimiento reducido se queda en su póster.
-- Los capítulos `01–04` son botones: llevan a su tramo del scrub; sin scrub (movimiento reducido) el salto es directo.
-- El demo es voluntario: `Ver demo` reproduce 01→04; el botón permite pausar, continuar y repetir.
-- Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real; los desplazamientos programáticos se cancelan al cambiar de capítulo o iniciar Play para que la última orden prevalezca.
-- `prefers-reduced-motion` desactiva demo, animaciones de entrada, reveals y transiciones; el hero y el resplandor quedan estáticos y la franja de logos sigue en rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
-- El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
-- Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo. Se decodifican en tiempo libre para que el scroll nunca pague la decodificación.
-- El scroll no lee layout por frame: la altura del documento se mide al cambiar (ResizeObserver) y el cinema solo escribe `transform` y `opacity`.
-- El póster del vídeo de cierre (`loading="lazy"`) queda encima mientras el vídeo carga y se disuelve durante 600 ms cuando ya está pintando; sin movimiento reducido el vídeo se oculta y el póster permanece.
-- El vídeo de cierre entra y sale en negro, así el bucle no corta la imagen de golpe.
+| Detalle | Nueva tarea |
+| --- | --- |
+| ![Detalle](docs/screenshots/detail.png) | ![Nueva tarea](docs/screenshots/new-task.png) |
 
-## Páginas
+| GitHub | Ajustes |
+| --- | --- |
+| ![GitHub](docs/screenshots/github.png) | ![Ajustes](docs/screenshots/settings.png) |
 
-- `index.html`: la landing.
-- `docs.html`: documentación de producto (qué es, cómo funciona, presupuesto de agentes, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens oscuros, cabecera y pie con la landing (`--max` de 1200 px); `docs.css` define la retícula del artículo, el índice sticky de siete secciones con sección activa en azul y el lavado estático del hero (`docs-glow`). La sección `#presupuesto` explica qué mide, vigila, corta y comparte Presupuesto de agentes, con comandos reales copiables (`#docs-budget`, `.docs-command-head`), límites conocidos (`.docs-limits`) y enlaces a `state-of-harness.html` y `docs/PRESUPUESTO.md` (`.docs-budget-links`).
-- `state-of-harness.html`: State of Harness, lectura editorial 2026 de JET sobre el coste y la observabilidad de agentes. Cita fuentes públicas con fecha de consulta y presenta «Presupuesto de agentes» como capacidad nativa disponible desde JET 0.1.36, con un mockup DOM de cifras de ejemplo etiquetado como tal, una sección «En marcha» con comandos reales y límites conocidos, y la referencia enlazada a `docs/PRESUPUESTO.md`. Comparte tokens, cabecera, pie y cierre con la landing; `state-of-harness.css` define el hero, el mockup, los hallazgos, las seis tarjetas de capacidad, la puesta en marcha, los límites y las fuentes. Enlazada desde el pie de `index.html` y `docs.html`.
+| Invitar al equipo | Bienvenida |
+| --- | --- |
+| ![Invitar](docs/screenshots/invite.png) | ![Bienvenida](docs/screenshots/welcome.png) |
 
-## Idioma
+## Descargar
 
-- El `<head>` detecta `navigator.languages[0]` antes del primer pintado: español para `es-*` e
-  inglés para cualquier otro locale (incluido `en-*`). Actualiza `<html lang>`, título, descripción,
-  Open Graph y Twitter Card.
-- Todo el texto visible se sirve en español e inglés con `data-lang`; CSS muestra solo el idioma de
-  `<html lang>`, así que no hay parpadeo ni salto al cargar. Sin JavaScript queda el español.
-- El control del pie (`data-lang-toggle`) cambia ES/EN en caliente sin recargar: conserva el foco y
-  la posición del control, traduce textos dinámicos (plataforma recomendada, copia, cine, etiquetas
-  accesibles) y guarda la preferencia en `localStorage`.
+Descargas públicas: <https://github.com/ekbfjefbfb/JETs/tree/main/downloads>
 
-## Fallbacks
+| Sistema | Descarga recomendada | Alternativas |
+| --- | --- | --- |
+| Linux x86_64 | [AppImage](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.44-linux-x86_64.AppImage?v=0.1.44) | [`jet_0.1.44_amd64.deb`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.44_amd64.deb?v=0.1.44), [`.tar.gz`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.44-linux-x86_64.tar.gz?v=0.1.44), [instalador `jet-linux.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.44) |
+| Windows x86_64 (última: 0.1.43) | [`JET-Setup-0.1.43.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.43.exe?v=0.1.43) | [`jet.exe` portable](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.43-windows-x86_64.exe?v=0.1.43), [`team.exe`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.43-windows-x86_64.exe?v=0.1.43), [ZIP](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.43-windows-x86_64.zip?v=0.1.43), [`.ps1`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.43), [`.bat`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.43) |
+| macOS Apple Silicon / Intel | [`jet-macos.sh`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-macos.sh?v=0.1.44) | Compila la fuente verificada; requiere Rust ≥ 1.85 |
+| Verificar | [`SHA256SUMS`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS?v=0.1.44) | [`SHA256SUMS.asc`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/SHA256SUMS.asc?v=0.1.44), [`jet-signing-key.asc`](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-signing-key.asc?v=0.1.44), [Fuente](https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.44-source.tar.gz?v=0.1.44), [guía de beta](docs/BETA.md) |
 
-- Sin JavaScript: todo el contenido y los tres paneles de instalación son visibles; el CTA del hero apunta a `#descargar` (nunca a un binario de otro sistema), los capítulos y los botones Copiar inertes se ocultan, y los comandos quedan seleccionables.
-- Sin GSAP: el cinema muestra una captura estática y el CTA queda como enlace a `#producto`, sin reproducir la demo.
-- Si falla un WebP concreto, se reutiliza el frame vecino cargado sin descartar la secuencia. Si fallan todos, se usa el PNG de respaldo, se ocultan los capítulos y la demo no puede reactivarse.
-- Android e iPad no reciben recomendaciones de descarga de escritorio.
+La versión 0.1.44 publica binarios Linux y la fuente para macOS; la última build Windows publicada es la 0.1.43 (Linux y Windows ya incluyen binarios precompilados y **no necesitan Rust**). macOS requiere Rust solo mientras no haya binario precompilado. Todos los instaladores comprueban SHA-256 antes de instalar y no piden permisos de administrador. Los instaladores Unix exigen y verifican `SHA256SUMS.asc` con la huella fijada `6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC`; si la firma falta o no valida, no instalan nada. En Windows, la versión completa son `jet.exe` y `team.exe` en la misma carpeta; el ZIP los contiene juntos.
 
-## Versión y enlaces de descarga
+Instalación rápida en Linux:
 
-`<html data-version="0.1.43">` es la versión declarada. `main.js` construye con ella los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, los compara con esa versión y exige que coincida con `Cargo.toml`. Al publicar una versión se actualiza `data-version` y las URLs estáticas de `index.html`.
+```bash
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.44 -o jet-linux.sh
+sh jet-linux.sh
+```
 
-## Presupuesto de rendimiento
+Actualizar una instalación existente (consulta JETs, verifica SHA-256 y firma GPG e instala la última versión):
 
-Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
+```bash
+jet update          # busca y aplica la actualización
+jet update --check  # solo comprueba si hay versión nueva
+jet update --force  # reinstala la versión publicada
+```
 
-- carga inicial móvil: ≤ 600 KB;
-- LCP: ≤ 2,5 s;
-- CLS: ≤ 0,1;
-- TBT aproximado: ≤ 200 ms;
-- ningún long task del demo > 200 ms.
+También está disponible en **Ajustes → Actualizaciones → Buscar actualizaciones**.
 
-Última medición local (2026-12-20, Chromium, 4G, CPU 4×): 311 KB (318 896 bytes), LCP 0,98 s, CLS 0, TBT aproximado 0 ms y ningún long task del demo. Los números varían por máquina; el contrato son los presupuestos de arriba.
+## Requisitos
 
-## Diseño
+- Rust ≥ 1.85 (`rustup` recomendado).
+- Git.
+- Linux con X11 o Wayland y OpenGL. Dependencias de compilación habituales en Ubuntu/Debian:
 
-Tema claro editorial inspirado en Apple HIG y apple.com: blanco `#ffffff` y gris `#f5f5f7` en
-bandas alternas, tinta `#1d1d1f`, grises secundarios `#6e6e73`/`#515154`, hairlines `#d2d2d7`,
-azul de acción `#0071e3` solo en píldoras primarias y azul de enlace `#0066cc` en enlaces y
-controles de texto; cierre en negro `#000000` con `#f5f5f7`/`#a1a1a6`. Contraste AA en texto
-normal (AAA en tinta sobre blanco) y objetivos táctiles de 44 px. Escala de radios
-(10/14/22/28 px más píldora), Geist con fallback al sistema y movimiento ease-out sin rebotes.
-La cabecera es la única superficie translúcida (`rgba(255,255,255,.8)` con blur); los controles
-segmentados usan pista `#e8e8ed` y pulgar blanco.
+```bash
+sudo apt install build-essential pkg-config libx11-dev libxkbcommon-dev \
+  libwayland-dev libgl1-mesa-dev libegl1-mesa-dev
+```
 
-Reglas aplicadas:
+- Opcional: `gh` autenticado, para incorporar PRs al Registro. La sincronización de estado no lo necesita.
+- Opcional: OpenCode o Claude Code. JET genera las skills para ambos.
 
-- **Producto primero.** El hero muestra la app real en un marco oscuro redondeado con sombra
-  neutra difusa y una captura optimizada (`srcset` y `preload`), no un fondo decorativo. La ceja
-  del hero es texto azul sin cápsula; las secciones alternan blanco, gris y negro para separar
-  descarga, instalación y cierre sin adornos.
-- **Una acción por sección.** El hero lleva a descargar o ver la demo; Descargar entrega binarios;
-  Instalar entrega comandos. Las opciones secundarias de cada plataforma viven en `Más opciones`.
-- **Divulgación progresiva.** La tarjeta recomendada muestra una sola acción primaria y una insignia
-  textual (`Recomendado`), no solo color. La pestaña de instalación arranca en el SO detectado.
-- **Continuidad.** El CTA del hero apunta a `#descargar` sin JS y al archivo exacto con JS; nunca
-  ofrece un binario de otro sistema. El capítulo de la demo es un control real.
-- **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y MPL-2.0 aparecen en el hero y en la
-  zona de descarga, donde nace el miedo a un binario ajeno.
-- **Fondo con vida, sin ruido**: un lavado estático muy sutil azul/neutro detrás del hero y de la
-  captura. Fuera de ahí la superficie es sólida; sin canvas, sin partículas, sin estrellas y sin
-  puntos ni separadores con punto medio. La jerarquía la llevan la tipografía, los marcos, los
-  hairlines y el azul contenido; el movimiento solo compone `transform`, `opacity` o `clip-path`.
+## Compilar y ejecutar
+
+```bash
+cargo build --release
+
+# App (usa el directorio actual como proyecto si es un repo Git)
+./target/release/jet
+
+# O abre una ruta explícita
+./target/release/jet --repo /ruta/a/tu/repositorio
+
+# CLI / skill
+./target/release/team --help
+```
+
+Instalación local sin privilegios:
+
+```bash
+./scripts/install.sh
+jet --repo /ruta/a/tu/repositorio
+```
+
+Esto copia `jet` y `team` en `~/.local/bin`, y crea el lanzador de escritorio. Asegúrate de que `~/.local/bin` esté en `PATH` para que la app encuentre el CLI y los agentes encuentren el wrapper del proyecto.
+
+## Primeros pasos
+
+1. Abre la app. La pantalla de bienvenida muestra **Elegir carpeta** o, si ya tienes proyectos, tarjetas para **Continuar** / **Abrir** y **Elegir otra carpeta**; pulsa `Enter` para continuar el más reciente o `Ctrl/Cmd+O` para elegir carpeta.
+2. La identidad se detecta con `git config user.name` (o `JET_IDENTITY` / `.team/local.json`). La primera persona del equipo queda como **Jefe**.
+3. La app crea `.team/`, registra tu identidad, instala la skill y **conecta automáticamente los agentes por MCP** (Claude Code, OpenCode, Cursor, VS Code/Copilot). Comprueba el resultado con `jet connect`.
+4. Abre **Más → GitHub** (o la tarjeta contextual del tablero). El inspector abre cuatro pasos: cuenta `gh`, repositorio, equipo y trabajo en GitHub. Si el proyecto aún no está en GitHub, **Crear en GitHub y publicar** crea el repositorio privado, conecta `origin` y sube el primer commit. Para usar uno existente, abre **Conectar uno existente**, pega `usuario/repositorio` y valida el acceso.
+5. En el paso 3, **Invitar a un compañero** pide su usuario de GitHub, comprueba que existe y le da acceso de escritura. La persona acepta la invitación, clona el repo, inicia sesión con `gh` y abre la carpeta en JET: su cuenta se vincula y sus tareas llegan a **Mis tareas**. El panel incluye **Copiar instrucciones** con los tres pasos.
+6. Coordina en el **chat de la izquierda**: pasa el ratón por el rail para abrirlo; se cierra al salir o con `Esc` y empuja el tablero sin taparlo. Los mensajes viajan por `team-sync`; la presencia usa refs efímeros y los avatares/cursores muestran quién está activo. El chat separa por día, agrupa mensajes, permite copiar con clic derecho y muestra el agente que trabaja en cada tarea.
+7. Crea una tarea con **Nueva tarea** (`Cmd/Ctrl+N`) o desde la terminal: `jet create --to "Ana" --title "..." --context "..." --branch "feat/..." --files "src/a.rs"`.
+8. Toma una tarea con **Empezar** (o `jet take <ID>`). Con `auto_agent_on_take` activo, JET abre OpenCode o Claude en el PTY para que puedas supervisarlo.
+9. Al terminar, **Completar** (`jet done <ID> --note "..."`) registra rama, commit y PR.
+10. Con GitHub conectado, importa trabajo con `jet github import --mine` o publica una tarea con `jet github push <ID>`. Los issues quedan vinculados y no se duplican al reimportar.
+
+## Sincronización con Git
+
+La rama de trabajo **nunca se modifica**. JET mantiene una rama huérfana/dedicada:
+
+```text
+main / feature/*          team-sync
+───────────────           ─────────────────────────────────
+código del proyecto       .team/state.json
+                          .team/TEAM_CONTEXT.md
+```
+
+- El estado se lee con `git fetch origin team-sync` y se fusiona de forma determinista.
+- La publicación usa plumbing de Git (`read-tree`, `hash-object`, `update-index`, `write-tree`, `commit-tree`, `push`), sin crear un worktree ni tocar el índice de trabajo.
+- `.team/` y las skills locales se excluyen mediante `.git/info/exclude`; `git status` permanece limpio.
+- Los cierres de tareas son terminales al fusionar: una copia offline con una nota posterior no puede "reabrir" una tarea completada.
+- Ante una carrera de push, se vuelve a leer, fusionar y reintentar.
+- Si no hay remoto, la app sigue funcionando en modo local; si falla la red, muestra un banner de error y conserva el estado local para reintentar.
+
+La sincronización periódica se hace en un hilo de fondo (8 s por defecto) y la actividad Git/PR cada 60/120 s. Las operaciones de estado usan un lock entre procesos y escritura atómica con respaldo.
+
+## Configuración sencilla
+
+**Más → Ajustes** (`Ctrl/Cmd+,`) abre un panel lateral para identidad y preferencias:
+
+- **Nombre visible**: vacío usa `git config user.name`. Puedes usar otro nombre para el equipo.
+- **Alias**: nombres alternativos separados por coma, para que las tareas antiguas sigan llegando a ti.
+- **Rol**: Jefe o Colaborador. Solo un Jefe puede invitar, asignar a otros y cambiar roles ajenos.
+- **Skill automática** y **Abrir agente al empezar**: integración con OpenCode/Claude Code y auto-arranque del agente.
+- **Importar mis issues de GitHub**: sincronización silenciosa cada 3 minutos; se puede desactivar sin perder el vínculo de identidad ni el enlace de PRs.
+- **Guardar** aplica identidad/alias y vuelve a filtrar tu bandeja sin reiniciar.
+
+GitHub tiene **un único punto de entrada**: `Más → GitHub`. Ahí se conecta la cuenta `gh`, el repositorio, se revisan permisos, rama `team-sync`, colaboradores, invitaciones pendientes y errores. El remoto ya no se duplica en Ajustes ni en la cabecera.
+
+## IA como skill automática
+
+Al abrir un proyecto, JET genera:
+
+```text
+.team/TEAM_CONTEXT.md                       contexto compartido legible por IA
+.team/bin/jet                               wrapper local: jet list/create/take/log/done
+.team/skills/jet-team/SKILL.md              copia canónica local
+.opencode/skills/jet-team/SKILL.md          descubrimiento automático en OpenCode
+.claude/skills/jet-team/SKILL.md            descubrimiento automático en Claude Code
+AGENTS.md / CLAUDE.md / GEMINI.md           bloque administrado por JET en la raíz
+.codex/config.toml                          servidor MCP local para Codex CLI
+.gemini/settings.json                       servidor MCP local para Gemini CLI
+.devin/mcp_config.json                      servidor MCP local para Devin Desktop
+```
+
+El wrapper apunta al CLI instalado junto a la app o al que esté en `PATH`. La skill es un protocolo operativo completo: **MCP primero**, mapa de las 31 herramientas, 5 recursos y la plantilla de tarea, ciclo obligatorio de tarea, creación proactiva de tareas con evidencia, definición de terminado, concurrencia, recuperación, seguridad y roles. Los archivos `AGENTS.md`, `CLAUDE.md` y `GEMINI.md` llevan un bloque compacto con las mismas garantías para cualquier agente, incluso si no carga skills.
+
+Skills élite instaladas junto a `jet-team`: `jet-relentless` (no abandonar hasta verificar), `jet-web` (investigación citada), `jet-security` (auditoría defensiva), `openui` (UI generativa; se conserva para reducir tokens con OpenUI Lang), `jet-devil-advocate` (interroga idea, negocio y arquitectura antes de codificar y obliga a elegir entre dos caminos), `jet-visual-clone` (clonado visual por ingeniería inversa con comparación captura contra captura en Playwright), `jet-empathy-audit` (accesibilidad real con teclado, lector de pantalla, 3G lenta y pantallas diminutas), `jet-friction-hunter` (reseñas públicas 1–2★ de competidores convertidas en tickets propios), `jet-living-tutorial` (tutoriales vivos con el porqué del historial Git y ejemplos ejecutables) y `ephemeral-runtime` (código efímero Just-in-Time: vistas, informes y scripts ad-hoc en `/tmp/ephemeral-session/<id>`, esquema en solo lectura, validación estática, apertura en navegador real con Playwright, limpieza automática y promoción a PR solo si se pide explícitamente).
+
+El motor efímero es nativo de JET: `jet ephemeral init|serve|list|open|focus|export|close|clean` (y la herramienta MCP `jet_ephemeral`) crea la sesión en `/tmp`, la sirve en `127.0.0.1` con CSP estricta, la exporta a ZIP o carpeta y la limpia. El **panel lateral Vista efímera** (en `Más → Vista efímera`, y se abre solo cuando un agente sirve una sesión nueva) muestra `preview.png`, la señal «El agente está mirando: …» con el rectángulo de foco sobre la captura y los botones Abrir en navegador, Exportar .zip y Cerrar y limpiar. El repositorio no se toca.
+
+Flujo típico en la terminal:
+
+```bash
+jet status --json
+jet list --all
+jet take JET-AB12CD
+jet log JET-AB12CD "Endpoint implementado; faltan tests de revocación"
+jet done JET-AB12CD --note "Tests 18/18" --pr "https://github.com/acme/repo/pull/42"
+```
+
+También se puede pedir a la IA que reparta trabajo:
+
+```bash
+jet create --to "Carlos" --title "Migrar índices" --context "Preparar migración reversible y probar en staging" --branch "chore/indices" --files "migrations/0093.sql"
+```
+
+## Agentes conectados por MCP (cero configuración)
+
+JET expone su estado como un **servidor MCP local por stdio**. No hay puertos, tokens ni servicios externos: el agente habla con el mismo binario y la misma fuente de verdad.
+
+El servidor soporta el handshake clásico `initialize` y el descubrimiento moderno `server/discover`. Expone **31 herramientas** `jet_*`, 5 recursos (`jet://context`, `jet://status`, `jet://team`, `jet://locks`, `jet://skill`), la plantilla `jet://task/{id}` y 3 prompts (`start_task`, `close_task`, `create_task`). Valida cada argumento contra su JSON Schema, devuelve errores JSON-RPC correctos y no bloquea las mutaciones esperando a Git: `jet_sync` es explícito.
+
+Al abrir un proyecto, JET deja todo conectado:
+
+| Cliente | Archivo generado | Integración |
+| --- | --- | --- |
+| Claude Code | `.mcp.json` + `.claude/settings.json` | herramientas `jet_*` y contexto al iniciar sesión |
+| OpenCode | `opencode.json` | `mcp.servers.jet` (transporte local) |
+| Cursor | `.cursor/mcp.json` + `.cursor/rules/jet.mdc` | herramientas y regla siempre activa |
+| VS Code / Copilot | `.mcp.json` + `.github/copilot-instructions.md` | herramientas e instrucciones del proyecto |
+| Codex CLI | `.codex/config.toml` | `[mcp_servers.jet]` gestionado, sin duplicar configuración manual |
+| Gemini CLI | `.gemini/settings.json` + `GEMINI.md` | servidor MCP y contexto del proyecto |
+| Devin Desktop | `.devin/mcp_config.json` | servidor MCP por proyecto |
+
+Los archivos son idempotentes, preservan la configuración existente y se ocultan en `.git/info/exclude` cuando los genera JET, para no ensuciar `git status`. Si un archivo tiene comentarios JSONC o una estructura inesperada, JET lo respeta y lo reporta en `jet connect` en vez de sobrescribirlo.
+
+Herramientas disponibles para el agente:
+
+```text
+jet_status          identidad, bandeja, contadores y bloqueos (punto de entrada)
+jet_list_tasks      mine / all / completed, con búsqueda
+jet_get_task        tarea completa con notas
+jet_edit_task       corregir título, contexto, rama, archivos o prioridad
+jet_archive_task    archivar o restaurar sin borrar historial
+jet_create_task     crear y repartir sin pedir confirmación
+jet_take_task       empezar una tarea propia
+jet_log_task        registrar avance verificable
+jet_complete_task   cerrar con pruebas, rama, commit y PR
+jet_block_task      bloquear con motivo
+jet_unblock_task    reactivar
+jet_assign_task     reasignar (solo Jefe a terceros)
+jet_chat            chat del equipo
+jet_team            personas y roles
+jet_context         contexto completo en Markdown
+jet_github          cuenta, issues, PRs, importar y publicar tareas
+```
+
+Comandos útiles:
+
+```bash
+jet connect           # escribe/verifica todas las conexiones y detecta clientes
+jet connect --json    # mismo resultado, apto para scripts
+jet mcp               # sirve MCP por stdio (lo lanzan los clientes)
+jet brief             # contexto compacto para hooks de sesión
+jet doctor            # comprueba MCP, skills, repositorio y proyecto
+```
+
+El hook `SessionStart` de Claude Code ejecuta `jet brief` y entrega al modelo las tareas propias, los bloqueos y los últimos eventos antes del primer mensaje. OpenCode, Cursor y Copilot reciben el contexto por la skill, la regla del proyecto o las instrucciones administradas. Si el cliente no soporta MCP, el CLI `.team/bin/jet` sigue funcionando como respaldo con la misma lógica.
+
+## GitHub: cuentas, issues y tareas
+
+JET admite dos caminos de cuenta: el CLI `gh` y su **OAuth nativo** con Device Flow/PKCE. El chip **GitHub** de la app o `jet github login --native --device` abre el flujo incluido; `jet github accounts` muestra la cuenta activa, avatar, permisos y colaboradores reales. El login nativo instala un helper de Git local para que `git push` por HTTPS use ese token, y `jet github secret` permite subir secretos de Actions sin `gh auth login`.
+
+El trabajo puede viajar en ambos sentidos:
+
+```bash
+jet github issues --mine          # issues asignados a mi cuenta
+jet github sync                   # vincula cuenta, importa mis issues y enlaza PRs
+jet github sync --all             # importa todos los issues abiertos
+jet github import --mine          # issues → tareas (deduplicado)
+jet github import 42 57           # issues concretos
+jet github push JET-AB12CD        # tarea → issue y vínculo persistente
+jet github prs                    # pull requests
+jet github comment 42 "Revisado"  # comentario
+jet github close 42               # cierre
+```
+
+La app hace `jet github sync` sola cada 90 s: al detectar la cuenta `gh` la vincula con tu identidad local, guarda `github_account` en `.team/local.json`, importa los issues que tienen tu login como asignado y enlaza cada PR con la tarea cuya rama coincide. Se puede desactivar la importación automática en **Ajustes**; el vínculo de identidad y PRs sigue siendo automático.
+
+El refresco de GitHub es **silencioso cada 3 minutos**: no muestra “cargando”, no reabre el proyecto y no lanza una terminal. El botón de actualizar del panel fuerza un refresco manual. Los fallos de colaboradores o invitaciones se guardan como advertencias y no se muestran como pérdida de conexión; solo una caída de la cuenta o del repositorio se considera error.
+
+- La importación guarda `github: { repo, number, url }` en la tarea, usa el cuerpo del issue como contexto y traduce etiquetas (`bug`, `high`, `urgent`, `low`) a prioridad.
+- Reimportar no duplica: las tareas ya vinculadas se omiten.
+- El agente puede hacer lo mismo con la herramienta MCP `jet_github` (`status`, `accounts`, `issues`, `prs`, `sync`, `import`, `create_issue`, `comment`, `close`), sin terminal.
+- Los commits y PRs siguen apareciendo en el **Registro** como actividad del repositorio.
+- `jet edit` corrige tareas existentes y `jet archive` las retira del backlog sin borrar notas, eventos ni historial; `jet unarchive` las restaura.
+
+## CLI
+
+`jet` y `team` son el mismo CLI: `jet list`, `jet create`, `jet done`, `jet log`, etc. se reenvían al binario local `team`, de modo que la app, la skill y los agentes comparten una sola lógica.
+
+| Comando | Función |
+| --- | --- |
+| `jet` / `jet status` | Resumen de mi bandeja, equipo y bloqueos. |
+| `jet list [--all] [--completed] [--json]` | Tareas activas (mías por defecto) o historial. |
+| `jet show <ID>` | Detalle y notas. |
+| `jet edit <ID> [--title] [--context] [--branch] [--files] [--priority]` | Corrige una tarea existente sin perder historial. |
+| `jet archive <ID> [--reason]` / `jet unarchive <ID>` | Archiva o restaura una tarea sin borrarla. |
+| `jet create --title --context [--to] [--branch] [--base] [--files] [--priority] [--agent]` | Crear y repartir; `--agent` fija el agente sugerido. |
+| `jet take <ID>` | Empezar una tarea propia. |
+| `jet log <ID> "<nota>"` | Registrar avance. |
+| `jet done <ID> [--note] [--branch] [--commit] [--pr] [--force]` | Cerrar y archivar. |
+| `jet assign <ID> --to "<nombre>"` | Reasignar (solo Jefe si es a otra persona). |
+| `jet invite <usuario-github>` | Añadir un colaborador por su usuario de GitHub (solo Jefe). |
+| `jet role [jefe\|colaborador] [--to "<nombre>"]` | Consultar o cambiar roles. |
+| `jet block <ID> [--reason]` / `jet unblock <ID>` | Bloqueo explícito. |
+| `jet chat [mensaje] [--last N]` | Envía un mensaje al equipo o muestra los últimos. |
+| `jet github [--json]` | Cuenta, repositorio, permisos y colaboradores reales de GitHub. |
+| `jet github accounts` | Muestra la cuenta activa, avatar, permisos y equipo de GitHub. |
+| `jet github issues [--state] [--mine]` | Lista issues del repositorio. |
+| `jet github sync [--all]` | Vincula cuenta, importa issues y enlaza PRs por rama. |
+| `jet github import <N...> [--all] [--mine]` | Importa issues como tareas, sin duplicar. |
+| `jet github push <ID>` | Publica una tarea como issue y la vincula. |
+| `jet github comment <N> "texto"` / `jet github close <N>` | Comenta o cierra un issue. |
+| `jet github prs` | Lista pull requests. |
+| `jet github login` | Inicia sesión con `gh auth login`. |
+| `jet github login --native [--device]` | Inicia sesión con OAuth nativo, sin `gh`. |
+| `jet github setup-git` | Configura el helper de Git del repo para el token nativo. |
+| `jet github secret <NOMBRE> --file <RUTA>` | Sube un secreto de Actions con el token nativo. |
+| `jet sync` | Fuerza merge/push y actividad de GitHub/PR. |
+| `jet context [--path]` | Imprime el contexto de agentes. |
+| `jet connect [--json]` | Conecta y verifica Claude Code, OpenCode, Cursor, Copilot y otros agentes. |
+| `jet mcp` | Sirve el estado como servidor MCP local por stdio. |
+| `jet brief` | Contexto compacto para el hook de inicio de sesión. |
+| `jet whoami [--json]` | Identidad y rutas locales. |
+| `jet doctor [--json]` | Diagnóstico de repo/remoto/estado/skills. |
+| `jet ephemeral init\|serve\|list\|open\|focus\|export\|close\|clean` | Código efímero en `/tmp` con navegador real, foco del agente, export ZIP/carpeta y limpieza. |
+
+Opciones globales: `--repo RUTA`, `--json`, `--offline` (no publica tras mutar). Las mutaciones se sincronizan automáticamente salvo `--offline`; un fallo de red no pierde el cambio local y avisa por stderr. Salida sin color cuando no es TTY o con `NO_COLOR=1`.
+
+## Terminal
+
+PTY nativo (`portable-pty` + emulación VT100). Por defecto, **agentes y login de GitHub se abren en el PTY integrado** de JET. No hay opción de terminal externa: el shell, los agentes y `gh auth login` viven en la misma app.
+
+- Arranca en la raíz del proyecto con `$SHELL` (configurable con `shell` en `.team/local.json`).
+- Soporta aplicaciones TUI: flechas, Tab, Esc, PageUp/Down, F1–F12, secuencias de modificadores, truecolor, 256 colores y **paleta ANSI nativa**, sin recolorear la salida del programa.
+- Redimensiona el PTY al arrastrar el divisor o la ventana.
+- Selección de texto con el ratón → **se copia automáticamente** al soltar.
+- **Clic derecho** abre Copiar / Pegar / Seleccionar todo; **clic central** pega; **doble clic** selecciona la palabra bajo el cursor.
+- **Rueda** en OpenCode, htop o vim (pantalla alternativa) se traduce a flechas, como en una terminal nativa.
+- Pegar: `Ctrl+Shift+V` o `Shift+Insert`.
+- `Ctrl+C` interrumpe el proceso; `Enter`, Backspace, etc. se envían al PTY.
+- Scrollback de 5 000 líneas con rueda.
+- **Sesiones múltiples**: `+ Sesión` abre otra terminal; las pestañas `bash`, `OpenCode` y `Claude` permiten cambiar sin reiniciar el agente. `Cerrar` termina solo la sesión activa.
+- **OpenCode** y **Claude** abren el agente en su propia sesión, sin salir de JET; `Detener` corta el agente activo.
+- El foco de teclado se indica con `Escribiendo` en la barra de la terminal.
+- `Ctrl+Shift+C` copia la selección; `Ctrl+C` sigue interrumpiendo el proceso.
+- `Reiniciar` reinicia solo la sesión activa; no cierra la app.
+
+Atajos de la app (fuera de la terminal): `Ctrl+N` nueva tarea, `Ctrl+1/2/3/4` vistas, `Ctrl+P` buscar archivo, `Ctrl+R` sincronizar y `Esc` cierra modales.
+
+## Estructura
+
+```text
+.
+├── crates/
+│   ├── jet-core/     Estado, merge, contexto, GitHub, Git sync, actividad, skill, integraciones MCP, operaciones
+│   ├── jet-cli/      Binarios `team`/`jet`, comandos, servidor MCP y tests E2E
+│   └── jet-app/      Release estable egui + PTY + watcher + workers
+├── crates/jet-app/assets/fonts/  Geist Sans, JetBrains Mono y OpenMono, licencias incluidas
+├── docs/              Arquitectura, UX, QA y capturas
+├── packaging/         Lanzador .desktop e icono
+├── scripts/           install.sh, qa.sh, demo.sh
+├── Cargo.toml         Workspace Rust
+├── Makefile           Atajos build/test/install
+└── README.md
+```
+
+Detalle técnico en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), decisiones de diseño en [docs/ui-ux.md](docs/ui-ux.md), auditoría en [docs/UI-AUDIT.md](docs/UI-AUDIT.md) y matriz de pruebas en [docs/QA.md](docs/QA.md).
+
+## Dirección de UI 2027
+
+La app es **Rust nativo con egui/OpenGL**, sin WebView ni TypeScript. La dirección es un instrumento callado: una sola CTA por vista, acciones secundarias en menús `⋯`, cabecera inmersiva, chat que se abre/cierra desde menús y una terminal PTY real. La prioridad es estabilidad, suavidad y claridad. No se mantiene una segunda UI en paralelo.
+
+## Calidad y pruebas
+
+```bash
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+./scripts/qa.sh
+```
+
+La suite cubre **789 pruebas**: ciclo de vida, edición y archivado reversible, enlaces con issues de GitHub, merge determinista y sin pérdida de notas/cierres, concurrencia multihilo y multiproceso, recuperación de estado corrupto, deduplicación de eventos, exclusión de commits internos, sincronización entre dos clones, worktree limpio, filtrado de bandeja por identidad, roles e invitación, chat, presencia, vinculación con GitHub, generación de contexto/skill, servidor MCP (initialize, tools/list, ciclo create→take→log→complete, recursos), cobertura de skills, configuración MCP de cada cliente, motor efímero (servidor HTTP local con CSP, export ZIP/carpeta, limpieza y panel lateral), extensión Chrome embebida, validaciones duras de entradas, presupuesto con tokens y entrada/salida PTY. Además hay QA manual de UI documentada.
+
+## Seguridad y límites de la v1
+
+- No hay autenticación propia: **quien tenga permiso de escritura en el repo puede modificar el estado**.
+- El archivo de estado puede contener contexto técnico; no guardes secretos en tareas.
+- La terminal ejecuta un shell real con tus permisos. Es intencionalmente una terminal, no un sandbox.
+- La sincronización usa credenciales Git locales (HTTPS/SSH). Los prompts interactivos están desactivados.
+- `.team/TEAM_CONTEXT.md` y `.team/state.json` se generan localmente y están en `.gitignore`; el estado se publica solo en la rama `team-sync`.
+- La identidad y los alias se editan desde **AJUSTES** o `.team/local.json` / `JET_IDENTITY`.
+- El chat se comparte por `team-sync`; la presencia viaja por refs efímeros del proyecto y no genera commits. No escribas secretos en el chat.
+- No hay MCP remoto ni puertos abiertos: el servidor MCP es local (stdio) y se ejecuta con tus permisos. Los clientes que lo lanzan pueden leer y mutar el estado del equipo, igual que el CLI.
+- Es una app de escritorio local: no expone puertos, no sirve una web y no requiere navegador.
+- Windows/macOS deben compilar, pero la ruta QA principal es Linux X11/Wayland.
+
+## Licencia
+
+MPL-2.0. La documentación y las capturas están bajo CC BY 4.0. Geist Sans, JetBrains Mono y OpenMono se usan bajo SIL Open Font License 1.1 (ver `crates/jet-app/assets/fonts/GEIST-OFL.txt`, `crates/jet-app/assets/fonts/JETBRAINS-MONO-OFL.txt` y `crates/jet-app/assets/fonts/openmono/OpenMono-OFL.txt`).
+
+## Seguridad y confianza
+
+- Código MPL-2.0; documentación CC BY 4.0.
+- Releases firmadas con GPG: huella `6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC`.
+- Windows aún **sin firma Authenticode**: SmartScreen puede avisar. Opciones y verificación en `docs/WINDOWS-SIGNING.md`.
+- SBOM CycloneDX por release, `cargo audit`/`cargo deny`/gitleaks en CI.
+- Sin telemetría: `TELEMETRY.md`.
+- Cómo verificar: `docs/TRUST.md` y `SECURITY.md`.
+- Modelo open core y por qué MPL-2.0: `LICENSING.md`.

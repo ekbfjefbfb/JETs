@@ -604,17 +604,45 @@ las herramientas ad-hoc que nacen y mueren en una sesión.
   ni tocar `.team/`. El servidor estático propio escucha en `127.0.0.1`, aplica
   CSP estricta y bloquea traversal y métodos distintos de `GET`/`HEAD`; la
   exportación produce un ZIP o carpeta fuera del repo.
-- **Panel lateral Vista efímera:** inspector no modal accesible desde
-  `Más → Vista efímera`; se abre automáticamente cuando un agente sirve una
-  sesión nueva (el agente puede abrir el panel y mirar sin pedir permiso). Muestra
-  la captura `preview.png`, los archivos temporales, el estado y el foco del
-  agente: una señal serena «El agente está mirando: …» con un rectángulo
-  normalizado dibujado sobre la captura, para que la persona vea exactamente
-  dónde está mirando la IA y lo confirme con respeto, sin spinners ni adornos.
-  Acciones: Abrir en navegador, Exportar .zip (diálogo nativo) y Cerrar y
-  limpiar (mata el servidor y borra `/tmp/ephemeral-session/<id>`). El panel
-  comparte la cortina animada, el foco y `Esc` de los demás inspectores; el
-  estado de foco/observación se refresca cada segundo.
+- **Panel lateral Vista efímera (navegador interno):** inspector no modal
+  accesible con el icono de ojo en el rail izquierdo y en `Más → Vista
+  efímera`; se abre automáticamente cuando un agente sirve una sesión nueva o
+  mueve el ratón sobre una sesión activa. Es inmersivo: ocupa hasta 760 px y
+  muestra solo la captura real del navegador a gran tamaño, sin lista de
+  archivos, URL, pie explicativo, texto superpuesto ni botón de abrir fuera.
+  Sobre la vista se dibujan el rectángulo de foco y el cursor animado del
+  agente (240 ms entre posiciones, pulso al hacer clic/arrastrar/escribir) con
+  gestos `move`/`click`/`drag`/`scroll`/`type`/`hover`. Acciones mínimas al
+  pie: Exportar .zip y Cerrar y limpiar (mata el servidor y borra
+  `/tmp/ephemeral-session/<id>`). El agente conduce un navegador real con
+  Playwright MCP (`browser_click`, `browser_type`, `browser_press_key`,
+  `browser_drag`, `browser_hover`) y publica el cursor con
+  `jet ephemeral pointer`; `jet ephemeral snapshot` captura `preview.png` con
+  Chromium real, y `serve` intenta la primera captura automática. El panel
+  refresca el manifiesto cada 120 ms y comparte cortina, foco y `Esc` de los
+  demás inspectores.
+- **Navegador interno real (extensión Chrome)**: `jet ephemeral browser <id>`
+  lanza un Chromium real en modo app con la extensión JET embebida: barra de
+  dirección/búsqueda, recarga, atrás y la vista efímera en un `iframe` real que
+  el usuario puede usar directamente (escribir en su buscador, filtrar, hacer
+  clic, añadir datos), sin PNG ni pestaña del navegador del sistema. Acepta
+  `localhost:puerto`, IPv4, dominios y rutas relativas; la barra de dirección
+  selecciona todo al enfocar y responde a `Ctrl+L`, `Ctrl+R` y `Alt+←`. La
+  paleta de la extensión replica la de la app (obsidiana neutra, hairline y
+  verde solo para éxito). La extensión vive en
+  `crates/jet-app/assets/ephemeral-extension/` y se escribe en
+  `/tmp/ephemeral-session/<id>/.jet-browser/`; se limpia al cerrar la sesión.
+  `jet ephemeral snapshot` sigue disponible como captura para miniaturas y el
+  panel lateral de la app muestra la vista inmersiva sin texto de relleno.
+- **Deriva y evidencia honesta:** `jet ephemeral list`/`session_view` exponen
+  SHA-256 de los archivos, `preview_stale` (fuente más nueva que la captura) y
+  `export_drift` (cambios posteriores a la exportación). `jet_verify` sin
+  perfil devuelve `skipped: true`, `verified: false`, `passed: false` e
+  `isError`; el cierre y la auditoría exigen commit cuando la tarea declara
+  archivos o rama, y marcan `commit-no-verificable` si el proyecto no es Git.
+  `jet list --all` y `jet_list_tasks {scope: "all"}` incluyen activas y
+  completadas no archivadas; las mutaciones sin remoto dicen
+  `sync: "local_only"`.
 
 Fuentes consultadas (2026-12-21):
 

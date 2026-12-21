@@ -203,3 +203,20 @@ trabajo caro y respetar el corte; nunca debe rodearlo.
   (consultado 2026-12-20).
 - Precios OpenAI: <https://developers.openai.com/api/docs/pricing> (consultado
   2026-12-20).
+
+## Límites por tokens (sin precio conocido)
+
+Además de los límites en USD, la política admite topes duros de tokens que
+suman entrada + salida + caché y se aplican aunque el modelo no esté en la
+tabla de precios:
+
+```bash
+jet budget policy --task-tokens 2000000 --monthly-tokens 50000000
+jet budget policy --task-tokens off --monthly-tokens off
+```
+
+El corte por tokens no lo puede saltar el atajo de modelo barato; queda
+registrado con ámbito `task_tokens` o `monthly_tokens`. La foto de presupuesto
+expone por separado `today_input_tokens`, `today_output_tokens`,
+`today_cache_read_tokens` y `today_cache_write_tokens`, y `budget check` exige
+que la tarea consultada exista.

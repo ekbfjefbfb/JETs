@@ -1,4 +1,4 @@
-# JET 0.1.43 — guía para beta
+# JET 0.1.44 — guía para beta
 
 JET es una app de escritorio nativa en Rust para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
 
@@ -7,13 +7,15 @@ JET es una app de escritorio nativa en Rust para coordinar tareas, personas y ag
 ### Linux x86_64
 
 ```bash
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.43 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.44 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
 El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en `~/.local/bin`. También hay `.deb`, `.AppImage` y `.tar.gz` en `downloads/`.
 
 ### Windows x86_64
+
+La versión 0.1.44 se publica para Linux. La última build Windows publicada y firmada es la **0.1.43**; los enlaces de esta sección apuntan a ella. `jet update` en Windows consulta `downloads/VERSION-windows` y no ofrecerá una actualización que aún no existe.
 
 Descarga la **versión completa en un solo `.exe`**:
 

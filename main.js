@@ -321,13 +321,14 @@
   });
 
   var VERSION = document.documentElement.getAttribute("data-version") || "";
+  var WINDOWS_VERSION = document.documentElement.getAttribute("data-windows-version") || VERSION;
   var RELEASE = "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/";
 
   /* ── Detección de sistema para la descarga recomendada ── */
   var PLATFORMS = {
-    linux: { file: "jet-" + VERSION + "-linux-x86_64.AppImage" },
-    macos: { file: "jet-macos.sh" },
-    windows: { file: "JET-Setup-" + VERSION + ".exe" },
+    linux: { file: "jet-" + VERSION + "-linux-x86_64.AppImage", version: VERSION },
+    macos: { file: "jet-macos.sh", version: VERSION },
+    windows: { file: "JET-Setup-" + WINDOWS_VERSION + ".exe", version: WINDOWS_VERSION },
   };
 
   function detectPlatform() {
@@ -363,7 +364,7 @@
       if (initial) {
         [recoDownload, heroDownload].forEach(function (el) {
           if (!el) { return; }
-          el.setAttribute("href", RELEASE + info.file + "?v=" + VERSION);
+          el.setAttribute("href", RELEASE + info.file + "?v=" + info.version);
           el.setAttribute("download", info.file);
         });
         var card = document.querySelector('[data-platform-card="' + platform + '"]');

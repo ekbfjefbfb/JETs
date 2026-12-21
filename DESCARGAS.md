@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.43-linux-x86_64.tar.gz`
-- `jet-0.1.43-linux-x86_64.AppImage`
-- `jet-0.1.43-windows-x86_64.zip`
-- `jet_0.1.43_amd64.deb`
-- `jet-0.1.43-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.44-linux-x86_64.tar.gz`
+- `jet-0.1.44-linux-x86_64.AppImage`
+- `jet-0.1.43-windows-x86_64.zip` (última build Windows; la 0.1.44 es solo Linux)
+- `jet_0.1.44_amd64.deb`
+- `jet-0.1.44-source.tar.gz` (solo para el fallback de macOS)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
@@ -46,7 +46,9 @@ En la app, **Ajustes → Actualizaciones → Buscar actualizaciones** hace la mi
 comprobación en segundo plano y ofrece **Actualizar a vX** cuando hay una
 versión nueva. Tras actualizar, reinicia JET si estaba abierto.
 
-La versión vigente también se publica en `downloads/VERSION`.
+`jet update` en Windows lee `downloads/VERSION-windows` (0.1.43), de modo que no ofrece la release Linux 0.1.44 hasta que exista un binario Windows probado.
+
+La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (última build Windows).
 
 ## Verificar un artefacto
 
@@ -61,7 +63,7 @@ Los instaladores descargan `SHA256SUMS`, buscan su archivo y abortan si la suma 
 
 1. Subir `version` en `Cargo.toml`.
 2. Ejecutar `cargo fmt --check`, `clippy -D warnings`, tests y build release.
-3. Generar `.tar.gz`, `.deb`, `.AppImage` y el ZIP de Windows.
+3. Generar `.tar.gz`, `.deb`, `.AppImage`, la fuente y, cuando corresponda, el ZIP de Windows.
 4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS.
 5. Regenerar `SHA256SUMS` con los nombres base, sin rutas.
 6. Actualizar `VERSION` en los instaladores y las URLs de la landing.

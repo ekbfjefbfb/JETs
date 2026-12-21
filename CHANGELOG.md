@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.1.44 — 2026-12-21
+
+### Vista efímera con icono y ratón visible del agente
+
+- **Icono de Vista efímera**: ojo lineal en el rail izquierdo (segundo botón,
+  hit 44 px, indicador activo y tooltip con estado de sesión) y en el ítem
+  `Vista efímera` del menú `Más`, mapeado en `draw_menu_icon`.
+- **Ratón humano para la IA**: el agente controla el ratón y el teclado reales
+  de la vista con Playwright MCP (`browser_click`, `browser_type`,
+  `browser_press_key`, `browser_hover`, `browser_drag`, `browser_select_option`,
+  `browser_fill_form`) y publica cada gesto con `jet ephemeral pointer <id>
+  --x --y --gesture move|click|drag|scroll|type|hover` o `jet_ephemeral
+  {action: "pointer"}`. El manifiesto guarda `pointer` normalizado y el panel
+  lateral anima el cursor entre posiciones (240 ms), con pulso al hacer clic,
+  arrastrar o escribir, sin texto ni etiquetas superpuestas sobre la captura.
+- **Panel más vivo**: el panel se abre solo cuando el agente mueve el ratón
+  sobre una sesión activa, refresca el manifiesto cada 120 ms y dibuja el
+  rectángulo de foco sin rótulo para que la interfaz hable por sí sola.
+- **Skill `ephemeral-runtime`**: instruye a mover el cursor con `pointer` antes
+  y después de cada gesto real, guardar `preview.png` y verificar con snapshot,
+  consola y red; `openui` se mantiene.
+- **Vista efímera inmersiva**: el panel lateral es ahora un navegador interno
+  sin lista de archivos, URL, pie explicativo, texto superpuesto ni botón de
+  abrir fuera; muestra la captura real del navegador a gran tamaño, el foco y
+  el ratón animado del agente, con acciones mínimas Exportar .zip y Cerrar y
+  limpiar. Ocupa hasta 760 px y respeta `Esc` y el foco. El agente mueve el
+  cursor con `jet ephemeral pointer` y puede pedir `snapshot` (Chromium real)
+  para actualizar `preview.png`; `serve` intenta la primera captura automática.
+- **Bordes más honestos**: `jet_verify` sin perfil ya no devuelve `passed: true`
+  (marca `skipped`, `verified: false`, `passed: false` e `isError`); el cierre
+  y la auditoría exigen commit cuando la tarea declara archivos o rama, y
+  reportan `commit-no-verificable` si no hay repositorio Git. `jet list --all`
+  y `jet_list_tasks {scope: "all"}` incluyen activas y completadas no
+  archivadas; las mutaciones sin remoto informan `sync: "local_only"`;
+  `jet_context` devuelve el contexto completo también en `structuredContent`;
+  `jet_web search` consulta las fuentes en paralelo y ordena por relevancia
+  exacta; `jet ephemeral list` y `session_view` exponen SHA-256,
+  `preview_stale` y `export_drift`.
+- **Entradas duras en el servidor**: `create_task` y `edit_task` rechazan
+  duplicados exactos de título+contexto; `files` debe existir (también fuera de
+  Git) y `new_paths` se valida contra rutas absolutas o `..`, se rechaza si ya
+  existe y se persiste en `Task.new_paths` (visible en `get_task`). Las
+  decisiones `attention resolve` inexistentes devuelven error; `jet_chat`
+  limita a 2000 caracteres, rechaza mensaje vacío y permite borrar con
+  `jet chat --delete <ID>` / `jet_chat {delete}` (autor o Jefe).
+- **Verificación sin verde fabricado**: `verify` exige commit no vacío y el
+  manifiesto del perfil (`Cargo.toml`, `package.json`, `pyproject.toml`…);
+  `node` ejecuta `npm run lint` real sin `--if-present`; la salida incluye
+  `status: verified|failed|not_applicable`; `--staged` + `--task` se rechaza
+  antes de detectar perfil. `jet_audit` marca `cierre-sin-verificacion` y
+  `commit-no-verificable` en proyectos sin Git.
+- **Presupuesto con dientes**: `check` valida que la tarea exista (error si
+  no); límites duros de tokens por tarea y mes (`jet budget policy
+  --task-tokens`, `--monthly-tokens`) que cortan aunque el modelo no tenga
+  precio; la foto separa `today_input_tokens`, `today_output_tokens`,
+  `today_cache_read_tokens` y `today_cache_write_tokens`; `budget.db` se crea
+  con permisos 0600 y archivar limpia el límite excepcional huérfano.
+- **Navegador interno con extensión Chrome (Linux)**: `jet ephemeral browser
+  <id>` / `jet_ephemeral {action: "browser"}` escribe la extensión Chrome
+  embebida en `.jet-browser/` de la sesión temporal y abre Chromium real en
+  modo app con iframe real, barra de dirección/búsqueda, atrás y recarga; sin
+  PNG ni ventana del navegador del sistema. Acepta `localhost:puerto`, IPv4 y
+  rutas relativas (no confunde `localhost:45881` con un esquema), muestra el
+  título de la sesión en la ventana y ofrece Ctrl+L / Ctrl+R / Alt+←. La
+  paleta coincide con la app. `serve` captura `preview.png` automáticamente
+  con Chromium real (corregido el temporal `.png` y la preferencia por
+  Chromium completo sobre headless-shell).
+- **Protocolo honesto sin falsos positivos históricos**: `cierre-sin-verificacion`
+  se exige a las tareas estrictas (`--evidence`); las tareas nuevas
+  (`protocol: 2`) exigen además pruebas y commit cuando declaran solo rama, y
+  las históricas se juzgan con las reglas vigentes cuando se cerraron. Así la
+  puerta no bloquea commits por 225 tareas anteriores a 0.1.44, pero un cierre
+  nuevo sin evidencia sigue siendo error.
+- **Navegador aislado y doctor**: Playwright MCP se registra con `--isolated`
+  (contexto por agente/tarea) y `connect` migra entradas JET existentes;
+  `jet_doctor` comprueba Chromium/Playwright y `jet_doctor` MCP expone
+  `browser.available` y avisa si falta.
+- **Verificación**: 789 tests verdes / 7 ignorados; fmt y clippy workspace
+  `-D warnings` limpios.
+- **Release Linux 0.1.44**: los binarios Linux (`.AppImage`, `.deb`, `.tar.gz`),
+  el instalador `.sh`, la fuente y el SBOM son 0.1.44; Windows permanece en la
+  última build publicada 0.1.43 (la landing usa
+  `data-windows-version="0.1.43"` y `jet-windows.ps1`/`.bat` fijan esa
+  versión). `jet update` consulta primero `downloads/VERSION-windows` en
+  Windows para no ofrecer una actualización que aún no existe.
+
 ## 0.1.43 — 2026-12-21
 
 ### Flujo de Presupuesto sin saltos y Tablero/Registro más ligeros

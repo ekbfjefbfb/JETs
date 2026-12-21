@@ -4,6 +4,7 @@
   "private": true,
   "description": "QA reproducible para la landing de JET",
   "scripts": {
+    "lint": "node --check main.js && node --check cinema.js",
     "dev": "node tests/server.js",
     "test": "playwright test --project=chromium",
     "test:cross-browser": "playwright test --project=firefox --project=webkit",
