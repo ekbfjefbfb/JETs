@@ -11,9 +11,14 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 
 - **Jerarquía antes que densidad.** Un título domina; el contexto explica; los metadatos acompañan.
   No se muestran dos elementos con el mismo peso si no compiten por la misma decisión.
-- **Estructura sin líneas.** La jerarquía se construye con espacio, alineación, tamaño y contraste.
-  No hay separadores decorativos, puntos, guiones, subrayados ni cajas alrededor de filas o campos.
-  Los únicos trazos permitidos son funcionales: lupa, documento, chevrons, cerrar y la marca GitHub.
+- **Estructura sin cajas en listas.** La jerarquía se construye con espacio, alineación, tamaño,
+  contraste y la escalera tonal. Tareas, completadas y registro son filas editoriales con hairline
+  y hover/selección tonal, nunca tarjetas ni cajas alrededor de cada fila. Las tarjetas se reservan
+  para contenedores reales (modales y paneles flotantes), con `SURFACE_CARD`, radio 16 y un hairline
+  de 1 px. La bienvenida usa vidrio suave redondeado solo para los proyectos recientes y una píldora
+  perla para la acción principal, sin bordes duros. No hay separadores decorativos, puntos, guiones
+  ni subrayados; los únicos trazos permitidos son funcionales: lupa, documento, chevrons, cerrar y
+  la marca GitHub.
 - **Simplicidad no es vacío.** Se elimina lo que no ayuda a escanear, decidir o actuar. Cada acción
   secundaria es texto; cada contexto conserva una única acción primaria.
 - **Consistencia.** Las pantallas comparten anatomía de fila, radios, tipografía, colores y tiempos.
@@ -27,19 +32,30 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 
 ## Paleta y tipografía
 
-- Fondo carbón cálido (`#151513`), superficies `#21211E`, texto `#E9E8E2`. Sin azul en el chrome.
-- El blanco cálido marca acción, foco, selección y documento abierto. El verde salvia solo informa
-  éxito; el ámbar, agente o atención; el rojo, riesgo. El color nunca es la única señal.
-- Geist Sans para la interfaz, JetBrains Mono para IDs, ramas, código y horas, y OpenMono para la
-  terminal: la misma monoespaciada ligera que OpenCode usa por defecto en su TUI. Títulos en Medium
-  (500), cuerpo en Regular (400); Semibold se reserva para la marca y los headings del sistema.
+- Escalera de superficies obsidiana **neutra pura sin tinte azul** (0.1.36, guía dark 2026):
+  profundo `#080809`, fondo `#0E0E0F`, superficie `#141415`, tarjeta `#1A1A1B`, menú `#212122`,
+  hover `#232325` y elevado `#2D2D2F`; borde `#3A3A3C`, borde de control `#848486` y foco
+  `#848484` (≥3:1, WCAG 1.4.11). Texto principal `#F0F0F0` (≥16:1 sobre el fondo y ≥11:1 incluso
+  sobre `RAISED`), secundario `#CCCCCE` (≥12:1), terciario `#B8B8BA` (≥10:1) y metatexto `#A0A0A2`
+  (≥7:1 sobre el fondo y ≥4.5:1 sobre `RAISED`). Nada es blanco puro (`#FFFFFF`); el cuerpo es
+  Medium (500) para conservar trazo sobre oscuro y evitar el efecto borroso del Regular a 12–13 px.
+  Ninguna superficie, chrome, tarjeta ni terminal lleva tinte de color.
+- **Color semántico visible, nunca decorativo.** El azul información `#84B2FA`, lavanda creación
+  `#BEA6F6`, verde agua colaboración `#8ADED6`, hielo avances `#B2CEF2`, platino monocromo
+  agente/atención `#D6D6D8`, verde éxito `#96D6B2` y coral riesgo `#FFB0B8` superan 7:1 sobre el
+  lienzo y se usan juntos con la etiqueta de texto (el color nunca es la única señal). La paleta se
+  concentra en el Registro, estados y terminal; el chrome de navegación sigue neutro para no
+  competir. El dorado desapareció: no hay acentos ámbar decorativos.
+- Geist Sans para la interfaz: cuerpo Medium (500), controles/etiquetas SemiBold (600) y títulos por
+  tamaño; JetBrains Mono para IDs, ramas, horas y código, con OpenMono e iconos como respaldo de la
+  terminal.
 - Ningún texto informativo baja de 10.5 px; el cuerpo de lectura está entre 13 y 15 px. La
   bienvenida usa 15 px para la explicación y 13 px para el atajo, no 12 px.
 - El velo de comodidad visual baja la luz del fondo, pero nunca secuestra el texto: su alpha máximo
   es 12/255. El modo oscuro ya reduce la luz; un velo fuerte sobre texto cansa la vista.
 - Los campos en reposo son una superficie tonal con **radio suave de 8 px**, sin borde. Al enfocar
   aparece una línea fina **gris neutra**, nunca dorada; desaparece al salir. Los botones primarios son
-  blancos cálidos, de 36 px visuales sobre un objetivo de 44 px; las acciones secundarias son texto
+  planos en papel gris frío, de 36 px visuales sobre un objetivo de 44 px; las acciones secundarias son texto
   que se ilumina.
 - Un botón primario deshabilitado explica el motivo en la misma superficie, no solo al pasar el
   puntero: `Crear tarea` muestra «Escribe un título para crear la tarea» y el campo Título lleva un
@@ -48,10 +64,15 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   del árbol 28 px. El dibujo visual no crece con el hitbox: se mantiene la densidad y se gana área
   de impacto (Fitts). Los controles de ventana usan 40 px de hit con dibujo de 34×30 y las pestañas
   44 px; el chrome deja de ser un objetivo de precisión.
-- **Escala de radios:** 4 para keycaps e iconos, 8 para controles y campos, 12 para menús,
-  popovers y Quick Open, 14 para modales y tarjetas, 16 para burbujas de chat. Redondeo suave,
-  sin píldoras ni esquinas duras; filas y paneles grandes permanecen rectos. No se anidan dos
-  radios iguales sin ajuste óptico.
+- **Escala de radios Apple HIG:** 6 para keycaps e iconos, 10 para controles, campos y botones,
+  14 para menús flotantes, popovers y Quick Open, 16 para tarjetas, modales y burbujas de chat.
+  Redondeo suave y continuo, sin esquinas duras ni botones enmarcados; los secundarios son tonales
+  (relleno suave sin hairline) y las acciones de fila usan píldora al hover. Los paneles grandes
+  permanecen rectos y no se anidan dos radios iguales sin ajuste óptico.
+- **Pulsación táctil sobria:** todo botón custom tiene press state (Apple HIG): se hunde 0.5 px,
+  oscurece su relleno ~10–12 %, suma una sombra exterior negra translúcida (Geist: nunca un halo
+  opaco ni de color) y un filo interior de 1.5 px que simula el hundimiento (Material/Compose
+  `innerShadow`). El hover solo mueve tono neutro; el color no se usa como decoración de estado.
 
 ## Ventana y shell
 
@@ -65,43 +86,70 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 - **Barra unificada de 46 px:** marca `JET`, proyecto (si no se llama JET), buscador, herramientas y
   controles de ventana; el archivo abierto aparece solo en Archivos. La rama y la presencia no
   compiten en la cabecera: viven en el detalle y en Equipo.
-- Los iconos de navegación son trazos livianos de 1.25 px sobre una cuadrícula óptica de 14 px
-  y siempre llevan etiqueta visible. `Chat` usa una silueta única de globo continuo (`11×11 px`
-  alineada al centro de píxel, radio suave de 2.35 px y punta achaflanada sin doble globo ni
-  oclusor); `Archivos` recorta el pliegue en esquina sin doble trazo; `Más` es una cuadrícula
-  2×2 hueca y legible (`4×4 px`), no cuatro puntos; `Agentes` es una cabeza de robot con antena y
-  ojos. Todos comparten un contenedor visual de 30 px (`RADIUS_CONTROL = 8 px`, dentro del hit de
-  44 px) con lavado translúcido sutil en hover (~5.5%) y activo (~8.5%) en 3 niveles de jerarquía.
+- **Iconografía ProIcons (MIT):** set lineal oficial descargado del repositorio de ProCode;
+  rejilla 24×24 con 2 px de padding, trazo 1.5 px centrado, cabos y uniones redondos, geometría
+  suave sin esquinas duras ni rellenos obstructivos. Menús a 18 px, chrome a 16–18 px y
+  acciones a 16 px; todo se tiñe con la escalera neutra. `Chat` es un globo continuo redondeado,
+  `Más` son tres puntos horizontales limpios, `GitHub` usa la marca oficial del set y cada
+  icono de menú ocupa una columna alineada con etiqueta visible. El icono se alinea a la rejilla
+  física (`pixels_per_point`), se rasteriza al píxel exacto y se muestrea `NEAREST` 1:1 para no
+  emborronarse al 125–150 %; tamaños 16/20 px. El icono nunca es la única señal: siempre acompaña
+  a texto accesible. Contenedor visual de 30 px
+  (`RADIUS_CONTROL = 10 px`, dentro del hit de 44 px) con lavado translúcido sutil en hover
+  (~5.5%) y activo (~8.5%).
 - El buscador flota centrado; entre 960 y 1179 px se angosta a 200–240 px y se desplaza 30–40 px a
-  la izquierda para dejar aire antes de Archivos y Chat. A 960 px no toca ningún control.
+  la izquierda para dejar aire antes de Chat y Más. A 960 px no toca ningún control.
 - La cabecera **no muestra tareas ni agentes**: el estado de la sesión vive en la barra de terminal.
-  Así la navegación (proyecto, buscar, Archivos, Chat, Más) no compite con el trabajo en curso.
-- **Pestañas de 44 px:** Tareas, Completadas y Registro con sus conteos. En la cabecera de
-  herramientas, a la misma altura del buscador, viven `Archivos`, `Chat` y `Más`. La pestaña activa
-  se distingue por peso y contraste, sin subrayado ni relleno. `Nueva tarea` es texto en la cabecera
-  del tablero, con `Cmd/Ctrl+N` como atajo. El menú `Más` es un desplegable compacto con `Equipo`,
-  `GitHub` y `Ajustes`; una **columna fija de iconos lineales en gris** (`MUTED` en reposo, `TEXT`
-  al interactuar) y el texto al lado; el gatillo lleva su chevron hacia abajo. Los demás menús
-  (Sesión, Agente, kebab) siguen en texto puro. La marca GitHub vive en el panel, no como un icono
-  suelto.
-- **Sin rail permanente:** `Archivos` y `Chat` viven en la cabecera, junto al buscador. No hay un
-  segundo icono compitiendo por el borde izquierdo.
+  Así la navegación (proyecto, buscar, Chat, Más) no compite con el trabajo en curso.
+- **Menú `Más`:** desplegable de 300 px que se abre al pasar el ratón (también con clic o teclado),
+  con iconos ProIcons en todas las entradas, filas compactas de 38 px, apertura animada desde el
+  gatillo y placement sin desbordes; se cierra suavemente al salir de su zona. `Nueva tarea` es
+  texto en la cabecera del tablero, con `Cmd/Ctrl+N` como atajo.
+- **Paneles y divisores:** los laterales (detalle de tarea, explorador, terminal, chat) comparten
+  el fondo oscuro del chat; sus límites son hairlines mínimas de 1 px (rail, explorador/visor,
+  tablero/terminal y chat/tablero). En la terminal hay una sola línea, la de arriba de los botones;
+  el estado de cada tarea usa iconos nítidos (círculo, play, candado, check), no puntos borrosos.
+- **Rail izquierdo de 44 px:** `Archivos` vive a la izquierda, como en VS Code, con indicador activo
+  y sin ocupar la cabecera; `Chat` y `Más` siguen a la derecha. Las chips de filtros, alcance y
+  pestañas son pastillas con radio completo y sombra suave, no subrayados.
 - **Buscador centrado:** una línea visual de 320×28 px con lupa, placeholder y `Ctrl/Cmd+P`, sobre
-  un objetivo de 44 px de alto. No es una caja rellena y no duplica campos: al activarse, el mismo
-  espacio se convierte en Quick Open sobre el contenido.
+  un objetivo de 44 px de alto. No es una caja rellena y no duplica campos: al activarse, abre la
+  tarjeta de Quick Open sobre el contenido.
 - La barra no muestra el icono ni el nombre de GitHub si no hay conexión. La conexión vive en
   `Más → GitHub` y en la tarjeta contextual del tablero.
 
 ## Bienvenida
 
-- Sin tarjeta gris, sin pasos numerados ni fondo que compita. El contenido se alinea a 520 px como
-  máximo, centrado ópticamente y algo por encima del centro vertical.
-- Una sola llamada a la acción: **Elegir carpeta**. Debajo, si existe un proyecto reciente válido,
-  una fila silenciosa con nombre, actividad y una flecha. La fila se abre entera.
+- Composición centrada ópticamente en una columna de 480 px como máximo (320–480 según el ancho de
+  ventana), con título Semibold 34 px, subtítulo 15.5 px y una sola acción dominante. **Sin logo ni
+  icono central y sin la marca `JET` arriba a la izquierda**; la barra superior de bienvenida solo
+  conserva los controles de ventana y el arrastre. Sin pasos numerados ni ilustraciones.
+- Sin proyecto reciente: **Elegir carpeta** en píldora perla de 52 px con icono de carpeta, sombra
+  suave, hover con elevación de 0.9 px y 160 ms, y press state; debajo, el atajo `Ctrl/Cmd+O`.
+- Con recientes: tarjetas de material grafito neutro elevado (radio 16, sin borde duro) en dos
+  niveles —la más reciente 74 px (`Continuar en …`) y hasta dos secundarias 62 px (`Abrir …`)— con
+  un filo interior translúcido muy tenue y sombra suave. Cada tarjeta muestra nombre, resumen real y
+  actividad, con chevron; al pasar el ratón o enfocar (160 ms) se aclara la superficie, se refuerza
+  el filo y **se despliega sin mover el layout la ruta real del proyecto** en mono 11.5 px. Debajo,
+  **Elegir otra carpeta** como píldora tonal de grafito de 44 px. El atajo recuerda `Enter continuar`.
 - Un proyecto reciente solo se ofrece si la ruta sigue siendo un repositorio Git real.
-- Los errores de apertura se muestran en la misma columna, debajo de la acción, en el tono de
-  peligro. No se abre un modal para explicar un fallo de apertura.
-- El fondo es un degradado cálido con dos halos lentos; no hay azul, tarjetas ni ilustraciones.
+- Los errores de apertura se muestran en la misma columna, debajo del atajo, en un panel suave de
+  radio 16 con título en tono de peligro y detalle envuelto. No se abre un modal para explicar un
+  fallo de apertura.
+- **Espacio profundo nativo full-bleed, monocromo**, sin WebView: cielo `#020203 → #080809`, sin
+  nebulosas azules, violetas ni mezclas de color; solo un halo grafito apenas perceptible y una
+  bruma plateada muy tenue a lo largo de la banda estelar. 340 estrellas deterministas
+  (230 de campo y 110 de polvo galáctico) en blanco/gris neutro, tres profundidades, parpadeo y
+  flotación lentos (repintado 110 ms) más un parallax de puntero suavizado de ≤4.5 px en las capas
+  cercanas. La capa se pinta sobre el fondo de egui antes del chrome y la barra superior es
+  transparente: el cielo llega hasta el borde superior sin corte de 46 px. Con
+  `JET_REDUCE_MOTION` no hay parallax, parpadeo ni repintados periódicos; el centro se atenúa un
+  38 % detrás del contenido.
+  Fuentes: [Apple HIG · Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)
+  y [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) (consultadas 2026-12-20).
+- Teclado y accesibilidad: `Enter` abre el reciente más reciente o elige carpeta si no hay;
+  `Ctrl/Cmd+O` elige carpeta; `Tab` recorre tarjetas y píldoras, `Enter`/`Espacio` las activan.
+  Todas las tarjetas son botones con nombre accesible, foco visible y cursor de mano.
 
 ## Tablero
 
@@ -110,7 +158,9 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   operación de drag; el resaltado aparece solo entonces.
 - La cabecera del tablero no tiene una CTA blanca: `Nueva tarea` es texto y las acciones de cada
   tarea viven en su fila. La persona conserva el foco en el trabajo, no en el chrome.
-- Las tareas se ordenan por urgencia de bandeja. Cada fila conserva una estructura estable:
+- Las tareas se ordenan por urgencia de bandeja. Cada fila conserva una estructura estable de
+  lista editorial sin tarjeta permanente: hairline separador y hover/selección tonal neutro con
+  rail fino de 2×20 px, nunca color decorativo.
   - título Medium de 15 px como punto focal, alineado con las métricas;
   - ID mono a la derecha; el contexto largo no ocupa la fila y se lee en el detalle;
   - responsable o agente solo cuando la tarea no es mía;
@@ -118,17 +168,21 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 - **Sin glifo de estado por fila.** El estado se deduce de la sección, las métricas y el contexto;
   no se repite con círculos, cuadrados ni checks. La fila entera se puede arrastrar desde el cuerpo
   de una tarea propia; no hay asa de dos líneas.
-- **Fila compacta de 46 px** en cualquier ancho. Una tarea bloqueada enseña su motivo en lugar del
-  título secundario; el resto reserva la segunda línea para el detalle.
+- **Fila compacta** (52 px normal y 64 px bloqueada en ancho; en estrecho se adapta a dos líneas)
+  en cualquier ancho. Una tarea bloqueada enseña su motivo en lugar del título secundario; el resto
+  reserva la segunda línea para el detalle. Las completadas reutilizan la misma anatomía de fila
+  editorial con acción `Reabrir` contenida.
 - **Una tarea creada con agente se entrega:** al crear una tarea propia con OpenCode o Claude Code, JET
   la toma, abre o cambia a la sesión del agente, la titula `Agente · ID`, escribe el prompt con
   contexto, rama y archivos, expande la terminal y le da el foco. El detalle muestra «Ver terminal»
   mientras el agente trabaja. La sesión es un PTY completo, sin restricciones para leer, probar,
   escribir o interactuar.
 - Las tareas completadas reutilizan la misma anatomía con el título atenuado y
-  `por persona   hace X` a la derecha. Los eventos del registro usan filas de 44 px: hora, tipo,
-  autor y mensaje, sin punto de color ni separadores. Los filtros `Todo`, `Equipo` y `GitHub` son
-  texto que se ilumina; el activo pesa más.
+  `por persona · hace X` a la derecha. El Registro usa filas de 48 px (58 px en compacto): hora en
+  mono, tipo de evento con color semántico y etiqueta textual, autor y mensaje en texto principal
+  `#F0F2F6`, con hover tonal redondeado. Los filtros `Todo`, `Equipo` y `GitHub` son píldoras
+  suaves de 44 px de objetivo (32 px visuales); el activo usa superficie elevada y texto principal,
+  sin subrayados ni bordes duros.
 - Un clic en una fila abre el detalle. Clic derecho abre las acciones. El menú ofrece únicamente
   transiciones válidas para el estado actual.
 
@@ -174,7 +228,7 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   tablero**; la terminal y el PTY conservan su ancho completo.
 - Se abre desde `Chat` en la cabecera, se cierra con la X, con `Esc` o desde `Más`. Un borrador no
   vacío o el campo enfocado no se pierden. Al abrirse desde teclado, el foco pasa al compositor.
-- Fondo casi negro opaco, burbujas cálidas sin borde y radio suave de 12 px; las propias van a la
+- Fondo casi negro opaco, burbujas neutras sin borde y radio contenido de 12 px; las propias van a la
   derecha y las ajenas a la izquierda con avatar. El hilo se ancla al fondo, como WhatsApp.
 - La lista se desvanece bajo la cabecera y sobre el compositor con un borde de scroll, en lugar de
   cortarse contra una línea dura. Toda la app mantiene la barra invisible: rueda, trackpad y teclado
@@ -192,32 +246,38 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 
 ## Archivos
 
-- **Visor de solo lectura**, no un editor. Se abre desde `Archivos` en la cabecera o con `Ctrl/Cmd+4`;
-  `Ctrl/Cmd+P` abre Archivos y una paleta de búsqueda centrada arriba, como el Quick Open de VS Code.
+- **Visor de solo lectura**, no un editor. Se abre desde el icono de Archivos del rail lateral
+  izquierdo (estilo VS Code) o con `Ctrl/Cmd+4`; `Ctrl/Cmd+P` abre Archivos y una paleta de
+  búsqueda centrada arriba, como el Quick Open de VS Code.
 - Explorador de 300 px construido desde Git (`git ls-files` más no rastreados). Carpetas primero,
-  orden alfabético y árbol plegable. El texto es la única señal: chevron para carpetas, nombre en
-  Medium para carpetas y Regular para archivos. Sin guías verticales de indentación.
+  orden alfabético y árbol plegable. Chevron para carpetas, nombre Medium en carpetas y Regular en
+  archivos; **guías de rama mínimas** (verticales por ancestro y codo corto, 1 px) conectan la
+  jerarquía como en VS Code. Cada carpeta muestra chevron e icono de carpeta abierta/cerrada en la
+  misma columna que los **iconos de archivo con color por lenguaje** (Rust, TS/JS, Python, JSON,
+  TOML/YAML, Markdown, shell, C/C++, Go, CSS/HTML…).
 - La selección es una banda plana sin radio; no hay una barra lateral ni una caja. Las filas miden
   28 px para que el árbol sea fácil de pulsar sin perder densidad. Los archivos bloqueados muestran
-  `bloqueado` en ámbar y el ID de la tarea en la cabecera del visor.
-- **Buscar es una paleta centrada arriba**, no un campo en el árbol. Con la consulta vacía muestra
-  recientes; si no hay, muestra los primeros archivos del proyecto. Filtra por ruta completa al
-  instante, resalta la parte que coincide y muestra hasta diez resultados de 44 px con nombre y
-  carpeta. Se recorre con `↑`/`↓`, se abre con `Enter` y `Esc` limpia la consulta antes de cerrar. Sin
-  coincidencias ofrece `Limpiar búsqueda`. No hay icono de documento repetido por resultado.
-  El fondo se atenúa muy ligeramente para dar foco, sin caja dura.
+  `bloqueado` en platino y el ID de la tarea en la cabecera del visor.
+- **Buscar es una tarjeta centrada arriba** (680 px, radio 16 y sombra), no un campo en el árbol:
+  lupa, campo gris tonal, tecla `Esc` visible, etiqueta de grupo, filas de 44 px con icono
+  coloreado, nombre resaltado y carpeta alineada a la derecha en sans (sin mono); el resultado
+  activo es una pastilla elevada.
+  Con la consulta vacía muestra recientes; si no hay, los primeros archivos del proyecto. Filtra
+  por ruta completa al instante y muestra hasta diez resultados. Se recorre con `↑`/`↓`, se abre
+  con `Enter` y `Esc` limpia la consulta antes de cerrar. Sin coincidencias ofrece
+  `Limpiar búsqueda`. El fondo se atenúa muy ligeramente para dar foco.
 - Al abrir un archivo se expanden sus ancestros, el árbol lo revela y el visor vuelve al inicio.
-- El visor muestra el nombre como título, la carpeta como breadcrumb y, debajo, lenguaje, líneas,
-  tamaño y `Solo lectura`. `Copiar` copia el contenido completo y confirma con `Copiado` durante
-  1.4 s; no hay editor ni acción de abrir fuera. Es una acción de texto sin caja.
-- El visor vacío ofrece `Buscar archivo` como acción directa; no es un callejón sin salida.
-- `Ctrl/Cmd+F` busca dentro del archivo o documento: resalta coincidencias, muestra contador y
-  permite saltar con `Enter`/`Shift+Enter` o con Anterior/Siguiente. `Esc` cierra la búsqueda sin
-  cerrar el archivo.
-- En imágenes, `Extraer texto OCR` usa Tesseract local en segundo plano y muestra el texto al lado
-  con opción de copiarlo. Si falta Tesseract, el error lo explica; no se inventa texto. `Ctrl/Cmd+F`
-  también busca dentro de ese texto OCR, con contador y salto de línea.
-- El código usa JetBrains Mono de 12.5 px, números de línea y resaltado cálido (sin azul). Solo se
+- El visor muestra el nombre como título, la carpeta como breadcrumb y, debajo, lenguaje, líneas
+  y tamaño. Es solo lectura y limpio: sin editor, sin acción de abrir fuera, sin buscador de
+  palabras dentro del archivo y sin botones de copiar; nunca añade una barra extra sobre el código.
+- El visor vacío ofrece `Buscar archivo` como acción tonal con atajo `Ctrl/Cmd+P`
+  visible en píldora; placa de icono, título y explicación centrados como estado vacío
+  Apple HIG. No es un callejón sin salida.
+- La búsqueda de archivos vive fuera, en la paleta `Ctrl/Cmd+P`. Dentro del visor solo quedan la
+  navegación por símbolos y el plegado de bloques; el código se lee directamente.
+- En imágenes, `Extraer texto OCR` usa Tesseract local en segundo plano y muestra el texto
+  seleccionable al lado. Si falta Tesseract, el error lo explica; no se inventa texto.
+- El código usa JetBrains Mono de 12.5 px, números de línea y resaltado sobrio (sin azul). Solo se
   maquetan las líneas visibles: archivos de hasta 20 000 líneas y 1,5 MB se desplazan sin bloquear
   el hilo de UI.
 - Un archivo binario o demasiado grande se explica en el visor; nunca se muestra basura ni se
@@ -230,10 +290,12 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 
 ## Terminal
 
-- Barra de 44 px: cada sesión visible como pestaña de texto (`bash`, agente, …), menú `Sesión`,
-  `Ver tarea` cuando hay una tarea activa, `Cambios`, menú `Agentes` y un chevron para plegar.
-  Cambiar de sesión es un clic directo, no un submenú obligatorio; el menú `Sesión` solo añade las
-  sesiones que no caben en las pestañas y las acciones de gestión, sin repetir las visibles.
+- Barra de 44 px: cada sesión visible como chip pastilla con sombra (`bash`, agente, …), menú
+  `Sesión`, `Ver tarea` cuando hay una tarea activa, `Cambios`, menú `Agentes` y un chevron para
+  plegar. Cambiar de sesión es un clic directo, no un submenú obligatorio; el menú `Sesión` solo
+  añade las sesiones que no caben en las pestañas y las acciones de gestión, sin repetir las
+  visibles. La barra y el divisor con el tablero usan hairlines mínimas de 1 px (estilo VS Code),
+  sin bandas ni marcos que compitan con el texto.
 - Por debajo de 1100 px, `Ver tarea` y `Cambios` se pliegan dentro de `Sesión` para que `Manual`,
   `Detener`, `Reintentar` y `Agentes` conserven su sitio. `Agentes` incluye `Detener todos` cuando
   hay más de una sesión. Nada se solapa a 960 px.
@@ -255,12 +317,17 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
 - Sin Git no se inician workers de worktree ni de sync: abrir un HOME con `.team` no llena el log
   con `git status` fallidos.
 - La terminal es **nativa**: conserva su paleta ANSI de 16 colores, los colores RGB y los 256 colores
-  que emite el proceso. JET no la tiñe de gris ni la fuerza a la paleta de la interfaz; el resto de
-  superficies sigue siendo monocromo cálido.
-- La tipografía del PTY es **OpenMono**, la misma que OpenCode usa por defecto en su TUI. Va incluida
-  en el binario con sus variantes regular, bold e italic y el respaldo de iconos Nerd Font, así que
-  no depende de la fuente monoespaciada del sistema. En Linux ya no se consulta `gsettings` ni
-  `fc-match` al arrancar.
+  que emite el proceso. El fondo del PTY es el mismo negro grafito neutro de la base de JET
+  (`#080809`), sin tinte azul, y su barra de sesión comparte ese fondo; hay **una sola hairline
+  mínima**, la del divisor encima de la barra de botones. El texto base es `#EEF1F6` y los 15
+  colores ANSI superan **7:1 (AAA)** sobre `#080809`; los grises tenues de las TUI se elevan como
+  mínimo a 7:1 por celda conservando su tono. El cursor azul sereno `#7CBAFF` supera 8:1.
+- **OpenCode usa su TUI y su tema por defecto**: JET ya no instala ni inyecta el tema `jet` ni
+  sobrescribe el tema de OpenCode; el perfil opcional solo aplica movimiento reducido o modo calma
+  en sesiones lanzadas desde JET, sin tocar `cli.json`.
+- La tipografía del PTY es **JetBrains Mono** con **OpenMono** (Iosevka) e iconos Nerd Font como
+  respaldo de glifos, incluida en el binario con variantes regular, bold e italic; no depende de la
+  fuente monoespaciada del sistema. En Linux ya no se consulta `gsettings` ni `fc-match`.
 
 ## Interfaz única
 
@@ -289,7 +356,7 @@ cuatro reglas verificables:
   Se eliminaron el contexto de dos líneas, el resumen de estados duplicado y la rama/sincronización
   permanentes de la cabecera.
 - **Atención sin ruido.** Cuando hay una decisión pendiente, la cabecera muestra `Atención N` en
-  ámbar; si hay un riesgo crítico, en rojo. El panel ordena primero lo crítico y lo más antiguo,
+  platino; si hay un riesgo crítico, en rojo. El panel ordena primero lo crítico y lo más antiguo,
   permite posponer o descartar y nunca abre un modal por sí solo. Los eventos rutinarios no se
   convierten en toasts. Un agente que termina sin cerrar, un verify en rojo, una sync caída o una
   cuenta de GitHub distinta entran aquí; el resto vive en el tablero.
@@ -355,8 +422,8 @@ lista es contextual y siempre una sola:
 - **`Ver agente #ID`** si el agente vive: salta a su sesión.
 - **`Nueva tarea`** solo cuando no hay trabajo accionable. El `+` secundario sigue creando tareas.
 - El botón de autonomía de la barra de terminal nombra el modo real (`Manual`, `Supervisado 1/1`,
-  `Autónomo 0/3`). Nunca dice `Auto` cuando está en Manual: el estado y el presupuesto se leen sin
-  abrir el menú.
+  `Autónomo 0/3`) y el menú marca el estado activo con un check monocromo. Nunca dice `Auto` cuando
+  está en Manual: el estado y el presupuesto se leen sin abrir el menú.
 - La acción que aparece al pasar por una fila usa el mismo vocabulario y el mismo efecto que la CTA:
   `Empezar` lanza el agente, `Continuar` lanza el agente si no vive y `Ver agente` enfoca la sesión.
   `Empezar tarea` en el detalle también lanza el agente y cierra el detalle; no deja la tarea
@@ -377,7 +444,8 @@ su trabajo ni con una rama que no lo contiene.
 
 ### Autopiloto con presupuesto
 
-En la barra de la terminal, `Auto` abre tres niveles:
+En la barra de la terminal, el botón de estado abre tres niveles (Manual, Supervisado y Autónomo)
+y muestra siempre el activo en su etiqueta y en el check del menú:
 
 - **Manual**: solo la CTA; nada se lanza solo.
 - **Supervisado**: lanza una tarea y, cuando el agente termina, se detiene para que revises.
@@ -479,14 +547,16 @@ y [Nielsen Norman Group, *Progressive Disclosure*](https://www.nngroup.com/artic
 
 ## Accesibilidad y rendimiento
 
-- Contraste mínimo: texto principal ≥ 14:1, secundario ≥ 8:1, terciario ≥ 5:1 sobre el fondo.
+- Contraste mínimo sobre el fondo: texto principal ≥ 16:1, secundario ≥ 12:1, terciario ≥ 10:1 y
+  metatexto ≥ 7:1; sobre `RAISED` el mínimo es ≥ 4.5:1 (AAA para texto pequeño, guía Apple HIG).
   Ningún texto informativo baja de 10.5 px.
 - Todos los controles dibujados a mano tienen nombre accesible y foco visible. Los controles de
   ventana se anuncian como minimizar, maximizar/restaurar y cerrar. Los campos muestran un anillo
   solo al enfocar; los ajustes binarios se leen como `Activado` o `Desactivado`.
-- Las animaciones son de 120–180 ms y solo se solicitan repintados cuando hay un cambio real. El
-  fondo ambiental de la bienvenida y del chat son las únicas texturas en movimiento; respetan la
-  preferencia de reducir movimiento.
+- Las animaciones son de 120–180 ms y solo se solicitan repintados cuando hay un cambio real. La
+  bienvenida usa un cielo estrellado con parpadeo, flotación y parallax lentos opcionales; con
+  reducir movimiento queda estático y sin repintados periódicos. Todo el movimiento respeta la
+  preferencia.
 - La UI no bloquea la apertura de un proyecto con red: la hidratación y la sincronización corren en
   workers y la ventana aparece con el estado local.
 

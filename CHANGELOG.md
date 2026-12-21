@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.40 — 2026-12-21
+
+### Un solo divisor en la terminal e iconos de estado limpios en las tareas
+
+- **Terminal**: una sola hairline divisoria, la que queda encima de la barra de
+  botones (divisor tablero/terminal); se retiró la segunda línea bajo la barra
+  para que el PTY y su barra compartan la misma superficie oscura.
+- **Tareas**: los puntos diminutos y halos de estado se sustituyen por iconos
+  ProIcons nítidos y centrados: `Circle` (pendiente), `Play` (en curso),
+  `Lock` (bloqueada) y `Check` (completada), tintados con la paleta semántica.
+  Se acabaron los halos borrosos y los puntos sucios; la fila gana un estado
+  legible y limpio sin mover el layout.
+- **Buscador**: el campo de Quick Open comparte el gris tonal de los campos de
+  JET y toda su tipografía usa la sans común de la interfaz (Geist Sans), sin
+  mono en rutas, contador ni tecla Esc; el atajo `Ctrl/Cmd+P` de la cabecera
+  también pasa a sans.
+- **Explorador estilo VS Code**: cada carpeta muestra chevron e icono de
+  carpeta abierta/cerrada (tinte frío) en la misma columna que el icono de
+  archivo, y las ramas conectan con el ítem sin dejar huecos.
+- **Estado vacío HIG**: el visor sin archivo muestra placa de icono redondeada,
+  título 17 px, explicación centrada y botón tonal `Buscar archivo` con la tecla
+  de atajo en píldora; carga/errores usan el mismo lenguaje.
+- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings`
+  limpios; verificado en Xvfb.
+
 ## 0.1.39 — 2026-12-21
 
 ### OpenCode con su TUI por defecto, Archivos con ramas/colores, Quick Open y divisores de terminal

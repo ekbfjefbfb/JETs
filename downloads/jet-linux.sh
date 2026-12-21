@@ -4,7 +4,7 @@
 # el lanzador y el icono. No compila ni clona el repositorio.
 set -eu
 
-VERSION="0.1.39"
+VERSION="0.1.40"
 BASE="${JET_RELEASE_BASE:-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads}"
 case "$(uname -m)" in
   x86_64|amd64) ARCH="x86_64" ;;
