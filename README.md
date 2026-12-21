@@ -152,3 +152,7 @@ Reglas aplicadas:
   captura. Fuera de ahí la superficie es sólida; sin canvas, sin partículas, sin estrellas y sin
   puntos ni separadores con punto medio. La jerarquía la llevan la tipografía, los marcos, los
   hairlines y el azul contenido; el movimiento solo compone `transform`, `opacity` o `clip-path`.
+
+## Documentación
+
+Todas las guías, en un solo índice: [docs/README.md](docs/README.md).
