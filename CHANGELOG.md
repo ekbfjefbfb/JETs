@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.38 — 2026-12-21
+
+### Chips consistentes en filtros, pestañas y alcance
+
+- **Un solo componente `chip`**: Completadas/Archivadas y el alcance de Tareas
+  (`Todo el equipo`, `Mis tareas`, `Asignadas por ti`) dejan el subrayado y
+  pasan a chips pastilla con contador; también lo usan los filtros de Registro
+  (`Todo`, `Equipo`, `Git`), las pestañas de Presupuesto y los selectores de
+  roles y preferencias.
+- **Aspecto**: pastilla de 32 px visuales (radio completo) dentro de un hit de
+  44 px, elevada con sombra suave y sin subrayados ni bordes duros; en reposo
+  todas las chips se distinguen por su relleno tenue y su sombra, la activa
+  sube de superficie y el hover se anima con la curva rápida. Teclado
+  (Enter/Espacio) y foco redondeado incluidos. Verificado en Xvfb con
+  Completadas, Archivadas y Presupuesto.
+
 ## 0.1.37 — 2026-12-20
 
 ### Pulido de UI: tarjetas honestas, menús suaves, rail de Archivos y Completadas
