@@ -88,9 +88,10 @@ main.docs-main > section {
 }
 .docs-quick-link:hover,
 .docs-quick-link:focus-visible {
-  color: var(--accent-hover);
+  color: var(--link-hover);
   text-decoration-color: currentColor;
 }
+.docs-quick-link:active { color: var(--link-active); }
 
 .docs-facts {
   display: flex;
@@ -387,9 +388,97 @@ main.docs-main > section {
 }
 .docs-note a:hover,
 .docs-note a:focus-visible {
-  color: var(--accent-hover);
+  color: var(--link-hover);
   text-decoration-color: currentColor;
 }
+.docs-note a:active { color: var(--link-active); }
+
+/* Presupuesto de agentes: puesta en marcha, límites y referencias. */
+.docs-budget-lead {
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+.docs-budget-grid {
+  margin-bottom: clamp(28px, 3.4vw, 40px);
+}
+.docs-budget-command .panel-command {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.docs-budget-command .docs-command-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.docs-budget-command .docs-command-label {
+  margin: 0;
+  min-width: 0;
+}
+.docs-budget-command .panel-command pre {
+  padding: 18px 20px;
+}
+.docs-budget-command .panel-command .copy-btn {
+  position: relative;
+  top: auto;
+  right: auto;
+  min-width: 96px;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+.docs-budget-command .panel-command .copy-feedback {
+  grid-column: auto;
+}
+.docs-budget-command pre code {
+  overflow-wrap: normal;
+}
+.docs-limits {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 40px;
+}
+.docs-limits li { padding: 0; }
+.docs-limits strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.docs-limits li > span {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.docs-budget-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 16px 0 0;
+}
+.docs-budget-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 42%, transparent);
+  text-underline-offset: 4px;
+  transition: color var(--fast) var(--ease-out),
+              text-decoration-color var(--base) var(--ease-silk);
+}
+.docs-budget-links a:hover,
+.docs-budget-links a:focus-visible {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+.docs-budget-links a:active { color: var(--link-active); }
 
 .docs-contact-links {
   display: grid;
@@ -451,9 +540,10 @@ main.docs-main > section {
 }
 .docs-back a:hover,
 .docs-back a:focus-visible {
-  color: var(--accent-hover);
+  color: var(--link-hover);
   text-decoration-color: currentColor;
 }
+.docs-back a:active { color: var(--link-active); }
 
 /* Índice sticky: una hairline crece en la sección visible. */
 .docs-rail {
@@ -475,8 +565,9 @@ main.docs-main > section {
 }
 .docs-toc a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
+  min-height: 44px;
   padding: 6px 0;
   color: var(--muted);
   font-size: 13px;
@@ -549,7 +640,8 @@ main.docs-main > section {
 @media (max-width: 600px) {
   .docs-grid,
   .docs-contact-links,
-  .docs-privacy {
+  .docs-privacy,
+  .docs-limits {
     grid-template-columns: 1fr;
   }
   .docs-facts {

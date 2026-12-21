@@ -25,6 +25,8 @@
         "install-windows": "Copiar comandos de instalación en Windows",
         "auth-command": "Copiar comando de conexión",
         "docs-install": "Copiar comandos de instalación",
+        "docs-budget": "Copiar comandos de Presupuesto de agentes",
+        "soh-commands": "Copiar comandos de inicio de Presupuesto de agentes",
       },
       reco: {
         recommended: "Recomendado para ti",
@@ -56,6 +58,8 @@
         "install-windows": "Copy Windows install commands",
         "auth-command": "Copy connection command",
         "docs-install": "Copy install commands",
+        "docs-budget": "Copy Agent Budget commands",
+        "soh-commands": "Copy Agent Budget quickstart commands",
       },
       reco: {
         recommended: "Recommended for you",

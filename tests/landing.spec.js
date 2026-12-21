@@ -380,6 +380,31 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     contact: document.querySelector('a[href^="mailto:"]').getAttribute('href'),
     githubRel: document.querySelector('.docs-contact-card[target="_blank"]').rel,
     copyAria: document.querySelector('[data-copy-target="docs-install"]').getAttribute('aria-label'),
+    numbers: [...document.querySelectorAll('.docs-section h2 .docs-num')].map((num) => num.textContent.trim()),
+    tocTargets: [...document.querySelectorAll('.docs-toc a')].map((link) => {
+      const rect = link.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    }),
+    budget: {
+      title: document.querySelector('#presupuesto-title').innerText.replace(/\s+/g, ' ').trim(),
+      text: document.querySelector('#presupuesto').innerText.replace(/\s+/g, ' '),
+      features: [...document.querySelectorAll('#presupuesto .docs-budget-grid h4')].map((item) => item.innerText.trim()),
+      commands: document.querySelector('#docs-budget').textContent,
+      limits: [...document.querySelectorAll('#presupuesto .docs-limits strong')].map((item) => item.innerText.trim()),
+      links: [...document.querySelectorAll('#presupuesto .docs-budget-links a')].map((link) => ({
+        href: link.getAttribute('href'),
+        text: link.innerText.trim(),
+        aria: link.getAttribute('aria-label') || '',
+        target: link.getAttribute('target'),
+        rel: link.rel,
+      })),
+      copyAria: document.querySelector('[data-copy-target="docs-budget"]').getAttribute('aria-label'),
+      copyLabel: document.querySelector('[data-copy-target="docs-budget"] .copy-btn-text').textContent.trim(),
+      targets: [...document.querySelectorAll('#presupuesto a, #presupuesto button')].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }),
+    },
     overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     dots: /[·•]/.test(document.body.innerText),
     visibleEnglish: [...document.querySelectorAll('[data-lang="en"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
@@ -387,27 +412,62 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
   expect(es.lang).toBe('es');
   expect(es.title).toBe('JET Documentación');
   expect(es.h1).toBe('JET, de dentro a fuera');
-  expect(es.sections).toEqual(['que-es', 'como-funciona', 'integraciones', 'plataformas', 'privacidad', 'contacto']);
-  expect(es.toc).toEqual(['#que-es', '#como-funciona', '#integraciones', '#plataformas', '#privacidad', '#contacto']);
+  expect(es.sections).toEqual(['que-es', 'como-funciona', 'presupuesto', 'integraciones', 'plataformas', 'privacidad', 'contacto']);
+  expect(es.toc).toEqual(['#que-es', '#como-funciona', '#presupuesto', '#integraciones', '#plataformas', '#privacidad', '#contacto']);
   expect(es.missingToc).toEqual([]);
+  expect(es.numbers).toEqual(['01', '02', '03', '04', '05', '06', '07']);
+  expect(es.tocTargets.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
   expect(es.currentPage).toBe('Documentación');
   expect(es.contact).toBe('mailto:proyectosdenuevos@gmail.com');
   expect(es.githubRel).toContain('noopener');
   expect(es.copyAria).toBe('Copiar comandos de instalación');
+  expect(es.budget.title).toBe('03 Presupuesto de agentes');
+  expect(es.budget.features).toEqual(['Mide', 'Vigila', 'Corta', 'Deja rastro y comparte']);
+  expect(es.budget.commands).toBe([
+    'jet connect',
+    'jet budget',
+    'jet budget status --task JET-XXXX',
+    'jet budget policy --task 5 --repo-limit 50 --monthly 100 --warn 80 --action suggest',
+    'jet budget export --format csv --out presupuesto.csv',
+  ].join('\n'));
+  expect(es.budget.limits).toEqual(['No sustituye al proveedor', 'Precios estándar y fechados', 'Hooks activos', 'Sincronización de equipo']);
+  expect(es.budget.links).toEqual([
+    { href: 'state-of-harness.html', text: 'State of Harness: datos y método', aria: '', target: null, rel: '' },
+    {
+      href: 'https://github.com/ekbfjefbfb/JETs/blob/main/docs/PRESUPUESTO.md',
+      text: 'Referencia completa de Presupuesto de agentes',
+      aria: 'Referencia completa de Presupuesto de agentes abre en pestaña nueva',
+      target: '_blank',
+      rel: 'noopener',
+    },
+  ]);
+  for (const fragment of ['JET 0.1.36', '.team/budget.db', '80 %', '100 %', 'team-sync', 'jet_budget', 'SQLite local']) {
+    expect(es.budget.text).toContain(fragment);
+  }
+  expect(es.budget.copyAria).toBe('Copiar comandos de Presupuesto de agentes');
+  expect(es.budget.copyLabel).toBe('Copiar');
+  expect(es.budget.targets.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
   expect(es.overflowX).toBe(false);
   expect(es.dots).toBe(false);
   expect(es.visibleEnglish).toBe(0);
 
-  // El índice sigue a la sección visible.
+  // El índice sigue a la sección visible, incluida la nueva de Presupuesto.
+  await page.locator('#presupuesto').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.docs-toc a[href="#presupuesto"]')?.classList.contains('is-current'));
   await page.locator('#integraciones').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('.docs-toc a[href="#integraciones"]')?.classList.contains('is-current'));
 
-  // El comando de instalación se copia de verdad donde el navegador lo permite.
+  // Los comandos se copian de verdad donde el navegador lo permite.
   const installCopy = page.locator('[data-copy-target="docs-install"]');
   await expect(installCopy).toHaveText('Copiar');
   if (canGrantClipboard) {
     await installCopy.click();
-    await expect(page.locator('.docs-command [data-copy-feedback]')).toContainText('Comando copiado');
+    await expect(page.locator('[data-copy-feedback]').first()).toContainText('Comando copiado');
+    const budgetCopy = page.locator('[data-copy-target="docs-budget"]');
+    await expect(budgetCopy).toHaveText('Copiar');
+    await budgetCopy.click();
+    await expect(page.locator('.docs-budget-command [data-copy-feedback]')).toContainText('Comando copiado');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(es.budget.commands);
   }
 
   // La auditoría mide el estado final, no la entrada escalonada.
@@ -424,22 +484,76 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     h1: document.getElementById('docs-title').innerText.trim(),
     title: document.title,
     copyAria: document.querySelector('[data-copy-target="docs-install"]').getAttribute('aria-label'),
+    budgetTitle: document.querySelector('#presupuesto-title').innerText.replace(/\s+/g, ' ').trim(),
+    budgetText: document.querySelector('#presupuesto').innerText.replace(/\s+/g, ' '),
+    budgetFeatures: [...document.querySelectorAll('#presupuesto .docs-budget-grid h4')].map((item) => item.innerText.trim()),
+    budgetLimits: [...document.querySelectorAll('#presupuesto .docs-limits strong')].map((item) => item.innerText.trim()),
+    budgetLinks: [...document.querySelectorAll('#presupuesto .docs-budget-links a')].map((link) => ({
+      text: link.innerText.trim(),
+      aria: link.getAttribute('aria-label') || '',
+    })),
+    budgetCopyAria: document.querySelector('[data-copy-target="docs-budget"]').getAttribute('aria-label'),
+    budgetCopyLabel: document.querySelector('[data-copy-target="docs-budget"] .copy-btn-text').textContent.trim(),
+    budgetVisibleSpanish: [...document.querySelectorAll('#presupuesto [data-lang="es"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
   }));
-  expect(en).toEqual({ lang: 'en', h1: 'JET, inside out', title: 'JET Documentation', copyAria: 'Copy install commands' });
+  expect(en).toEqual({
+    lang: 'en',
+    h1: 'JET, inside out',
+    title: 'JET Documentation',
+    copyAria: 'Copy install commands',
+    budgetTitle: '03 Agent Budget',
+    budgetText: expect.stringContaining('Agent Budget is a native JET capability'),
+    budgetFeatures: ['Measures', 'Watches', 'Cuts off', 'Logs and shares it'],
+    budgetLimits: ['Does not replace your provider', 'Standard, dated prices', 'Active hooks', 'Team sync'],
+    budgetLinks: [
+      { text: 'State of Harness: data and method', aria: '' },
+      { text: 'Full Agent Budget reference', aria: 'Full Agent Budget reference opens in a new tab' },
+    ],
+    budgetCopyAria: 'Copy Agent Budget commands',
+    budgetCopyLabel: 'Copy',
+    budgetVisibleSpanish: 0,
+  });
+  for (const fragment of ['available since JET 0.1.36', '.team/budget.db', '80%', '100%', 'team-sync', 'jet_budget', 'local SQLite']) {
+    expect(en.budgetText).toContain(fragment);
+  }
   await context.close();
 
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     const ctx = await browser.newContext({ viewport, locale: 'en-US' });
     const p = await ctx.newPage();
     await p.goto('http://127.0.0.1:4173/docs.html', { waitUntil: 'networkidle' });
-    const state = await p.evaluate(() => ({
-      lang: document.documentElement.lang,
-      h1: document.getElementById('docs-title').innerText.trim(),
-      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-      navOut: document.querySelector('.site-nav').getBoundingClientRect().right > window.innerWidth + 1,
-      navOverlap: document.querySelector('.brand').getBoundingClientRect().right > document.querySelector('.site-nav').getBoundingClientRect().left,
-    }));
-    expect(state, `${viewport.width}x${viewport.height}`).toEqual({ lang: 'en', h1: 'JET, inside out', overflowX: false, navOut: false, navOverlap: false });
+    const state = await p.evaluate(() => {
+      const budget = document.getElementById('presupuesto');
+      const pre = budget.querySelector('pre');
+      const budgetTargets = [...budget.querySelectorAll('a, button')].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return Math.min(rect.width, rect.height);
+      });
+      return {
+        lang: document.documentElement.lang,
+        h1: document.getElementById('docs-title').innerText.trim(),
+        overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        navOut: document.querySelector('.site-nav').getBoundingClientRect().right > window.innerWidth + 1,
+        navOverlap: document.querySelector('.brand').getBoundingClientRect().right > document.querySelector('.site-nav').getBoundingClientRect().left,
+        budgetTitle: budget.querySelector('h2').innerText.replace(/\s+/g, ' ').trim(),
+        budgetOverflowX: budget.scrollWidth > budget.clientWidth + 1,
+        budgetPreX: pre.scrollWidth > pre.clientWidth + 1,
+        budgetTargets: budgetTargets.every((size) => size >= 44),
+        budgetSpanish: [...budget.querySelectorAll('[data-lang="es"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
+      };
+    });
+    expect(state, `${viewport.width}x${viewport.height}`).toEqual({
+      lang: 'en',
+      h1: 'JET, inside out',
+      overflowX: false,
+      navOut: false,
+      navOverlap: false,
+      budgetTitle: '03 Agent Budget',
+      budgetOverflowX: false,
+      budgetPreX: false,
+      budgetTargets: true,
+      budgetSpanish: 0,
+    });
     await ctx.close();
   }
 });
