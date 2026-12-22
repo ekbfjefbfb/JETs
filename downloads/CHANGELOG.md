@@ -1,5 +1,73 @@
 # Changelog
 
+## 0.1.46 — 2026-12-22
+
+### Navegador Chromium nativo dentro del panel lateral (Linux)
+
+- **Una sola superficie real:** `jet ephemeral browser` / `jet_ephemeral
+  {action:"browser"}` ya no abre una ventana ni una pestaña externa: JET lanza
+  un Chromium real con `--app=<url> --remote-debugging-port=<libre>
+  --class=JETBrowser` y reparenta su ventana X11 dentro de la ventana de la app
+  (`x11rb`) sobre el viewport del panel lateral. El usuario hace clic y escribe
+  directamente en la página; no hay PNG vivo, dots, extensión Chrome ni
+  segunda ventana. Se retira la extensión Chrome embebida y su flujo.
+- **Selector de ventana robusto:** Chromium 133 crea ventanas auxiliares
+  llamadas «chrome» además de la ventana real de la app; el selector exige
+  ventana visible (`IsViewable`), PID del navegador y prioriza el título real
+  de la página frente al cascarón auxiliar.
+- **CDP propio sin dependencias nuevas:** `CdpClient` habla WebSocket RFC 6455
+  sobre TCP local (`/json/list`, handshake con `Content-Length` y timeout),
+  con `Runtime.evaluate`, `Input.dispatchMouseEvent`,
+  `Input.dispatchKeyEvent`, `Page.navigate`, `Page.reload`,
+  `Page.getNavigationHistory`/`navigateToHistoryEntry` y
+  `Page.captureScreenshot`.
+- **Mismo navegador para persona e IA:** `jet ephemeral pointer` /
+  `jet_ephemeral {action:"pointer"}` inyecta gestos reales (`move`, `hover`,
+  `click`, `drag` con `--to-x/--to-y`, `scroll` con `--scroll-y` —negativo
+  aceptado— y `type` con `--text`, tecleo carácter a carácter). El cursor del
+  agente se dibuja dentro de la página con `requestAnimationFrame` y easing
+  (60 fps, pulso sincronizado con el clic real) y se reinstala solo tras
+  recargar o navegar (`Page.addScriptToEvaluateOnNewDocument` + recolocación
+  periódica). Cada gesto espera el siguiente frame como ack y devuelve
+  `pointer_delivered: true` junto a un estado `live` fresco: URL, título,
+  scroll, elemento activo y `diagnostics` (errores JS, errores de consola,
+  peticiones fallidas y externas).
+- **Estado continuo, no fotos ciegas:** la app publica `.live.json` de forma
+  atómica cada ~260 ms y `session_view` lo expone; el agente decide con deltas
+  reales sin pedir una captura en cada paso.
+- **Evidencia del mismo navegador:** `jet ephemeral snapshot` captura
+  `preview.png` por CDP del Chromium embebido vivo (852×638 en la prueba real);
+  solo cae a un headless de respaldo si no hay navegador nativo. `serve` ya no
+  lanza un headless para la miniatura inicial.
+- **Un Chromium caliente por sesión:** barra superior nativa con ProIcons
+  (atrás, adelante, recargar) y campo de dirección con Enter; navegar, recargar
+  e historial no matan el proceso. Ocultar el panel desmapea la ventana y
+  reabrirlo la vuelve a mapear conservando el mismo PID, CDP, página y cursor.
+  Morir la app o cerrar la sesión mata y entierra el grupo de procesos; prueba
+  real de 10 ciclos lanzar→CDP→detener con 0 procesos vivos y 0 zombis.
+- **Bienvenida de producto, no maqueta:** el CTA principal pasa de píldora de
+  52 px con sombra de marketing a botón nativo perla de 44 px, radio 10, icono
+  de carpeta ProIcons, elevación discreta de 1 px, filo superior sutil, hover y
+  press con hundimiento de 1 px, foco visible y `Elegir carpeta…`; el
+  secundario `Elegir otra carpeta…` es tonal con radio 10 y hairline. Se
+  elimina el cielo de 340 estrellas/puntos y el parallax: fondo grafito sobrio
+  con degradado y dos halos suaves estáticos. Copia más corta, sin tooltip
+  redundante.
+- **P0 de honestidad:** `create_task` y `edit_task` rechazan duplicados
+  exactos incluso contra tareas archivadas (indican el ID y el estado); los
+  modelos `:free` explícitos se registran como `$0.00` con fuente `free-model`
+  mientras un desconocido sigue `priced: false`; los hooks de presupuesto son
+  fail-closed (el plugin de OpenCode y `budget hook` deniegan con motivo si el
+  binario falla, falta el proyecto o la respuesta es inválida; `record` ya no
+  fabrica un `allowed: true`); el perfil Node ejecuta `npm run lint` y
+  `npm test` reales (sin `--if-present`), Playwright MCP usa `--isolated` y
+  `verify` sin perfil devuelve `not_applicable`/`skipped` en vez de verde.
+- **Documentación y skill:** `ephemeral-runtime` en `.team`, `.opencode`,
+  `.claude` y `agent.rs` enseña el flujo nativo (sin Playwright ni ventana
+  externa en efímero), `docs/ui-ux.md` y README describen el panel real y la
+  nueva bienvenida. Release Linux; Windows sigue en 0.1.43 por
+  `VERSION-windows`.
+
 ## 0.1.45 — 2026-12-21
 
 ### Cajas de agente: OpenCode y los CLIs vuelven a arrancar dentro de bubblewrap
