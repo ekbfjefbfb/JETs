@@ -1581,6 +1581,12 @@ section {
 
 @media (max-width: 560px) {
   :root { --gutter: 20px; }
+  /* Nada de texto por debajo de 12 px en pantallas diminutas: el metadato
+     sigue siendo secundario por color, no por ilegibilidad. */
+  .cinema-index,
+  .cinema-chapter span,
+  .download-card-badge,
+  .download-card-tag { font-size: 12px; }
 
   /* En pantallas estrechas quedan Instalar, Documentación y Descargar. */
   .site-nav .nav-how { display: none; }
