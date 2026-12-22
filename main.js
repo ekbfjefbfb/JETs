@@ -21,7 +21,6 @@
       switchLang: "Cambiar idioma a inglés",
       copyAria: {
         "install-linux": "Copiar comandos de instalación en Linux",
-        "install-macos": "Copiar comandos de instalación en macOS",
         "install-windows": "Copiar comandos de instalación en Windows",
         "auth-command": "Copiar comando de conexión",
         "docs-install": "Copiar comandos de instalación",
@@ -32,12 +31,11 @@
         recommended: "Recomendado para ti",
         full: "Descargar JET completo",
         desktopLabel: "Aplicación de escritorio",
-        desktopName: "JET para Windows, macOS y Linux",
+        desktopName: "JET para Windows y Linux",
         desktopHint: "Ábrela desde un equipo de escritorio",
         versions: "Ver versiones",
         platforms: {
           linux: { name: "JET para Linux", hint: "AppImage precompilado para Linux x86_64" },
-          macos: { name: "JET para macOS", hint: "Apple Silicon e Intel; fuente verificada si no hay binario" },
           windows: { name: "JET para Windows", hint: "Instalador completo: jet.exe + team.exe" },
         },
       },
@@ -54,7 +52,6 @@
       switchLang: "Switch language to Spanish",
       copyAria: {
         "install-linux": "Copy Linux install commands",
-        "install-macos": "Copy macOS install commands",
         "install-windows": "Copy Windows install commands",
         "auth-command": "Copy connection command",
         "docs-install": "Copy install commands",
@@ -65,12 +62,11 @@
         recommended: "Recommended for you",
         full: "Download full JET",
         desktopLabel: "Desktop application",
-        desktopName: "JET for Windows, macOS, and Linux",
+        desktopName: "JET for Windows and Linux",
         desktopHint: "Open it on a desktop computer",
         versions: "View releases",
         platforms: {
           linux: { name: "JET for Linux", hint: "Prebuilt AppImage for Linux x86_64" },
-          macos: { name: "JET for macOS", hint: "Apple Silicon and Intel; verified source if no binary" },
           windows: { name: "JET for Windows", hint: "Complete installer: jet.exe + team.exe" },
         },
       },
@@ -327,7 +323,6 @@
   /* ── Detección de sistema para la descarga recomendada ── */
   var PLATFORMS = {
     linux: { file: "jet-" + VERSION + "-linux-x86_64.AppImage", version: VERSION },
-    macos: { file: "jet-macos.sh", version: VERSION },
     windows: { file: "JET-Setup-" + WINDOWS_VERSION + ".exe", version: WINDOWS_VERSION },
   };
 
@@ -341,7 +336,6 @@
     // iPadOS en modo escritorio usa UA y plataforma de macOS, pero conserva
     // varios puntos táctiles. No recomendar un binario de escritorio.
     if (navigator.maxTouchPoints > 1 && /macintosh|mac os x/.test(ua)) { return null; }
-    if (/mac/.test(plat) || /macintosh|mac os x/.test(ua)) { return "macos"; }
     if (/linux/.test(plat) || /linux|x11|wayland/.test(ua)) { return "linux"; }
     return null;
   }

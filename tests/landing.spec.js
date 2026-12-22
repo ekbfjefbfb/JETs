@@ -735,12 +735,12 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
   await page.locator('#instalar').scrollIntoViewIfNeeded();
   await page.locator('#tab-linux').focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#tab-macos')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-macos')).toBeVisible();
+  await expect(page.locator('#tab-windows')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#panel-windows')).toBeVisible();
 
-  await page.locator('#panel-macos [data-copy-target="install-macos"]').click();
-  await expect(page.locator('#panel-macos [data-copy-feedback]')).toContainText('Comando copiado');
-  await expect(page.locator('#panel-macos [data-copy-target="install-macos"]')).toHaveClass(/is-copied/);
+  await page.locator('#panel-windows [data-copy-target="install-windows"]').click();
+  await expect(page.locator('#panel-windows [data-copy-feedback]')).toContainText('Comando copiado');
+  await expect(page.locator('#panel-windows [data-copy-target="install-windows"]')).toHaveClass(/is-copied/);
 
   await page.locator('#tab-linux').click();
   const code = page.locator('#panel-linux > .panel-command > pre');
@@ -769,7 +769,6 @@ test('detección de plataforma, descarga y pestaña de instalación por sistema'
   const cases = [
     { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: `jet-${version}-linux-x86_64.AppImage` },
     { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: `JET-Setup-${version}.exe` },
-    { name: 'macos', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 0, file: 'jet-macos.sh' },
     { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null },
     { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null },
   ];
@@ -1088,7 +1087,7 @@ test('clics rápidos mantienen coherentes capítulos, demo y pestañas', async (
   }));
   expect(demo.pressed === 'true').toBe(demo.playing);
 
-  for (const platform of ['macos', 'windows', 'linux', 'windows']) {
+  for (const platform of ['windows', 'linux', 'windows']) {
     await page.locator(`#tab-${platform}`).click();
   }
   await expect(page.locator('#tab-windows')).toHaveAttribute('aria-selected', 'true');
@@ -1749,7 +1748,7 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
   })));
   expect(tabsBase.every((tab) => tab.weight === '500')).toBe(true);
 
-  for (const platform of ['macos', 'windows', 'linux']) {
+  for (const platform of ['windows', 'linux']) {
     await page.locator(`#tab-${platform}`).click();
     await page.waitForFunction((name) => document.querySelector('.install-tab[aria-selected="true"]').dataset.platform === name, platform);
     const step = await page.evaluate(() => ({
@@ -1759,7 +1758,7 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
       animation: getComputedStyle(document.querySelector('.install-panel:not([hidden])')).animationName,
     }));
     expect(step.visible).toEqual([platform]);
-    expect(step.weights).toEqual(['500', '500', '500']);
+    expect(step.weights).toEqual(['500', '500']);
     step.widths.forEach((width, index) => expect(Math.abs(width - tabsBase[index].width)).toBeLessThan(0.2));
     expect(step.animation).toBe('panel-in');
   }
