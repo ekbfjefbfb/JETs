@@ -316,6 +316,40 @@ powershell -File jet-windows.ps1</code></pre>
       </div>
     </section>
 
+    <!-- ─────────────────────── PREGUNTAS ─────────────────────── -->
+    <section id="preguntas" class="faq" aria-labelledby="faq-title">
+      <header class="section-head" data-reveal data-stagger>
+        <h2 id="faq-title"><span data-lang="es">Lo que suele preguntarse</span><span data-lang="en">What people usually ask</span></h2>
+        <p class="section-lede"><span data-lang="es">Respuestas cortas antes de descargar</span><span data-lang="en">Short answers before you download</span></p>
+      </header>
+      <div class="faq-list" data-reveal>
+        <details>
+          <summary><span data-lang="es">¿Es gratis?</span><span data-lang="en">Is it free?</span></summary>
+          <p><span data-lang="es">Sí. Beta abierta, sin cuenta y sin tarjeta. Los binarios se descargan gratis y el código es MPL-2.0.</span><span data-lang="en">Yes. Open beta, no account, no card. Binaries are free to download and the code is MPL-2.0.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Dónde van mis datos?</span><span data-lang="en">Where does my data go?</span></summary>
+          <p><span data-lang="es">A tu disco y a tu repositorio Git. No hay servidor de JET ni telemetría; GitHub solo se usa si conectas tu cuenta. Puedes leerlo todo en <a href="docs.html#privacidad">la documentación</a>.</span><span data-lang="en">To your disk and your Git repository. There is no JET server and no telemetry; GitHub is only used if you connect your account. Read it all in <a href="docs.html#privacidad">the documentation</a>.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿En qué sistemas funciona?</span><span data-lang="en">Which systems does it run on?</span></summary>
+          <p><span data-lang="es">Linux x86_64 y Windows 10/11 x86_64. Los binarios no necesitan Rust.</span><span data-lang="en">Linux x86_64 and Windows 10/11 x86_64. The binaries do not need Rust.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Necesito Rust?</span><span data-lang="en">Do I need Rust?</span></summary>
+          <p><span data-lang="es">No para usar los binarios. Solo si compilas desde el código: Rust ≥ 1.85 y las herramientas del sistema.</span><span data-lang="en">Not to use the binaries. Only if you build from source: Rust ≥ 1.85 and the system toolchain.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Windows avisará al instalar?</span><span data-lang="en">Will Windows warn me?</span></summary>
+          <p><span data-lang="es">Puede. El instalador no lleva firma Authenticode, así que SmartScreen o «editor desconocido» pueden aparecer aunque el archivo sea el nuestro. Verifica el SHA-256 y la firma GPG; si coinciden, el aviso es esperado: Más información → Ejecutar de todos modos.</span><span data-lang="en">It may. The installer is not Authenticode-signed, so SmartScreen or “unknown publisher” can appear even though the file is ours. Verify the SHA-256 and the GPG signature; if they match, the warning is expected: More info → Run anyway.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Qué agentes soporta?</span><span data-lang="en">Which agents does it support?</span></summary>
+          <p><span data-lang="es">OpenCode, Claude Code, Cursor, Codex, Gemini y cualquier agente que corra en una terminal PTY.</span><span data-lang="en">OpenCode, Claude Code, Cursor, Codex, Gemini, and any agent that runs in a PTY terminal.</span></p>
+        </details>
+      </div>
+    </section>
+
     <!-- ─────────────────────── CIERRE ─────────────────────── -->
     <section class="final-cta" aria-labelledby="final-title">
       <div class="final-cta-copy" data-reveal data-stagger>
