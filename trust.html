@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Why trust JET</title>
+  <meta name="description" content="JET can be verified: auditable MPL-2.0 code, GPG-signed releases, SHA-256 sums, no server or telemetry. What we guarantee and what we don't." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:site_name" content="JET" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Why trust JET" />
+  <meta property="og:description" content="Trust is not requested: it is checked. Signatures, sums and declared limits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jets-f5zj.onrender.com/trust.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://jets-f5zj.onrender.com/trust.html" />
+  <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Light theme scoped to this page: the theme tokens flip to an Apple-style
+       light palette without editing the shared dark stylesheet. */
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-alt: #f5f5f7;
+      --bg-deep: #ffffff;
+      --surface: #ffffff;
+      --surface-card: #f5f5f7;
+      --surface-2: #e8e8ed;
+      --raised: #ffffff;
+      --menu: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --dim: #424245;
+      --faint: #86868b;
+      --line: #d2d2d7;
+      --line-soft: rgba(0, 0, 0, 0.08);
+      --line-strong: #c7c7cc;
+      --border-strong: #c7c7cc;
+      --accent: #1f9d44;
+      --accent-hover: #178a3a;
+      --accent-active: #137a32;
+      --link: #1a7f37;
+      --link-hover: #146c2e;
+      --link-active: #0f5a26;
+      --focus: #1a7f37;
+      --on-dark: #1d1d1f;
+      --on-dark-muted: #6e6e73;
+    }
+    .site-head {
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom-color: var(--line-soft);
+    }
+    .hero-glow {
+      opacity: 1;
+      background:
+        radial-gradient(64% 46% at 50% 0%, rgba(31, 157, 68, 0.1) 0%, rgba(31, 157, 68, 0.04) 42%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    }
+    .site-foot { background: var(--bg-alt); color: var(--text); }
+    /* Narrow screens: hide secondary links so the nav never overflows
+       (this page must work without JS). */
+    @media (max-width: 700px) {
+      .site-nav .nav-wide { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="JET, home">
+      <img src="assets/jet.svg" width="28" height="28" alt="" />
+      <span>JET</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-wide" href="index.html#producto">How it works</a>
+      <a class="nav-wide" href="index.html#instalar">Install</a>
+      <a href="docs.html">Documentation</a>
+      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a class="head-cta" href="index.html#descargar">Download</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" aria-labelledby="trust-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Verifiable trust · MPL-2.0</p>
+        <h1 id="trust-title">Don't trust us: verify us</h1>
+        <p class="lede">
+          Every binary can be checked against its SHA-256 sum and its GPG signature,
+          and the code is public. There is no JET server and no telemetry that can see
+          you: your data stays on your disk and in your Git repository.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
+          <a class="btn btn-ghost" href="#verify">See how to verify</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── GUARANTEES ─────────────────────── -->
+    <section class="product" id="guarantees" aria-labelledby="guarantees-title">
+      <header class="section-head">
+        <h2 id="guarantees-title">What JET guarantees</h2>
+        <p class="section-lede">Concrete commitments you can check in the repository</p>
+      </header>
+      <div class="faq-list">
+        <details open>
+          <summary>Local-first: no JET server, no telemetry</summary>
+          <p>The app talks to your disk and your Git repository. There is no JET backend receiving your work, and no analytics are sent. GitHub only comes into play if you connect your account.</p>
+        </details>
+        <details open>
+          <summary>Auditable code</summary>
+          <p>The core is MPL-2.0 and dependencies are pinned in <code>Cargo.lock</code>. Every release publishes its SBOM so you can see exactly what gets compiled.</p>
+        </details>
+        <details open>
+          <summary>Signed releases</summary>
+          <p>Checksums are signed with GPG. Official fingerprint: <code>6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code>. Compare it through a second channel (README, SECURITY.md or this page), not just against the downloaded file.</p>
+        </details>
+        <details open>
+          <summary>Fail-closed installers</summary>
+          <p>On Linux and macOS the installer refuses to install anything if the signature doesn't validate. An artifact without a verified checksum never gets in.</p>
+        </details>
+        <details open>
+          <summary>Tokens never in the repository</summary>
+          <p>Credentials go to the keyring or to a file with 0600 permissions. The Git helper only answers to <code>https://github.com</code>.</p>
+        </details>
+        <details open>
+          <summary>Irreversible decisions stay human</summary>
+          <p>JET never auto-merges or auto-pushes: the agent prepares, the person decides.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── VERIFICATION ─────────────────────── -->
+    <section class="product" id="verify" aria-labelledby="verify-title">
+      <header class="section-head">
+        <h2 id="verify-title">Check a binary before running it</h2>
+        <p class="section-lede">The same procedure we use ourselves, with no shortcuts</p>
+      </header>
+      <div class="faq-list">
+        <ol>
+          <li>Download <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> and <code>jet-signing-key.asc</code> from the official channel.</li>
+          <li>Compare the fingerprint with the one published in the README, <code>SECURITY.md</code> or above.</li>
+          <li>Verify the signature: <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code></li>
+          <li>Check the sums: <code>sha256sum -c SHA256SUMS</code></li>
+          <li>Review the SBOM and the CHANGELOG for that version.</li>
+        </ol>
+        <p>
+          If the signature doesn't validate, or the sum doesn't match, don't run the
+          file: it may be corrupted or tampered with. The warning is not a detail -
+          it is the check doing its job.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── LIMITS ─────────────────────── -->
+    <section class="product" id="limits" aria-labelledby="limits-title">
+      <header class="section-head">
+        <h2 id="limits-title">What we don't guarantee</h2>
+        <p class="section-lede">Saying it out loud is part of trust</p>
+      </header>
+      <div class="faq-list">
+        <details>
+          <summary>That an AI agent won't do something harmful with full autonomy</summary>
+          <p>JET constrains what it can prove (locks, evidence, scopes and closing gates), but responsibility for the irreversible stays human.</p>
+        </details>
+        <details>
+          <summary>That an external repository or dependency isn't compromised</summary>
+          <p>We audit what we can (cargo-audit, cargo-deny, gitleaks), but we don't control the outside world.</p>
+        </details>
+        <details>
+          <summary>That an old version keeps receiving patches</summary>
+          <p>Only the current version is supported.</p>
+        </details>
+        <details>
+          <summary>That a valid signature is the official key</summary>
+          <p>It is only if you compare the fingerprint through a second channel. A valid signature from the wrong key protects nothing.</p>
+        </details>
+        <details>
+          <summary>That Windows SmartScreen won't warn</summary>
+          <p>The binaries are not yet Authenticode-signed, so "unknown publisher" may appear even though the file is ours. Verify the SHA-256 and the GPG signature: if they match, the warning is expected (More info → Run anyway).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── REPRODUCIBILITY ─────────────────────── -->
+    <section class="product" id="reproducibility" aria-labelledby="repro-title">
+      <header class="section-head">
+        <h2 id="repro-title">Reproducibility and auditing</h2>
+        <p class="section-lede">What is already done and what is still on the roadmap</p>
+      </header>
+      <div class="faq-list">
+        <p>
+          The goal is that <code>SOURCE_DATE_EPOCH</code>, <code>--locked</code> and the
+          same toolchain produce the same binary. Today the build includes paths and
+          environment metadata: bit-for-bit reproducibility is on the roadmap and we
+          don't claim it is perfect yet.
+        </p>
+        <p>
+          Every change runs <code>cargo audit</code>, <code>cargo deny</code> and
+          <code>gitleaks</code>, with Dependabot for dependencies. Vulnerabilities are
+          reported privately through GitHub Security Advisories.
+        </p>
+        <p>
+          The full document lives in the repository:
+          <a href="https://github.com/ekbfjefbfb/JETs/blob/main/docs/TRUST.md" target="_blank" rel="noopener">docs/TRUST.md</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── FINAL CTA ─────────────────────── -->
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="final-cta-copy">
+        <h2 id="final-title">Trust is checked, not requested</h2>
+        <p class="section-lede">Download JET, verify the binary, and open your first project.</p>
+        <div class="final-cta-actions">
+          <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
+          <a class="btn btn-ghost" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">See the code</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <img src="assets/jet.svg" width="22" height="22" alt="" />
+      <span>JET team and terminal</span>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="mailto:proyectosdenuevos@gmail.com">Contact</a>
+      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
+      <a href="state-of-harness.html">State of Harness</a>
+      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener">MPL-2.0 License</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

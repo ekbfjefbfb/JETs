@@ -1191,8 +1191,12 @@ test('el vídeo de cierre muestra el póster hasta que reproduce y se disuelve s
     const media = document.querySelector('.final-cta-media');
     const poster = document.querySelector('.final-cta-poster');
     const video = document.querySelector('.final-cta-video');
+    const box = media.getBoundingClientRect();
     return {
       playing: media.classList.contains('is-playing'),
+      mediaRatio: box.width / box.height,
+      posterRatio: Number(poster.getAttribute('width')) / Number(poster.getAttribute('height')),
+      border: getComputedStyle(media).borderTopWidth,
       posterOpacity: getComputedStyle(poster).opacity,
       posterZ: Number(getComputedStyle(poster).zIndex),
       videoZ: Number(getComputedStyle(video).zIndex),
@@ -1203,6 +1207,10 @@ test('el vídeo de cierre muestra el póster hasta que reproduce y se disuelve s
     };
   });
   expect(initial.playing).toBe(false);
+  // Mismo encuadre que el vídeo (1440x900) y sin línea de marco: nada salta al reproducir.
+  expect(initial.mediaRatio).toBeCloseTo(16 / 10, 2);
+  expect(initial.posterRatio).toBeCloseTo(16 / 10, 2);
+  expect(initial.border).toBe('0px');
   expect(initial.posterOpacity).toBe('1');
   expect(initial.posterZ).toBeGreaterThan(initial.videoZ);
   expect(initial.preload).toBe('none');

@@ -1512,22 +1512,22 @@ section {
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 960px;
+  max-width: 1120px;
   margin: clamp(40px, 5vw, 64px) auto 0;
-  aspect-ratio: 16 / 9;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-lg);
+  /* El vídeo es 1440x900: mismo encuadre exacto para que el póster no salte. */
+  aspect-ratio: 8 / 5;
+  border: 0;
+  border-radius: clamp(16px, 2vw, 24px);
   background: #0a0a0c;
-  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 44px 120px -52px rgba(0, 0, 0, 0.95),
+    0 0 120px -42px rgba(48, 209, 88, 0.24);
 }
-.final-cta-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.final-cta-media[data-reveal] {
+  transform: translate3d(0, 24px, 0) scale(0.98);
+}
+.final-cta-media[data-reveal].is-visible {
+  transform: none;
 }
 .final-cta-poster,
 .final-cta-video {
@@ -1630,7 +1630,8 @@ section {
 }
 
 @media (max-width: 900px) {
-  .site-nav .nav-harness { display: none; }
+  .site-nav .nav-harness,
+  .site-nav .nav-trust { display: none; }
 }
 
 @media (max-width: 700px) {
