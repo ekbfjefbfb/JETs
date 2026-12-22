@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.1.45 — 2026-12-21
+
+### Cajas de agente: OpenCode y los CLIs vuelven a arrancar dentro de bubblewrap
+
+- **Causa raíz reproducida:** las sesiones de agente lanzadas por JET en un
+  worktree morían al instante dentro de la caja con
+  `PlatformError: Unknown: FileSystem.open (~/.local/share/opencode/log/opencode.log)`
+  y, tras permitir ese directorio, con
+  `mkdir (~/.local/state/opencode/locks/…)`: el `HOME` estaba montado en solo
+  lectura y los CLIs necesitan escribir logs, bases de sesión, auth y locks.
+- **Bindings explícitos de estado:** la caja monta de escritura solo las rutas
+  de estado existentes de los agentes soportados —`~/.local/share/opencode`
+  (o `$XDG_DATA_HOME/opencode`), `~/.claude`, `~/.claude.json`, `~/.codex`,
+  `~/.gemini`, `~/.cursor` y `~/.local/state/claude`—. `.ssh`, `.bashrc`,
+  `~/.config/opencode` y el resto de `$HOME` siguen en solo lectura; los
+  worktrees hermanos continúan ocultos con `tmpfs`.
+- **Estado aislado por caja:** `XDG_STATE_HOME` apunta a
+  `.team/agent_boxes/<ID>/state` (se crea y limpia en cada arranque), por lo
+  que los locks y PTY de OpenCode no se comparten entre cajas.
+- **Pruebas:** test puro de bindings permitidos/prohibidos, test real con
+  `bwrap` que escribe estado de OpenCode/Claude mientras `.bashrc` sigue en
+  solo lectura, y arranque real de la TUI de OpenCode dentro de la caja sin
+  `PlatformError` ni `EROFS`. `docs/AGENT-BOXES.md` actualizado.
+- **Verificación:** 791 tests verdes / 7 ignorados; fmt y clippy workspace
+  `-D warnings` limpios. Release Linux 0.1.45; Windows sigue en 0.1.43.
+
 ## 0.1.44 — 2026-12-21
 
 ### Vista efímera con icono y ratón visible del agente
