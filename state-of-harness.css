@@ -33,7 +33,7 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 42% at 50% 0%, rgba(41, 151, 255, 0.14) 0%, rgba(41, 151, 255, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(58% 42% at 50% 0%, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
     linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 58%);
 }
 

@@ -279,7 +279,7 @@ test('State of Harness: copiar comandos, hover de enlaces y foco visibles', asyn
   await link.hover();
   await page.waitForTimeout(220);
   const hoverColor = parseRgb(await link.evaluate((element) => getComputedStyle(element).color));
-  expect(hoverColor).toEqual([100, 181, 255]);
+  expect(hoverColor).toEqual([110, 231, 160]);
   expect(hoverColor).not.toEqual(baseColor);
   expect(contrastRatio(hoverColor, [0, 0, 0])).toBeGreaterThanOrEqual(4.5);
 

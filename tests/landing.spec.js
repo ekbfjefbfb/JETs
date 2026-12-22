@@ -236,8 +236,8 @@ test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coh
     metaScheme: 'dark',
     metaTheme: '#000000',
     ink: 'rgb(245, 245, 247)',
-    primaryBtnBg: 'rgb(0, 113, 227)',
-    primaryBtnColor: 'rgb(255, 255, 255)',
+    primaryBtnBg: 'rgb(48, 209, 88)',
+    primaryBtnColor: 'rgb(0, 0, 0)',
     headerBg: 'rgba(0, 0, 0, 0.66)',
     productBg: 'rgb(22, 22, 23)',
     installBg: 'rgb(22, 22, 23)',
@@ -1626,19 +1626,19 @@ test('acabado visual: superficies oscuras, contraste compuesto y hover con token
   expect(surfaces.cardShadow).toContain('0.08');
   expect(surfaces.recoShadow).toContain('inset');
   expect(surfaces.recoShadow).toContain('0.08');
-  expect(surfaces.recoCardBg).toBe('rgb(13, 26, 43)');
-  expect(surfaces.recoCardShadow).toMatch(/41,\s*151,\s*255/);
-  expect(surfaces.cardLinkColor).toBe('rgb(41, 151, 255)');
+  expect(surfaces.recoCardBg).toBe('rgb(13, 31, 20)');
+  expect(surfaces.recoCardShadow).toMatch(/74,\s*222,\s*128/);
+  expect(surfaces.cardLinkColor).toBe('rgb(74, 222, 128)');
 
   // El fondo del badge es translúcido: se compone sobre la tarjeta antes de medir.
-  expect(surfaces.badgeBg).toBe('rgba(41, 151, 255, 0.18)');
-  expect(surfaces.badgeColor).toBe('rgb(138, 200, 255)');
+  expect(surfaces.badgeBg).toBe('rgba(74, 222, 128, 0.18)');
+  expect(surfaces.badgeColor).toBe('rgb(167, 243, 192)');
   const badgeBackground = compositeOver(parseCssColor(surfaces.badgeBg), parseCssColor(surfaces.badgeCardBg));
   expect(contrastRatio(parseCssColor(surfaces.badgeColor).rgb, badgeBackground)).toBeGreaterThanOrEqual(7);
 
   await page.locator('#hero-demo').hover();
   await page.waitForTimeout(250);
-  expect(await page.locator('#hero-demo').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(100, 181, 255)');
+  expect(await page.locator('#hero-demo').evaluate((el) => getComputedStyle(el).color)).toBe('rgb(110, 231, 160)');
 
   const installCta = page.locator('.install-cta a').first();
   await installCta.scrollIntoViewIfNeeded();
@@ -1655,8 +1655,8 @@ test('acabado visual: superficies oscuras, contraste compuesto y hover con token
     decoration: getComputedStyle(el).textDecorationColor,
     background: getComputedStyle(el.closest('section')).backgroundColor,
   }));
-  expect(ctaHover.color).toBe('rgb(100, 181, 255)');
-  expect(ctaHover.decoration).toBe('rgb(100, 181, 255)');
+  expect(ctaHover.color).toBe('rgb(110, 231, 160)');
+  expect(ctaHover.decoration).toBe('rgb(110, 231, 160)');
   expect(contrastRatio(parseCssColor(ctaHover.color).rgb, parseCssColor(ctaHover.background).rgb)).toBeGreaterThanOrEqual(7);
 
   const windowsCard = page.locator('[data-platform-card="windows"]');
@@ -1675,8 +1675,8 @@ test('acabado visual: superficies oscuras, contraste compuesto y hover con token
     color: getComputedStyle(el).color,
     decoration: getComputedStyle(el).textDecorationColor,
   }));
-  expect(altHover.color).toBe('rgb(100, 181, 255)');
-  expect(altHover.decoration).toBe('rgb(100, 181, 255)');
+  expect(altHover.color).toBe('rgb(110, 231, 160)');
+  expect(altHover.decoration).toBe('rgb(110, 231, 160)');
 
   const hasHover = await page.evaluate(() => matchMedia('(hover: hover)').matches);
   if (hasHover) {
@@ -1685,7 +1685,7 @@ test('acabado visual: superficies oscuras, contraste compuesto y hover con token
     await recoCard.scrollIntoViewIfNeeded();
     await recoCard.hover();
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.download-card.is-recommended')).transform === 'matrix(1, 0, 0, 1, 0, -2)');
-    expect(await recoCard.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(17, 36, 60)');
+    expect(await recoCard.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(18, 41, 26)');
 
     await page.mouse.move(0, 0);
     await windowsCard.hover();
@@ -1847,7 +1847,7 @@ test('pulido de movimiento: nav sin salto, paneles, copy y barra de progreso sin
   }));
   const reducedHoverCapable = await reduced.evaluate(() => matchMedia('(hover: hover)').matches);
   expect(reducedHover).toEqual({
-    background: reducedHoverCapable ? 'rgb(17, 36, 60)' : 'rgb(13, 26, 43)',
+    background: reducedHoverCapable ? 'rgb(18, 41, 26)' : 'rgb(13, 31, 20)',
     transform: 'none',
   });
   await reducedContext.close();
