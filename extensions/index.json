@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "manifest": {
+        "name": "clock",
+        "publisher": "jet",
+        "version": "1.0.0",
+        "kind": "mcp",
+        "command": [
+          "node",
+          "clock.mjs"
+        ],
+        "scope": "read",
+        "network": [],
+        "env": [],
+        "description": "Hora actual y zonas horarias para agentes (servidor MCP stdio, sin dependencias)."
+      },
+      "artifact_url": "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/extensions/artifacts/clock.mjs",
+      "artifact_sha256": "e1835a1e4459a0f96e80c7030b71ee3c0e649002f67639d59ee1e26a89a7abac"
+    },
+    {
+      "manifest": {
+        "name": "system-info",
+        "publisher": "jet",
+        "version": "1.0.0",
+        "kind": "mcp",
+        "command": [
+          "node",
+          "system-info.mjs"
+        ],
+        "scope": "read",
+        "network": [],
+        "env": [],
+        "description": "Plataforma, CPU, memoria y uptime del equipo local para agentes (MCP stdio de solo lectura)."
+      },
+      "artifact_url": "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/extensions/artifacts/system-info.mjs",
+      "artifact_sha256": "09d61d7760b145b538de9fbb3571c29b3fb0cf05eea8f575c8d1ddfb4adc3cc9"
+    },
+    {
+      "manifest": {
+        "name": "git-info",
+        "publisher": "jet",
+        "version": "1.0.0",
+        "kind": "mcp",
+        "command": [
+          "node",
+          "git-info.mjs"
+        ],
+        "scope": "read",
+        "network": [],
+        "env": [],
+        "description": "Estado, diff stat y últimos commits de Git para agentes (MCP stdio de solo lectura)."
+      },
+      "artifact_url": "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/extensions/artifacts/git-info.mjs",
+      "artifact_sha256": "9dcdbb1ad0d3446857872f2c5fc466c57c2ea0232f5f935a0624b0c943d60678"
+    }
+  ]
+}
