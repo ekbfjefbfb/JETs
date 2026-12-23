@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.1.49 — 2026-12-22
+
+### Navegador nativo en el panel derecho
+
+- **Navegador Chromium real** en el panel derecho redimensionable (tarado a sangre, sin cortes): barra nativa mínima con atrás, adelante, recargar, buscador/dirección y cerrar; sin pies, chips ni texto decorativo. Se elimina el nombre «Vista efímera» de la interfaz: ahora es **Navegador** en rail, menú y panel.
+- **Buscador Google para la persona y para la IA**: el texto que no es una URL se busca en `https://www.google.com/search?q=…`; dominios, hosts locales y rutas se navegan directamente. Al enfocar el campo se selecciona todo (como Chrome). `Ctrl/Cmd+L` enfoca el buscador y `Ctrl/Cmd+R` recarga.
+- **Sesión persistente**: perfil, cookies e última URL viven en `$XDG_DATA_HOME/jet/browser/navegador` (o `JET_BROWSER_HOME`) y se reanudan al abrir. Las sesiones efímeras de agentes se siguen mostrando y controlando por CDP en el mismo navegador; el reparentado X11 se recalcula al redimensionar.
+- **Navegador listo sin instalar nada**: detección ampliada (PATH, rutas estándar de Chrome/Chromium/Edge/Brave en Linux/Windows/macOS y cachés de Playwright/Puppeteer) y descarga automática de **Chrome for Testing** desde la API oficial de Google (`last-known-good-versions-with-downloads.json`) en segundo plano si no hay ninguno, con `jet browser install` usando la misma ruta.
+- **Barra de dirección pulida**: selección total fiable al hacer clic o con `Ctrl/Cmd+L` (escribir reemplaza la URL en vez de insertarse en medio), candado en https, URL `http://` para localhost/IP privada/`.local`, botón recargar/detener, barra de progreso animada y estado de carga real por `document.readyState`, `Esc` cierra el panel y los errores muestran **Reintentar**.
+- **Robustez**: limpieza de `SingletonLock` huérfanos, recuperación automática una vez de perfiles corruptos y persistencia de la URL al navegar y al salir.
+
+### Mercado de extensiones online en sidebar izquierdo
+
+- **Vista lateral izquierda estilo VS Code** (rail + sidebar redimensionable), no modal ni panel derecho: cabecera Extensiones con actualizar/cerrar, buscador fijo, secciones **Instaladas** y **Mercado** con tarjetas, permisos declarados y estados vacío/carga/error. El panel puede convivir abierto con el navegador de la derecha.
+- **Búsqueda en vivo en internet (no catálogo local)**: al escribir se consultan por https el índice curado de JETs (`raw.githubusercontent.com/ekbfjefbfb/JETs/main/extensions/index.json`) y el **Registro oficial de servidores MCP** (`registry.modelcontextprotocol.io/v0.1/servers?search=…&version=latest`, desde 3 letras), en segundo plano y con debounce. Cada tarjeta marca su origen (`JETs` o `MCP Registry`) y las fuentes con error se muestran sin ocultar a la otra. `JET_EXTENSIONS_INDEX_URL` permite otro espejo; `JET_EXTENSIONS_INDEX`/`--index` quedan solo como override explícito de CLI para desarrollo/air-gapped.
+- **Instalación fail-closed**: las entradas de JETs descargan su artefacto https y verifican SHA-256 obligatorio; las del registro MCP consultan los metadatos npm oficiales, descargan el tarball de `registry.npmjs.org`, verifican su integridad **SHA-512** (y `shasum` SHA-1 si existe), guardan el SHA-256 y solo entonces escriben el manifiesto con `npx --yes paquete@versión` y las variables de entorno requeridas. Los paquetes con argumentos obligatorios o no-npm se omiten en vez de ofrecer un botón roto. Se puede quitar una extensión instalada y `team extensions search|install` usa la misma búsqueda/resolución online.
+- **Catálogo inicial publicado en JETs**: `jet/clock`, `jet/system-info` y `jet/git-info`, servidores MCP stdio reales en Node.js sin dependencias.
+
+### Landing, documentación y verificación
+
+- Landing y documentación actualizadas a 0.1.49, incluida la página de equipos con solicitud de acceso y la disponibilidad de Presupuesto.
+- Documentación técnica nueva: `docs/NAVEGADOR.md` (decisión Chromium+CDP frente a CEF) y `docs/EXTENSIONES.md` (índice, permisos, SHA-256 y referencias Open VSX).
+- Release local Linux y Windows (build Windows cross-compilada, sin Authenticode, pendiente de prueba nativa) en `release-0.1.49/publish/`, tag firmado `v0.1.49`.
+
 ## 0.1.48 — 2026-12-22
 
 ### Núcleo verificable y seguro (Fase 2)

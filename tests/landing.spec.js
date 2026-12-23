@@ -443,7 +443,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
       rel: 'noopener',
     },
   ]);
-  for (const fragment of ['JET 0.1.48', '.team/budget.db', '80 %', '100 %', 'team-sync', 'jet_budget', 'SQLite local']) {
+  for (const fragment of ['JET 0.1.49', '.team/budget.db', '80 %', '100 %', 'team-sync', 'jet_budget', 'SQLite local']) {
     expect(es.budget.text).toContain(fragment);
   }
   expect(es.budget.copyAria).toBe('Copiar comandos de Presupuesto de agentes');
@@ -515,7 +515,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     budgetCopyLabel: 'Copy',
     budgetVisibleSpanish: 0,
   });
-  for (const fragment of ['available in JET 0.1.48', '.team/budget.db', '80%', '100%', 'team-sync', 'jet_budget', 'local SQLite']) {
+  for (const fragment of ['available in JET 0.1.49', '.team/budget.db', '80%', '100%', 'team-sync', 'jet_budget', 'local SQLite']) {
     expect(en.budgetText).toContain(fragment);
   }
   await context.close();
@@ -764,11 +764,13 @@ test('tabs por teclado, copia y foco de bloques de código', async ({ page }, te
 test('detección de plataforma, descarga y pestaña de instalación por sistema', async ({ browser }) => {
   // La versión se lee del propio index: fijarla aquí la desincroniza en
   // cuanto se publica una release nueva.
-  const version = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8').match(/data-version="([^"]+)"/)?.[1];
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
+  const version = html.match(/data-version="([^"]+)"/)?.[1];
+  const windowsVersion = html.match(/data-windows-version="([^"]+)"/)?.[1] || version;
   expect(version).toBeTruthy();
   const cases = [
-    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: `jet-${version}-linux-x86_64.AppImage` },
-    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: `JET-Setup-${version}.exe` },
+    { name: 'linux', ua: 'Mozilla/5.0 (X11; Linux x86_64)', platform: 'Linux x86_64', touch: 0, file: `jet-${version}-linux-x86_64.AppImage`, query: version },
+    { name: 'windows', ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', platform: 'Win32', touch: 0, file: `JET-Setup-${windowsVersion}.exe`, query: windowsVersion },
     { name: 'android', ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8)', platform: 'Linux armv8l', touch: 5, file: null },
     { name: 'ipad-desktop', ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', touch: 5, file: null },
   ];
@@ -795,7 +797,7 @@ test('detección de plataforma, descarga y pestaña de instalación por sistema'
       })(),
     }));
     if (item.file) {
-      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}?v=${version}`);
+      expect(state.href, item.name).toBe(`https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/${item.file}?v=${item.query}`);
       expect(state.download, item.name).toBe(item.file);
       expect(state.heroHref, item.name).toBe(state.href);
       expect(state.selectedTab, item.name).toBe(item.name);
@@ -835,19 +837,34 @@ test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', a
   }
   await openLanding(page);
   const state = await page.evaluate(() => {
-    const version = document.documentElement.getAttribute('data-version');
-    const hrefs = [...document.querySelectorAll('a[href*="/downloads/"]')].map((a) => a.getAttribute('href'));
+    const html = document.documentElement;
+    const version = html.getAttribute('data-version');
+    const windowsVersion = html.getAttribute('data-windows-version') || version;
+    const links = [...document.querySelectorAll('a[href*="/downloads/"]')].map((anchor) => {
+      const href = anchor.getAttribute('href');
+      const windows = Boolean(
+        anchor.closest('[data-platform-card="windows"]')
+        || anchor.closest('#panel-windows')
+        || /JET-Setup-|windows-x86_64|jet-windows\./.test(href),
+      );
+      return { href, expected: windows ? windowsVersion : version };
+    });
     return {
       version,
-      count: hrefs.length,
-      wrongQuery: hrefs.filter((href) => !href.includes('?v=' + version)),
-      wrongFileVersion: hrefs
-        .map((href) => (href.match(/-(\d+\.\d+\.\d+)-/) || [])[1])
-        .filter((found) => found && found !== version),
+      windowsVersion,
+      count: links.length,
+      wrongQuery: links.filter(({ href, expected }) => !href.includes('?v=' + expected)),
+      wrongFileVersion: links
+        .map(({ href, expected }) => ({
+          found: (href.match(/(?:JET-Setup-|jet-|jet_|team-)(\d+\.\d+\.\d+)/) || [])[1],
+          expected,
+        }))
+        .filter(({ found, expected }) => found && found !== expected),
     };
   });
   if (expectedVersion) { expect(state.version).toBe(expectedVersion); }
   expect(state.version).toMatch(/^\d+\.\d+\.\d+$/);
+  expect(state.windowsVersion).toMatch(/^\d+\.\d+\.\d+$/);
   expect(state.count).toBeGreaterThan(5);
   expect(state.wrongQuery).toEqual([]);
   expect(state.wrongFileVersion).toEqual([]);
@@ -1353,10 +1370,10 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(80);
   await expect(page.locator('.soh-hero-meta')).toContainText('Presupuesto de agentes: disponible');
-  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['Disponible', 'Disponible en JET 0.1.48']);
+  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['Disponible', 'Disponible en JET 0.1.49']);
   await expect(page.locator('.soh-preview-caption')).toContainText('Mockup de Presupuesto de agentes con cifras de ejemplo');
-  await expect(page.locator('.soh-preview-caption')).toContainText('disponible en JET 0.1.48');
-  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Disponible en JET 0.1.48');
+  await expect(page.locator('.soh-preview-caption')).toContainText('disponible en JET 0.1.49');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Disponible en JET 0.1.49');
   await expect(page.locator('.soh-feature-disclaimer')).toContainText('ya está en la versión pública de JET');
   expect((await page.locator('.soh-metrics dt').allInnerTexts()).map((text) => text.toLowerCase())).toEqual(['hoy', 'tarea actual', 'restante del límite']);
   expect(await page.locator('.soh-metric-value').allInnerTexts()).toEqual(['$4.82', '$1.20', '$18.40']);
@@ -1436,14 +1453,14 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   expect(en.marker).toBe(true);
   expect(en.title).toBe('State of Harness | JET');
   expect(en.h1).toBe('State of Harness');
-  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.48']);
+  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.49']);
   expect(en.description).toContain('what agents spend');
   expect(en.ogLocale).toBe('en_US');
   expect(en.toggle).toBe('Switch language to Spanish');
-  expect(en.disclaimer).toContain('Available in JET 0.1.48');
+  expect(en.disclaimer).toContain('Available in JET 0.1.49');
   expect(en.disclaimer).toContain("in JET's public release");
   expect(en.caption).toContain('mockup with sample figures');
-  expect(en.caption).toContain('available in JET 0.1.48');
+  expect(en.caption).toContain('available in JET 0.1.49');
   expect(en.sources).toContain('December 20, 2026');
   for (const fragment of [
     'Agent Budget', 'Local metering', 'OpenCode', 'Claude Code', 'Codex', 'Cursor', 'SQLite',
