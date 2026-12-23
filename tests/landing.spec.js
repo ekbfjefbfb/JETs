@@ -1240,6 +1240,34 @@ test('el vídeo de cierre muestra el póster hasta que reproduce y se disuelve s
   await context.close();
 });
 
+test('equipos: bilingüe, formulario de solicitud y axe AA', async ({ page }) => {
+  await page.goto('/teams.html', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('#teams-title')).toContainText('Tu equipo entero');
+  await expect(page.locator('#solicitud-title')).toContainText('Solicita acceso');
+
+  await page.locator('input[name="company"]').fill('Acme');
+  await page.locator('input[name="name"]').fill('Ada');
+  await page.locator('input[name="email"]').fill('ada@example.com');
+  const mailto = await page.evaluate(() => window.__jetTeamsMailto(new FormData(document.querySelector('[data-teams-form]'))));
+  expect(mailto.startsWith('mailto:proyectosdenuevos@gmail.com?')).toBe(true);
+  const decoded = decodeURIComponent(mailto);
+  expect(decoded).toContain('JET equipos: Acme');
+  expect(decoded).toContain('ada@example.com');
+
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#teams-title')).toContainText('Your whole team');
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+
+  await page.addScriptTag({ path: axePath });
+  const results = await page.evaluate(async () => await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+  }));
+  expect(results.violations.map((violation) => ({ id: violation.id, nodes: violation.nodes.map((node) => node.target) }))).toEqual([]);
+});
+
 test('axe WCAG 2.1 AA sin violaciones', async ({ browser }) => {
   test.setTimeout(120_000);
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 1000 }]) {

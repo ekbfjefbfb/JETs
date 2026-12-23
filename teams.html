@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>JET para equipos</title>
+  <meta name="description" content="JET para equipos: asientos, licencias, SSO, facturación y soporte prioritario. El portal administra el contrato, no tu código." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:site_name" content="JET" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="JET para equipos" />
+  <meta property="og:description" content="Asientos, SSO, facturación y onboarding 1:1. Piloto privado para equipos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jets-f5zj.onrender.com/teams.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://jets-f5zj.onrender.com/teams.html" />
+  <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var lang = null;
+      try { lang = window.localStorage.getItem("jet-lang"); } catch (_) {}
+      if (lang !== "es" && lang !== "en") {
+        var first = "";
+        try {
+          first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+        } catch (_) {}
+        lang = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+  <style>
+    /* Teams page: dark like the site, one blue accent, no hairlines. */
+
+    .teams-hero {
+      text-align: left;
+      padding-top: clamp(56px, 7vh, 88px);
+      padding-bottom: clamp(40px, 5vw, 64px);
+    }
+    .teams-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .teams-hero .hero-copy { max-width: none; margin: 0; }
+    .teams-hero h1 {
+      margin: 0 0 18px;
+      max-width: 16ch;
+      font-size: clamp(34px, 4.6vw, 58px);
+    }
+    .teams-hero .lede { max-width: 48ch; margin: 0 0 26px; }
+    .teams-hero .hero-actions { justify-content: flex-start; }
+
+    .teams-card {
+      padding: clamp(22px, 2.6vw, 30px);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #17171a 0%, #101012 100%);
+      box-shadow:
+        0 36px 90px -52px rgba(0, 0, 0, 0.95),
+        0 0 90px -50px rgba(41, 151, 255, 0.5);
+    }
+    .teams-card-kicker {
+      margin: 0 0 8px;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .teams-card-title {
+      margin: 0 0 16px;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .teams-card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .teams-card li {
+      color: #d2d2d7;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .teams-card-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .teams-section {
+      padding-left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+      padding-right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+      padding-top: clamp(64px, 7vw, 92px);
+      padding-bottom: clamp(64px, 7vw, 92px);
+    }
+    .teams-section.product { background: var(--bg-alt); }
+    .teams-section:not(.product) { background: var(--bg); }
+
+    .teams-head {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      text-align: left;
+    }
+    .teams-head h2 { font-size: clamp(28px, 3.4vw, 44px); }
+    .teams-head .section-lede { margin: 0; text-align: left; }
+    .teams-kicker {
+      margin: 0 0 10px;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .teams-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    .teams-item {
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: #101012;
+      transition: background 260ms var(--ease-out);
+    }
+    .teams-item:hover { background: #17171a; }
+    .teams-item h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .teams-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .teams-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    .teams-step {
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: #161617;
+    }
+    .teams-step-num {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--link);
+      font-size: 26px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .teams-step h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .teams-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .teams-faq {
+      display: grid;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .teams-faq details {
+      border-radius: 16px;
+      background: #101012;
+      transition: background 260ms var(--ease-out);
+    }
+    .teams-faq details:hover { background: #17171a; }
+    .teams-faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 8px 22px;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+    }
+    .teams-faq summary::-webkit-details-marker { display: none; }
+    .teams-faq summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--link);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 220ms var(--ease-out);
+    }
+    .teams-faq details[open] summary::after { transform: rotate(45deg); }
+    .teams-faq summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 16px;
+    }
+    .teams-faq details > p {
+      max-width: 68ch;
+      margin: 0;
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .teams-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: 24px;
+      background: #101012;
+    }
+    .teams-field {
+      display: grid;
+      gap: 7px;
+      color: #d2d2d7;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .teams-field-wide { grid-column: 1 / -1; }
+    .teams-field input,
+    .teams-field select,
+    .teams-field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #1d1d1f;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      transition: background 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+    .teams-field textarea { min-height: 120px; resize: vertical; }
+    .teams-field input:hover,
+    .teams-field select:hover,
+    .teams-field textarea:hover { background: #242426; }
+    .teams-field input:focus-visible,
+    .teams-field select:focus-visible,
+    .teams-field textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .teams-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .teams-form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .teams-form-feedback:not(:empty) {
+      margin: 0;
+      color: var(--link);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .teams-hero-grid { grid-template-columns: 1fr; }
+      .teams-hero-grid > * { min-width: 0; }
+      .teams-hero h1 { max-width: none; }
+      .teams-steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .site-nav .nav-wide,
+      .site-nav .nav-optional { display: none; }
+    }
+    @media (max-width: 640px) {
+      .teams-grid,
+      .teams-form { grid-template-columns: 1fr; }
+      .teams-item,
+      .teams-step { padding: 22px; }
+      .teams-faq summary { padding: 8px 18px; }
+      .teams-faq details > p { padding: 0 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-head">
+    <a class="brand" href="index.html" aria-label="JET, inicio" data-aria-es="JET, inicio" data-aria-en="JET, home">
+      <img src="assets/jet.svg" width="28" height="28" alt="" />
+      <span>JET</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal" data-aria-es="Principal" data-aria-en="Main">
+      <a class="nav-wide" href="index.html#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
+      <a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+      <a href="teams.html" aria-current="page"><span data-lang="es">Equipos</span><span data-lang="en">Teams</span></a>
+      <a class="nav-optional" href="trust.html"><span data-lang="es">Confianza</span><span data-lang="en">Trust</span></a>
+      <a class="nav-optional" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a class="head-cta" href="#solicitud"><span data-lang="es">Solicitar acceso</span><span data-lang="en">Request access</span></a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero teams-hero" aria-labelledby="teams-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="teams-hero-grid">
+        <div class="hero-copy teams-copy">
+          <p class="eyebrow hero-eyebrow"><span data-lang="es">JET para equipos</span><span data-lang="en">JET for teams</span></p>
+          <h1 id="teams-title"><span data-lang="es">Tu equipo entero, con los agentes bajo control</span><span data-lang="en">Your whole team, with agents under control</span></h1>
+          <p class="lede">
+            <span data-lang="es">Asientos, licencias, SSO, facturación y soporte en un solo contrato. El portal administra el contrato, no tu trabajo: el código y las tareas no salen de vuestras máquinas.</span>
+            <span data-lang="en">Seats, licenses, SSO, billing, and support in one contract. The portal manages the contract, not your work: code and tasks never leave your machines.</span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solicitud"><span data-lang="es">Solicita acceso</span><span data-lang="en">Request access</span></a>
+            <a class="btn btn-ghost" href="#incluye"><span data-lang="es">Ver lo que incluye</span><span data-lang="en">See what's included</span></a>
+          </div>
+        </div>
+        <aside class="teams-card" aria-label="Piloto privado">
+          <p class="teams-card-kicker"><span data-lang="es">Piloto privado</span><span data-lang="en">Private pilot</span></p>
+          <p class="teams-card-title"><span data-lang="es">Entramos contigo, no te mandamos un PDF</span><span data-lang="en">We join you, we don't send a PDF</span></p>
+          <ul>
+            <li><span data-lang="es">Onboarding 1:1 con el equipo que construye JET.</span><span data-lang="en">1:1 onboarding with the team that builds JET.</span></li>
+            <li><span data-lang="es">Plazas limitadas por capacidad de onboarding, no por marketing.</span><span data-lang="en">Limited by onboarding capacity, not by marketing.</span></li>
+            <li><span data-lang="es">Linux y Windows. Los binarios se verifican con firma GPG.</span><span data-lang="en">Linux and Windows. Binaries are verified with GPG signatures.</span></li>
+          </ul>
+          <p class="teams-card-note"><span data-lang="es">Sin contadores de cuenta atrás. Si está lleno, te damos fecha.</span><span data-lang="en">No countdown timers. If it's full, we give you a date.</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── QUÉ INCLUYE ─────────────────────── -->
+    <section class="product teams-section" id="incluye" aria-labelledby="incluye-title">
+      <header class="section-head teams-head">
+        <p class="teams-kicker"><span data-lang="es">Qué incluye</span><span data-lang="en">What's included</span></p>
+        <h2 id="incluye-title"><span data-lang="es">Lo que un equipo necesita de verdad</span><span data-lang="en">What a team actually needs</span></h2>
+        <p class="section-lede"><span data-lang="es">Ni una consola más: el contrato y el soporte en un sitio</span><span data-lang="en">Not another console: the contract and support in one place</span></p>
+      </header>
+      <ul class="teams-grid">
+        <li class="teams-item">
+          <h3><span data-lang="es">Asientos y licencias</span><span data-lang="en">Seats and licenses</span></h3>
+          <p><span data-lang="es">Una licencia por persona, actualizaciones incluidas y descarga firmada de cada versión.</span><span data-lang="en">One license per person, updates included, and a signed download for every release.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">SSO y control de acceso</span><span data-lang="en">SSO and access control</span></h3>
+          <p><span data-lang="es">GitHub OAuth hoy; SSO, roles y auditoría cuando tu IT lo pida.</span><span data-lang="en">GitHub OAuth today; SSO, roles, and audit when your IT asks for them.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">Facturación seria</span><span data-lang="en">Serious billing</span></h3>
+          <p><span data-lang="es">Factura anual, orden de compra y DPA. Precio por escrito antes del piloto.</span><span data-lang="en">Annual invoice, purchase order, and DPA. Price in writing before the pilot.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">Soporte prioritario</span><span data-lang="en">Priority support</span></h3>
+          <p><span data-lang="es">Canal directo con quien construye JET, no un ticket que rebota.</span><span data-lang="en">A direct channel to the people building JET, not a ticket that bounces.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">Onboarding 1:1</span><span data-lang="en">1:1 onboarding</span></h3>
+          <p><span data-lang="es">Instalamos, conectamos vuestros agentes y dejamos al equipo corriendo.</span><span data-lang="en">We install, connect your agents, and leave the team running.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">Privacidad local-first</span><span data-lang="en">Local-first privacy</span></h3>
+          <p><span data-lang="es">El portal no ve tu código, tus tareas ni tus chats. Solo licencias y facturas.</span><span data-lang="en">The portal never sees your code, tasks, or chats. Only licenses and invoices.</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ─────────────────────── CÓMO FUNCIONA ─────────────────────── -->
+    <section class="teams-section" id="como" aria-labelledby="como-title">
+      <header class="section-head teams-head">
+        <p class="teams-kicker"><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></p>
+        <h2 id="como-title"><span data-lang="es">De la solicitud al equipo corriendo</span><span data-lang="en">From request to team running</span></h2>
+        <p class="section-lede"><span data-lang="es">Tres pasos, sin humo</span><span data-lang="en">Three steps, no smoke</span></p>
+      </header>
+      <ol class="teams-steps">
+        <li class="teams-step">
+          <span class="teams-step-num" aria-hidden="true">1</span>
+          <h3><span data-lang="es">Solicita acceso</span><span data-lang="en">Request access</span></h3>
+          <p><span data-lang="es">Cuéntanos tamaño del equipo y qué agentes usáis. Respondemos con fecha o con un no.</span><span data-lang="en">Tell us your team size and which agents you use. We answer with a date or a no.</span></p>
+        </li>
+        <li class="teams-step">
+          <span class="teams-step-num" aria-hidden="true">2</span>
+          <h3><span data-lang="es">Piloto corto</span><span data-lang="en">Short pilot</span></h3>
+          <p><span data-lang="es">Probáis JET con vuestros repositorios y medimos si ahorra tiempo de verdad.</span><span data-lang="en">You try JET on your repositories and we measure whether it really saves time.</span></p>
+        </li>
+        <li class="teams-step">
+          <span class="teams-step-num" aria-hidden="true">3</span>
+          <h3><span data-lang="es">Contrato y despliegue</span><span data-lang="en">Contract and rollout</span></h3>
+          <p><span data-lang="es">Asientos, soporte y facturación. Sin sorpresas ni letra pequeña.</span><span data-lang="en">Seats, support, and billing. No surprises, no fine print.</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ─────────────────────── PREGUNTAS ─────────────────────── -->
+    <section class="product teams-section" id="preguntas" aria-labelledby="preguntas-title">
+      <header class="section-head teams-head">
+        <p class="teams-kicker"><span data-lang="es">Antes de escribir</span><span data-lang="en">Before you write</span></p>
+        <h2 id="preguntas-title"><span data-lang="es">Lo que se pregunta siempre</span><span data-lang="en">What everyone asks</span></h2>
+        <p class="section-lede"><span data-lang="es">Respuestas cortas, también las incómodas</span><span data-lang="en">Short answers, including the uncomfortable ones</span></p>
+      </header>
+      <div class="teams-faq">
+        <details>
+          <summary><span data-lang="es">¿Cuánto cuesta?</span><span data-lang="en">How much does it cost?</span></summary>
+          <p><span data-lang="es">Depende de asientos y soporte. Te pasamos el precio por escrito después del piloto: por asiento, con factura anual. Sin tarjeta ni contador de cuenta atrás.</span><span data-lang="en">It depends on seats and support. You get the price in writing after the pilot: per seat, with an annual invoice. No card, no countdown.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Veis nuestro código?</span><span data-lang="en">Do you see our code?</span></summary>
+          <p><span data-lang="es">No. El portal gestiona licencias, asientos y facturas. JET trabaja en local y no envía tu código ni tus tareas a ningún servidor.</span><span data-lang="en">No. The portal manages licenses, seats, and invoices. JET works locally and never sends your code or tasks to a server.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Podemos usar SSO?</span><span data-lang="en">Can we use SSO?</span></summary>
+          <p><span data-lang="es">GitHub OAuth hoy. SSO llega en la siguiente fase, cuando un cliente lo pida de verdad. Preferimos decirlo que prometerlo.</span><span data-lang="en">GitHub OAuth today. SSO comes in the next phase, when a customer really needs it. We'd rather say it than promise it.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Qué necesitáis para empezar?</span><span data-lang="en">What do you need to start?</span></summary>
+          <p><span data-lang="es">Un repositorio, un equipo y ganas de medir. Linux o Windows.</span><span data-lang="en">A repository, a team, and the will to measure. Linux or Windows.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Hay plazas?</span><span data-lang="en">Are there slots?</span></summary>
+          <p><span data-lang="es">El piloto se limita por capacidad de onboarding, no por marketing. Si está lleno, te avisamos y te damos fecha.</span><span data-lang="en">The pilot is limited by onboarding capacity, not marketing. If it's full, we tell you and give you a date.</span></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ─────────────────────── SOLICITUD ─────────────────────── -->
+    <section class="teams-section" id="solicitud" aria-labelledby="solicitud-title">
+      <header class="section-head teams-head">
+        <p class="teams-kicker"><span data-lang="es">Solicitud</span><span data-lang="en">Application</span></p>
+        <h2 id="solicitud-title"><span data-lang="es">Solicita acceso</span><span data-lang="en">Request access</span></h2>
+        <p class="section-lede"><span data-lang="es">Preparamos el correo con tus datos; tú lo envías.</span><span data-lang="en">We prepare the email with your details; you send it.</span></p>
+      </header>
+      <form class="teams-form" data-teams-form action="mailto:proyectosdenuevos@gmail.com" method="post" enctype="text/plain">
+        <label class="teams-field"><span data-lang="es">Empresa</span><span data-lang="en">Company</span>
+          <input name="company" type="text" autocomplete="organization" required />
+        </label>
+        <label class="teams-field"><span data-lang="es">Tu nombre</span><span data-lang="en">Your name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label class="teams-field"><span data-lang="es">Correo</span><span data-lang="en">Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label class="teams-field"><span data-lang="es">Developers</span><span data-lang="en">Developers</span>
+          <select name="size">
+            <option value="1-5">1 a 5 / 1 to 5</option>
+            <option value="6-20">6 a 20 / 6 to 20</option>
+            <option value="21-50">21 a 50 / 21 to 50</option>
+            <option value="50+">Más de 50 / 50+</option>
+          </select>
+        </label>
+        <label class="teams-field teams-field-wide"><span data-lang="es">¿Qué necesitáis?</span><span data-lang="en">What do you need?</span>
+          <textarea name="needs" rows="4"></textarea>
+        </label>
+        <div class="teams-form-actions">
+          <button class="btn btn-primary" type="submit"><span data-lang="es">Preparar correo</span><span data-lang="en">Prepare email</span></button>
+          <p class="teams-form-note"><span data-lang="es">Nada sale de tu navegador hasta que envíes el correo.</span><span data-lang="en">Nothing leaves your browser until you send the email.</span></p>
+        </div>
+        <p class="teams-form-feedback" data-form-feedback role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <img src="assets/jet.svg" width="22" height="22" alt="" />
+      <span><span data-lang="es">JET equipo y terminal</span><span data-lang="en">JET team and terminal</span></span>
+    </div>
+    <nav class="foot-nav" aria-label="Pie" data-aria-es="Pie" data-aria-en="Footer">
+      <a href="mailto:proyectosdenuevos@gmail.com"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a href="state-of-harness.html">State of Harness</a>
+      <a href="trust.html"><span data-lang="es">Confianza</span><span data-lang="en">Trust</span></a>
+      <a href="teams.html" aria-current="page"><span data-lang="es">Equipos</span><span data-lang="en">Teams</span></a>
+      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener"><span data-lang="es">Licencia MPL-2.0</span><span data-lang="en">MPL-2.0 License</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector("[data-lang-toggle]");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var next = document.documentElement.lang === "es" ? "en" : "es";
+          document.documentElement.lang = next;
+          try { window.localStorage.setItem("jet-lang", next); } catch (_) {}
+          toggle.setAttribute("aria-label", next === "es" ? "Cambiar idioma a inglés" : "Switch language to Spanish");
+        });
+      }
+
+      function buildTeamsMailto(data) {
+        var value = function (name) { return String(data.get(name) || "").trim(); };
+        var subject = "JET equipos: " + (value("company") || value("name"));
+        var body = [
+          "Empresa / Company: " + value("company"),
+          "Nombre / Name: " + value("name"),
+          "Correo / Email: " + value("email"),
+          "Developers: " + value("size"),
+          "",
+          "Necesidad / Needs:",
+          value("needs"),
+        ].join("\n");
+        return "mailto:proyectosdenuevos@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      }
+      window.__jetTeamsMailto = buildTeamsMailto;
+
+      var form = document.querySelector("[data-teams-form]");
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var lang = document.documentElement.lang;
+          window.location.href = buildTeamsMailto(new FormData(form));
+          var feedback = form.querySelector("[data-form-feedback]");
+          if (feedback) {
+            feedback.textContent = lang === "es"
+              ? "Se ha abierto tu aplicación de correo. Envía el mensaje para terminar."
+              : "Your email app is open. Send the message to finish.";
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
