@@ -1276,9 +1276,8 @@ test('equipos: bilingüe, formulario de solicitud y axe AA', async ({ page }) =>
   await page.locator('[data-copy-text="proyectosdenuevos@gmail.com"]').click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('proyectosdenuevos@gmail.com');
   await expect(page.locator('[data-copy-text="proyectosdenuevos@gmail.com"]')).toContainText('Copiado');
-  await page.locator('[data-copy-text="+504 9724 7740"]').click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('+504 9724 7740');
   await expect(page.locator('.teams-contact a[href="https://wa.me/50497247740"]')).toBeVisible();
+  await expect(page.locator('.teams-contact')).not.toContainText('9724');
 
   await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

@@ -331,7 +331,21 @@
       color: var(--link);
       text-underline-offset: 3px;
     }
-    .teams-copy {
+    .teams-contact a.teams-wa {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: rgba(41, 151, 255, 0.14);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 200ms var(--ease-out);
+    }
+    .teams-contact a.teams-wa:hover { background: rgba(41, 151, 255, 0.24); }
+    .teams-contact a.teams-wa:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .teams-copy-btn {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
@@ -346,8 +360,8 @@
       cursor: pointer;
       transition: background 200ms var(--ease-out);
     }
-    .teams-copy:hover { background: #2a2a2c; }
-    .teams-copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .teams-copy-btn:hover { background: #2a2a2c; }
+    .teams-copy-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     .teams-form-feedback:not(:empty) {
       margin: 0;
       color: var(--link);
@@ -553,16 +567,13 @@
         <p class="teams-contact-row">
           <span class="teams-contact-label">Gmail</span>
           <a href="mailto:proyectosdenuevos@gmail.com">proyectosdenuevos@gmail.com</a>
-          <button class="teams-copy" type="button" data-copy-text="proyectosdenuevos@gmail.com">
+          <button class="teams-copy-btn" type="button" data-copy-text="proyectosdenuevos@gmail.com">
             <span data-lang="es">Copiar</span><span data-lang="en">Copy</span>
           </button>
         </p>
         <p class="teams-contact-row">
           <span class="teams-contact-label">WhatsApp</span>
-          <a href="https://wa.me/50497247740" target="_blank" rel="noopener">+504 9724 7740</a>
-          <button class="teams-copy" type="button" data-copy-text="+504 9724 7740">
-            <span data-lang="es">Copiar</span><span data-lang="en">Copy</span>
-          </button>
+          <a class="teams-wa" href="https://wa.me/50497247740" target="_blank" rel="noopener"><span data-lang="es">Abrir WhatsApp</span><span data-lang="en">Open WhatsApp</span></a>
         </p>
       </div>
     </section>
