@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.50 — 2026-12-23
+
+### Extensiones VSIX (Open VSX)
+
+- **Mercado Open VSX**: búsqueda en vivo en `open-vsx.org` (incluye populares con búsqueda vacía) junto a JETs y el registro MCP; tarjetas con origen `Open VSX · VSIX`.
+- **Instalación VSIX automatizada**: descarga del `.vsix` real por https, verificación SHA-256 con el checksum publicado por Open VSX, extracción segura (sin traversal ni symlinks), validación de `extension/package.json`, guardado del `.vsix` y del árbol extraído, y resolución automática de `extensionDependencies`/`extensionPack` desde Open VSX con límites y detección de ciclos.
+- **Límite honesto**: el `.vsix` se instala y verifica, pero la ejecución de código VS Code requiere un extension host (fase siguiente); la UI lo indica.
+- **UI sobria**: tarjetas y buscador sin bordes ni líneas decorativas, metadatos como texto plano, botones tonales/ghost (`Instalar`, `Quitar`, `Reintentar`) en vez de píldoras blancas llamativas.
+- **Navegador estable para IA y usuario**: Chromium nace fuera de pantalla hasta ser reparentado (sin parpadeo), la app sondea sesiones efímeras aunque esté inactiva para que la IA abra frontends/web locales automáticamente, y se eliminan líneas decorativas de la barra.
+- **GitHub open source**: fuente `github:owner/repo` que instala el `.vsix` del último release verificando el `digest` SHA-256 de la API de GitHub; probado con `VSCodeVim/Vim`. Graphy (`rosshhun/graphy`) añadido al catálogo JETs como MCP (`graphy serve --watch .`) y receta de OpenUI (web local en el navegador interno).
+- **Iconos sobrios**: se conserva la línea divisoria original del rail; se eliminan los indicadores de puntos de los iconos y el color de acento (blanco/gris neutro).
+- **Extensiones MCP conectadas al runtime**: al conectar el proyecto o instalar/eliminar una extensión, las MCP instaladas se registran automáticamente en `.mcp.json`, `opencode.json`, Cursor, Gemini, Devin, Codex y VS Code/Copilot con nombre `jet-ext-*`, rutas de artefacto absolutas y poda al desinstalar.
+- **Enjambre de agentes**: acción «Lanzar enjambre» en el menú Agentes que toma hasta 3 tareas abiertas propias priorizadas y lanza agentes de IA en paralelo en sus worktrees.
+
 ## 0.1.49 — 2026-12-22
 
 ### Navegador nativo en el panel derecho
