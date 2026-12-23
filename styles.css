@@ -1630,8 +1630,7 @@ section {
 }
 
 @media (max-width: 900px) {
-  .site-nav .nav-harness,
-  .site-nav .nav-trust { display: none; }
+  .site-nav .nav-harness { display: none; }
 }
 
 @media (max-width: 700px) {
@@ -1648,7 +1647,8 @@ section {
   .download-card-tag { font-size: 12px; }
 
   /* En pantallas estrechas quedan Instalar, Documentación y Descargar. */
-  .site-nav .nav-how { display: none; }
+  .site-nav .nav-how,
+  .site-nav .nav-trust { display: none; }
 
   body { font-size: 16px; }
   .site-head { padding-top: 3px; padding-bottom: 3px; }
