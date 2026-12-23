@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="dark" />
   <title>Why trust JET</title>
   <meta name="description" content="JET can be verified: auditable MPL-2.0 code, GPG-signed releases, SHA-256 sums, no server or telemetry. What we guarantee and what we don't." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Why trust JET" />
@@ -20,51 +20,411 @@
   <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Light theme scoped to this page: the theme tokens flip to an Apple-style
-       light palette without editing the shared dark stylesheet. */
-    :root {
-      color-scheme: light;
-      --bg: #ffffff;
-      --bg-alt: #f5f5f7;
-      --bg-deep: #ffffff;
-      --surface: #ffffff;
-      --surface-card: #f5f5f7;
-      --surface-2: #e8e8ed;
-      --raised: #ffffff;
-      --menu: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --dim: #424245;
-      --faint: #86868b;
-      --line: #d2d2d7;
-      --line-soft: rgba(0, 0, 0, 0.08);
-      --line-strong: #c7c7cc;
-      --border-strong: #c7c7cc;
-      --accent: #1f9d44;
-      --accent-hover: #178a3a;
-      --accent-active: #137a32;
-      --link: #1a7f37;
-      --link-hover: #146c2e;
-      --link-active: #0f5a26;
-      --focus: #1a7f37;
-      --on-dark: #1d1d1f;
-      --on-dark-muted: #6e6e73;
+    /* Trust page: dark like the rest of the site, one blue accent, no hairlines. */
+
+    .trust-hero {
+      text-align: left;
+      padding-top: clamp(56px, 7vh, 88px);
+      padding-bottom: clamp(40px, 5vw, 64px);
     }
-    .site-head {
-      background: rgba(255, 255, 255, 0.8);
-      border-bottom-color: var(--line-soft);
+    .trust-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
     }
-    .hero-glow {
-      opacity: 1;
-      background:
-        radial-gradient(64% 46% at 50% 0%, rgba(31, 157, 68, 0.1) 0%, rgba(31, 157, 68, 0.04) 42%, rgba(255, 255, 255, 0) 72%),
-        linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    .trust-hero .hero-copy { max-width: none; margin: 0; }
+    .trust-hero h1 {
+      margin: 0 0 18px;
+      max-width: none;
+      font-size: clamp(34px, 4.6vw, 58px);
     }
-    .site-foot { background: var(--bg-alt); color: var(--text); }
-    /* Narrow screens: hide secondary links so the nav never overflows
-       (this page must work without JS). */
+    .trust-hero .lede { max-width: 48ch; margin: 0 0 26px; }
+    .trust-hero .hero-actions { justify-content: flex-start; }
+    .trust-hero-grid > *,
+    .trust-verify > *,
+    .trust-repro > * { min-width: 0; }
+
+    .trust-card {
+      padding: clamp(22px, 2.6vw, 30px);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #17171a 0%, #101012 100%);
+      box-shadow:
+        0 36px 90px -52px rgba(0, 0, 0, 0.95),
+        0 0 90px -50px rgba(41, 151, 255, 0.5);
+    }
+    .trust-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+    .trust-card-kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .trust-card-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(41, 151, 255, 0.14);
+      color: var(--link);
+      font-family: "Geist Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .trust-fingerprint {
+      display: block;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #0a0a0c;
+      color: #d2d2d7;
+      font-family: "Geist Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
+    .trust-card-row {
+      display: grid;
+      gap: 3px;
+      margin-top: 16px;
+    }
+    .trust-card-row span {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .trust-card-row code {
+      color: var(--text);
+      font-family: "Geist Mono", monospace;
+      font-size: 12.5px;
+      overflow-wrap: anywhere;
+    }
+    .trust-card-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 12px;
+      color: var(--link);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .trust-card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .trust-jump {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(24px, 3vw, 40px);
+    }
+    .trust-jump a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #161617;
+      color: #d2d2d7;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 220ms var(--ease-out), color 220ms var(--ease-out);
+    }
+    .trust-jump a:hover { background: #1d1d1f; color: var(--text); }
+
+    .trust-section {
+      padding-left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+      padding-right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+      padding-top: clamp(64px, 7vw, 92px);
+      padding-bottom: clamp(64px, 7vw, 92px);
+    }
+    .trust-section.product { background: var(--bg-alt); }
+    .trust-section:not(.product) { background: var(--bg); }
+
+    .trust-head {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      text-align: left;
+    }
+    .trust-head h2 { font-size: clamp(28px, 3.4vw, 44px); }
+    .trust-head .section-lede { margin: 0; text-align: left; }
+    .trust-kicker {
+      margin: 0 0 10px;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .trust-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    .trust-item {
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: #101012;
+      transition: background 260ms var(--ease-out);
+    }
+    .trust-item:hover { background: #17171a; }
+    .trust-item h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .trust-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .trust-item code { color: #d2d2d7; font-family: "Geist Mono", monospace; font-size: 13px; }
+
+    .trust-verify {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: clamp(28px, 4vw, 48px);
+      align-items: start;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .trust-steps {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+    }
+    .trust-steps li {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .trust-step-num {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(41, 151, 255, 0.14);
+      color: var(--link);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .trust-steps h3 {
+      margin: 2px 0 4px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .trust-steps p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .trust-steps code { color: #d2d2d7; font-family: "Geist Mono", monospace; font-size: 13px; }
+
+    .trust-terminal {
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: #0b0b0d;
+      box-shadow: 0 30px 80px -50px rgba(0, 0, 0, 0.95);
+    }
+    .trust-terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .trust-terminal-head span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .trust-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #1d1d1f;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms var(--ease-out);
+    }
+    .trust-copy-btn:hover { background: #2a2a2c; }
+    .trust-copy-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .trust-terminal pre {
+      margin: 14px 0 0;
+      overflow-x: auto;
+      color: #f5f5f7;
+      font-family: "Geist Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.8;
+      white-space: pre;
+    }
+    .trust-terminal pre .cmd { color: #f5f5f7; }
+    .trust-terminal pre .flag { color: var(--link); }
+    .trust-terminal-note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .trust-limits {
+      display: grid;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0;
+    }
+    .trust-limits details {
+      border-radius: 16px;
+      background: #101012;
+      transition: background 260ms var(--ease-out);
+    }
+    .trust-limits details:hover { background: #17171a; }
+    .trust-limits summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 8px 22px;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+    }
+    .trust-limits summary::-webkit-details-marker { display: none; }
+    .trust-limits summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      color: var(--link);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .trust-limits details[open] summary::after { content: "−"; }
+    .trust-limits summary:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 16px;
+    }
+    .trust-limits details > p {
+      max-width: 68ch;
+      margin: 0;
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .trust-repro {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .trust-repro article {
+      padding: 26px 28px;
+      border-radius: 20px;
+      background: #161617;
+    }
+    .trust-repro h3 {
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .trust-repro p,
+    .trust-repro li {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .trust-repro p { margin: 0; }
+    .trust-repro ul { margin: 0; padding-left: 18px; }
+    .trust-repro li + li { margin-top: 6px; }
+    .trust-repro code { color: #d2d2d7; font-family: "Geist Mono", monospace; font-size: 13px; }
+    .trust-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .trust-chips span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(41, 151, 255, 0.12);
+      color: var(--link);
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+    }
+    .trust-source {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .trust-source a { color: var(--link); text-underline-offset: 3px; }
+
+    .trust-final .final-cta-copy { max-width: 720px; }
+
+    @media (max-width: 900px) {
+      .trust-hero-grid,
+      .trust-verify,
+      .trust-repro { grid-template-columns: 1fr; }
+      .trust-hero { text-align: left; }
+      .trust-hero h1 { max-width: none; }
+    }
     @media (max-width: 700px) {
       .site-nav .nav-wide { display: none; }
+    }
+    @media (max-width: 640px) {
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { padding: 22px; }
+      .trust-item h3 { font-size: 17px; }
+      .trust-jump { justify-content: flex-start; }
+      .trust-jump a { padding: 0 14px; }
+      .trust-terminal { padding: 18px; }
+      .trust-limits summary { padding: 8px 18px; }
+      .trust-limits details > p { padding: 0 18px 18px; }
     }
   </style>
 </head>
@@ -79,6 +439,7 @@
       <a class="nav-wide" href="index.html#producto">How it works</a>
       <a class="nav-wide" href="index.html#instalar">Install</a>
       <a href="docs.html">Documentation</a>
+      <a href="trust.html" aria-current="page">Trust</a>
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a class="head-cta" href="index.html#descargar">Download</a>
     </nav>
@@ -87,86 +448,149 @@
   <main id="main" tabindex="-1">
 
     <!-- ───────────────────────── HERO ───────────────────────── -->
-    <section class="hero" aria-labelledby="trust-title">
+    <section class="hero trust-hero" aria-labelledby="trust-title">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">Verifiable trust · MPL-2.0</p>
-        <h1 id="trust-title">Don't trust us: verify us</h1>
-        <p class="lede">
-          Every binary can be checked against its SHA-256 sum and its GPG signature,
-          and the code is public. There is no JET server and no telemetry that can see
-          you: your data stays on your disk and in your Git repository.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
-          <a class="btn btn-ghost" href="#verify">See how to verify</a>
+      <div class="trust-hero-grid">
+        <div class="hero-copy trust-copy">
+          <p class="eyebrow hero-eyebrow">Verifiable trust, MPL-2.0</p>
+          <h1 id="trust-title">Don't trust us:<br />verify us</h1>
+          <p class="lede">
+            Every binary can be checked against its SHA-256 sum and its GPG signature,
+            and the code is public. There is no JET server and no telemetry that can see
+            you: your data stays on your disk and in your Git repository.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
+            <a class="btn btn-ghost" href="#verify">See how to verify</a>
+          </div>
         </div>
+        <aside class="trust-card" aria-label="Release verification">
+          <div class="trust-card-head">
+            <p class="trust-card-kicker">Official signing key</p>
+            <span class="trust-card-badge">GPG</span>
+          </div>
+          <code class="trust-fingerprint">6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code>
+          <div class="trust-card-row">
+            <span>Compare it through a second channel</span>
+            <code>README, SECURITY.md or this page</code>
+          </div>
+          <div class="trust-card-row">
+            <span>Then check the signature and the sums</span>
+            <code>gpg --verify, sha256sum -c</code>
+          </div>
+          <a class="trust-card-link" href="#verify">Full verification steps</a>
+        </aside>
       </div>
     </section>
 
+    <nav class="trust-jump" aria-label="On this page">
+      <a href="#guarantees">Guarantees</a>
+      <a href="#verify">Verify a binary</a>
+      <a href="#limits">Limits</a>
+      <a href="#reproducibility">Reproducibility</a>
+    </nav>
+
     <!-- ─────────────────────── GUARANTEES ─────────────────────── -->
-    <section class="product" id="guarantees" aria-labelledby="guarantees-title">
-      <header class="section-head">
+    <section class="product trust-section" id="guarantees" aria-labelledby="guarantees-title">
+      <header class="section-head trust-head">
+        <p class="trust-kicker">What holds</p>
         <h2 id="guarantees-title">What JET guarantees</h2>
         <p class="section-lede">Concrete commitments you can check in the repository</p>
       </header>
-      <div class="faq-list">
-        <details open>
-          <summary>Local-first: no JET server, no telemetry</summary>
-          <p>The app talks to your disk and your Git repository. There is no JET backend receiving your work, and no analytics are sent. GitHub only comes into play if you connect your account.</p>
-        </details>
-        <details open>
-          <summary>Auditable code</summary>
+      <ul class="trust-grid">
+        <li class="trust-item">
+          <h3>Local-first</h3>
+          <p>No JET server and no telemetry. The app talks to your disk and your Git repository; GitHub only comes into play if you connect your account.</p>
+        </li>
+        <li class="trust-item">
+          <h3>Auditable code</h3>
           <p>The core is MPL-2.0 and dependencies are pinned in <code>Cargo.lock</code>. Every release publishes its SBOM so you can see exactly what gets compiled.</p>
-        </details>
-        <details open>
-          <summary>Signed releases</summary>
-          <p>Checksums are signed with GPG. Official fingerprint: <code>6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code>. Compare it through a second channel (README, SECURITY.md or this page), not just against the downloaded file.</p>
-        </details>
-        <details open>
-          <summary>Fail-closed installers</summary>
-          <p>On Linux and macOS the installer refuses to install anything if the signature doesn't validate. An artifact without a verified checksum never gets in.</p>
-        </details>
-        <details open>
-          <summary>Tokens never in the repository</summary>
+        </li>
+        <li class="trust-item">
+          <h3>Signed releases</h3>
+          <p>Checksums are signed with GPG. Compare the official fingerprint through a second channel, not just against the downloaded file.</p>
+        </li>
+        <li class="trust-item">
+          <h3>Fail-closed installers</h3>
+          <p>If the signature doesn't validate, the installer installs nothing. An artifact without a verified checksum never gets in.</p>
+        </li>
+        <li class="trust-item">
+          <h3>Tokens contained</h3>
           <p>Credentials go to the keyring or to a file with 0600 permissions. The Git helper only answers to <code>https://github.com</code>.</p>
-        </details>
-        <details open>
-          <summary>Irreversible decisions stay human</summary>
+        </li>
+        <li class="trust-item">
+          <h3>Humans decide</h3>
           <p>JET never auto-merges or auto-pushes: the agent prepares, the person decides.</p>
-        </details>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <!-- ─────────────────────── VERIFICATION ─────────────────────── -->
-    <section class="product" id="verify" aria-labelledby="verify-title">
-      <header class="section-head">
-        <h2 id="verify-title">Check a binary before running it</h2>
+    <section class="trust-section" id="verify" aria-labelledby="verify-title">
+      <header class="section-head trust-head">
+        <p class="trust-kicker">Before you run it</p>
+        <h2 id="verify-title">Check a binary</h2>
         <p class="section-lede">The same procedure we use ourselves, with no shortcuts</p>
       </header>
-      <div class="faq-list">
-        <ol>
-          <li>Download <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> and <code>jet-signing-key.asc</code> from the official channel.</li>
-          <li>Compare the fingerprint with the one published in the README, <code>SECURITY.md</code> or above.</li>
-          <li>Verify the signature: <code>gpg --verify SHA256SUMS.asc SHA256SUMS</code></li>
-          <li>Check the sums: <code>sha256sum -c SHA256SUMS</code></li>
-          <li>Review the SBOM and the CHANGELOG for that version.</li>
+      <div class="trust-verify">
+        <ol class="trust-steps">
+          <li>
+            <span class="trust-step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Get the files from the official channel</h3>
+              <p>Download <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> and <code>jet-signing-key.asc</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Compare the fingerprint</h3>
+              <p>It must match the one published in the README, <code>SECURITY.md</code> or this page: 6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Verify the signature</h3>
+              <p>The signed sums must validate against the imported key.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-step-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Check the sums</h3>
+              <p>Every downloaded artifact must match its line in <code>SHA256SUMS</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-step-num" aria-hidden="true">5</span>
+            <div>
+              <h3>Review the SBOM and the CHANGELOG</h3>
+              <p>Know what is inside the version you are about to run.</p>
+            </div>
+          </li>
         </ol>
-        <p>
-          If the signature doesn't validate, or the sum doesn't match, don't run the
-          file: it may be corrupted or tampered with. The warning is not a detail -
-          it is the check doing its job.
-        </p>
+        <aside class="trust-terminal" aria-label="Verification commands">
+          <div class="trust-terminal-head">
+            <span>Terminal</span>
+            <button class="trust-copy-btn" type="button" data-copy="trust-commands">Copy</button>
+          </div>
+          <pre id="trust-commands"><span class="cmd">gpg --import</span> jet-signing-key.asc
+<span class="cmd">gpg --verify</span> SHA256SUMS.asc SHA256SUMS
+<span class="cmd">sha256sum -c</span> SHA256SUMS</pre>
+          <p class="trust-terminal-note">If either check fails, don't run the file: it may be corrupted or tampered with. The warning is the check doing its job.</p>
+        </aside>
       </div>
     </section>
 
     <!-- ─────────────────────── LIMITS ─────────────────────── -->
-    <section class="product" id="limits" aria-labelledby="limits-title">
-      <header class="section-head">
+    <section class="product trust-section" id="limits" aria-labelledby="limits-title">
+      <header class="section-head trust-head">
+        <p class="trust-kicker">Where it stops</p>
         <h2 id="limits-title">What we don't guarantee</h2>
         <p class="section-lede">Saying it out loud is part of trust</p>
       </header>
-      <div class="faq-list">
+      <div class="trust-limits">
         <details>
           <summary>That an AI agent won't do something harmful with full autonomy</summary>
           <p>JET constrains what it can prove (locks, evidence, scopes and closing gates), but responsibility for the irreversible stays human.</p>
@@ -191,32 +615,34 @@
     </section>
 
     <!-- ─────────────────────── REPRODUCIBILITY ─────────────────────── -->
-    <section class="product" id="reproducibility" aria-labelledby="repro-title">
-      <header class="section-head">
+    <section class="trust-section" id="reproducibility" aria-labelledby="repro-title">
+      <header class="section-head trust-head">
+        <p class="trust-kicker">The honest state</p>
         <h2 id="repro-title">Reproducibility and auditing</h2>
         <p class="section-lede">What is already done and what is still on the roadmap</p>
       </header>
-      <div class="faq-list">
-        <p>
-          The goal is that <code>SOURCE_DATE_EPOCH</code>, <code>--locked</code> and the
-          same toolchain produce the same binary. Today the build includes paths and
-          environment metadata: bit-for-bit reproducibility is on the roadmap and we
-          don't claim it is perfect yet.
-        </p>
-        <p>
-          Every change runs <code>cargo audit</code>, <code>cargo deny</code> and
-          <code>gitleaks</code>, with Dependabot for dependencies. Vulnerabilities are
-          reported privately through GitHub Security Advisories.
-        </p>
-        <p>
-          The full document lives in the repository:
-          <a href="https://github.com/ekbfjefbfb/JETs/blob/main/docs/TRUST.md" target="_blank" rel="noopener">docs/TRUST.md</a>.
-        </p>
+      <div class="trust-repro">
+        <article>
+          <h3>Today</h3>
+          <ul>
+            <li>Every change runs <code>cargo audit</code>, <code>cargo deny</code> and <code>gitleaks</code>, with Dependabot for dependencies.</li>
+            <li>Vulnerabilities are reported privately through GitHub Security Advisories.</li>
+            <li>The build still includes paths and environment metadata.</li>
+          </ul>
+          <div class="trust-chips" aria-label="Tools">
+            <span>cargo audit</span><span>cargo deny</span><span>gitleaks</span><span>Dependabot</span>
+          </div>
+        </article>
+        <article>
+          <h3>Roadmap</h3>
+          <p>Bit-for-bit reproducibility with <code>SOURCE_DATE_EPOCH</code>, <code>--locked</code> and the same toolchain. We don't claim it is perfect yet: today two builds can differ.</p>
+          <p style="margin-top: 12px;">The full document lives in the repository: <a href="https://github.com/ekbfjefbfb/JETs/blob/main/docs/TRUST.md" target="_blank" rel="noopener" style="color: var(--link);">docs/TRUST.md</a>.</p>
+        </article>
       </div>
     </section>
 
     <!-- ─────────────────────── FINAL CTA ─────────────────────── -->
-    <section class="final-cta" aria-labelledby="final-title">
+    <section class="final-cta trust-final" aria-labelledby="final-title">
       <div class="final-cta-copy">
         <h2 id="final-title">Trust is checked, not requested</h2>
         <p class="section-lede">Download JET, verify the binary, and open your first project.</p>
@@ -239,9 +665,23 @@
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
       <a href="state-of-harness.html">State of Harness</a>
+      <a href="trust.html" aria-current="page">Trust</a>
       <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener">MPL-2.0 License</a>
     </nav>
   </footer>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var target = document.getElementById(button.getAttribute('data-copy'));
+        if (!target || !navigator.clipboard) { return; }
+        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+        }).catch(function () {});
+      });
+    });
+  </script>
 
 </body>
 </html>

@@ -33,7 +33,7 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 42% at 50% 0%, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(58% 42% at 50% 0%, rgba(41, 151, 255, 0.14) 0%, rgba(41, 151, 255, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
     linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 58%);
 }
 
@@ -172,8 +172,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #30d158;
-  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
 }
 
 .soh-window-body {

@@ -30,7 +30,7 @@ main.docs-main > section {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 46% at 50% 0%, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(58% 46% at 50% 0%, rgba(41, 151, 255, 0.14) 0%, rgba(41, 151, 255, 0.045) 44%, rgba(0, 0, 0, 0) 74%),
     linear-gradient(180deg, #0a0a0c 0%, #000000 58%);
 }
 .docs-hero-copy {
@@ -81,7 +81,7 @@ main.docs-main > section {
   color: var(--link);
   font-size: 13.5px;
   text-decoration: underline;
-  text-decoration-color: rgba(74, 222, 128, 0.4);
+  text-decoration-color: rgba(0, 102, 204, 0.4);
   text-underline-offset: 4px;
   transition: color var(--fast) var(--ease-out),
               text-decoration-color var(--base) var(--ease-silk);
@@ -408,7 +408,7 @@ main.docs-main > section {
 .docs-note a {
   color: var(--link);
   text-underline-offset: 3px;
-  text-decoration-color: rgba(74, 222, 128, 0.4);
+  text-decoration-color: rgba(0, 102, 204, 0.4);
   transition: color var(--fast) var(--ease-out),
               text-decoration-color var(--base) var(--ease-silk);
 }
@@ -559,7 +559,7 @@ main.docs-main > section {
   color: var(--link);
   font-size: 13.5px;
   text-decoration: underline;
-  text-decoration-color: rgba(74, 222, 128, 0.4);
+  text-decoration-color: rgba(0, 102, 204, 0.4);
   text-underline-offset: 4px;
   transition: color var(--fast) var(--ease-out),
               text-decoration-color var(--base) var(--ease-silk);

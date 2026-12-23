@@ -38,7 +38,7 @@
 
 :root {
   /* Paleta oscura editorial: negro #000000, grafito #161617/#1d1d1f,
-     tinta #f5f5f7, verde de acción #30d158 y enlace #4ade80. */
+     tinta #f5f5f7, azul de acción #0071e3 y enlace #2997ff. */
   --bg: #000000;
   --bg-alt: #161617;
   --bg-deep: #000000;
@@ -55,13 +55,13 @@
   --line-soft: rgba(255, 255, 255, 0.08);
   --line-strong: #48484a;
   --border-strong: #48484a;
-  --accent: #30d158;
-  --accent-hover: #4ade80;
-  --accent-active: #22c55e;
-  --link: #4ade80;
-  --link-hover: #6ee7a0;
-  --link-active: #30d158;
-  --focus: #4ade80;
+  --accent: #0071e3;
+  --accent-hover: #0066cc;
+  --accent-active: #005bb5;
+  --link: #2997ff;
+  --link-hover: #64b5ff;
+  --link-active: #4aa8ff;
+  --focus: #2997ff;
   --on-dark: #f5f5f7;
   --on-dark-muted: #a1a1a6;
 
@@ -89,12 +89,12 @@
   --card-border: #333336;
   --card-border-hover: #48484a;
 
-  --btn-soft: #30d158;
-  --btn-soft-hover: #4ade80;
-  --btn-soft-border: #30d158;
-  --btn-soft-border-hover: #4ade80;
+  --btn-soft: #0071e3;
+  --btn-soft-hover: #0066cc;
+  --btn-soft-border: #0071e3;
+  --btn-soft-border-hover: #0066cc;
   --btn-soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --btn-soft-shadow-hover: 0 6px 20px rgba(48, 209, 88, 0.35);
+  --btn-soft-shadow-hover: 0 6px 20px rgba(0, 113, 227, 0.35);
   --btn-soft-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.3);
 
   --track: #1d1d1f;
@@ -143,7 +143,7 @@ summary,
 [role="tab"] { touch-action: manipulation; }
 
 ::selection {
-  background: rgba(48, 209, 88, 0.18);
+  background: rgba(0, 113, 227, 0.18);
   color: var(--text);
 }
 
@@ -171,7 +171,7 @@ code, pre {
   min-height: 44px;
   padding: 0 16px;
   background: var(--accent);
-  color: #000000;
+  color: #ffffff;
   border-radius: 0 0 var(--radius-md) 0;
   z-index: 100;
   font-weight: 600;
@@ -303,7 +303,7 @@ code, pre {
   border: 1px solid var(--btn-soft-border);
   border-radius: var(--radius-pill);
   background: var(--btn-soft);
-  color: #000000;
+  color: #ffffff;
   font-weight: 500;
   white-space: nowrap;
   transition: background var(--fast) var(--ease-out),
@@ -315,7 +315,7 @@ code, pre {
 .site-nav .head-cta:focus-visible {
   background: var(--btn-soft-hover);
   border-color: var(--btn-soft-border-hover);
-  color: #000000;
+  color: #ffffff;
 }
 .site-nav .head-cta:active {
   background: var(--accent-active);
@@ -432,7 +432,7 @@ section {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(64% 46% at 50% 0%, rgba(74, 222, 128, 0.16) 0%, rgba(74, 222, 128, 0.05) 42%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(64% 46% at 50% 0%, rgba(41, 151, 255, 0.16) 0%, rgba(41, 151, 255, 0.05) 42%, rgba(0, 0, 0, 0) 72%),
     linear-gradient(180deg, #0a0a0c 0%, #000000 54%);
 }
 .hero-copy {
@@ -494,7 +494,7 @@ section {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000000;
+  color: #ffffff;
   font-weight: 500;
   box-shadow: none;
 }
@@ -558,7 +558,7 @@ section {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 44% 36% at 50% 46%, rgba(74, 222, 128, 0.1), rgba(74, 222, 128, 0) 72%),
+    radial-gradient(ellipse 44% 36% at 50% 46%, rgba(41, 151, 255, 0.1), rgba(41, 151, 255, 0) 72%),
     radial-gradient(ellipse 62% 58% at 50% 50%, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0) 72%);
   filter: blur(42px);
 }
@@ -919,8 +919,8 @@ section {
               transform var(--base) var(--ease-out);
 }
 .download-card.is-recommended {
-  background: #0d1f14;
-  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.22);
+  background: #0d1a2b;
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.22);
 }
 @media (hover: hover) {
   .download-card:hover {
@@ -930,9 +930,9 @@ section {
       0 14px 36px -24px rgba(0, 0, 0, 0.9);
   }
   .download-card.is-recommended:hover {
-    background: #12291a;
+    background: #11243c;
     box-shadow:
-      inset 0 0 0 1px rgba(74, 222, 128, 0.38),
+      inset 0 0 0 1px rgba(41, 151, 255, 0.38),
       0 14px 36px -24px rgba(0, 0, 0, 0.9);
   }
 }
@@ -956,14 +956,14 @@ section {
 .download-card-badge {
   padding: 3px 9px;
   border-radius: var(--radius-pill);
-  background: rgba(74, 222, 128, 0.18);
-  color: #a7f3c0;
+  background: rgba(41, 151, 255, 0.18);
+  color: #8ac8ff;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(41, 151, 255, 0.28);
 }
 .download-card-tag {
   margin-left: auto;
@@ -1151,7 +1151,7 @@ section {
   min-height: 44px;
   color: var(--link);
   text-decoration: underline;
-  text-decoration-color: rgba(74, 222, 128, 0.45);
+  text-decoration-color: rgba(41, 151, 255, 0.45);
   text-underline-offset: 3px;
   transition: color var(--fast) var(--ease-out),
               text-decoration-color var(--fast) var(--ease-out);
@@ -1490,7 +1490,7 @@ section {
 .final-cta .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #000000;
+  color: #ffffff;
 }
 .final-cta .btn-primary:hover {
   background: var(--accent-hover);
@@ -1506,7 +1506,7 @@ section {
 .final-cta .btn-ghost:hover,
 .final-cta .btn-ghost:focus-visible { color: #ffffff; }
 .final-cta .btn-ghost:active { color: #d2d2d7; }
-.final-cta :focus-visible { outline-color: #4ade80; }
+.final-cta :focus-visible { outline-color: #2997ff; }
 
 .final-cta-media {
   position: relative;
@@ -1521,7 +1521,7 @@ section {
   background: #0a0a0c;
   box-shadow:
     0 44px 120px -52px rgba(0, 0, 0, 0.95),
-    0 0 120px -42px rgba(48, 209, 88, 0.24);
+    0 0 120px -42px rgba(0, 113, 227, 0.28);
 }
 .final-cta-media[data-reveal] {
   transform: translate3d(0, 24px, 0) scale(0.98);
