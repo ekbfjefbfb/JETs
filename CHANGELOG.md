@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.51 — 2026-12-23
+
+### Navegador: tarjetas por encima y sin parpadeo
+
+- **Overlays sobre el navegador**: menús (`Más`, `Equipo`, sesiones, agentes), chat, popovers y modales se pintan por encima del navegador nativo; las tarjetas egui ya no quedan tapadas por la ventana X11 de Chromium.
+- **Sin parpadeo**: al abrir un overlay se congela un frame real de la página capturado por CDP y se pinta en el viewport; solo entonces se desmapea Chromium. Al cerrar se conserva el frame hasta remapear la ventana, sin hueco negro ni salto visual.
+- **Rail original**: se mantiene la línea divisoria de siempre; iconos blancos/gris neutro sin puntos ni líneas de indicador.
+
+El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, runtime MCP, enjambre) sigue incluido.
+
 ## 0.1.50 — 2026-12-23
 
 ### Extensiones VSIX (Open VSX)
