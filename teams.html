@@ -303,17 +303,29 @@
       line-height: 1.5;
     }
     .teams-contact {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 14px;
+      display: grid;
+      gap: 8px;
       max-width: 860px;
       margin: 18px auto 0;
       color: var(--muted);
       font-size: 14.5px;
       line-height: 1.5;
+    }
+    .teams-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      margin: 0;
       text-align: center;
+    }
+    .teams-contact-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
     .teams-contact a {
       color: var(--link);
@@ -537,13 +549,22 @@
         </div>
         <p class="teams-form-feedback" data-form-feedback role="status" aria-live="polite"></p>
       </form>
-      <p class="teams-contact">
-        <span data-lang="es">¿Prefieres escribir antes?</span><span data-lang="en">Prefer to write first?</span>
-        <a href="mailto:proyectosdenuevos@gmail.com">proyectosdenuevos@gmail.com</a>
-        <button class="teams-copy" type="button" data-copy-text="proyectosdenuevos@gmail.com">
-          <span data-lang="es">Copiar correo</span><span data-lang="en">Copy email</span>
-        </button>
-      </p>
+      <div class="teams-contact">
+        <p class="teams-contact-row">
+          <span class="teams-contact-label">Gmail</span>
+          <a href="mailto:proyectosdenuevos@gmail.com">proyectosdenuevos@gmail.com</a>
+          <button class="teams-copy" type="button" data-copy-text="proyectosdenuevos@gmail.com">
+            <span data-lang="es">Copiar</span><span data-lang="en">Copy</span>
+          </button>
+        </p>
+        <p class="teams-contact-row">
+          <span class="teams-contact-label">WhatsApp</span>
+          <a href="https://wa.me/50497247740" target="_blank" rel="noopener">+504 9724 7740</a>
+          <button class="teams-copy" type="button" data-copy-text="+504 9724 7740">
+            <span data-lang="es">Copiar</span><span data-lang="en">Copy</span>
+          </button>
+        </p>
+      </div>
     </section>
 
   </main>
@@ -595,12 +616,10 @@
       document.querySelectorAll("[data-copy-text]").forEach(function (button) {
         button.addEventListener("click", function () {
           if (!navigator.clipboard) { return; }
+          var original = button.innerHTML;
           navigator.clipboard.writeText(button.getAttribute("data-copy-text")).then(function () {
-            var lang = document.documentElement.lang;
-            button.textContent = lang === "es" ? "Copiado" : "Copied";
-            setTimeout(function () {
-              button.innerHTML = lang === "es" ? "Copiar correo" : "Copy email";
-            }, 1600);
+            button.textContent = document.documentElement.lang === "es" ? "Copiado" : "Copied";
+            setTimeout(function () { button.innerHTML = original; }, 1600);
           }).catch(function () {});
         });
       });
