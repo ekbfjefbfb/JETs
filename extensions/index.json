@@ -54,6 +54,24 @@
       },
       "artifact_url": "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/extensions/artifacts/git-info.mjs",
       "artifact_sha256": "9dcdbb1ad0d3446857872f2c5fc466c57c2ea0232f5f935a0624b0c943d60678"
+    },
+    {
+      "manifest": {
+        "name": "graphy",
+        "publisher": "rosshhun",
+        "version": "1.0.0",
+        "kind": "mcp",
+        "command": [
+          "graphy",
+          "serve",
+          "--watch",
+          "."
+        ],
+        "scope": "read",
+        "network": [],
+        "env": [],
+        "description": "Graphy: motor de inteligencia de código y arquitectura para agentes (MCP stdio). Requiere graphy en PATH (`cargo install graphy --no-default-features`)."
+      }
     }
   ]
 }
