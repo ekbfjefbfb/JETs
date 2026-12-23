@@ -1255,6 +1255,11 @@ test('equipos: bilingüe, formulario de solicitud y axe AA', async ({ page }) =>
   expect(decoded).toContain('JET equipos: Acme');
   expect(decoded).toContain('ada@example.com');
 
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  await page.locator('[data-copy-text]').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('proyectosdenuevos@gmail.com');
+  await expect(page.locator('[data-copy-text]')).toContainText('Copiado');
+
   await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#teams-title')).toContainText('Your whole team');

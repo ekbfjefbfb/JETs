@@ -302,6 +302,40 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .teams-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      max-width: 860px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .teams-contact a {
+      color: var(--link);
+      text-underline-offset: 3px;
+    }
+    .teams-copy {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #1d1d1f;
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms var(--ease-out);
+    }
+    .teams-copy:hover { background: #2a2a2c; }
+    .teams-copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     .teams-form-feedback:not(:empty) {
       margin: 0;
       color: var(--link);
@@ -503,6 +537,13 @@
         </div>
         <p class="teams-form-feedback" data-form-feedback role="status" aria-live="polite"></p>
       </form>
+      <p class="teams-contact">
+        <span data-lang="es">¿Prefieres escribir antes?</span><span data-lang="en">Prefer to write first?</span>
+        <a href="mailto:proyectosdenuevos@gmail.com">proyectosdenuevos@gmail.com</a>
+        <button class="teams-copy" type="button" data-copy-text="proyectosdenuevos@gmail.com">
+          <span data-lang="es">Copiar correo</span><span data-lang="en">Copy email</span>
+        </button>
+      </p>
     </section>
 
   </main>
@@ -550,6 +591,19 @@
         return "mailto:proyectosdenuevos@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       }
       window.__jetTeamsMailto = buildTeamsMailto;
+
+      document.querySelectorAll("[data-copy-text]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!navigator.clipboard) { return; }
+          navigator.clipboard.writeText(button.getAttribute("data-copy-text")).then(function () {
+            var lang = document.documentElement.lang;
+            button.textContent = lang === "es" ? "Copiado" : "Copied";
+            setTimeout(function () {
+              button.innerHTML = lang === "es" ? "Copiar correo" : "Copy email";
+            }, 1600);
+          }).catch(function () {});
+        });
+      });
 
       var form = document.querySelector("[data-teams-form]");
       if (form) {
