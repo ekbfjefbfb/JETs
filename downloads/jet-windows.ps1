@@ -4,7 +4,7 @@ Set-StrictMode -Version Latest
 # Instala JET en el perfil del usuario, sin administrador.
 # Verifica SHA-256 y, si el release publica SHA256SUMS.asc, también la firma
 # GPG. Si aún no hay binario, compila la fuente publicada.
-$Version = "0.1.43"
+$Version = "0.1.48"
 $Base = if ($env:JET_RELEASE_BASE) {
     $env:JET_RELEASE_BASE
 } else {
@@ -22,7 +22,7 @@ $Temp = Join-Path ([System.IO.Path]::GetTempPath()) ("jet-install-" + [guid]::Ne
 $Target = Join-Path $env:LOCALAPPDATA "Programs\JET"
 New-Item -ItemType Directory -Path $Temp | Out-Null
 
-$RequireSignature = if ($env:JET_REQUIRE_SIGNATURE) { $env:JET_REQUIRE_SIGNATURE -eq "1" } else { $false }
+$RequireSignature = if ($env:JET_REQUIRE_SIGNATURE) { $env:JET_REQUIRE_SIGNATURE -eq "1" } else { $true }
 $Fingerprint = if ($env:JET_GPG_FINGERPRINT) { $env:JET_GPG_FINGERPRINT } else { "66925857017897D5D782D0379D435B04C3433AAC" }
 $script:SignatureChecked = $false
 

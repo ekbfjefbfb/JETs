@@ -14,11 +14,12 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.46-linux-x86_64.tar.gz`
-- `jet-0.1.46-linux-x86_64.AppImage`
-- `jet-0.1.43-windows-x86_64.zip` (última build Windows; la 0.1.46 es solo Linux)
-- `jet_0.1.46_amd64.deb`
-- `jet-0.1.46-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.48-linux-x86_64.tar.gz`
+- `jet-0.1.48-linux-x86_64.AppImage`
+- `jet-0.1.48-windows-x86_64.zip` (build Windows cross-compilada; sin Authenticode)
+- `jet_0.1.48_amd64.deb`
+- `jet-0.1.48-source.tar.gz` (solo para el fallback de macOS)
+- `latest.json` y `latest.json.asc` (manifiesto firmado que consulta `jet update`)
 - `SHA256SUMS`
 
 ## Por qué no hay releases públicas
@@ -46,9 +47,9 @@ En la app, **Ajustes → Actualizaciones → Buscar actualizaciones** hace la mi
 comprobación en segundo plano y ofrece **Actualizar a vX** cuando hay una
 versión nueva. Tras actualizar, reinicia JET si estaba abierto.
 
-`jet update` en Windows lee `downloads/VERSION-windows` (0.1.43), de modo que no ofrece la release Linux 0.1.46 hasta que exista un binario Windows probado.
+`jet update` consulta `downloads/latest.json` y verifica su firma `latest.json.asc` contra la clave pública incrustada y el SHA-256 del instalador; `VERSION` y `VERSION-windows` se publican como respaldo legible (ambos en 0.1.48).
 
-La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (última build Windows).
+La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (Windows), ambos en 0.1.48.
 
 ## Verificar un artefacto
 
@@ -64,8 +65,8 @@ Los instaladores descargan `SHA256SUMS`, buscan su archivo y abortan si la suma 
 1. Subir `version` en `Cargo.toml`.
 2. Ejecutar `cargo fmt --check`, `clippy -D warnings`, tests y build release.
 3. Generar `.tar.gz`, `.deb`, `.AppImage`, la fuente y, cuando corresponda, el ZIP de Windows.
-4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS.
-5. Regenerar `SHA256SUMS` con los nombres base, sin rutas.
+4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS y `latest.json`/`latest.json.asc` firmados.
+5. Regenerar `SHA256SUMS` con los nombres base, sin rutas y firmar `SHA256SUMS.asc`.
 6. Actualizar `VERSION` en los instaladores y las URLs de la landing.
 7. Hacer commit y push a `JETs/main`.
 8. Verificar las URLs raw y `sha256sum -c`.

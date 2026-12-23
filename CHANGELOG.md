@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.1.48 — 2026-12-22
+
+### Núcleo verificable y seguro (Fase 2)
+
+- **Evidencia firmada:** cada verificación queda encadenada con `prev_hash`, SHA-256 canónico y firma Ed25519; se verifica offline con `team evidence verify` y `scripts/verify-evidence.py` + OpenSSL. Clave en el keyring del sistema (Linux `secret-service`) con respaldo 0600.
+- **WAL primero y crash-safe:** `control.db` (schema 2) guarda el snapshot en la misma transacción que el WAL; `reconcile_wal` reaplica tras un crash y se probó con 24 `SIGKILL` y puntos de fallo inyectados.
+- **Merge determinista con HLC:** sin reloj de pared, rol sin escalada por empate, `project_id` estricto con migración explícita e historial encadenado por hash. Leyes verificadas con proptest y fuzzing real (`cargo-fuzz` sobre `decode_state` y `update_manifest`).
+
+### App local: accesibilidad, rendimiento y notificaciones (Fase 4, Linux)
+
+- **Benchmarks publicados y reproducibles** en `docs/BENCHMARKS.md` y `docs/benchmarks/latest.json` (`scripts/bench-native.sh`): arranque en frío 106,86 ms, trabajo de UI por frame p95 0,84 ms, RSS en reposo 156,30 MB, 1 frame en 5 s de reposo y 3,18 % de CPU idle en OpenGL software (Xvfb/llvmpipe, i3-1215U). El script falla si se incumple cualquier presupuesto.
+- **Repintado bajo demanda:** se elimina el sondeo periódico de la UI y el repintado permanente con la terminal colapsada; el worker de presupuesto solo despierta la app cuando hay avisos. Espera de PTY acotada a 500 ms tras `SIGKILL` y barrera anti-pánico por frame.
+- **Accesibilidad real:** `jet_core::a11y` compartido y `theme::reduce_motion` con caché TTL 5 s y lectura Linux/Windows/macOS; contraste y targets ≥44 pt medidos; tarjeta contextual del terminal con iconos ProIcons, textos claros, `widget_info` y acciones Copiar/Pegar/Seleccionar/Limpiar. QA con Orca/AT-SPI real superado.
+- **Notificaciones nativas:** `notify-send`/`org.freedesktop.Notifications` en Linux y toast WinRT en Windows, desacoplado de la UI, sin contenido sensible y con opt-out `JET_NOTIFICATIONS=0`. Prueba gráfica real con el daemon `dunst` del sistema verificada (payload D-Bus, geometría y captura).
+
+### MCP y toolbox (Fase 3)
+
+- `destructiveHint=true` en las herramientas con acciones destructivas o irreversibles (`jet_archive_task`, `jet_github`, `jet_set_role`, `jet_complete_task`, `jet_chat`, `jet_budget`, `jet_ephemeral`, `jet_attention`).
+- `budget::guard` en el dispatch central de MCP: con presupuesto cortado o parada de emergencia las herramientas que lanzan trabajo, red o procesos devuelven error estructurado sin ejecutar; las consultas y `jet_budget` (`resume`/`stop`) siguen disponibles para recuperar.
+- Endurecimiento previo en la misma línea: scopes `read`/`write`/`admin` con tokens de cliente guardados como hash, toolbox sin traversal ni symlinks fuera del árbol, CDP y servidor efímero solo en loopback con permisos privados, SSRF con rangos reservados bloqueados y clave de Brave fuera de `argv`.
+
+### Plataforma, empaquetado y release
+
+- Bump del workspace a **0.1.48**. Release local firmado con GPG en `release-0.1.48/publish/`: binarios Linux (`tar.gz`, `.deb`, AppImage), binarios Windows cross-compilados (`jet.exe` GUI y `team.exe` consola, ZIP e instaladores), fuente, SBOM CycloneDX, `latest.json` y `SHA256SUMS` con firmas `.asc`.
+- Icono de Windows embebido con `windres` en targets GNU (`*-windows-gnu`), manteniendo `llvm-rc` para MSVC.
+- Incluye las mejoras de la landing de la misma fecha (página de confianza, acento verde, vídeo de cierre).
+- **Límites honestos:** los binarios Windows están cross-compilados y firmados en el manifiesto, pero no se han ejecutado en una máquina Windows real ni llevan Authenticode; macOS no tiene binario precompilado; Narrator y VoiceOver siguen pendientes de validación nativa. El release está generado en local y **no publicado aún** en JETs/GitHub ni en la landing.
+
+## 0.1.47 — 2026-12-22
+
+### Bienvenida restaurada: cielo estrellado y botón en píldora
+
+- Se restaura íntegra la bienvenida original (`crates/jet-app/src/welcome.rs`): cielo espacial
+  monocromo de 340 estrellas deterministas con parpadeo, flotación y parallax suave (estático con
+  `JET_REDUCE_MOTION`), CTA perla en **píldora redonda de 52 px** con icono de carpeta, hover/press
+  nativos y píldora tonal secundaria, con la copia y atajos originales. Se revierte el fondo plano
+  y el botón cuadrado introducidos en 0.1.46.
+- **Panel lateral vacío en GNOME Wayland corregido:** la app elige el backend X11 de winit
+  cuando existe `DISPLAY` (X11 o XWayland) y restaurar `WAYLAND_DISPLAY`/`WAYLAND_SOCKET` en los
+  procesos hijos una vez creada la ventana. Así la ventana de JET existe en X11/XWayland y el
+  Chromium nativo (`--ozone-platform=x11`) puede reparentarse dentro de ella; en Wayland puro sin
+  `DISPLAY` el panel muestra un error claro en vez de quedar vacío. `JET_FORCE_WAYLAND=1` permite
+  saltarse el forzado para depurar.
+- El resto de 0.1.46 se mantiene: navegador Chromium nativo en el panel lateral con CDP real,
+  gestos y cursor, snapshot del mismo navegador, estado `live`, fail-closed en presupuesto,
+  duplicados archivados rechazados y `:free` explícito. Cambio solo de la app local: no se toca la
+  landing ni se publica en JETs; Windows sigue en 0.1.43.
+
 ## 0.1.46 — 2026-12-22
 
 ### Navegador Chromium nativo dentro del panel lateral (Linux)

@@ -1,4 +1,4 @@
-# JET 0.1.46 — guía para beta
+# JET 0.1.48 — guía para beta
 
 JET es una app de escritorio nativa en Rust para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
 
@@ -7,7 +7,7 @@ JET es una app de escritorio nativa en Rust para coordinar tareas, personas y ag
 ### Linux x86_64
 
 ```bash
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.46 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.48 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -15,11 +15,11 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 ### Windows x86_64
 
-La versión 0.1.46 se publica para Linux. La última build Windows publicada y firmada es la **0.1.43**; los enlaces de esta sección apuntan a ella. `jet update` en Windows consulta `downloads/VERSION-windows` y no ofrecerá una actualización que aún no existe.
+La versión 0.1.48 se publica para Linux y Windows (build Windows cross-compilada desde Linux; sin Authenticode). `jet update` en Windows consulta el manifiesto firmado `downloads/latest.json` y `downloads/VERSION-windows` (0.1.48).
 
 Descarga la **versión completa en un solo `.exe`**:
 
-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.43.exe?v=0.1.43
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.48.exe?v=0.1.48
 
 El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
 
@@ -28,17 +28,17 @@ El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Pro
 ```powershell
 $dir = "$env:USERPROFILE\Downloads\JET"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.43.exe?v=0.1.43" -OutFile "$dir\JET-Setup-0.1.43.exe"
-Unblock-File "$dir\JET-Setup-0.1.43.exe" -ErrorAction SilentlyContinue
-Start-Process "$dir\JET-Setup-0.1.43.exe"
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.48.exe?v=0.1.48" -OutFile "$dir\JET-Setup-0.1.48.exe"
+Unblock-File "$dir\JET-Setup-0.1.48.exe" -ErrorAction SilentlyContinue
+Start-Process "$dir\JET-Setup-0.1.48.exe"
 ```
 
 #### Descargar y abrir desde CMD
 
 ```cmd
 mkdir "%USERPROFILE%\Downloads\JET" 2>nul
-curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.43.exe?v=0.1.43" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.43.exe"
-start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.43.exe"
+curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.48.exe?v=0.1.48" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.48.exe"
+start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.48.exe"
 ```
 
 Para abrir JET después de instalar:
@@ -61,9 +61,9 @@ cd $env:LOCALAPPDATA\Programs\JET
 
 Si prefieres no instalar, descarga los portables en la misma carpeta:
 
-- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.43-windows-x86_64.exe?v=0.1.43
-- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.43-windows-x86_64.exe?v=0.1.43
-- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.43-windows-x86_64.zip?v=0.1.43
+- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.48-windows-x86_64.exe?v=0.1.48
+- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.48-windows-x86_64.exe?v=0.1.48
+- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.48-windows-x86_64.zip?v=0.1.48
 
 ```powershell
 cd $env:USERPROFILE\Downloads\JET
@@ -102,7 +102,7 @@ Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallb
 
 ## Límites conocidos de esta beta
 
-- **Windows x86_64** está compilado y arranca bajo Wine; falta una pasada en Windows nativo. `jet.exe` es GUI y `team.exe` consola.
+- **Windows x86_64** está cross-compilado (Setup, ZIP y portables); falta una pasada en Windows nativo y la firma Authenticode. `jet.exe` es GUI y `team.exe` consola.
 - **macOS** aún no tiene binario publicado; el instalador compila la fuente verificada y requiere Rust ≥ 1.85 y Xcode Command Line Tools.
 - El sensor de luz usa IIO en Linux; si no existe, usa la hora local y lo dice en Ajustes.
 - Las releases de GitHub no se usan para distribuir: los binarios viven en `downloads/` del repo JETs. GitHub no permite eliminar los enlaces automáticos de código fuente de una release, por eso se retiraron las releases y los tags públicos.
