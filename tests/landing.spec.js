@@ -826,13 +826,13 @@ test('Windows explica el aviso de SmartScreen sin prometer que no ocurrirá', as
   await expect(caveat).not.toContainText('no avisará');
 });
 
-test('versión única y actual: enlaces, data-version y Cargo.toml coinciden', async ({ page }) => {
-  // El espejo público no siempre tiene Cargo.toml al lado: si existe, la
-  // versión debe coincidir con la del producto; si no, basta el formato.
+test('versión única y actual: enlaces, data-version y downloads/VERSION coinciden', async ({ page }) => {
+  // El espejo público no siempre tiene downloads/VERSION al lado: si existe,
+  // la versión debe coincidir con la del producto; si no, basta el formato.
   let expectedVersion = null;
   try {
-    const cargo = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '..', 'Cargo.toml'), 'utf8');
-    expectedVersion = cargo.match(/^version = "([^"]+)"$/m)?.[1] || null;
+    const published = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'downloads', 'VERSION'), 'utf8').trim();
+    expectedVersion = published.match(/^\d+\.\d+\.\d+$/)?.[0] || null;
   } catch (_) {
     expectedVersion = null;
   }

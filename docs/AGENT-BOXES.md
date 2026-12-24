@@ -1,6 +1,6 @@
 # Cajas aisladas por agente
 
-JET ya separaba el trabajo por tarea con un `git worktree`, pero todos los agentes seguían compartiendo la misma máquina: procesos, `/tmp`, puertos y hasta la visibilidad de otros worktrees. Esta nota documenta la **caja de agente** implementada en `crates/jet-core/src/isolation.rs` y cómo se integra con el PTY de la app.
+JET ya separaba el trabajo por tarea con un `git worktree`, pero todos los agentes seguían compartiendo la misma máquina: procesos, `/tmp`, puertos y hasta la visibilidad de otros worktrees. Esta nota documenta la **caja de agente** implementada en el núcleo y cómo se integra con el PTY de la app.
 
 > Regla de oro: cada agente en su propia caja; dos sesiones nunca deben compartir checkout, procesos ni archivos temporales. Si el host no puede aislar, JET lo dice y cae al worktree local en vez de fingir aislamiento.
 
@@ -18,7 +18,7 @@ JET ya separaba el trabajo por tarea con un `git worktree`, pero todos los agent
 | Evidencia visible | `AgentSessionRecord.box_backend` guarda `bubblewrap`; el detalle de la tarea muestra `Caja aislada (bubblewrap) · rama …` o el fallback `Copia aislada`. |
 | Limpieza | Al completar la tarea se elimina `.team/agent_boxes/<ID>` y su lease de puerto; `prune_agent_boxes` elimina cajas de tareas terminadas. |
 
-En Linux se usa **bubblewrap** (`bwrap`), ya presente en Ubuntu/Debian y sin necesidad de root si el kernel permite user namespaces (`/proc/sys/kernel/unprivileged_userns_clone=1`). El arranque real se prueba en `crates/jet-core/src/isolation.rs` con dos cajas concurrentes.
+En Linux se usa **bubblewrap** (`bwrap`), ya presente en Ubuntu/Debian y sin necesidad de root si el kernel permite user namespaces (`/proc/sys/kernel/unprivileged_userns_clone=1`). El arranque real se prueba con dos cajas concurrentes en la suite del núcleo.
 
 ### Variables de entorno
 
@@ -40,7 +40,6 @@ Variables inyectadas en la sesión: `JET_BOX=1`, `JET_BOX_BACKEND`, `JET_BOX_DIR
 | Sistema | Hoy | Siguiente paso |
 | --- | --- | --- |
 | Linux | `bwrap` automático; fallback worktree si falta. | Backend Docker/Podman opcional con red bridge propia y backend `bwrap --unshare-net` + proxy de unix socket para salida controlada. |
-| macOS | Fallback worktree (misma rama y checkout aislado). | `sandbox-exec` no es suficiente para red/puertos por sesión; usar contenedores (Apple `container`/Docker) o VM ligera (Lima/OrbStack) con el mismo `BoxPlan`. |
 | Windows | Fallback worktree. | WSL2 o contenedor con Job Object + filesystem virtual; VM ligera (Hyper-V/WSL2) para aislamiento real de red y procesos. |
 | Servidores | `bwrap` o contenedor. | MicroVM (Firecracker/Cloud Hypervisor) por tarea cuando el coste de una VM se justifique; el contrato `BoxPlan` no cambia. |
 
@@ -54,8 +53,4 @@ El backend se elige por host, pero el contrato es portable: `BoxPlan` entrega pr
 
 ## Verificación
 
-```bash
-cargo test -p jet-core isolation::tests -- --test-threads=1
-```
-
-Los tests cubren: plan bubblewrap (PID/IPC/UTS, `/tmp` privado, `XDG_STATE_HOME` propio, ocultación de worktrees hermanos, `--die-with-parent`), fallback local, leases de puerto únicos, limpieza idempotente, poda de cajas terminadas, bindings explícitos de estado de agentes (sin tocar `.ssh`, `.bashrc` ni `~/.config/opencode`) y pruebas reales de `bwrap` que comprueban que un worktree hermano no se lee, la raíz es solo lectura, el estado de OpenCode/Claude se puede escribir sin que el resto de `$HOME` deje de serlo, el `/tmp` del host no recibe archivos y dos cajas con red aislada pueden escuchar el mismo `127.0.0.1:23999` a la vez. OpenCode se probó dentro de la caja real renderizando su TUI sin `PlatformError` ni `EROFS`.
+La verificación interna ejecuta la suite de aislamiento de forma secuencial con dos cajas concurrentes. Los tests cubren: plan bubblewrap (PID/IPC/UTS, `/tmp` privado, `XDG_STATE_HOME` propio, ocultación de worktrees hermanos, `--die-with-parent`), fallback local, leases de puerto únicos, limpieza idempotente, poda de cajas terminadas, bindings explícitos de estado de agentes (sin tocar `.ssh`, `.bashrc` ni `~/.config/opencode`) y pruebas reales de `bwrap` que comprueban que un worktree hermano no se lee, la raíz es solo lectura, el estado de OpenCode/Claude se puede escribir sin que el resto de `$HOME` deje de serlo, el `/tmp` del host no recibe archivos y dos cajas con red aislada pueden escuchar el mismo `127.0.0.1:23999` a la vez. OpenCode se probó dentro de la caja real renderizando su TUI sin `PlatformError` ni `EROFS`.

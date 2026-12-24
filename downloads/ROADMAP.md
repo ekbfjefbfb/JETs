@@ -4,13 +4,12 @@
 
 - Estabilidad de terminal, agentes y sync.
 - Firma de releases y SBOM en cada versión.
-- Accesibilidad nativa en Linux, Windows y macOS.
+- Accesibilidad nativa en Linux y Windows.
 - Documentación y verificación pública.
 
 ## Siguiente (0.2)
 
-- Paquetes nativos: `.dmg` firmado/notarizado, `.msi`/Authenticode, `.deb` con
-  repositorio firmado.
+- Paquetes nativos: `.msi`/Authenticode y `.deb` con repositorio firmado.
 - Actualizaciones integradas firmadas (sin auto-update silencioso).
 - Historial de evidencias y auditoría exportable.
 - SSO/SAML y políticas de equipo como módulo empresarial.
@@ -28,4 +27,4 @@
 - Telemetría por defecto.
 - Backend obligatorio o cuenta en la nube.
 - Auto-merge o auto-publicación sin decisión humana.
-- Cerrar el código fuente del núcleo.
+- Publicar el código fuente del núcleo.

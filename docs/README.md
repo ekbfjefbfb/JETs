@@ -15,7 +15,7 @@
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - arquitectura de JET Team Sync.
 - [ci.md](ci.md) - CI/CD y distribución.
-- [REPRODUCIBLE.md](REPRODUCIBLE.md) - builds reproducibles.
+- [REPRODUCIBLE.md](REPRODUCIBLE.md) - canal de release verificable y reproducible.
 - [github-auth.md](github-auth.md) - autenticación de GitHub (gh y OAuth nativo).
 - [BROWSER-MCP.md](BROWSER-MCP.md) - navegador para agentes (Playwright MCP).
 
@@ -38,7 +38,7 @@
 - [CONTRIBUTING.md](../CONTRIBUTING.md) - cómo contribuir.
 - [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) - conducta.
 - [GOVERNANCE.md](../GOVERNANCE.md) - gobernanza.
-- [LICENSING.md](../LICENSING.md) - licencia y modelo open core.
+- [LICENSING.md](../LICENSING.md) - licencia propietaria y modelo de negocio.
 - [TRADEMARKS.md](../TRADEMARKS.md) - marcas.
 - [ROADMAP.md](../ROADMAP.md) - hoja de ruta.
 - [CHANGELOG.md](../CHANGELOG.md) - cambios por versión.

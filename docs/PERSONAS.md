@@ -11,7 +11,7 @@ tarea está en curso, mezcla ramas y no puede revisar quién hizo qué.
 **Promesa:** una sola ventana con tareas, chat, GitHub y PTYs; continuidad al
 cerrar; sin nube.
 
-**Canal:** GitHub, Hacker News, r/rust, r/LocalLLaMA, X, YouTube.
+**Canal:** GitHub, Hacker News, r/LocalLLaMA, X, YouTube.
 
 ## 2. Tech lead de un equipo pequeño
 
@@ -49,15 +49,15 @@ viejo; se pierde el contexto.
 
 **Canal:** Upwork/foros freelance, YouTube, LinkedIn.
 
-## 5. Maintainer open source
+## 5. Mantenedor de un proyecto con contributors
 
-**Quién:** proyecto con contributors y issues.
+**Quién:** proyecto con contributors e issues.
 
 **Dolor:** triage manual, PRs sin contexto, colaboradores sin rol claro.
 
 **Promesa:** issues como tareas, PRs enlazados por rama, roles, auditoría.
 
-**Canal:** GitHub, r/opensource, Discord de proyectos.
+**Canal:** GitHub, comunidades de desarrollo, Discord de proyectos.
 
 ## Comprador enterprise (más adelante)
 
@@ -68,5 +68,5 @@ viejo; se pierde el contexto.
 **Qué no compra:** una herramienta que llame a un backend opaco o que ejecute
 agentes sin control.
 
-**Modelo:** open core + módulo enterprise + soporte. No se promete SOC 2 hasta
-tenerlo.
+**Modelo:** licencia propietaria + módulo enterprise + soporte. No se promete
+SOC 2 hasta tenerlo.

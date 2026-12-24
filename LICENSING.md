@@ -21,17 +21,11 @@ telemetría y límites declarados en `trust.html`.
 
 ## Alternativas evaluadas
 
-| Modelo | Auditoría | Adopción | Protección comercial |
-|---|---|---|---|
-| MIT/Apache | Sí | Máxima | Baja |
-| MPL-2.0 | Sí | Alta | Media (núcleo abierto) |
-| AGPL-3.0 | Sí | Media/baja en empresas | Media (dual) |
-| FSL-1.1-Apache | Sí | Media | Alta temporal (2 años) |
-| BSL 1.1 | Sí | Media/baja | Alta temporal |
-| Propietaria | Solo con NDA/auditoría | Baja | Alta |
-
-Se elige propietaria y de código privado. Las auditorías externas, si se
-hacen, serán bajo NDA y con resultado publicado.
+Se evaluaron modelos permisivos, copyleft y de código público frente al modelo
+propietario de código privado. Se elige propietaria y de código privado para
+proteger la integridad del binario distribuido y el trabajo invertido en el
+producto. Las auditorías externas, si se hacen, serán bajo NDA y con resultado
+publicado.
 
 ## Requisito legal
 

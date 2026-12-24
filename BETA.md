@@ -15,7 +15,7 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 ### Windows x86_64
 
-La versión 0.1.54 se publica para Linux y Windows (build Windows cross-compilada desde Linux; sin Authenticode). `jet update` en Windows consulta el manifiesto firmado `downloads/latest.json` y `downloads/VERSION-windows` (0.1.54).
+La versión 0.1.54 se publica para Linux x86_64 y Windows x86_64 (build Windows cross-compilada desde Linux; sin Authenticode). macOS no está soportado. `jet update` en Windows consulta el manifiesto firmado `downloads/latest.json` y `downloads/VERSION-windows` (0.1.54).
 
 Descarga la **versión completa en un solo `.exe`**:
 
@@ -71,7 +71,7 @@ cd $env:USERPROFILE\Downloads\JET
 .\team.exe --version
 ```
 
-SmartScreen puede avisar porque el binario no está firmado con Authenticode; comprueba el SHA-256 antes de ejecutarlo y consulta `docs/WINDOWS-SIGNING.md`. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles como alternativa.
+SmartScreen puede avisar porque el binario no está firmado con Authenticode; comprueba el SHA-256 y la firma GPG antes de ejecutarlo. Los instaladores `jet-windows.ps1` y `jet-windows.bat` siguen disponibles como alternativa.
 
 ### Verificar
 
@@ -79,7 +79,7 @@ SmartScreen puede avisar porque el binario no está firmado con Authenticode; co
 sha256sum -c SHA256SUMS
 ```
 
-Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallback de macOS, dentro de `downloads/`.
+Las sumas y su firma están en `downloads/SHA256SUMS` y `downloads/SHA256SUMS.asc`. Solo se distribuyen binarios; no se publica código fuente.
 
 ## Primer arranque
 
@@ -103,7 +103,7 @@ Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallb
 ## Límites conocidos de esta beta
 
 - **Windows x86_64** está cross-compilado (Setup, ZIP y portables); falta una pasada en Windows nativo y la firma Authenticode. `jet.exe` es GUI y `team.exe` consola.
-- **macOS** aún no tiene binario publicado.
+- **macOS** no está soportado en esta release; no hay binario ni instalador.
 - El sensor de luz usa IIO en Linux; si no existe, usa la hora local y lo dice en Ajustes.
 - Las releases de GitHub no se usan para distribuir: los binarios viven en `downloads/` del repo JETs. GitHub no permite eliminar los enlaces automáticos de código fuente de una release, por eso se retiraron las releases y los tags públicos.
 - El código de la app permanece en el repositorio privado `JET`. La landing solo contiene la web y los binarios.

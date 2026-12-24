@@ -9,8 +9,8 @@ rastrearse hasta un principio de percepción, una convención de plataforma o un
 - **Apple Human Interface Guidelines 2026 — Layout y Typography.**
   La jerarquía se construye con tamaño, peso, color y espacio; el contenido importante va arriba y a
   la izquierda; se agrupa con espacio negativo antes que con líneas; se usa revelación progresiva
-  para no mostrar todas las opciones a la vez. En macOS el texto mínimo recomendado es 10 pt y los
-  controles por defecto miden 28×28 pt.
+  para no mostrar todas las opciones a la vez. La guía recomienda un texto mínimo de 10 pt y
+  controles por defecto de 28×28 pt.
   https://developer.apple.com/design/human-interface-guidelines/layout
   https://developer.apple.com/design/human-interface-guidelines/typography
 
@@ -144,8 +144,8 @@ romper su núcleo nativo:
 
 Decisiones para JET:
 
-1. Conservar el núcleo Rust, el estado local y el MCP; no embeber Node ni un WebView para seguir una
-   moda.
+1. Conservar el núcleo nativo, el estado local y el MCP; no embeber Node ni un WebView para seguir
+   una moda.
 2. Medir la interfaz por atención: menos notificaciones, más resúmenes accionables y una sola
    decisión primaria por superficie.
 3. Tratar la verificación como producto: `jet verify` antes de cerrar y un resumen corto de
@@ -155,9 +155,8 @@ Decisiones para JET:
 
 ## Verificación
 
-- `cargo fmt --all -- --check`
-- `cargo clippy --workspace --all-targets -- -D warnings`
-- `cargo test --workspace` (suite completa; última auditoría: 531 verdes, 7 ignoradas por red/entorno)
-- `scripts/qa.sh` (E2E con dos clones, sync, tareas y chat)
+- Formato y lint estricto sin avisos en el proceso interno de verificación.
+- Suite completa de tests del workspace (última auditoría: 531 verdes, 7 ignoradas por red/entorno).
+- `scripts/qa.sh` (E2E con dos clones, sync, tareas y chat).
 - Revisión visual en Xvfb a 1440×900 y ventanas estrechas, con foco de teclado y capturas de
   Tareas, Archivos, Quick Open con y sin resultados, detalle, Nueva tarea, Ajustes, Invitar y Chat.

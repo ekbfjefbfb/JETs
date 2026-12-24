@@ -34,8 +34,8 @@ vigente de la interfaz está en **[docs/ui-ux.md](ui-ux.md)** y la auditoría po
 - **Jerarquía, armonía y consistencia** como principios rectores.
 - **Layout:** orden por importancia, alineación, agrupación, revelación progresiva y separación entre
   controles y contenido.
-- **Materials:** la capa funcional se distingue del contenido; en egui se traduce en tono, hairlines
-  y elevación sutil, no en blur decorativo.
+- **Materials:** la capa funcional se distingue del contenido; en la interfaz nativa se traduce en
+  tono, hairlines y elevación sutil, no en blur decorativo.
 - **Toolbars y sidebars:** pocos elementos, acciones secundarias en un menú `Más`, navegación
   reconocible y paneles que no tapan el contenido.
 - **Panels:** inspectores que actualizan su contenido con la selección y respetan anchos mínimos.

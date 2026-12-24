@@ -46,9 +46,9 @@ Fuentes de la tabla:
 - OpenAI — precios oficiales de la API (tarifa Standard):
   <https://developers.openai.com/api/docs/pricing> (consultado 2026-12-20).
 
-La tabla es editable en `crates/jet-core/src/budget.rs` (`PRICES`,
-`PRICING_AS_OF`). Cuando cambie un precio, actualiza ambos y los tests de
-`pricing_is_honest_and_never_invents_a_figure`.
+La tabla es editable en el módulo de presupuesto del núcleo (`PRICES`,
+`PRICING_AS_OF`). Cuando cambie un precio, actualiza ambos y los tests internos
+que comprueban que JET nunca inventa una cifra.
 
 ## Cómo se alimenta
 

@@ -1,34 +1,48 @@
-# Reproducibilidad
+# Canal de release verificable
 
-Objetivo: que cualquiera pueda reconstruir un binario y comparar su hash con el
-publicado. Hoy es una meta en progreso, no una garantía perfecta.
+JET es software propietario de código privado. La verificación pública de cada
+release se apoya en cuatro piezas:
 
-## Qué está fijado
+- sumas SHA-256 en `downloads/SHA256SUMS`;
+- firma GPG desacoplada `downloads/SHA256SUMS.asc`;
+- manifiesto firmado `downloads/latest.json` + `downloads/latest.json.asc`,
+  que usa `jet update`;
+- SBOM CycloneDX de la versión en `sbom/`.
 
-- `Cargo.lock` versionado y usado con `--locked`.
-- Toolchain declarado en `rust-toolchain.toml` (si existe) y CI con versión
-  estable.
-- Dependencias directas con versión exacta en `Cargo.toml` o lockfile.
-- `SOURCE_DATE_EPOCH` se puede fijar al timestamp del commit.
-- Los assets se generan con `scripts/package-release.sh` y se firman.
+La clave de release tiene la huella fijada
+`6692 5857 0178 97D5 D782  D037 9D43 5B04 C343 3AAC`, comprobada por los
+instaladores y publicada en `SECURITY.md`, `docs/TRUST.md` y este documento.
 
-## Build local
+## Qué fija el proceso interno
+
+- Dependencias bloqueadas por versión exacta en el repositorio privado.
+- Toolchain de compilación fijado y ejecutado en un entorno controlado.
+- `SOURCE_DATE_EPOCH` alineado con el commit cuando corresponde.
+- Binarios release publicados sin símbolos de depuración.
+- Generación y firma de los artefactos en el mismo pipeline que produce el
+  SBOM y las sumas.
+
+## Qué puedo verificar como usuario
 
 ```bash
-export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
-cargo build --release --locked -p jet-app -p jet-cli
-sha256sum target/release/jet target/release/team
+cd downloads
+sha256sum -c SHA256SUMS
+gpg --verify SHA256SUMS.asc SHA256SUMS
+gpg --verify latest.json.asc latest.json
 ```
 
-## Limitaciones actuales
+Los instaladores Linux y Windows repiten la comprobación de SHA-256 y firma
+GPG antes de instalar y fallan cerrados ante una firma ausente, inválida o una
+huella distinta de la fijada.
 
-- Las rutas absolutas del workspace pueden aparecer en debug info; el binario
-  release se publica stripped, pero no se ha demostrado bit a bit.
-- El enlazador y la versión de Rust cambian el binario.
-- Windows usa MSVC/cargo-xwin; macOS usa el toolchain de Apple.
-- La reproducibilidad bit a bit necesita `--remap-path-prefix`, un contenedor
-  fijado y verificación en dos máquinas.
+## Límites actuales
 
-No se afirma que el hash local coincida siempre con el publicado. La
-verificación recomendada hoy es GPG + SHA-256 + SBOM, no reproducir el binario.
-La reproducibilidad fuerte está en `ROADMAP.md`.
+- No se publica el código fuente ni se ofrece compilación local: JET solo se
+  distribuye como binario firmado para Linux x86_64 y Windows x86_64.
+- La reproducibilidad bit a bit del binario no es una garantía pública de este
+  canal; el enlazador, el sistema operativo y el entorno de compilación pueden
+  cambiar el hash.
+- La verificación recomendada es **GPG + SHA-256 + SBOM**, no reconstruir el
+  binario.
+- Windows no lleva firma Authenticode y Linux no publica notarización de Apple;
+  la confianza se apoya en la firma GPG de las sumas y en la huella fijada.

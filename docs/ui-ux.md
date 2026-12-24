@@ -1,6 +1,6 @@
 # UX de JET
 
-Especificación vigente de la interfaz Rust/egui. La app es de escritorio, oscura y de una sola
+Especificación vigente de la interfaz nativa. La app es de escritorio, oscura y de una sola
 ventana. El contenido manda; el chrome desaparece. Cada superficie se mide por jerarquía, ritmo,
 contraste y control, no por cantidad de adornos.
 
@@ -143,7 +143,7 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   bruma plateada muy tenue a lo largo de la banda estelar. 340 estrellas deterministas
   (230 de campo y 110 de polvo galáctico) en blanco/gris neutro, tres profundidades, parpadeo y
   flotación lentos (repintado 110 ms) más un parallax de puntero suavizado de ≤4.5 px en las capas
-  cercanas. La capa se pinta sobre el fondo de egui antes del chrome y la barra superior es
+  cercanas. La capa se pinta sobre el fondo de la interfaz antes del chrome y la barra superior es
   transparente: el cielo llega hasta el borde superior sin corte de 46 px. Con
   `JET_REDUCE_MOTION` no hay parallax, parpadeo ni repintados periódicos; el centro se atenúa un
   38 % detrás del contenido.
@@ -304,7 +304,7 @@ Las fuentes, la escala de radios y las decisiones de búsqueda están documentad
   orden alfabético y árbol plegable. Chevron para carpetas, nombre Medium en carpetas y Regular en
   archivos; **guías de rama mínimas** (verticales por ancestro y codo corto, 1 px) conectan la
   jerarquía como en VS Code. Cada carpeta muestra chevron e icono de carpeta abierta/cerrada en la
-  misma columna que los **iconos de archivo con color por lenguaje** (Rust, TS/JS, Python, JSON,
+  misma columna que los **iconos de archivo con color por lenguaje** (TS/JS, Python, JSON,
   TOML/YAML, Markdown, shell, C/C++, Go, CSS/HTML…).
 - La selección es una banda plana sin radio; no hay una barra lateral ni una caja. Las filas miden
   28 px para que el árbol sea fácil de pulsar sin perder densidad. Los archivos bloqueados muestran
@@ -565,8 +565,7 @@ La sección vive en Ajustes, no en el tablero: el trabajo diario no carga con co
 estado se refresca al abrir Ajustes y persiste entre reinicios porque se lee del perfil real, no de
 un flag de la UI. En Windows el CLI global se instala como `team.exe`. Las rutas de OpenCode y sus
 skills respetan `XDG_CONFIG_HOME` cuando es absoluto; si no, usan `$HOME/.config`. VS Code usa su
-ruta real por sistema: `.config/Code/User` en Linux, `Library/Application Support/Code/User` en
-macOS y `AppData/Roaming/Code/User` en Windows.
+ruta real por sistema: `.config/Code/User` en Linux y `AppData/Roaming/Code/User` en Windows.
 
 ## Código efímero Just-in-Time (skill `ephemeral-runtime`)
 
@@ -629,8 +628,7 @@ las herramientas ad-hoc que nacen y mueren en una sesión.
   `localhost:puerto`, IPv4, dominios y rutas relativas; la barra de dirección
   selecciona todo al enfocar y responde a `Ctrl+L`, `Ctrl+R` y `Alt+←`. La
   paleta de la extensión replica la de la app (obsidiana neutra, hairline y
-  verde solo para éxito). La extensión vive en
-  `crates/jet-app/assets/ephemeral-extension/` y se escribe en
+  verde solo para éxito). La extensión se empaqueta con la app y se escribe en
   `/tmp/ephemeral-session/<id>/.jet-browser/`; se limpia al cerrar la sesión.
   `jet ephemeral snapshot` sigue disponible como captura para miniaturas y el
   panel lateral de la app muestra la vista inmersiva sin texto de relleno.
@@ -723,7 +721,7 @@ y [Nielsen Norman Group, *Progressive Disclosure*](https://www.nngroup.com/artic
   el tiempo real y acotan el delta de un frame tardío, para que la entrada y la salida sigan siendo
   suaves tras un rato de inactividad. `JET_REDUCE_MOTION=1` desactiva el movimiento no esencial en
   cualquier plataforma y deja los estados finales al instante. La detección automática de la
-  preferencia del sistema está implementada para GNOME en Linux; Windows y macOS aún requieren esa
+  preferencia del sistema está implementada para GNOME en Linux; Windows aún requiere esa
   variable.
 - Referencia de accesibilidad: [W3C, Animation from Interactions (2.3.3)](
   https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), recomienda
@@ -732,7 +730,6 @@ y [Nielsen Norman Group, *Progressive Disclosure*](https://www.nngroup.com/artic
 
 ## Validación
 
-- `cargo fmt --all -- --check`
-- `cargo clippy --workspace --all-targets -- -D warnings`
-- `cargo test --workspace` (152 pruebas)
+- Formato y lint estricto sin avisos en el proceso interno de verificación.
+- Suite completa de tests del workspace (152 pruebas en la última auditoría de esta especificación).
 - `scripts/qa.sh` (dos clones, sync, tareas, chat y cierre)

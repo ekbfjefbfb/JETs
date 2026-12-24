@@ -89,7 +89,6 @@ Después se ejecutan los mismos pasos de identidad, persistencia, estado y logou
 JET selecciona el almacén del sistema cuando está disponible:
 
 - Linux: Secret Service mediante `secret-tool`.
-- macOS: Keychain mediante `security -i`.
 - Windows y equipos sin keyring utilizable: `$XDG_CONFIG_HOME/jet/oauth/github.json`
   o `~/.config/jet/oauth/github.json`.
 

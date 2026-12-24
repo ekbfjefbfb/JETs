@@ -9,7 +9,7 @@ BASE="${JET_RELEASE_BASE:-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main
 case "$(uname -m)" in
   x86_64|amd64) ARCH="x86_64" ;;
   aarch64|arm64)
-    echo "No hay binario Linux arm64 publicado para esta release. Compila desde la fuente." >&2
+    echo "No hay binario Linux arm64 publicado para esta release. Solo se publica Linux x86_64." >&2
     exit 1
     ;;
   *)

@@ -109,7 +109,7 @@ La suite cubre:
 
 ## Versión y enlaces de descarga
 
-`<html data-version="0.1.46" data-windows-version="0.1.43">` declara la versión vigente y, aparte, la última build Windows publicada. `main.js` construye con ellas los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, comprueba que cada plataforma use su versión (Linux la actual, Windows la última firmada) y exige que `data-version` coincida con `Cargo.toml`. Al publicar una versión Linux se actualiza `data-version` y las URLs estáticas de Linux; `data-windows-version` solo cambia cuando sale un binario Windows probado.
+`<html data-version="0.1.54" data-windows-version="0.1.54">` declara la versión vigente y, aparte, la última build Windows publicada. `main.js` construye con ellas los nombres de archivo y la query `?v=`; un test recorre todos los enlaces a `downloads/`, comprueba que cada plataforma use su versión y exige que `data-version` coincida con `downloads/VERSION`. Al publicar una versión Linux se actualiza `data-version` y las URLs estáticas de Linux; `data-windows-version` solo cambia cuando sale un binario Windows probado.
 
 ## Presupuesto de rendimiento
 

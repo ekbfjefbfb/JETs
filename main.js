@@ -333,7 +333,7 @@
       : navigator.platform || "").toLowerCase();
     if (/android|iphone|ipad|ipod/.test(ua)) { return null; }
     if (/win/.test(plat) || /windows/.test(ua)) { return "windows"; }
-    // iPadOS en modo escritorio usa UA y plataforma de macOS, pero conserva
+    // iPadOS en modo escritorio usa UA y plataforma de Apple, pero conserva
     // varios puntos táctiles. No recomendar un binario de escritorio.
     if (navigator.maxTouchPoints > 1 && /macintosh|mac os x/.test(ua)) { return null; }
     if (/linux/.test(plat) || /linux|x11|wayland/.test(ua)) { return "linux"; }

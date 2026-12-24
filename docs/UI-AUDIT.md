@@ -1,8 +1,7 @@
 # Auditoría UI/UX 2026
 
-Auditoría aplicada sobre la app Rust/egui de JET, no sobre una idea. Combina la HIG de Apple, las
-heurísticas de Nielsen, las leyes de UX y los roles de revisión del proyecto (`agents/auditor.md`,
-`choreographer.md`, `elite-architect.md`, `empath.md`, `forensic.md`, `detailer.md`, `gatekeeper.md`).
+Auditoría aplicada sobre la app nativa de JET, no sobre una idea. Combina la HIG de Apple, las
+heurísticas de Nielsen, las leyes de UX y los roles de revisión del proyecto.
 
 ## Método
 
@@ -11,7 +10,7 @@ heurísticas de Nielsen, las leyes de UX y los roles de revisión del proyecto (
    `Más`, el alta de tarea, GitHub y Ajustes.
 3. Medir alturas, anchos, contrastes, tiempos y estados de foco.
 4. Aplicar el cambio y volver a capturar; no se aceptó una pantalla por lo que “parece” en el código.
-5. Validar con `fmt`, Clippy `-D warnings`, tests y QA de dos clones.
+5. Validar con formato, lint estricto, tests y QA de dos clones.
 
 Referencias principales:
 
@@ -88,10 +87,10 @@ bloqueos anteriores:
    `Tab` que cierra antes de saltar.
 3. **Movimiento:** se validaron duraciones, curvas y repintado event-driven; el entorno X11 es de
    60 Hz, así que no se puede certificar 120 Hz por hardware. No se inventa esa métrica.
-4. **Materiales:** no hay blur translúcido real; en egui se tradujo a tono, hairlines y elevación.
-   Es una decisión de producto, no una omisión.
-5. **Accesibilidad de plataforma:** egui expone nombres y foco, pero no implementa el árbol nativo
-   `aria-modal` de un diálogo web. La contención y el retorno de foco sí están implementados y
-   probados.
+4. **Materiales:** no hay blur translúcido real; en la interfaz nativa se tradujo a tono, hairlines
+   y elevación. Es una decisión de producto, no una omisión.
+5. **Accesibilidad de plataforma:** la capa nativa expone nombres y foco, pero no implementa el
+   árbol nativo `aria-modal` de un diálogo web. La contención y el retorno de foco sí están
+   implementados y probados.
 
 Nada de esto justifica reescribir la app. Los cuatro puntos son tareas acotadas sobre la base actual.

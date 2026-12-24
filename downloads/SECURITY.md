@@ -28,14 +28,16 @@ No se acepta hackback, escaneo de terceros ni acceso a datos ajenos.
 
 ## Superficie de confianza
 
-JET es local-first:
+JET es local-first y de código privado:
 
 - no hay backend propio ni telemetría;
 - el estado vive en `.team/state.json` y viaja por Git;
 - los tokens OAuth viven en el keyring del sistema o en un fichero 0600;
 - los agentes se ejecutan en un PTY con los permisos del usuario;
 - las instalaciones descargan de `raw.githubusercontent.com/ekbfjefbfb/JETs` y
-  verifican SHA-256 y una firma GPG con huella fijada.
+  verifican SHA-256 y una firma GPG con huella fijada;
+- solo se distribuyen binarios firmados para Linux x86_64 y Windows x86_64; no
+  se publica ni se compila código fuente en la máquina del usuario.
 
 ## Verificación de releases
 
@@ -60,8 +62,9 @@ válida de otra clave no es aceptable.
 
 ## Dependencias y SBOM
 
-Cada release incluye un SBOM CycloneDX en `sbom/`. `Cargo.lock` está
-versionado; CI ejecuta `cargo audit`, `cargo deny` y gitleaks.
+Cada release incluye un SBOM CycloneDX en `sbom/`. El proceso interno de
+release ejecuta análisis de dependencias, lint, tests y escaneo de secretos
+antes de firmar los artefactos.
 
 ## Alcance y límites
 

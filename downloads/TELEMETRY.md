@@ -11,9 +11,9 @@ No se envía:
 - tiempos de uso, versiones de dependencias ni eventos de UI.
 
 Si en el futuro se añade telemetría, será **opt-in explícito**, desactivada por
-defecto, documentada aquí y verificable en el código y en el binario. Cualquier
-release que cambie esto debe decirlo en el CHANGELOG y en la pantalla de
-Ajustes.
+defecto, documentada aquí y comprobable en el binario y en la pantalla de
+Ajustes. Cualquier release que cambie esto debe decirlo en el CHANGELOG y en la
+pantalla de Ajustes.
 
 Para diagnóstico, el usuario puede ejecutar `jet doctor` y compartir su salida
 manualmente. Esa salida no se envía sola.

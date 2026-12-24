@@ -1,6 +1,6 @@
 # Plan y resultados de QA — JET v0.1
 
-Fecha de validación: 2026-11-27. Linux Ubuntu 22.04, Rust 1.100, X11 + XTest y Git CLI.
+Fecha de validación: 2026-11-27. Linux Ubuntu 22.04, X11 + XTest y Git CLI.
 
 ## 1. Resumen
 
@@ -11,8 +11,8 @@ Fecha de validación: 2026-11-27. Linux Ubuntu 22.04, Rust 1.100, X11 + XTest y 
 | `jet-cli` MCP unitarias | **14/14 OK** |
 | `jet-app` PTY, avatares, chat, foco, terminal, shell y archivos | **41/41 OK** |
 | Total | **224/224 OK** |
-| Compilación `--all-targets` | **OK, 0 warnings** |
-| Clippy `-D warnings` | **OK** |
+| Compilación de todos los targets | **OK, 0 warnings** |
+| Lint estricto | **OK** |
 | Flujo UI real (X11 + XTest) | **OK** (capturas y auditoría) |
 | Dos clones sincronizados | **OK** (test automatizado + prueba UI) |
 | MCP real por stdio | **OK** (31 herramientas, 5 recursos, 3 prompts y `server/discover`) |
@@ -22,9 +22,7 @@ La revisión visual completa, con principios HIG/Nielsen y veredicto por pantall
 
 ## 2. Pruebas automatizadas
 
-```bash
-cargo test --workspace
-```
+La suite automatizada se ejecuta en el proceso interno de verificación (ver `docs/ci.md`).
 
 Cobertura funcional relevante:
 
@@ -140,7 +138,7 @@ Se ejecutó la app real con `DISPLAY=:99` y se automatizaron ratón/teclado con 
 | Error de red | el clon abre sin esperar red, rol provisional Developer y sync en segundo plano |
 | UI soak | app real con worker de GitHub: log sin errores y sin repintado continuo innecesario |
 | Paleta y contraste | obsidiana neutra sin tinte azul con cuerpo Medium, texto principal ≥16:1, metatexto ≥7:1, semánticos de Registro/estado ≥7:1 y ANSI de terminal ≥7:1 sobre `#080809` |
-| Nativo, sin web | sin `web/`, sin servidor HTTP y sin navegador; solo egui + OpenGL + PTY |
+| Nativo, sin web | sin `web/`, sin servidor HTTP y sin navegador; solo UI nativa + OpenGL + PTY |
 | CLI externo con app abierta | el watcher actualiza tablero, rail y contador sin reiniciar |
 | Portapapeles | selección con ratón copia automáticamente; Ctrl+Shift+V pega en el PTY |
 | Ctrl+C | interrumpe `sleep 100`, devuelve prompt y no copia |

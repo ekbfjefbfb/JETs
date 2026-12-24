@@ -28,17 +28,17 @@ Prueba, no promesa:
 ## Canales y orden
 
 1. **GitHub**: README con demo de 60 s, capturas, verificación de firma y
-   issues con etiquetas `good first issue`.
+   issues públicas con etiquetas de seguimiento.
 2. **Hacker News**: Show HN con un caso real, no una landing genérica.
-3. **Reddit**: r/rust (implementación), r/LocalLLaMA (agentes locales),
-   r/ExperiencedDevs (equipo y proceso). Sin spam cruzado.
+3. **Reddit**: r/LocalLLaMA (agentes locales), r/ExperiencedDevs (equipo y
+   proceso). Sin spam cruzado.
 4. **YouTube**: 3 vídeos: 60 s de producto, 5 min de flujo con dos agentes,
    10 min de seguridad y verificación.
 5. **LinkedIn/X**: clip corto + dato concreto; no hilos de humo.
-6. **Newsletters**: Rust Weekly, This Week in Rust, Console, DevEx.
+6. **Newsletters**: Console, DevEx y boletines de ingeniería de producto.
 7. **Product Hunt**: solo cuando la demo y los instaladores estén pulidos.
-8. **Conferencias**: RustConf, AI Engineer, meetups locales. Charla técnica, no
-   demo comercial.
+8. **Conferencias**: AI Engineer, meetups locales y eventos de DevEx. Charla
+   técnica, no demo comercial.
 
 ## Activos que faltan
 
@@ -51,12 +51,14 @@ Prueba, no promesa:
 
 ## Reglas
 
-- No decir “open source” si la licencia es source-available; hoy es MPL-2.0 y
-  se puede decir “open source” con precisión.
-- No prometer “cero configuración” si hay que instalar Rust.
+- No sugerir que el código se publica: JET es propietario y de código privado.
+- No prometer “cero configuración” si hace falta instalar dependencias
+  externas.
+- No anunciar plataformas no publicadas: JET solo distribuye binarios para
+  Linux x86_64 y Windows x86_64; macOS no está soportado.
 - No inventar benchmarks ni usuarios.
 - No usar testimonios sin permiso.
-- No esconder que Windows Setup no está probado en hardware hasta que lo esté.
+- No esconder que Windows no lleva firma Authenticode.
 
 ## Métricas
 

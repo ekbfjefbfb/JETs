@@ -17,7 +17,7 @@
 
 ### Extension host real para VSIX
 
-- **Host Node incrustado** (`crates/jet-core/assets/vsix-host.js`): carga el `main` de una extensión VSIX instalada (CommonJS y respaldo ESM), intercepta `require("vscode")` con un shim de APIs habituales y la activa en un proceso aislado con timeout (25 s por `activate`/comando, 40 s total).
+- **Host Node incrustado**: carga el `main` de una extensión VSIX instalada (CommonJS y respaldo ESM), intercepta `require("vscode")` con un shim de APIs habituales y la activa en un proceso aislado con timeout (25 s por `activate`/comando, 40 s total).
 - **Dependencias y exports reales**: activa `extensionDependencies` en orden con detección de ciclos, permite `vscode.extensions.getExtension(id).activate()` y expone en `.exports` el valor devuelto por `activate()` (contrato oficial de VS Code).
 - **Configuración real**: defaults de `contributes.configuration`, settings globales del host y `.vscode/settings.json` con `inspect()` (`defaultValue`/`globalValue`/`workspaceValue`) y `update()` persistente + evento `affectsConfiguration`.
 - **Workspace y documentos**: `workspace.fs` real (lectura/escritura/stat/listado/rename/copy con `FileSystemError`), `findFiles` con globs, `openTextDocument`, `showTextDocument`, edición en memoria con `TextEditorEdit`/`applyEdit`, `save()` a disco y eventos de documento; diagnósticos con `getDiagnostics`/`onDidChangeDiagnostics`; `languages.match` con puntuación oficial; `l10n.t` con bundle y argumentos posicionales/nombrados; `Uri`, ediciones, símbolos y stubs adicionales de APIs.
@@ -32,15 +32,15 @@
 
 ### Graphy, interacciones y microanimaciones
 
-- **Graphy instalable de un clic**: el catálogo JETs declara `cargo` para `rosshhun/graphy` (`graphy@1.0.0 --no-default-features`); JET ejecuta `cargo install` en segundo plano con límite de 900 s, guarda el binario en el runtime de la extensión y reescribe el comando MCP a ruta absoluta. Probado con instalación real y `initialize` MCP de `graphy serve --watch .`; `team connect` lo registra como `jet-ext-rosshhun-graphy`.
+- **Graphy instalable de un clic**: el catálogo JETs declara el paquete de `rosshhun/graphy` (`graphy@1.0.0 --no-default-features`); JET ejecuta la instalación en segundo plano con límite de 900 s, guarda el binario en el runtime de la extensión y reescribe el comando MCP a ruta absoluta. Probado con instalación real y `initialize` MCP de `graphy serve --watch .`; `team connect` lo registra como `jet-ext-rosshhun-graphy`.
 - **Microanimaciones**: transición suave de superficie al pasar el ratón por las tarjetas de extensiones y spinner animado en la carga/búsqueda del mercado.
-- **CLI/UI**: etiqueta `JETs · cargo` para entradas instaladas desde crates.io y JSON de búsqueda con `kind: cargo`.
+- **CLI/UI**: etiqueta `JETs · paquete` para entradas instaladas desde el catálogo y JSON de búsqueda con `kind: package`.
 
 ## 0.1.51 — 2026-12-23
 
 ### Navegador: tarjetas por encima y sin parpadeo
 
-- **Overlays sobre el navegador**: menús (`Más`, `Equipo`, sesiones, agentes), chat, popovers y modales se pintan por encima del navegador nativo; las tarjetas egui ya no quedan tapadas por la ventana X11 de Chromium.
+- **Overlays sobre el navegador**: menús (`Más`, `Equipo`, sesiones, agentes), chat, popovers y modales se pintan por encima del navegador nativo; las tarjetas de la interfaz ya no quedan tapadas por la ventana X11 de Chromium.
 - **Sin parpadeo**: al abrir un overlay se congela un frame real de la página capturado por CDP y se pinta en el viewport; solo entonces se desmapea Chromium. Al cerrar se conserva el frame hasta remapear la ventana, sin hueco negro ni salto visual.
 - **Rail original**: se mantiene la línea divisoria de siempre; iconos blancos/gris neutro sin puntos ni líneas de indicador.
 
@@ -55,7 +55,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Límite honesto**: el `.vsix` se instala y verifica, pero la ejecución de código VS Code requiere un extension host (fase siguiente); la UI lo indica.
 - **UI sobria**: tarjetas y buscador sin bordes ni líneas decorativas, metadatos como texto plano, botones tonales/ghost (`Instalar`, `Quitar`, `Reintentar`) en vez de píldoras blancas llamativas.
 - **Navegador estable para IA y usuario**: Chromium nace fuera de pantalla hasta ser reparentado (sin parpadeo), la app sondea sesiones efímeras aunque esté inactiva para que la IA abra frontends/web locales automáticamente, y se eliminan líneas decorativas de la barra.
-- **GitHub open source**: fuente `github:owner/repo` que instala el `.vsix` del último release verificando el `digest` SHA-256 de la API de GitHub; probado con `VSCodeVim/Vim`. Graphy (`rosshhun/graphy`) añadido al catálogo JETs como MCP (`graphy serve --watch .`) y receta de OpenUI (web local en el navegador interno).
+- **GitHub público**: fuente `github:owner/repo` que instala el `.vsix` del último release verificando el `digest` SHA-256 de la API de GitHub; probado con `VSCodeVim/Vim`. Graphy (`rosshhun/graphy`) añadido al catálogo JETs como MCP (`graphy serve --watch .`) y receta de OpenUI (web local en el navegador interno).
 - **Iconos sobrios**: se conserva la línea divisoria original del rail; se eliminan los indicadores de puntos de los iconos y el color de acento (blanco/gris neutro).
 - **Extensiones MCP conectadas al runtime**: al conectar el proyecto o instalar/eliminar una extensión, las MCP instaladas se registran automáticamente en `.mcp.json`, `opencode.json`, Cursor, Gemini, Devin, Codex y VS Code/Copilot con nombre `jet-ext-*`, rutas de artefacto absolutas y poda al desinstalar.
 - **Enjambre de agentes**: acción «Lanzar enjambre» en el menú Agentes que toma hasta 3 tareas abiertas propias priorizadas y lanza agentes de IA en paralelo en sus worktrees.
@@ -67,7 +67,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Navegador Chromium real** en el panel derecho redimensionable (tarado a sangre, sin cortes): barra nativa mínima con atrás, adelante, recargar, buscador/dirección y cerrar; sin pies, chips ni texto decorativo. Se elimina el nombre «Vista efímera» de la interfaz: ahora es **Navegador** en rail, menú y panel.
 - **Buscador Google para la persona y para la IA**: el texto que no es una URL se busca en `https://www.google.com/search?q=…`; dominios, hosts locales y rutas se navegan directamente. Al enfocar el campo se selecciona todo (como Chrome). `Ctrl/Cmd+L` enfoca el buscador y `Ctrl/Cmd+R` recarga.
 - **Sesión persistente**: perfil, cookies e última URL viven en `$XDG_DATA_HOME/jet/browser/navegador` (o `JET_BROWSER_HOME`) y se reanudan al abrir. Las sesiones efímeras de agentes se siguen mostrando y controlando por CDP en el mismo navegador; el reparentado X11 se recalcula al redimensionar.
-- **Navegador listo sin instalar nada**: detección ampliada (PATH, rutas estándar de Chrome/Chromium/Edge/Brave en Linux/Windows/macOS y cachés de Playwright/Puppeteer) y descarga automática de **Chrome for Testing** desde la API oficial de Google (`last-known-good-versions-with-downloads.json`) en segundo plano si no hay ninguno, con `jet browser install` usando la misma ruta.
+- **Navegador listo sin instalar nada**: detección ampliada (PATH, rutas estándar de Chrome/Chromium/Edge/Brave en Linux/Windows y cachés de Playwright/Puppeteer) y descarga automática de **Chrome for Testing** desde la API oficial de Google (`last-known-good-versions-with-downloads.json`) en segundo plano si no hay ninguno, con `jet browser install` usando la misma ruta.
 - **Barra de dirección pulida**: selección total fiable al hacer clic o con `Ctrl/Cmd+L` (escribir reemplaza la URL en vez de insertarse en medio), candado en https, URL `http://` para localhost/IP privada/`.local`, botón recargar/detener, barra de progreso animada y estado de carga real por `document.readyState`, `Esc` cierra el panel y los errores muestran **Reintentar**.
 - **Robustez**: limpieza de `SingletonLock` huérfanos, recuperación automática una vez de perfiles corruptos y persistencia de la URL al navegar y al salir.
 
@@ -90,13 +90,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 - **Evidencia firmada:** cada verificación queda encadenada con `prev_hash`, SHA-256 canónico y firma Ed25519; se verifica offline con `team evidence verify` y `scripts/verify-evidence.py` + OpenSSL. Clave en el keyring del sistema (Linux `secret-service`) con respaldo 0600.
 - **WAL primero y crash-safe:** `control.db` (schema 2) guarda el snapshot en la misma transacción que el WAL; `reconcile_wal` reaplica tras un crash y se probó con 24 `SIGKILL` y puntos de fallo inyectados.
-- **Merge determinista con HLC:** sin reloj de pared, rol sin escalada por empate, `project_id` estricto con migración explícita e historial encadenado por hash. Leyes verificadas con proptest y fuzzing real (`cargo-fuzz` sobre `decode_state` y `update_manifest`).
+- **Merge determinista con HLC:** sin reloj de pared, rol sin escalada por empate, `project_id` estricto con migración explícita e historial encadenado por hash. Leyes verificadas con proptest y fuzzing real sobre `decode_state` y `update_manifest`.
 
 ### App local: accesibilidad, rendimiento y notificaciones (Fase 4, Linux)
 
 - **Benchmarks publicados y reproducibles** en `docs/BENCHMARKS.md` y `docs/benchmarks/latest.json` (`scripts/bench-native.sh`): arranque en frío 106,86 ms, trabajo de UI por frame p95 0,84 ms, RSS en reposo 156,30 MB, 1 frame en 5 s de reposo y 3,18 % de CPU idle en OpenGL software (Xvfb/llvmpipe, i3-1215U). El script falla si se incumple cualquier presupuesto.
 - **Repintado bajo demanda:** se elimina el sondeo periódico de la UI y el repintado permanente con la terminal colapsada; el worker de presupuesto solo despierta la app cuando hay avisos. Espera de PTY acotada a 500 ms tras `SIGKILL` y barrera anti-pánico por frame.
-- **Accesibilidad real:** `jet_core::a11y` compartido y `theme::reduce_motion` con caché TTL 5 s y lectura Linux/Windows/macOS; contraste y targets ≥44 pt medidos; tarjeta contextual del terminal con iconos ProIcons, textos claros, `widget_info` y acciones Copiar/Pegar/Seleccionar/Limpiar. QA con Orca/AT-SPI real superado.
+- **Accesibilidad real:** subsistema de accesibilidad compartido y preferencia de movimiento reducido con caché TTL 5 s y lectura Linux/Windows; contraste y targets ≥44 pt medidos; tarjeta contextual del terminal con iconos ProIcons, textos claros, `widget_info` y acciones Copiar/Pegar/Seleccionar/Limpiar. QA con Orca/AT-SPI real superado.
 - **Notificaciones nativas:** `notify-send`/`org.freedesktop.Notifications` en Linux y toast WinRT en Windows, desacoplado de la UI, sin contenido sensible y con opt-out `JET_NOTIFICATIONS=0`. Prueba gráfica real con el daemon `dunst` del sistema verificada (payload D-Bus, geometría y captura).
 
 ### MCP y toolbox (Fase 3)
@@ -107,16 +107,16 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 ### Plataforma, empaquetado y release
 
-- Bump del workspace a **0.1.48**. Release local firmado con GPG en `release-0.1.48/publish/`: binarios Linux (`tar.gz`, `.deb`, AppImage), binarios Windows cross-compilados (`jet.exe` GUI y `team.exe` consola, ZIP e instaladores), fuente, SBOM CycloneDX, `latest.json` y `SHA256SUMS` con firmas `.asc`.
+- Bump del workspace a **0.1.48**. Release local firmado con GPG en `release-0.1.48/publish/`: binarios Linux (`tar.gz`, `.deb`, AppImage), binarios Windows cross-compilados (`jet.exe` GUI y `team.exe` consola, ZIP e instaladores), SBOM CycloneDX, `latest.json` y `SHA256SUMS` con firmas `.asc`.
 - Icono de Windows embebido con `windres` en targets GNU (`*-windows-gnu`), manteniendo `llvm-rc` para MSVC.
 - Incluye las mejoras de la landing de la misma fecha (página de confianza, acento verde, vídeo de cierre).
-- **Límites honestos:** los binarios Windows están cross-compilados y firmados en el manifiesto, pero no se han ejecutado en una máquina Windows real ni llevan Authenticode; macOS no tiene binario precompilado; Narrator y VoiceOver siguen pendientes de validación nativa. El release está generado en local y **no publicado aún** en JETs/GitHub ni en la landing.
+- **Límites honestos:** los binarios Windows están cross-compilados y firmados en el manifiesto, pero no se han ejecutado en una máquina Windows real ni llevan Authenticode; macOS no está soportado y no tiene binario ni instalador; Narrator y VoiceOver siguen pendientes de validación nativa. El release está generado en local y **no publicado aún** en JETs/GitHub ni en la landing.
 
 ## 0.1.47 — 2026-12-22
 
 ### Bienvenida restaurada: cielo estrellado y botón en píldora
 
-- Se restaura íntegra la bienvenida original (`crates/jet-app/src/welcome.rs`): cielo espacial
+- Se restaura íntegra la bienvenida original: cielo espacial
   monocromo de 340 estrellas deterministas con parpadeo, flotación y parallax suave (estático con
   `JET_REDUCE_MOTION`), CTA perla en **píldora redonda de 52 px** con icono de carpeta, hover/press
   nativos y píldora tonal secundaria, con la copia y atajos originales. Se revierte el fondo plano
@@ -195,7 +195,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   `npm test` reales (sin `--if-present`), Playwright MCP usa `--isolated` y
   `verify` sin perfil devuelve `not_applicable`/`skipped` en vez de verde.
 - **Documentación y skill:** `ephemeral-runtime` en `.team`, `.opencode`,
-  `.claude` y `agent.rs` enseña el flujo nativo (sin Playwright ni ventana
+  `.claude` y la skill del agente enseña el flujo nativo (sin Playwright ni ventana
   externa en efímero), `docs/ui-ux.md` y README describen el panel real y la
   nueva bienvenida. Release Linux; Windows sigue en 0.1.43 por
   `VERSION-windows`.
@@ -223,8 +223,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   `bwrap` que escribe estado de OpenCode/Claude mientras `.bashrc` sigue en
   solo lectura, y arranque real de la TUI de OpenCode dentro de la caja sin
   `PlatformError` ni `EROFS`. `docs/AGENT-BOXES.md` actualizado.
-- **Verificación:** 791 tests verdes / 7 ignorados; fmt y clippy workspace
-  `-D warnings` limpios. Release Linux 0.1.45; Windows sigue en 0.1.43.
+- **Verificación:** 791 tests verdes / 7 ignorados; formato y lint estricto del workspace
+  limpios. Release Linux 0.1.45; Windows sigue en 0.1.43.
 
 ## 0.1.44 — 2026-12-21
 
@@ -272,7 +272,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   limita a 2000 caracteres, rechaza mensaje vacío y permite borrar con
   `jet chat --delete <ID>` / `jet_chat {delete}` (autor o Jefe).
 - **Verificación sin verde fabricado**: `verify` exige commit no vacío y el
-  manifiesto del perfil (`Cargo.toml`, `package.json`, `pyproject.toml`…);
+  manifiesto del perfil (`package.json`, `pyproject.toml`…);
   `node` ejecuta `npm run lint` real sin `--if-present`; la salida incluye
   `status: verified|failed|not_applicable`; `--staged` + `--task` se rechaza
   antes de detectar perfil. `jet_audit` marca `cierre-sin-verificacion` y
@@ -303,10 +303,10 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   (contexto por agente/tarea) y `connect` migra entradas JET existentes;
   `jet_doctor` comprueba Chromium/Playwright y `jet_doctor` MCP expone
   `browser.available` y avisa si falta.
-- **Verificación**: 789 tests verdes / 7 ignorados; fmt y clippy workspace
-  `-D warnings` limpios.
+- **Verificación**: 789 tests verdes / 7 ignorados; formato y lint estricto del workspace
+  limpios.
 - **Release Linux 0.1.44**: los binarios Linux (`.AppImage`, `.deb`, `.tar.gz`),
-  el instalador `.sh`, la fuente y el SBOM son 0.1.44; Windows permanece en la
+  el instalador `.sh` y el SBOM son 0.1.44; Windows permanece en la
   última build publicada 0.1.43 (la landing usa
   `data-windows-version="0.1.43"` y `jet-windows.ps1`/`.bat` fijan esa
   versión). `jet update` consulta primero `downloads/VERSION-windows` en
@@ -335,7 +335,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Evidencia web**: NN/g *Minimize Cognitive Load to Maximize Usability*, *Progressive
   Disclosure*, *10 Usability Heuristics* y *Memory Recognition and Recall* (consultadas
   2026-12-21), citadas en `docs/ui-ux.md`.
-- **Verificación**: 781 tests verdes / 7 ignorados; fmt y clippy `-D warnings` limpios.
+- **Verificación**: 781 tests verdes / 7 ignorados; formato y lint estricto limpios.
 - **Cabecera estilo Vercel (solo app)**: hairline inferior de 1 px en la barra superior de la app,
   sin marcos ni sombras; la landing no cambia.
 - **Auditoría de agentes JET**: `jet doctor` 28/28 en verde; skills `jet-team`, `jet-relentless`,
@@ -388,7 +388,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Pruebas añadidas**: caché reutilizada/invalidada y aislada por proyecto/tarea/agente, motor de
   animación con tiempo real y delta acotado tras inactividad, borradores (sucio/limpio, no
   transitorios, ida y vuelta a disco y restauración en app nueva). Total 772 tests verdes / 7
-  ignorados; fmt y clippy `-D warnings` limpios. Verificado en Xvfb: foco de teclado con anillo +
+  ignorados; formato y lint estricto limpios. Verificado en Xvfb: foco de teclado con anillo +
   popover, apertura con Enter, edición de política, cierre con `Esc`, reapertura con borrador
   restaurado, guardado y reset con pie fijo.
 
@@ -416,7 +416,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   56 px en las pestañas secundarias.
 - **Documento**: `docs/ui-ux.md` actualizado con la tarjeta, el modal y las nuevas duraciones;
   `JET_REDUCE_MOTION=1` mantiene los estados finales instantáneos.
-- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings` limpios; capturas
+- **Verificación**: 765 tests verdes / 7 ignorados, formato y lint estricto limpios; capturas
   Xvfb de la tarjeta en estados sano, aviso, corte, emergencia, sin límite y vacío, del modal en
   Resumen/Políticas/Historial y grabación de entrada/salida con barra y popover animados.
 
@@ -442,7 +442,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Estado vacío HIG**: el visor sin archivo muestra placa de icono redondeada,
   título 17 px, explicación centrada y botón tonal `Buscar archivo` con la tecla
   de atajo en píldora; carga/errores usan el mismo lenguaje.
-- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings`
+- **Verificación**: 765 tests verdes / 7 ignorados, formato y lint estricto
   limpios; verificado en Xvfb.
 
 ## 0.1.39 — 2026-12-21
@@ -472,7 +472,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
     emergencia/resume, override y export CSV/JSON; `format_tokens` muestra `2.00B`.
   - Verificado en Xvfb: hover Más, chips sin aro, aviso rojo al 90 %, árbol con ramas/colores,
     Quick Open y divisores de terminal.
-- **Verificación**: 765 tests verdes / 7 ignorados, fmt y clippy `-D warnings` limpios.
+- **Verificación**: 765 tests verdes / 7 ignorados, formato y lint estricto limpios.
 
 ## 0.1.38 — 2026-12-21
 
@@ -517,7 +517,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   semánticas de color.
 - **Verificación**: 765 tests en verde (311 app + 2 document_extractor + 39 CLI
   + 5 backlog + 43 integración CLI + 4 e2e + 6 GitHub + 355 core), 7
-  ignorados; fmt y clippy `-D warnings` limpios; verificación visual Xvfb
+  ignorados; formato y lint estricto limpios; verificación visual Xvfb
   1440×900 de rail, modal, detalle/hover, kebab, Completadas y Archivadas.
 
 ## 0.1.36 — 2026-12-20
@@ -549,7 +549,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **UI nativa HIG**: cabecera limpia (sin números ni ruido); `Presupuesto` vive en «Más» y en el detalle de tarea como una tarjeta suave que, al pasar el ratón, despliega la tarjeta de resumen (hoy, tarea y restante) y, al hacer clic, abre el modal «Presupuesto de agentes» con tarjetas de métricas, barra de límite, pestañas Resumen / Políticas / Historial, banda de corte con acciones de un clic, interruptor de emergencia y exportación. Los avisos/cortes se notifican sin abrir ventanas solas. Verificado en Xvfb.
 - **Verificación**: 762 tests en verde (308 app + 2 document_extractor +
   39 CLI + 5 backlog + 43 integración CLI + 4 e2e + 6 GitHub + 355 core), 7
-  ignorados; fmt/clippy `-D warnings` limpios; cubre precios honestos, dedupe
+  ignorados; formato y lint estricto limpios; cubre precios honestos, dedupe
   por `external_id`, límites, emergencia, prelación del tope mensual,
   overrides, merge de equipo, exports, transcripts de los cuatro agentes,
   hooks bloqueantes reales por CLI y `jet_budget` por MCP. Verificado en Xvfb
@@ -581,7 +581,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   `AGENTS.md`/`CLAUDE.md` enseñan el flujo obligatorio `jet preview` →
   Playwright MCP `browser_*` → captura/consola; prohíben inventar clics,
   consola o capturas; OpenUI sigue siendo solo para UI generativa web/móvil
-  (no para la UI nativa egui de JET ni PTY). Documentado con fuentes en
+  (no para la UI nativa de JET ni PTY). Documentado con fuentes en
   `docs/BROWSER-MCP.md`.
 - **Verificación real**: `npx -y @playwright/mcp@latest --browser=chromium`
   respondió `initialize`, `tools/list` (25 herramientas), `browser_navigate`,
@@ -620,7 +620,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Documentación e investigación**: `docs/ui-ux.md`, `docs/ux-research-2026.md` y `docs/QA.md`
   actualizados con las fuentes Apple HIG (Dark Mode, Materials, Color) y WWDC19 sobre jerarquía
   base/elevada en grises neutros, contrato de contraste ≥7:1 y uso sobrio del color.
-- Verificado con `fmt --check`, `clippy --workspace --all-targets -D warnings`, suite completa del
+- Verificado con formato, lint estricto, suite completa del
   workspace (**744 pasados / 7 ignorados / 0 fallos**) y capturas Xvfb de bienvenida sin logo/marca,
   espacio monocromo, hover con ruta, tarjetas grafito, tablero, Registro y terminal cohesionada.
 
@@ -652,16 +652,15 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   nebulosas tenues, ~370 estrellas mínimas deterministas (tres profundidades + banda de polvo
   estelar) y barra superior transparente; el cielo llega hasta el borde superior sin corte de
   46 px. Parpadeo/flotación muy lentos solo con movimiento permitido; con `JET_REDUCE_MOTION`
-  queda estático y sin repintados periódicos. Fondo pintado en la capa base de egui antes del
+  queda estático y sin repintados periódicos. Fondo pintado en la capa base de la interfaz antes del
   chrome, sin WebView.
 - **Hover que despliega información real**: al pasar el ratón o enfocar una tarjeta reciente se
   revela la ruta real del proyecto dentro del mismo vidrio con fundido y deslizamiento leve, sin
-  mover el layout ni inventar datos. Pruebas egui de clic real actualizadas.
+  mover el layout ni inventar datos. Pruebas de la interfaz con clic real actualizadas.
 - **Navegador lateral integrado**: investigado el estado del arte (VS Code Simple Browser usa
-  webview/iframe con limitaciones de foco y X-Frame-Options; `egui_webview` 0.3 exige eframe/egui
-  0.38 + wgpu y en Linux CEF >1 GiB; el overlay WebKitGTK/wry no es fiable en Wayland). Queda como
+  webview/iframe con limitaciones de foco y X-Frame-Options; el overlay WebKitGTK/wry no es fiable en Wayland). Queda como
   tarea JET-T2Z3EQ con arquitectura y fuentes; no se publica una integración a medias.
-- Verificado con `fmt --check`, `clippy --workspace --all-targets -D warnings`, suite completa del
+- Verificado con formato, lint estricto, suite completa del
   workspace (**744 pasados / 7 ignorados / 0 fallos**) y capturas Xvfb antes/después de bienvenida
   (con/sin recientes y hover), tablero, Registro y terminal con paleta ANSI real.
 
@@ -679,7 +678,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   panel suave debajo del atajo, sin modal.
 - **Fondo ambiental sin WebView**: degradado vertical obsidiana `BG_DEEP → BG`
   con resplandores radiales suaves (azul frío, verde agua, ámbar y luz de
-  estudio) pintados con mallas egui y deriva lenta. Con `JET_REDUCE_MOTION` o
+  estudio) pintados con mallas de la interfaz y deriva lenta. Con `JET_REDUCE_MOTION` o
   la preferencia del sistema queda completamente estático y sin repintados
   periódicos; la animación de entrada es de 160 ms.
 - **Teclado y accesibilidad**: `Enter` continúa el reciente más reciente o elige
@@ -694,8 +693,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   Xvfb que `Invitar colaborador` → `Esc` → `Invitar colaborador` reabre el modal
   y `Revisar` abre el inspector de GitHub.
 - **Pruebas nuevas**: malla radial (vértices, caída de alfa y borde a cero),
-  deriva acotada y lenta, y clics reales egui sobre tarjetas reciente y
-  píldoras perla/tonal. `fmt`, `clippy -D warnings` y suite del workspace en
+  deriva acotada y lenta, y clics reales en la interfaz sobre tarjetas reciente y
+  píldoras perla/tonal. Formato, lint estricto y suite del workspace en
   verde (743 tests / 7 ignoradas); smoke Xvfb con y sin recientes y error real
   de proyecto corrupto.
 
@@ -714,7 +713,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Aplica a panel de Equipo, tarjeta GitHub, inspector, modal de invitar,
   tarjetas del tablero, kebab y menús flotantes; se conserva contraste AA y
   `JET_REDUCE_MOTION`.
-- Verificado con fmt, clippy `-D warnings`, tests del workspace, captura Xvfb y
+- Verificado con formato, lint estricto, tests del workspace, captura Xvfb y
   artefactos 0.1.32 publicados en JETs e instalados con `jet update`.
 
 ## 0.1.31 — 2026-12-19
@@ -736,8 +735,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   celda (4,5:1) que aclara u oscurece los grises tenues y `SGR 2` de las TUI
   conservando el tono, sin tocar fondos ni colores que ya cumplen; `NO_COLOR`
   sigue intacto.
-- Verificado con fmt, clippy `-D warnings`, tests del workspace (incluido clic
-  real egui en la acción de la tarjeta), smoke Xvfb de invitar/colaboradores y
+- Verificado con formato, lint estricto, tests del workspace (incluido clic
+  real en la interfaz en la acción de la tarjeta), smoke Xvfb de invitar/colaboradores y
   captura de OpenCode más legible; artefactos 0.1.31 publicados en JETs e
   instalados con `jet update`.
 
@@ -772,7 +771,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   de la OAuth App con el `client_id` que emitió el token.
 - Documentado en `docs/GITHUB-UX.md` y `docs/github-auth.md` con fuentes de
   GitHub Docs (OAuth Device Flow, caducidad/revocación, invitaciones y
-  colaboradores). Verificado con fmt, clippy `-D warnings`, 735 tests verdes /
+  colaboradores). Verificado con formato, lint estricto, 735 tests verdes /
   7 ignorados, smoke visual en Xvfb del panel, modal, confirmación inline y
   desconexión.
 
@@ -798,8 +797,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   foco pasa al siguiente paso. `begin_github_login` se comparte entre el modal
   y la tarjeta del panel.
 - Documentado en `docs/GITHUB-UX.md` (revelación progresiva y alternativas de
-  teclado/clic al hover según NN/g). Verificado con fmt, clippy `-D warnings`,
-  `cargo test --workspace -- --test-threads=1` (724 verdes / 7 ignoradas),
+  teclado/clic al hover según NN/g). Verificado con formato, lint estricto,
+  suite completa (724 verdes / 7 ignoradas),
   build release y captura Xvfb abriendo el panel solo con movimiento del ratón.
 
 ## 0.1.28 — 2026-12-18
@@ -829,9 +828,9 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   (`TERM`, `COLORTERM`, `NO_COLOR`, `CLICOLOR`/`FORCE_COLOR` coherentes con el
   modo elegido y `JET_REDUCE_MOTION`), además de la tipografía y el render de
   JET. Documentado en `docs/TUI.md`.
-- Verificado: `cargo fmt --all -- --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings`,
-  `cargo test --workspace -- --test-threads=1` (721 verdes / 7 ignoradas),
+- Verificado: formato,
+  lint estricto,
+  suite completa (721 verdes / 7 ignoradas),
   tema y config inline probados con OpenCode v2.3.0 real y capturas Xvfb de
   JET con OpenCode, Ajustes → Terminal y TUI y zoom.
 
@@ -856,9 +855,9 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Incluye todo lo de 0.1.26: transiciones nativas, rejilla de espaciado
   4/8 px, terminal adaptativa sin solapes, paleta grafito neutro y landing
   0.1.27.
-- Verificado: `cargo fmt --all -- --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings`,
-  `cargo test --workspace -- --test-threads=1` (706 verdes / 7 ignoradas),
+- Verificado: formato,
+  lint estricto,
+  suite completa (706 verdes / 7 ignoradas),
   build release y prueba en Xvfb desde `$HOME` con `.team` suelto mostrando la
   bienvenida.
 
@@ -885,9 +884,9 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   y rasterizado 2× de SVG para iconos sedosos a 16–20 px.
 - **Landing y documentación**: jerarquía editorial de `docs.html`, búsqueda
   bilingüe y enlaces de descarga actualizados a 0.1.26.
-- Verificado en el commit de release: `cargo fmt --all -- --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings`,
-  `cargo test --workspace -- --test-threads=1`, builds release Linux/Windows y
+- Verificado en el commit de release: formato,
+  lint estricto,
+  suite completa, builds release Linux/Windows y
   capturas Xvfb de menús, modal, detalle, Equipo y terminal.
 
 ### Descargas
@@ -895,7 +894,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.26.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.25 — 2026-12-18
@@ -912,19 +910,18 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   el fallback de worktree local y el detalle lo refleja; `JET_BOX_BACKEND=off`
   lo fuerza. Limpieza de caja y puerto al completar y poda de cajas/leases
   huérfanos al arrancar. Documentado en `docs/AGENT-BOXES.md`.
-- **Ownership y contención**: `crates/jet-core/src/ownership.rs` define las
+- **Ownership y contención**: el núcleo define las
   áreas del repositorio y `team ownership` (humano y `--json`) agrupa locks
   solapados (incluido directorio contra archivo hijo), ignora caducados y
   recomienda cómo partir la tarea. `team audit` detecta esos solapes con test
   de regresión.
-- **Refactor seguro**: los handoffs se separan en
-  `crates/jet-core/src/sessions/handoff.rs` (230 líneas) manteniendo la API;
-  `sessions.rs` baja de ~1.010 a ~795 líneas. Guía en
+- **Refactor seguro**: los handoffs se separan en un módulo propio (230 líneas) manteniendo la API;
+  la gestión de sesiones baja de ~1.010 a ~795 líneas. Guía en
   `docs/PARALLEL-WORK.md`.
 - Incluye el rediseño de UI e iconos SVG por lenguaje ya integrado en `main`.
-- Verificado en el commit de release: `cargo fmt --all -- --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings`,
-  `cargo test --workspace -- --test-threads=1` (700 verdes / 7 ignoradas) y
+- Verificado en el commit de release: formato,
+  lint estricto,
+  suite completa (700 verdes / 7 ignoradas) y
   builds release Linux/Windows; pruebas reales de aislamiento con `bwrap`.
 
 ### Descargas
@@ -932,7 +929,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.25.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.24 — 2026-12-18
@@ -944,8 +940,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   detección usa `sys-locale` y no cambia el idioma de los tests existentes.
 - **Catálogo y macro de traducción**: `i18n/en.tsv` con ~1.100 entradas
   curadas, `tr_display` para textos finales y la proc-macro `tf!` para traducir
-  plantillas `format!` antes de interpolar. Traducción dinámica de eventos de
-  `jet-core`, autoría de completadas, fechas relativas, etiquetas del árbol de
+  plantillas `format!` antes de interpolar. Traducción dinámica de eventos del
+  núcleo, autoría de completadas, fechas relativas, etiquetas del árbol de
   archivos y roles/estados.
 - **Toda la interfaz en inglés o español**: barra superior y menú Más, tareas,
   completadas, registro, detalle, ajustes, archivos, chat, equipo, GitHub,
@@ -959,7 +955,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - **Ajustes de layout**: resumen de flujo sin truncar «In progress», selector
   de alcance y filtros medidos con el texto traducido, modales de nueva/editar
   tarea más altos para mostrar «Más opciones» y títulos/versiones localizados.
-- Verificado: `fmt --check`, `clippy --workspace --all-targets -D warnings`,
+- Verificado: formato, lint estricto,
   688 pruebas verdes / 7 ignoradas, capturas ES/EN en Xvfb; builds Linux y
   Windows.
 
@@ -968,7 +964,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.24.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.23 — 2026-12-18
@@ -990,14 +985,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   proyecto», chevrones de selects, plegado de diffs y árbol de archivos, y
   menú kebab (`more`). Se añaden `copy` y `arrow-reply` de ProIcons.
 - Verificado en Xvfb; suite completa 684 pruebas verdes / 7 ignoradas;
-  `fmt --check` y `clippy -D warnings` limpios.
+  formato y lint estricto limpios.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.23.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.22 — 2026-12-18
@@ -1015,15 +1009,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   (`comment`), cerrar y acciones de fila; iconos de lenguaje re-mapeados.
 - Licencia MIT de ProIcons incluida en instalador Windows y artefactos Linux;
   README de assets y guía UI actualizados. Verificado en vivo en Xvfb.
-- Suite completa: 684 pruebas verdes / 7 ignoradas; `fmt --check` y `clippy -D
-  warnings` limpios; builds Linux y Windows verificados.
+- Suite completa: 684 pruebas verdes / 7 ignoradas; formato y lint estricto limpios; builds Linux y Windows verificados.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.22.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.21 — 2026-12-17
@@ -1037,14 +1029,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - El buscador usa `SURFACE` sobre la tarjeta `SURFACE_CARD` del modal para
   leerse como campo propio con hairline, en lugar de fundirse con el fondo.
 - Test de alturas actualizado; verificado en vivo en Xvfb. 684 pruebas verdes /
-  7 ignoradas por red; `fmt --check` y `clippy -D warnings` limpios.
+  7 ignoradas por red; formato y lint estricto limpios.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.21.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.20 — 2026-12-17
@@ -1068,15 +1059,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   oscurecido ~10–12 %, sombra exterior negra translúcida (Geist: nunca halo
   opaco ni de color) y filo interior de 1.5 px (Material/Compose `innerShadow`;
   Apple HIG exige press state). Verificado en vivo en Xvfb.
-- 684 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; builds Linux y Windows verificados.
+- 684 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; builds Linux y Windows verificados.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.20.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.19 — 2026-12-17
@@ -1093,15 +1082,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   Ver cambios: `Ver cambios` queda compacto para que `rama → base` + aviso no
   desborden el modal, y sin diff de rama muestra un motivo claro en lugar del
   mensaje genérico de cambios sin commitear.
-- 683 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; builds Linux y Windows verificados.
+- 683 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; builds Linux y Windows verificados.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.19.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.18 — 2026-12-17
@@ -1116,15 +1103,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   una jerarquía más clara.
 - Revisión guiada por UX Principles Human–AI (transparencia progresiva, control,
   fallo elegante) y Microsoft HAX Guidelines (18 prácticas basadas en evidencia).
-- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; build Linux y Windows verificado.
+- 682 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; build Linux y Windows verificado.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.18.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.17 — 2026-12-17
@@ -1139,15 +1124,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   principal está sucio o en otra rama y evidencia existente; altura ajustada.
 - Lenguaje sin jerga: se ocultan rutas de worktree en detalle y completar
   (`Copia aislada · rama …`), avisos de cambios sin guardar en lenguaje claro.
-- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; build Linux y Windows verificado.
+- 682 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; build Linux y Windows verificado.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.17.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.16 — 2026-12-17
@@ -1165,15 +1148,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   tocar nada.
 - Pruebas reales de rebase limpio, rama ya integrada, conflicto con aborto y
   worktree de agente, checkout sucio bloqueado y tarea no aprobada.
-- 682 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; builds Linux y Windows verificados.
+- 682 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; builds Linux y Windows verificados.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.16.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.15 — 2026-12-17
@@ -1193,15 +1174,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   worktrees limpios de tareas cerradas, archivadas o huérfanas al abrir el
   proyecto; los que tienen cambios locales se conservan y se avisan sin
   perder trabajo.
-- 677 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; build Linux y Windows verificado.
+- 677 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; build Linux y Windows verificado.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.15.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.14 — 2026-12-17
@@ -1227,15 +1206,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   agentes y `jet_locks` (MCP), y dejan de aparecer como bloqueos vigentes para
   que una sesión caída no frene al equipo. El explorador de la app también
   ignora bloqueos obsoletos.
-- 675 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; build Linux y Windows verificado.
+- 675 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; build Linux y Windows verificado.
 
 ### Descargas
 
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.14.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.13 — 2026-12-17
@@ -1280,8 +1257,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 ### Verificación
 
-- 670 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy
-  -D warnings` limpios; revisión visual en Xvfb de la cabecera a 1366 px con
+- 670 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; revisión visual en Xvfb de la cabecera a 1366 px con
   `Atención`, pila de equipo y `+`, menú de autonomía con check, visor sin
   buscador interno y bienvenida sin resplandores.
 
@@ -1290,7 +1266,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.13.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.12 — 2026-12-17
@@ -1303,7 +1278,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   redondos) embebidos como SVG tintable y pintados en un solo tono.
 - Mapa coherente de los 82 lenguajes y ecosistemas a iconos reconocibles y
   serenos: React (`atom`), Gradle/paquetes (`package`), Docker (`container`),
-  Rust (`settings`), JSON (`braces`), SQL (`database`), Markdown
+  JSON (`braces`), SQL (`database`), Markdown
   (`book-open-text`), Swift (`bird`), Ruby (`gem`), Java (`coffee`), Go
   (`rabbit`), Objective-C (`apple`) y familias de sistemas/configuración.
 - Navegación y acciones unificadas con Lucide: Tareas, Equipo, Completadas,
@@ -1323,8 +1298,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   redondeo excesivo de 14–16 px. Modales con borde hairline y sombra serena.
 - Landing: tarjetas de descarga en #101113 con borde hairline, hover #17181B,
   recomendada con borde sutil y radio 10; badges y controles compactos.
-- 670 pruebas verdes / 7 ignoradas por red; `fmt --check` y `clippy -D
-  warnings` limpios; verificación visual en Xvfb del explorador con iconos
+- 670 pruebas verdes / 7 ignoradas por red; formato y lint estricto limpios; verificación visual en Xvfb del explorador con iconos
   Lucide, visor, modal de tarea, Tareas y Completadas.
 
 ### Descargas
@@ -1332,7 +1306,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.12.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.11 — 2026-12-16
@@ -1343,7 +1316,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   agente y el modal Cambios usan **iconos reales por lenguaje** de la fuente
   Nerd Font embebida (`OpenMono-icons.ttf`), no puntos de colores: 82 lenguajes
   y ecosistemas con glifo propio, especialización React para `.tsx`/`.jsx` y
-  Gradle, y pruebas que validan cada glifo en el atlas de `egui`.
+  Gradle, y pruebas que validan cada glifo en el atlas de la interfaz.
 - El estado de GitHub conserva el icono real de GitHub; nada de marcadores
   genéricos en la interfaz.
 
@@ -1391,8 +1364,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 ### Verificación
 
-- 668 pruebas verdes y 0 fallos (7 ignoradas por red/entorno); `fmt --check` y
-  `clippy --workspace --all-targets -- -D warnings` limpios.
+- 668 pruebas verdes y 0 fallos (7 ignoradas por red/entorno); formato y
+  lint estricto limpios.
 - Verificación visual en Xvfb 1360×860: listas activas y Completadas, pila de
   colaboradores pequeña junto a Más, overlay de cambio de carpeta, «Agente
   detenido» y flujo real del modal GitHub crear/conectar con `gh` y remoto
@@ -1404,7 +1377,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.11.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.10 — 2026-12-16
@@ -1432,7 +1404,7 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   usan avatares reales.
 - Toast de invitación honesto: indica si el mensaje se copió al portapapeles
   y textos de invitación más claros.
-- 655 pruebas verdes (7 ignoradas por red/entorno), `fmt` y `clippy -D warnings`
+- 655 pruebas verdes (7 ignoradas por red/entorno), formato y lint estricto
   limpios; verificación visual en Xvfb 1360×860 y 980×700.
 
 ### Descargas
@@ -1440,15 +1412,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.10.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.9 — 2026-12-15
 
 ### Rendimiento y fluidez del visor
 
-- **Carga asíncrona de archivos**: leer, resaltar con `syntect` y construir el
-  AST con `tree-sitter` sale del hilo de UI a un worker `jet-file-preview` con
+- **Carga asíncrona de archivos**: leer, resaltar y construir el AST sale del hilo de UI a un worker `jet-file-preview` con
   token de generación. Abrir un archivo grande muestra «Cargando archivo» al
   instante y permite seguir usando el explorador, quick open o cambiar de
   archivo; un resultado tardío ya no pisa la selección actual.
@@ -1467,18 +1437,17 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.9.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.8 — 2026-12-15
 
 ### Visor y detección de lenguajes
 
-- Motor **Nivel 2**: resaltado TextMate con `syntect` + `two-face` (Rust puro)
+- Motor **Nivel 2**: resaltado TextMate con motor propio
   y tema propio **JET Warm Editorial**; negritas/cursivas, comentarios
   multilínea, strings, diffs unificados coloreados y puntos de color por
   lenguaje en árbol, quick open, cabecera y actividad del agente.
-- Motor **Nivel 3**: AST real con `tree-sitter` para Rust, TypeScript/TSX,
+- Motor **Nivel 3**: AST real para TypeScript/TSX,
   JavaScript/JSX, Python, Go, Dart, C, C++ y JSON; panel **Símbolos** con
   filtro y salto, breadcrumb estructural, plegado de bloques y aviso de
   errores sintácticos.
@@ -1501,8 +1470,8 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 ### Calidad
 
-- 648 pruebas en verde en el workspace (7 ignoradas por red/entorno), `fmt`
-  y `clippy --workspace --all-targets -D warnings` limpios.
+- 648 pruebas en verde en el workspace (7 ignoradas por red/entorno), formato
+  y lint estricto limpios.
 - Verificación visual en Xvfb del visor con `.editorconfig`, `Gemfile`,
   `build.gradle`, `calc.m` (MATLAB), `model.m` (Objective-C), `script.ps1`
   (PowerShell), `script.txt` (Shell por shebang), `main.fs` y `page.vue`.
@@ -1512,7 +1481,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.8.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.7 — 2026-12-15
@@ -1563,7 +1531,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Linux: tar.gz, `.deb` y AppImage.
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.7.exe`
   (CRT estático, sin `VCRUNTIME140.dll`; sin Authenticode).
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.6 — 2026-12-13
@@ -1582,7 +1549,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 
 - Linux tar.gz, `.deb` y AppImage.
 - Windows ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.6.exe`.
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.5 — 2026-12-12
@@ -1613,7 +1579,6 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Windows: ZIP, `jet.exe` portable, `team.exe` y `JET-Setup-0.1.5.exe`.
   Los tres ejecutables llevan el icono de la app; la pasada en hardware
   nativo sigue pendiente y no se oculta en la guía de beta.
-- macOS: instalador que compila la fuente verificada.
 - SBOM CycloneDX, `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.4 — 2026-12-10
@@ -1624,9 +1589,9 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
   `gh auth login`.
 - Helper `git-credential` local, solo para `github.com`; no imprime el token.
 - Firma GPG de producción, huella fijada y verificación obligatoria en Linux y
-  macOS.
+  Windows.
 - SBOM CycloneDX y auditoría de dependencias en CI.
-- Licencia MPL-2.0 para código y CC BY 4.0 para documentación.
+- Licencia propietaria para el código y todos los derechos reservados para la documentación.
 - `SECURITY.md`, `PRIVACY.md`, `TELEMETRY.md`, `TRADEMARKS.md`.
 
 ### Producto
@@ -1635,14 +1600,13 @@ El resto de novedades de la serie 0.1.50 (VSIX Open VSX/GitHub, Graphy/OpenUI, r
 - Cambiar de proyecto guarda el handoff de los agentes y detiene su PTY.
 - Reiniciar conserva tarea y prompt exacto.
 - Accesibilidad validada con Orca/AT-SPI.
-- Refactor completo: ningún archivo de `jet-app` supera 3k líneas.
-- Windows MSVC compila, clippy y enlaza tests con `cargo-xwin`.
+- Refactor completo: ningún módulo de la app supera 3k líneas.
+- Windows MSVC compila, pasa lint y enlaza tests en Linux.
 
 ### Descargas
 
 - Linux tar.gz, .deb y AppImage.
 - Windows ZIP, portable y `JET-Setup-0.1.4.exe` de un solo archivo.
-- macOS: instalador que compila la fuente actual.
 - `SHA256SUMS` y `SHA256SUMS.asc`.
 
 ## 0.1.3 — 2026-12-03

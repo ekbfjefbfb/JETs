@@ -68,8 +68,8 @@ abre la URL con `browser_navigate` de Playwright y no se abren dos ventanas.
 - Si falta `playwright` entre las herramientas MCP del agente, ejecuta
   `jet connect`/`jet connect --global`; si falta el navegador, ejecuta
   `jet browser install`. La IA no debe simular clics, consola ni capturas.
-- JET sigue siendo una app nativa Rust/egui sin WebView; el navegador es un
-  proceso Playwright separado controlado por MCP.
+- JET sigue siendo una app nativa sin WebView; el navegador es un proceso
+  Playwright separado controlado por MCP.
 
 ## Fuentes
 

@@ -11,23 +11,24 @@ https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/
 La landing enlaza directamente a:
 
 - `jet-linux.sh`
-- `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
 - `jet-0.1.54-linux-x86_64.tar.gz`
 - `jet-0.1.54-linux-x86_64.AppImage`
 - `jet-0.1.54-windows-x86_64.zip` (build Windows cross-compilada; sin Authenticode)
 - `jet_0.1.54_amd64.deb`
-- `jet-0.1.54-source.tar.gz` (solo para el fallback de macOS)
 - `latest.json` y `latest.json.asc` (manifiesto firmado que consulta `jet update`)
-- `SHA256SUMS`
+- `SHA256SUMS` y `SHA256SUMS.asc`
+
+JET se distribuye como binarios para Linux x86_64 y Windows x86_64. No se
+publica código fuente ni instaladores que lo compilen.
 
 ## Por qué no hay releases públicas
 
 GitHub añade automáticamente “Código fuente (zip)” y “Código fuente (tar.gz)” a cada release y no permite eliminarlos. Para no exponer enlaces de código en la página de descarga:
 
-1. No se publican releases ni tags en `JETs`; los binarios y la fuente viven en `downloads/`.
-2. El código de la app vive solo en el repositorio privado `JET`.
+1. No se publican releases ni tags en `JETs`; solo los binarios viven en `downloads/`.
+2. El código de la app es privado y propietario; no se publica.
 3. Los binarios se sirven desde `downloads/` con URLs raw.
 4. Los instaladores y la landing usan esas URLs, no `/releases/`.
 
@@ -49,7 +50,7 @@ versión nueva. Tras actualizar, reinicia JET si estaba abierto.
 
 `jet update` consulta `downloads/latest.json` y verifica su firma `latest.json.asc` contra la clave pública incrustada y el SHA-256 del instalador; `VERSION` y `VERSION-windows` se publican como respaldo legible (ambos en 0.1.54).
 
-La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (Windows), ambos en 0.1.54.
+La versión vigente también se publica en `downloads/VERSION` (Linux) y `downloads/VERSION-windows` (Windows), ambos en 0.1.54.
 
 ## Verificar un artefacto
 
@@ -62,29 +63,17 @@ Los instaladores descargan `SHA256SUMS`, buscan su archivo y abortan si la suma 
 
 ## Publicar una versión nueva
 
-1. Subir `version` en `Cargo.toml`.
-2. Ejecutar `cargo fmt --check`, `clippy -D warnings`, tests y build release.
-3. Generar `.tar.gz`, `.deb`, `.AppImage`, la fuente y, cuando corresponda, el ZIP de Windows.
-4. Copiar los artefactos a `JETs/downloads/`, incluida la fuente para el fallback de macOS y `latest.json`/`latest.json.asc` firmados.
-5. Regenerar `SHA256SUMS` con los nombres base, sin rutas y firmar `SHA256SUMS.asc`.
-6. Actualizar `VERSION` en los instaladores y las URLs de la landing.
-7. Hacer commit y push a `JETs/main`.
-8. Verificar las URLs raw y `sha256sum -c`.
-
-El `source.tar.gz` solo existe para que macOS pueda compilar cuando no hay binario; no se crea un tag ni una release pública.
+1. Preparar la versión en el repositorio privado `JET` con formato, lint, tests y build release en verde.
+2. Generar los binarios y paquetes de Linux x86_64 (`.tar.gz`, `.deb`, `.AppImage`) y Windows x86_64 (`.exe`, `.zip`). No se genera ningún paquete de código fuente.
+3. Copiar los artefactos a `JETs/downloads/` junto con `latest.json`/`latest.json.asc` firmados.
+4. Regenerar `SHA256SUMS` con los nombres base, sin rutas, y firmar `SHA256SUMS.asc` con la clave de release.
+5. Actualizar `VERSION` en los instaladores y las URLs de la landing.
+6. Hacer commit y push a `JETs/main`.
+7. Verificar las URLs raw, `sha256sum -c`, `gpg --verify` y la huella fijada.
 
 ## Windows
 
-`jet.exe` se compila con `cargo xwin` para `x86_64-pc-windows-msvc` y se enlaza con `windows_subsystem = "windows"` en release. `team.exe` queda como consola. El ZIP incluye README, LICENSE y las licencias OFL de las fuentes.
-
-Desde Linux, el compilador de recursos y el archivador de LLVM deben estar en `PATH`. Ubuntu instala `llvm-rc` y `llvm-ar` sin enlace al nombre sin versión, así que una compilación limpia falla con `failed to find tool "llvm-ar"` si no se exporta la carpeta:
-
-```bash
-export PATH="/usr/lib/llvm-14/bin:$PATH"   # ajusta la versión instalada
-cargo xwin build --release -p jet-app --target x86_64-pc-windows-msvc
-```
-
-`build.rs` localiza `llvm-rc` aunque no esté en `PATH`, pero `llvm-ar` lo necesita `cc-rs` para las dependencias nativas. En una máquina Windows con Visual Studio no hace falta nada de esto: `RC.EXE` y `lib.exe` ya vienen con el toolchain MSVC.
+`jet.exe` es la aplicación de escritorio (subsistema GUI) y `team.exe` es la CLI/MCP de consola. El ZIP incluye README, LICENSE y las licencias OFL de las fuentes. La build Windows se cross-compila desde Linux y no lleva firma Authenticode; comprueba siempre `SHA256SUMS`, `SHA256SUMS.asc` y la huella GPG oficial.
 
 ## Seguridad
 
@@ -112,4 +101,4 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y macOS hacen esta comprobación solos y no instalan si la firma falta o no valida.
+La huella debe coincidir con `66925857017897D5D782D0379D435B04C3433AAC`. Los instaladores Linux y Windows hacen esta comprobación y verifican el SHA-256; no instalan nada si la firma falta, no valida o la huella no coincide.

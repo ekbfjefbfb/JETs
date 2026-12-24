@@ -3,7 +3,7 @@ Set-StrictMode -Version Latest
 
 # Instala JET en el perfil del usuario, sin administrador.
 # Verifica SHA-256 y, si el release publica SHA256SUMS.asc, también la firma
-# GPG. Si aún no hay binario, compila la fuente publicada.
+# GPG. Si falta el binario, no se instala nada.
 $Version = "0.1.54"
 $Base = if ($env:JET_RELEASE_BASE) {
     $env:JET_RELEASE_BASE
@@ -104,51 +104,16 @@ function Verify-Hash([string]$File, [string]$Name, [string]$Sums) {
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $built = $false
-    $binaryAvailable = $true
     try {
         Write-Host "Descargando JET $Version..."
         Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Archive?v=$Version" -OutFile "$Temp/$Archive"
         Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS?v=$Version" -OutFile "$Temp/SHA256SUMS"
     } catch {
-        $binaryAvailable = $false
-        Write-Host "No hay binario precompilado para Windows x86_64 en este release."
+        throw "No hay binario precompilado para Windows x86_64 en este release. No se instala nada."
     }
-    if ($binaryAvailable) {
-        # Un checksum inválido NO cae al fallback de fuente: aborta. El
-        # fallback solo cubre el caso legítimo de que el asset no exista.
-        Verify-Hash "$Temp/$Archive" $Archive "$Temp/SHA256SUMS"
-        Expand-Archive -Path "$Temp/$Archive" -DestinationPath $Temp
-        $source = Join-Path $Temp $Folder
-        $built = $true
-    } else {
-        Write-Host "Compilando desde la fuente verificada..."
-        if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
-            throw "Falta Rust (https://rustup.rs). Instálalo y vuelve a ejecutar el script."
-        }
-        if (-not (Get-Command tar -ErrorAction SilentlyContinue)) {
-            throw "Falta tar.exe, incluido en Windows 10/11."
-        }
-        $SourceArchive = "jet-$Version-source.tar.gz"
-        $SourceFolder = "jet-$Version-source"
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/$SourceArchive?v=$Version" -OutFile "$Temp/$SourceArchive"
-        Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS?v=$Version" -OutFile "$Temp/SHA256SUMS"
-        Verify-Hash "$Temp/$SourceArchive" $SourceArchive "$Temp/SHA256SUMS"
-        tar -xzf "$Temp/$SourceArchive" -C $Temp
-        $source = Join-Path $Temp $SourceFolder
-        Push-Location $source
-        try {
-            cargo build --release -p jet-app -p jet-cli
-        } finally {
-            Pop-Location
-        }
-        $source = Join-Path $source "target\release"
-        $built = $true
-    }
-
-    if (-not $built) {
-        throw "No se pudo preparar JET."
-    }
+    Verify-Hash "$Temp/$Archive" $Archive "$Temp/SHA256SUMS"
+    Expand-Archive -Path "$Temp/$Archive" -DestinationPath $Temp
+    $source = Join-Path $Temp $Folder
     New-Item -ItemType Directory -Force -Path $Target | Out-Null
     Copy-Item -Force "$source\jet.exe" "$Target\jet.exe"
     Copy-Item -Force "$source\team.exe" "$Target\team.exe"
