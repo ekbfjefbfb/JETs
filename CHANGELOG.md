@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.56 — 2026-12-24
+
+### Go sin PATH de escritorio, navegador sin cursor falso y UI en inglés
+
+- **Activar `golang.go` al lanzar desde el escritorio**: el extension host descubre el binario `go` aunque no esté en el `PATH` mínimo de la app (`JET_GO_BIN`, `GOROOT/bin`, `PATH`, `$HOME/go/bin`, `$HOME/.local/go/bin`, `$HOME/sdk/go*`, `mise`, `asdf`, `gvm`, `/usr/local/go/bin`, `/usr/lib/go-*/bin`, `snap`, Homebrew y Windows `Program Files`/`LocalAppData`/Scoop/Chocolatey), añade su carpeta al `PATH` del host y fija `GOROOT`. `golang.go` activa con 74 comandos aun con `PATH=/usr/bin:/bin` y Go en `$HOME/.local/go`.
+- **Navegador sin cursor falso de la IA**: se elimina la inyección del cursor DOM animado (`__jet-agent-cursor`/`__jetCursor`) que alteraba el documento y provocaba saltos visuales; los gestos `jet ephemeral pointer` siguen siendo eventos CDP reales (`Input.dispatchMouseEvent`/`Input.dispatchKeyEvent`) y el puntero visible es el real del PC. El bootstrap de diagnóstico sigue instalándose sin tocar el DOM y se reasegura al completar la carga si la página navegó mientras se conectaba CDP.
+- **Navegador estable**: un gesto `pointer` o una sesión nueva de la IA ya no abre ni cambia el panel del navegador por sorpresa; solo `jet ephemeral browser` (petición explícita) lo abre o enfoca, mientras el aviso indica que la vista está disponible. Se eliminan así los saltos de layout durante el trabajo.
+- **Interfaz en inglés completa y selector ES/EN**: se añade `Idioma de la interfaz` en Ajustes (`Automático`/`Español`/`English`) persistido en `.team/local.json` (`language`) y aplicado en caliente; `JET_LANG` mantiene prioridad como override explícito y el locale del sistema sigue funcionando si no hay preferencia. Se completa el catálogo inglés con comandos de extensiones, navegador, ajustes, presupuesto, terminal y avisos (incluidas las cadenas nuevas de 0.1.55).
+- **Toolchains sin PATH de escritorio**: la misma búsqueda robusta cubre Node (`JET_NODE_BIN`, `PATH`, nvm, Volta, fnm, mise, asdf, rutas estándar Linux/macOS/Windows) y elige la versión más reciente de SDKs/gestores; `GOROOT` inválido no bloquea el Go encontrado.
+- **Pruebas**: detección de Go y Node (unidad + CLI real con `PATH=/usr/bin:/bin` y `$HOME/.local/go`), bootstrap sin cursor falso, panel no auto-abierto por `pointer` pero sí por `browser` explícito, persistencia/aplicación de idioma, app real Xvfb en inglés con `golang.go` (74 comandos, `go.environment.status`), navegador real con `window.__jetCursor` indefinido y `__jetDiag` activo, y workspace completo en verde.
+
 ## 0.1.55 — 2026-12-24
 
 ### Software propietario y canal sin código fuente

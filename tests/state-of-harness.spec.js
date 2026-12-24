@@ -134,13 +134,13 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   });
 
   expect(es.heroMeta).toContain('Presupuesto de agentes: disponible');
-  expect(es.statuses).toEqual(['Disponible', 'Disponible en JET 0.1.55']);
+  expect(es.statuses).toEqual(['Disponible', 'Disponible en JET 0.1.56']);
   expect(es.caption).toContain('Mockup de Presupuesto de agentes con cifras de ejemplo');
-  expect(es.caption).toContain('disponible en JET 0.1.55');
-  expect(es.disclaimer).toContain('Disponible en JET 0.1.55');
+  expect(es.caption).toContain('disponible en JET 0.1.56');
+  expect(es.disclaimer).toContain('Disponible en JET 0.1.56');
   expect(es.disclaimer).toContain('ya está en la versión pública de JET');
   expect(es.body).not.toMatch(/En desarrollo|en desarrollo|In development|todavía no está en la versión pública|not in JET's public release yet/i);
-  expect(es.final).toContain('incluido en JET 0.1.55');
+  expect(es.final).toContain('incluido en JET 0.1.56');
   expect(es.duplicateIds).toEqual([]);
   expect(es.missingAnchors).toEqual([]);
   expect(es.duplicatePills).toBe(2);
@@ -216,11 +216,11 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   expect(en.marker).toBe(true);
   expect(en.title).toBe('State of Harness | JET');
   expect(en.h1).toBe('State of Harness');
-  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.55']);
-  expect(en.caption).toContain('available in JET 0.1.55');
-  expect(en.disclaimer).toContain('Available in JET 0.1.55');
+  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.56']);
+  expect(en.caption).toContain('available in JET 0.1.56');
+  expect(en.disclaimer).toContain('Available in JET 0.1.56');
   expect(en.disclaimer).toContain("in JET's public release");
-  expect(en.final).toContain('included in JET 0.1.55');
+  expect(en.final).toContain('included in JET 0.1.56');
   expect(en.copyLabel).toBe('Copy');
   expect(en.description).toContain('what agents spend');
   expect(en.description.length).toBeGreaterThanOrEqual(80);
