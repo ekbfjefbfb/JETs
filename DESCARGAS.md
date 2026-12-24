@@ -14,11 +14,11 @@ La landing enlaza directamente a:
 - `jet-macos.sh`
 - `jet-windows.ps1`
 - `jet-windows.bat`
-- `jet-0.1.51-linux-x86_64.tar.gz`
-- `jet-0.1.51-linux-x86_64.AppImage`
-- `jet-0.1.51-windows-x86_64.zip` (build Windows cross-compilada; sin Authenticode)
-- `jet_0.1.51_amd64.deb`
-- `jet-0.1.51-source.tar.gz` (solo para el fallback de macOS)
+- `jet-0.1.52-linux-x86_64.tar.gz`
+- `jet-0.1.52-linux-x86_64.AppImage`
+- `jet-0.1.52-windows-x86_64.zip` (build Windows cross-compilada; sin Authenticode)
+- `jet_0.1.52_amd64.deb`
+- `jet-0.1.52-source.tar.gz` (solo para el fallback de macOS)
 - `latest.json` y `latest.json.asc` (manifiesto firmado que consulta `jet update`)
 - `SHA256SUMS`
 
@@ -47,9 +47,9 @@ En la app, **Ajustes → Actualizaciones → Buscar actualizaciones** hace la mi
 comprobación en segundo plano y ofrece **Actualizar a vX** cuando hay una
 versión nueva. Tras actualizar, reinicia JET si estaba abierto.
 
-`jet update` consulta `downloads/latest.json` y verifica su firma `latest.json.asc` contra la clave pública incrustada y el SHA-256 del instalador; `VERSION` y `VERSION-windows` se publican como respaldo legible (ambos en 0.1.51).
+`jet update` consulta `downloads/latest.json` y verifica su firma `latest.json.asc` contra la clave pública incrustada y el SHA-256 del instalador; `VERSION` y `VERSION-windows` se publican como respaldo legible (ambos en 0.1.52).
 
-La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (Windows), ambos en 0.1.51.
+La versión vigente también se publica en `downloads/VERSION` (Linux y macOS) y `downloads/VERSION-windows` (Windows), ambos en 0.1.52.
 
 ## Verificar un artefacto
 

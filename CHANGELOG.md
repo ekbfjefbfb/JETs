@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.52 — 2026-12-23
+
+### Graphy, interacciones y microanimaciones
+
+- **Graphy instalable de un clic**: el catálogo JETs declara `cargo` para `rosshhun/graphy` (`graphy@1.0.0 --no-default-features`); JET ejecuta `cargo install` en segundo plano con límite de 900 s, guarda el binario en el runtime de la extensión y reescribe el comando MCP a ruta absoluta. Probado con instalación real y `initialize` MCP de `graphy serve --watch .`; `team connect` lo registra como `jet-ext-rosshhun-graphy`.
+- **Microanimaciones**: transición suave de superficie al pasar el ratón por las tarjetas de extensiones y spinner animado en la carga/búsqueda del mercado.
+- **CLI/UI**: etiqueta `JETs · cargo` para entradas instaladas desde crates.io y JSON de búsqueda con `kind: cargo`.
+
 ## 0.1.51 — 2026-12-23
 
 ### Navegador: tarjetas por encima y sin parpadeo
