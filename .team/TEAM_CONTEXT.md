@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **JETs**  Actualizado: `2026-12-24T21:36:37.755778144+00:00`
+> Proyecto: **JETs**  Actualizado: `2026-12-24T21:38:28.186130173+00:00`
 
-**Resumen:** 0 abiertas, 0 en curso, 0 bloqueadas, 0 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 0 bloqueadas, 0 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -19,11 +19,15 @@
 
 ## Tareas activas
 
-_No hay tareas activas._
+### ekbfjefbfb
+
+- **JET-RRA3RQ**  Auditar a fondo   y a detalle la UI  UX DE JETS OKEY  Y SOBRE TODO LA PARTE DE MARKETINNG — `En curso`  rama `main`
+  - Contexto: SOLO AUTITAR OKEY
+  - Nota de estado: .team/tasks/JET-RRA3RQ.md
 
 ## Bloqueos de archivos y ramas
 
-_Sin bloqueos activos._
+- **RAMA** `main` → JET-RRA3RQ (responsable ekbfjefbfb)
 
 ## Completadas recientemente
 
@@ -35,8 +39,6 @@ _Sin mensajes del equipo._
 
 ## Últimos eventos
 
-- `2026-12-23T00:29:26+00:00`  **GIT**  ekbfjefbfb  f0db0c7d: feat(landing): confianza visible y sin puntos ni guiones
-- `2026-12-23T02:03:44+00:00`  **GIT**  ekbfjefbfb  ebf7bdeb: fix(landing): centra la sección de límites de confianza
 - `2026-12-23T02:16:13+00:00`  **GIT**  ekbfjefbfb  0201685e: release: publicar JET 0.1.48 Linux y Windows con manifiesto firmado
 - `2026-12-23T02:32:56+00:00`  **GIT**  ekbfjefbfb  6b016c47: feat(landing): disponibilidad de Presupuesto en JET 0.1.48
 - `2026-12-23T03:17:12+00:00`  **GIT**  ekbfjefbfb  61a23a72: feat(landing): página de equipos con solicitud de acceso
@@ -60,10 +62,12 @@ _Sin mensajes del equipo._
 - `2026-12-24T20:33:16+00:00`  **RAMA**  ekbfjefbfb  rama main (4af7fffe)
 - `2026-12-24T20:33:16+00:00`  **RAMA**  ekbfjefbfb  rama origin/main (4af7fffe)
 - `2026-12-24T20:33:16+00:00`  **GIT**  ekbfjefbfb  4af7fffe: release: publicar JET 0.1.56 Linux y Windows con manifiesto firmado
+- `2026-12-24T21:38:28.062012385+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-RRA3RQ  creó «Auditar a fondo y a detalle la UI UX DE JETS OKEY Y SOBRE TODO LA PARTE DE MARKETINNG» para ekbfjefbfb
+- `2026-12-24T21:38:28.186111189+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-RRA3RQ  tomó «Auditar a fondo y a detalle la UI UX DE JETS OKEY Y SOBRE TODO LA PARTE DE MARKETINNG» y comenzó a trabajar
 
 ## Equipo
 
-- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-24T21:36:37.755777376+00:00`
+- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-24T21:38:15.680492733+00:00`
 
 ## CLI JET
 
