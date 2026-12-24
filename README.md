@@ -146,8 +146,9 @@ Reglas aplicadas:
   textual (`Recomendado`), no solo color. La pestaña de instalación arranca en el SO detectado.
 - **Continuidad.** El CTA del hero apunta a `#descargar` sin JS y al archivo exacto con JS; nunca
   ofrece un binario de otro sistema. El capítulo de la demo es un control real.
-- **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y MPL-2.0 aparecen en el hero y en la
-  zona de descarga, donde nace el miedo a un binario ajeno.
+- **Confianza visible junto a la decisión.** Firma GPG, SHA-256 y SBOM aparecen en el hero y en la
+  zona de descarga, donde nace el miedo a un binario ajeno. JET es software propietario de código
+  privado: no se publica el código fuente ni se menciona el lenguaje de implementación en la web.
 - **Fondo con vida, sin ruido**: un lavado estático muy sutil azul/neutro detrás del hero y de la
   captura. Fuera de ahí la superficie es sólida; sin canvas, sin partículas, sin estrellas y sin
   puntos ni separadores con punto medio. La jerarquía la llevan la tipografía, los marcos, los

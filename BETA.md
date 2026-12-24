@@ -1,6 +1,6 @@
 # JET 0.1.54 — guía para beta
 
-JET es una app de escritorio nativa en Rust para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
+JET es una app de escritorio nativa para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
 
 ## Instalar
 
@@ -21,7 +21,7 @@ Descarga la **versión completa en un solo `.exe`**:
 
 https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.54.exe?v=0.1.54
 
-El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni Rust.
+El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni dependencias adicionales.
 
 #### Descargar y abrir desde PowerShell
 
@@ -103,7 +103,7 @@ Las sumas están en `downloads/SHA256SUMS`. La fuente se publica solo como fallb
 ## Límites conocidos de esta beta
 
 - **Windows x86_64** está cross-compilado (Setup, ZIP y portables); falta una pasada en Windows nativo y la firma Authenticode. `jet.exe` es GUI y `team.exe` consola.
-- **macOS** aún no tiene binario publicado; el instalador compila la fuente verificada y requiere Rust ≥ 1.85 y Xcode Command Line Tools.
+- **macOS** aún no tiene binario publicado.
 - El sensor de luz usa IIO en Linux; si no existe, usa la hora local y lo dice en Ajustes.
 - Las releases de GitHub no se usan para distribuir: los binarios viven en `downloads/` del repo JETs. GitHub no permite eliminar los enlaces automáticos de código fuente de una release, por eso se retiraron las releases y los tags públicos.
 - El código de la app permanece en el repositorio privado `JET`. La landing solo contiene la web y los binarios.

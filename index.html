@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>JET equipo y terminal</title>
-  <meta name="description" content="Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows y Linux" />
+  <meta name="description" content="Escritorio nativo para equipos con tareas, chat, GitHub y terminal PTY en Windows y Linux" />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="es_ES" />
@@ -36,9 +36,8 @@
       "name": "JET",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux",
-      "description": "Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para equipos y agentes.",
-      "url": "https://jets-f5zj.onrender.com",
-      "license": "https://www.mozilla.org/en-US/MPL/2.0/"
+      "description": "Escritorio nativo con tareas, chat, GitHub y terminal PTY para equipos y agentes.",
+      "url": "https://jets-f5zj.onrender.com"
     }
   </script>
   <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.install-tabs{display:none !important}.install-panel[hidden]{display:block !important}.cinema-chapters{display:none !important}.copy-btn{display:none !important}.lang-toggle{display:none !important}</style></noscript>
@@ -47,7 +46,7 @@
       var meta = {
         es: {
           title: "JET equipo y terminal",
-          description: "Escritorio nativo en Rust con tareas, chat, GitHub y terminal PTY para Windows y Linux",
+          description: "Escritorio nativo para equipos con tareas, chat, GitHub y terminal PTY en Windows y Linux",
           ogTitle: "JET equipo y terminal",
           ogDescription: "Tareas, chat, GitHub y terminal PTY en una sola ventana",
           ogAlt: "JET: equipo y terminal en una sola ventana",
@@ -55,7 +54,7 @@
         },
         en: {
           title: "JET team and terminal",
-          description: "Native Rust desktop app with tasks, chat, GitHub, and a PTY terminal for Windows and Linux",
+          description: "Native desktop app with tasks, chat, GitHub, and a PTY terminal for Windows and Linux",
           ogTitle: "JET team and terminal",
           ogDescription: "Tasks, chat, GitHub, and a PTY terminal in one window",
           ogAlt: "JET: team and terminal in one window",
@@ -122,10 +121,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span data-lang="es">Gratis, sin cuenta, beta abierta</span><span data-lang="en">Free, no account, open beta</span></p>
+        <p class="eyebrow hero-eyebrow"><span data-lang="es">Gratis, sin cuenta, beta pública</span><span data-lang="en">Free, no account, public beta</span></p>
         <h1 id="hero-title"><span data-lang="es">Tus agentes, tu equipo y tu terminal en una ventana</span><span data-lang="en">Your agents, your team, and your terminal in one window</span></h1>
         <p class="lede">
-          <span data-lang="es">Una sola fuente de verdad para tareas, GitHub, chat y PTY reales: escritorio nativo en Rust, sin servidor ni telemetría.</span><span data-lang="en">One source of truth for tasks, GitHub, chat, and real PTYs: a native Rust desktop app with no server or telemetry.</span>
+          <span data-lang="es">Una sola fuente de verdad para tareas, GitHub, chat y PTY reales: escritorio nativo, sin servidor ni telemetría.</span><span data-lang="en">One source of truth for tasks, GitHub, chat, and real PTYs: a native desktop app with no server or telemetry.</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" id="hero-download" href="#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
@@ -274,7 +273,7 @@ sha256sum -c SHA256SUMS</code></pre>
 
       <div class="install-panels">
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
-          <p class="install-desc"><span data-lang="es">Binario precompilado x86_64; X11 o Wayland y OpenGL. No requiere Rust.</span><span data-lang="en">Prebuilt x86_64 binary; X11 or Wayland and OpenGL. Rust not required.</span></p>
+          <p class="install-desc"><span data-lang="es">Binario precompilado x86_64; X11 o Wayland y OpenGL. Sin dependencias adicionales.</span><span data-lang="en">Prebuilt x86_64 binary; X11 or Wayland and OpenGL. No extra dependencies.</span></p>
           <div class="panel-command">
             <pre role="region" aria-label="Comandos de instalación en Linux" data-aria-es="Comandos de instalación en Linux" data-aria-en="Linux install commands" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.54 -o jet-linux.sh
 sh jet-linux.sh</code></pre>
@@ -286,7 +285,7 @@ sh jet-linux.sh</code></pre>
           <p class="install-note"><span data-lang="es">Se instala en</span><span data-lang="en">Installs to</span> <code>~/.local/bin</code> <span data-lang="es">sin privilegios.</span><span data-lang="en">without root privileges.</span></p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
-          <p class="install-desc"><span data-lang="es">Binario precompilado para Windows 10/11 x86_64 (última build publicada: 0.1.54; cross-compilada en Linux, sin Authenticode). No requiere Rust ni Build Tools.</span><span data-lang="en">Prebuilt x86_64 binary for Windows 10/11 (latest published build: 0.1.54; cross-compiled on Linux, not Authenticode-signed). No Rust or Build Tools required.</span></p>
+          <p class="install-desc"><span data-lang="es">Binario precompilado para Windows 10/11 x86_64 (última build publicada: 0.1.54; cross-compilada en Linux, sin Authenticode). Sin dependencias adicionales.</span><span data-lang="en">Prebuilt x86_64 binary for Windows 10/11 (latest published build: 0.1.54; cross-compiled on Linux, not Authenticode-signed). No extra dependencies required.</span></p>
           <div class="panel-command">
             <pre role="region" aria-label="Comandos de instalación en Windows" data-aria-es="Comandos de instalación en Windows" data-aria-en="Windows install commands" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.54 -o jet-windows.ps1
 powershell -File jet-windows.ps1</code></pre>
@@ -304,8 +303,7 @@ powershell -File jet-windows.ps1</code></pre>
       </div>
 
       <p class="install-cta" data-reveal>
-        <a href="https://github.com/ekbfjefbfb/JETs#requisitos" target="_blank" rel="noopener"><span data-lang="es">Requisitos</span><span data-lang="en">Requirements</span></a>
-        <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener"><span data-lang="es">Compilar a mano</span><span data-lang="en">Build manually</span></a>
+        <a href="docs.html#plataformas"><span data-lang="es">Requisitos</span><span data-lang="en">Requirements</span></a>
       </p>
 
       <div class="auth-guide" data-reveal>
@@ -329,7 +327,7 @@ powershell -File jet-windows.ps1</code></pre>
       <div class="faq-list" data-reveal>
         <details>
           <summary><span data-lang="es">¿Es gratis?</span><span data-lang="en">Is it free?</span></summary>
-          <p><span data-lang="es">Sí. Beta abierta, sin cuenta y sin tarjeta. Los binarios se descargan gratis y el código es MPL-2.0.</span><span data-lang="en">Yes. Open beta, no account, no card. Binaries are free to download and the code is MPL-2.0.</span></p>
+          <p><span data-lang="es">Sí. Beta pública, sin cuenta y sin tarjeta. Los binarios se descargan gratis; el software es propietario.</span><span data-lang="en">Yes. Public beta, no account, no card. Binaries are free to download; the software is proprietary.</span></p>
         </details>
         <details>
           <summary><span data-lang="es">¿Dónde van mis datos?</span><span data-lang="en">Where does my data go?</span></summary>
@@ -337,11 +335,11 @@ powershell -File jet-windows.ps1</code></pre>
         </details>
         <details>
           <summary><span data-lang="es">¿En qué sistemas funciona?</span><span data-lang="en">Which systems does it run on?</span></summary>
-          <p><span data-lang="es">Linux x86_64 y Windows 10/11 x86_64. Los binarios no necesitan Rust.</span><span data-lang="en">Linux x86_64 and Windows 10/11 x86_64. The binaries do not need Rust.</span></p>
+          <p><span data-lang="es">Linux x86_64 y Windows 10/11 x86_64.</span><span data-lang="en">Linux x86_64 and Windows 10/11 x86_64.</span></p>
         </details>
         <details>
-          <summary><span data-lang="es">¿Necesito Rust?</span><span data-lang="en">Do I need Rust?</span></summary>
-          <p><span data-lang="es">No para usar los binarios. Solo si compilas desde el código: Rust ≥ 1.85 y las herramientas del sistema.</span><span data-lang="en">Not to use the binaries. Only if you build from source: Rust ≥ 1.85 and the system toolchain.</span></p>
+          <summary><span data-lang="es">¿Es código abierto?</span><span data-lang="en">Is it open source?</span></summary>
+          <p><span data-lang="es">No. El código fuente es privado y JET es software propietario: así evitamos versiones modificadas que puedan hacer daño. Publicamos binarios firmados, sumas SHA-256 y el SBOM de cada versión para que puedas verificar lo que ejecutas.</span><span data-lang="en">No. The source is private and JET is proprietary software: this keeps tampered builds from circulating under our name. We publish signed binaries, SHA-256 sums, and an SBOM for every release so you can verify what you run.</span></p>
         </details>
         <details>
           <summary><span data-lang="es">¿Windows avisará al instalar?</span><span data-lang="en">Will Windows warn me?</span></summary>
@@ -387,7 +385,7 @@ powershell -File jet-windows.ps1</code></pre>
       <a href="state-of-harness.html">State of Harness</a>
       <a href="trust.html"><span data-lang="es">Confianza</span><span data-lang="en">Trust</span></a>
       <a href="teams.html"><span data-lang="es">Equipos</span><span data-lang="en">Teams</span></a>
-      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener"><span data-lang="es">Licencia MPL-2.0</span><span data-lang="en">MPL-2.0 License</span></a>
+      <a href="trust.html#guarantees"><span data-lang="es">Código privado</span><span data-lang="en">Closed source</span></a>
       <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
     </nav>
   </footer>

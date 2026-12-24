@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>Why trust JET</title>
-  <meta name="description" content="JET can be verified: auditable MPL-2.0 code, GPG-signed releases, SHA-256 sums, no server or telemetry. What we guarantee and what we don't." />
+  <meta name="description" content="JET can be verified: proprietary software with private source, GPG-signed releases, SHA-256 sums, SBOMs, no server or telemetry. What we guarantee and what we don't." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="en_US" />
@@ -402,6 +402,10 @@
     .trust-source a { color: var(--link); text-underline-offset: 3px; }
 
     .trust-final .final-cta-copy { max-width: 720px; }
+    @media (max-width: 700px) {
+      .site-nav .nav-wide,
+      .site-nav .nav-optional { display: none; }
+    }
 
     @media (max-width: 900px) {
       .trust-hero-grid,
@@ -437,8 +441,8 @@
       <a class="nav-wide" href="index.html#instalar">Install</a>
       <a href="docs.html">Documentation</a>
       <a href="trust.html" aria-current="page">Trust</a>
-      <a href="teams.html">Teams</a>
-      <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-optional" href="teams.html">Teams</a>
+      <a class="nav-optional" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a class="head-cta" href="index.html#descargar">Download</a>
     </nav>
   </header>
@@ -450,12 +454,13 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="trust-hero-grid">
         <div class="hero-copy trust-copy">
-          <p class="eyebrow hero-eyebrow">Verifiable trust, MPL-2.0</p>
+          <p class="eyebrow hero-eyebrow">Verifiable trust, closed source</p>
           <h1 id="trust-title">Don't trust us:<br />verify us</h1>
           <p class="lede">
-            Every binary can be checked against its SHA-256 sum and its GPG signature,
-            and the code is public. There is no JET server and no telemetry that can see
-            you: your data stays on your disk and in your Git repository.
+            Every binary can be checked against its SHA-256 sum and its GPG signature.
+            The source is private; what ships is signed and verifiable. There is no JET
+            server and no telemetry that can see you: your data stays on your disk and in
+            your Git repository.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
@@ -493,7 +498,7 @@
       <header class="section-head trust-head">
         <p class="trust-kicker">What holds</p>
         <h2 id="guarantees-title">What JET guarantees</h2>
-        <p class="section-lede">Concrete commitments you can check in the repository</p>
+        <p class="section-lede">Concrete commitments you can check against every release</p>
       </header>
       <ul class="trust-grid">
         <li class="trust-item">
@@ -501,8 +506,8 @@
           <p>No JET server and no telemetry. The app talks to your disk and your Git repository; GitHub only comes into play if you connect your account.</p>
         </li>
         <li class="trust-item">
-          <h3>Auditable code</h3>
-          <p>The core is MPL-2.0 and dependencies are pinned in <code>Cargo.lock</code>. Every release publishes its SBOM so you can see exactly what gets compiled.</p>
+          <h3>Private source</h3>
+          <p>JET is proprietary software: the source is not published, so tampered builds cannot circulate under its name. Every release publishes its SBOM so you can see exactly which components go into the binary you run.</p>
         </li>
         <li class="trust-item">
           <h3>Signed releases</h3>
@@ -595,7 +600,7 @@
         </details>
         <details>
           <summary>That an external repository or dependency isn't compromised</summary>
-          <p>We audit what we can (cargo-audit, cargo-deny, gitleaks), but we don't control the outside world.</p>
+          <p>We run dependency audits, license checks, and secret scanning, but we don't control the outside world.</p>
         </details>
         <details>
           <summary>That an old version keeps receiving patches</summary>
@@ -616,25 +621,24 @@
     <section class="trust-section" id="reproducibility" aria-labelledby="repro-title">
       <header class="section-head trust-head">
         <p class="trust-kicker">The honest state</p>
-        <h2 id="repro-title">Reproducibility and auditing</h2>
+        <h2 id="repro-title">Auditing and build integrity</h2>
         <p class="section-lede">What is already done and what is still on the roadmap</p>
       </header>
       <div class="trust-repro">
         <article>
           <h3>Today</h3>
           <ul>
-            <li>Every change runs <code>cargo audit</code>, <code>cargo deny</code> and <code>gitleaks</code>, with Dependabot for dependencies.</li>
+            <li>Every change runs dependency audits, license checks, and secret scanning, with Dependabot for dependencies.</li>
             <li>Vulnerabilities are reported privately through GitHub Security Advisories.</li>
-            <li>The build still includes paths and environment metadata.</li>
+            <li>Internal builds still include paths and environment metadata.</li>
           </ul>
           <div class="trust-chips" aria-label="Tools">
-            <span>cargo audit</span><span>cargo deny</span><span>gitleaks</span><span>Dependabot</span>
+            <span>Dependency audit</span><span>Secret scanning</span><span>License checks</span><span>Dependabot</span>
           </div>
         </article>
         <article>
           <h3>Roadmap</h3>
-          <p>Bit-for-bit reproducibility with <code>SOURCE_DATE_EPOCH</code>, <code>--locked</code> and the same toolchain. We don't claim it is perfect yet: today two builds can differ.</p>
-          <p style="margin-top: 12px;">The full document lives in the repository: <a href="https://github.com/ekbfjefbfb/JETs/blob/main/docs/TRUST.md" target="_blank" rel="noopener" style="color: var(--link);">docs/TRUST.md</a>.</p>
+          <p>Bit-for-bit reproducibility with pinned dependencies, locked toolchains, and controlled build environments. We don't claim it is perfect yet: today two internal builds can differ.</p>
         </article>
       </div>
     </section>
@@ -646,7 +650,7 @@
         <p class="section-lede">Download JET, verify the binary, and open your first project.</p>
         <div class="final-cta-actions">
           <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
-          <a class="btn btn-ghost" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">See the code</a>
+          <a class="btn btn-ghost" href="docs.html">Read the documentation</a>
         </div>
       </div>
     </section>
@@ -665,7 +669,7 @@
       <a href="state-of-harness.html">State of Harness</a>
       <a href="trust.html" aria-current="page">Trust</a>
       <a href="teams.html">Teams</a>
-      <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener">MPL-2.0 License</a>
+      <a href="trust.html#guarantees">Closed source</a>
     </nav>
   </footer>
 

@@ -288,7 +288,8 @@ test('inglés detectado por locale, cambio sin recarga y sin desbordes', async (
   expect(en.title).toBe('JET team and terminal');
   expect(en.h1).toBe('Your agents, your team, and your terminal in one window');
   expect(en.demo).toBe('Watch demo');
-  expect(en.description).toContain('Native Rust desktop app');
+  expect(en.description).toContain('Native desktop app');
+  expect(en.description).not.toMatch(/Rust|MPL/i);
   expect(en.reco).toBe('Recommended for you');
   expect(en.copyAria).toBe('Copy Linux install commands');
   expect(en.copyText).toBe('Copy');
