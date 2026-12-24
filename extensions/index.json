@@ -71,6 +71,12 @@
         "network": [],
         "env": [],
         "description": "Graphy: motor de inteligencia de código y arquitectura para agentes (MCP stdio). Requiere graphy en PATH (`cargo install graphy --no-default-features`)."
+      },
+      "cargo": {
+        "package": "graphy",
+        "version": "1.0.0",
+        "binary": "graphy",
+        "no_default_features": true
       }
     }
   ]
