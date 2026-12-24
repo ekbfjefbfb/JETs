@@ -70,7 +70,7 @@
         "scope": "read",
         "network": [],
         "env": [],
-        "description": "Graphy: motor de inteligencia de código y arquitectura para agentes (MCP stdio). Requiere graphy en PATH (`cargo install graphy --no-default-features`)."
+        "description": "Graphy: motor de inteligencia de código y arquitectura para agentes (MCP stdio). Instalación automática con cargo (--no-default-features) en el runtime de la extensión."
       },
       "cargo": {
         "package": "graphy",
