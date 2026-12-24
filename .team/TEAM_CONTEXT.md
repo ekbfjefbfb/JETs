@@ -1,7 +1,7 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **JETs**  Actualizado: `2026-12-21T02:42:08.906882210+00:00`
+> Proyecto: **JETs**  Actualizado: `2026-12-24T21:36:37.755778144+00:00`
 
 **Resumen:** 0 abiertas, 0 en curso, 0 bloqueadas, 0 completadas, 1 personas
 
@@ -35,35 +35,35 @@ _Sin mensajes del equipo._
 
 ## Últimos eventos
 
-- `2026-12-18T20:53:16+00:00`  **GIT**  ekbfjefbfb  de07c019: feat(landing): documentación en cabecera y UX editorial de docs
-- `2026-12-18T21:09:46+00:00`  **GIT**  ekbfjefbfb  d1c2c0df: feat(landing): jerarquía editorial de la documentación
-- `2026-12-18T22:05:25+00:00`  **GIT**  ekbfjefbfb  25d930c4: feat(landing): espacio útil y privacidad explícita en la documentación
-- `2026-12-18T22:58:12+00:00`  **GIT**  ekbfjefbfb  6e4064ba: release: publicar JET 0.1.26
-- `2026-12-18T23:12:23+00:00`  **GIT**  ekbfjefbfb  08a31da2: feat(landing): botones de terminal con chip contenido y jerarquía
-- `2026-12-18T23:20:27+00:00`  **GIT**  ekbfjefbfb  403a8a1a: feat(landing): docs a todo el ancho y sin líneas innecesarias
-- `2026-12-18T23:45:46+00:00`  **GIT**  ekbfjefbfb  6aef855f: release: publicar JET 0.1.27
-- `2026-12-18T23:59:25+00:00`  **GIT**  ekbfjefbfb  6dd0158c: feat(landing): docs con jerarquía editorial en dos columnas
-- `2026-12-19T00:34:15+00:00`  **GIT**  ekbfjefbfb  d0865ba1: release: publicar JET 0.1.28
-- `2026-12-20T01:51:17+00:00`  **GIT**  ekbfjefbfb  c4e69882: feat(landing): scroll fluido, bucle sin corte y hero sin ruido
-- `2026-12-20T03:11:55+00:00`  **GIT**  ekbfjefbfb  d7b107a0: feat(landing): tema claro Apple y acabado sin líneas
-- `2026-12-20T03:23:25+00:00`  **GIT**  ekbfjefbfb  e4848c6b: release: publicar JET 0.1.30
-- `2026-12-20T04:04:19+00:00`  **GIT**  ekbfjefbfb  f711c86a: feat(landing): más ancho útil y menos margen lateral
-- `2026-12-20T04:37:43+00:00`  **GIT**  ekbfjefbfb  9578eac8: release: publicar JET 0.1.31
-- `2026-12-20T05:02:16+00:00`  **GIT**  ekbfjefbfb  ff527f56: release: publicar JET 0.1.32
-- `2026-12-20T05:51:23+00:00`  **GIT**  ekbfjefbfb  88856987: release: publicar JET 0.1.33
-- `2026-12-20T15:43:52+00:00`  **GIT**  ekbfjefbfb  f4525084: release: publicar JET 0.1.34
-- `2026-12-20T16:15:20+00:00`  **GIT**  ekbfjefbfb  e2a41171: release: publicar JET 0.1.35
-- `2026-12-20T18:54:03+00:00`  **GIT**  ekbfjefbfb  e7dbbdba: feat(landing): tema oscuro editorial y segmentados elevados
-- `2026-12-20T19:25:23+00:00`  **GIT**  ekbfjefbfb  ee9e3722: release: publicar JET 0.1.36 con Presupuesto de agentes
-- `2026-12-20T21:15:52+00:00`  **GIT**  ekbfjefbfb  7a688d17: release: publicar JET 0.1.37 con pulido de UI
-- `2026-12-21T01:58:15+00:00`  **GIT**  ekbfjefbfb  53764f61: docs(landing): quitar texto innecesario y duplicados
-- `2026-12-21T02:14:50+00:00`  **RAMA**  ekbfjefbfb  rama main (15380519)
-- `2026-12-21T02:14:50+00:00`  **RAMA**  ekbfjefbfb  rama origin/main (15380519)
-- `2026-12-21T02:14:50+00:00`  **GIT**  ekbfjefbfb  15380519: release: publicar JET 0.1.38 con chips de radio y sombra
+- `2026-12-23T00:29:26+00:00`  **GIT**  ekbfjefbfb  f0db0c7d: feat(landing): confianza visible y sin puntos ni guiones
+- `2026-12-23T02:03:44+00:00`  **GIT**  ekbfjefbfb  ebf7bdeb: fix(landing): centra la sección de límites de confianza
+- `2026-12-23T02:16:13+00:00`  **GIT**  ekbfjefbfb  0201685e: release: publicar JET 0.1.48 Linux y Windows con manifiesto firmado
+- `2026-12-23T02:32:56+00:00`  **GIT**  ekbfjefbfb  6b016c47: feat(landing): disponibilidad de Presupuesto en JET 0.1.48
+- `2026-12-23T03:17:12+00:00`  **GIT**  ekbfjefbfb  61a23a72: feat(landing): página de equipos con solicitud de acceso
+- `2026-12-23T03:26:36+00:00`  **GIT**  ekbfjefbfb  1eb79114: feat(extensions): mercado en línea con índice y servidores MCP verificados
+- `2026-12-23T04:07:27+00:00`  **GIT**  ekbfjefbfb  3e47d7c9: feat(equipos): correo de contacto copiable
+- `2026-12-23T04:31:44+00:00`  **GIT**  ekbfjefbfb  ddd49d3f: feat(equipos): WhatsApp pulsable y copiable
+- `2026-12-23T05:49:20+00:00`  **GIT**  ekbfjefbfb  e7cf8f09: release: publicar JET 0.1.49 Linux y Windows con manifiesto firmado
+- `2026-12-23T15:14:11+00:00`  **GIT**  ekbfjefbfb  f94c5c74: fix(equipos): héroe sin la píldora gigante y WhatsApp solo por enlace
+- `2026-12-23T15:40:36+00:00`  **GIT**  ekbfjefbfb  09e3fe53: feat(extensions): añadir Graphy (rosshhun/graphy) como extensión MCP de arquitectura
+- `2026-12-23T16:38:18+00:00`  **GIT**  ekbfjefbfb  f39b4b8d: release: publicar JET 0.1.50 Linux y Windows con manifiesto firmado
+- `2026-12-23T22:33:37+00:00`  **GIT**  ekbfjefbfb  f90a78bc: release: publicar JET 0.1.51 Linux y Windows con manifiesto firmado
+- `2026-12-24T01:11:12+00:00`  **GIT**  ekbfjefbfb  e633a4f6: feat(extensions): Graphy instalable con cargo desde el catálogo JETs
+- `2026-12-24T01:17:10+00:00`  **GIT**  ekbfjefbfb  49820bbd: docs(extensions): Graphy se instala automáticamente con cargo en JET
+- `2026-12-24T01:51:59+00:00`  **GIT**  ekbfjefbfb  4bc8b13f: release: publicar JET 0.1.52 Linux y Windows con manifiesto firmado
+- `2026-12-24T03:26:11+00:00`  **GIT**  ekbfjefbfb  5a139bdb: release: publicar JET 0.1.53 Linux y Windows con manifiesto firmado
+- `2026-12-24T04:32:47+00:00`  **GIT**  ekbfjefbfb  b95c120d: Revert "release: publicar JET 0.1.53 Linux y Windows con manifiesto firmado"
+- `2026-12-24T12:18:15+00:00`  **GIT**  ekbfjefbfb  f72d72ec: release: publicar JET 0.1.54 Linux y Windows con manifiesto firmado
+- `2026-12-24T15:07:25+00:00`  **GIT**  ekbfjefbfb  3d8fd71d: feat(web): software propietario de código privado, sin MPL-2.0 ni Rust
+- `2026-12-24T15:29:08+00:00`  **GIT**  ekbfjefbfb  2cb6db18: release: cerrar código, retirar fuentes y macOS del canal público
+- `2026-12-24T17:42:38+00:00`  **GIT**  ekbfjefbfb  c99b630c: release: publicar JET 0.1.55 Linux y Windows con manifiesto firmado
+- `2026-12-24T20:33:16+00:00`  **RAMA**  ekbfjefbfb  rama main (4af7fffe)
+- `2026-12-24T20:33:16+00:00`  **RAMA**  ekbfjefbfb  rama origin/main (4af7fffe)
+- `2026-12-24T20:33:16+00:00`  **GIT**  ekbfjefbfb  4af7fffe: release: publicar JET 0.1.56 Linux y Windows con manifiesto firmado
 
 ## Equipo
 
-- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-21T02:42:08.906881248+00:00`
+- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-24T21:36:37.755777376+00:00`
 
 ## CLI JET
 

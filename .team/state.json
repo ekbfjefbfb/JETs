@@ -3,7 +3,7 @@
   "project": "JETs",
   "project_id": "github:ekbfjefbfb/jets",
   "created_at": "2026-12-17T22:51:44.411948124Z",
-  "updated_at": "2026-12-21T02:42:08.906882210Z",
+  "updated_at": "2026-12-24T21:36:37.755778144Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -17,13 +17,396 @@
       "role_updated_at": "2026-12-17T23:53:34.726302113Z",
       "role_provisional": false,
       "joined_at": "2026-12-17T22:51:44.439859700Z",
-      "last_seen": "2026-12-21T02:42:08.906881248Z"
+      "last_seen": "2026-12-24T21:36:37.755777376Z",
+      "presence": {
+        "x": 0.58459646,
+        "y": 0.63051254,
+        "view": "Tareas",
+        "on_board": true,
+        "at": "2026-12-21T02:42:19.499342614Z"
+      }
     }
   },
   "tasks": {},
   "evidence": {},
   "integrations": {},
   "events": [
+    {
+      "id": "git-commit-4af7fffea3c72b6d39d2d4d3967e06ccf0f8715f",
+      "at": "2026-12-24T20:33:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "4af7fffe: release: publicar JET 0.1.56 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/4af7fffea3c72b6d39d2d4d3967e06ccf0f8715f"
+    },
+    {
+      "id": "git-branch-4af7fffea3c72b6d-origin-main",
+      "at": "2026-12-24T20:33:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/main (4af7fffe)"
+    },
+    {
+      "id": "git-branch-4af7fffea3c72b6d-main",
+      "at": "2026-12-24T20:33:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (4af7fffe)"
+    },
+    {
+      "id": "git-commit-c99b630c298b2e14f4966481e497bb548c14d246",
+      "at": "2026-12-24T17:42:38Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c99b630c: release: publicar JET 0.1.55 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/c99b630c298b2e14f4966481e497bb548c14d246"
+    },
+    {
+      "id": "git-commit-2cb6db188129c7d0463aa3ee5ef46d62385bcd2d",
+      "at": "2026-12-24T15:29:08Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "2cb6db18: release: cerrar código, retirar fuentes y macOS del canal público",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/2cb6db188129c7d0463aa3ee5ef46d62385bcd2d"
+    },
+    {
+      "id": "git-commit-3d8fd71d9337b7b96ffee1f0eaf3c03b7e90da43",
+      "at": "2026-12-24T15:07:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "3d8fd71d: feat(web): software propietario de código privado, sin MPL-2.0 ni Rust",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/3d8fd71d9337b7b96ffee1f0eaf3c03b7e90da43"
+    },
+    {
+      "id": "git-commit-f72d72ece702c7a18bf8deceee387c0c0ded433e",
+      "at": "2026-12-24T12:18:15Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f72d72ec: release: publicar JET 0.1.54 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f72d72ece702c7a18bf8deceee387c0c0ded433e"
+    },
+    {
+      "id": "git-commit-b95c120d2b6a9e0342f18b3e6126ac85e39dea92",
+      "at": "2026-12-24T04:32:47Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "b95c120d: Revert \"release: publicar JET 0.1.53 Linux y Windows con manifiesto firmado\"",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/b95c120d2b6a9e0342f18b3e6126ac85e39dea92"
+    },
+    {
+      "id": "git-commit-5a139bdbbf2dc01411576fdf4c5fea6b1e594d00",
+      "at": "2026-12-24T03:26:11Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "5a139bdb: release: publicar JET 0.1.53 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/5a139bdbbf2dc01411576fdf4c5fea6b1e594d00"
+    },
+    {
+      "id": "git-commit-4bc8b13f94b8fa6a9abde869ddd557761b4698ae",
+      "at": "2026-12-24T01:51:59Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "4bc8b13f: release: publicar JET 0.1.52 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/4bc8b13f94b8fa6a9abde869ddd557761b4698ae"
+    },
+    {
+      "id": "git-commit-49820bbdc3d0b3005fc3005963a56f5254d5ff99",
+      "at": "2026-12-24T01:17:10Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "49820bbd: docs(extensions): Graphy se instala automáticamente con cargo en JET",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/49820bbdc3d0b3005fc3005963a56f5254d5ff99"
+    },
+    {
+      "id": "git-commit-e633a4f680e632c7d7e1c29ea41bb05944464145",
+      "at": "2026-12-24T01:11:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e633a4f6: feat(extensions): Graphy instalable con cargo desde el catálogo JETs",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/e633a4f680e632c7d7e1c29ea41bb05944464145"
+    },
+    {
+      "id": "git-commit-f90a78bc0fb59a9287187190aa258031bd511609",
+      "at": "2026-12-23T22:33:37Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f90a78bc: release: publicar JET 0.1.51 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f90a78bc0fb59a9287187190aa258031bd511609"
+    },
+    {
+      "id": "git-commit-f39b4b8d05a12adf5b2724cfffeef0b950208f39",
+      "at": "2026-12-23T16:38:18Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f39b4b8d: release: publicar JET 0.1.50 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f39b4b8d05a12adf5b2724cfffeef0b950208f39"
+    },
+    {
+      "id": "git-commit-09e3fe5355ac52e5fd31c54d6e2ac6f0fcf1cb53",
+      "at": "2026-12-23T15:40:36Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "09e3fe53: feat(extensions): añadir Graphy (rosshhun/graphy) como extensión MCP de arquitectura",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/09e3fe5355ac52e5fd31c54d6e2ac6f0fcf1cb53"
+    },
+    {
+      "id": "git-commit-f94c5c74f9ef8411cc5a2b09913c627ba1668bfa",
+      "at": "2026-12-23T15:14:11Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f94c5c74: fix(equipos): héroe sin la píldora gigante y WhatsApp solo por enlace",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f94c5c74f9ef8411cc5a2b09913c627ba1668bfa"
+    },
+    {
+      "id": "git-commit-e7cf8f099e608649b48301f5a07cad58ceca8f2e",
+      "at": "2026-12-23T05:49:20Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e7cf8f09: release: publicar JET 0.1.49 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/e7cf8f099e608649b48301f5a07cad58ceca8f2e"
+    },
+    {
+      "id": "git-commit-ddd49d3f3bf4e5f56781fd19a8d0605beb9f87d8",
+      "at": "2026-12-23T04:31:44Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ddd49d3f: feat(equipos): WhatsApp pulsable y copiable",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ddd49d3f3bf4e5f56781fd19a8d0605beb9f87d8"
+    },
+    {
+      "id": "git-commit-3e47d7c9030559c1d6a23b1456d60ab3690d0d6b",
+      "at": "2026-12-23T04:07:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "3e47d7c9: feat(equipos): correo de contacto copiable",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/3e47d7c9030559c1d6a23b1456d60ab3690d0d6b"
+    },
+    {
+      "id": "git-commit-1eb791147c3887a7e0a3d57f12a9f71b64228919",
+      "at": "2026-12-23T03:26:36Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1eb79114: feat(extensions): mercado en línea con índice y servidores MCP verificados",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/1eb791147c3887a7e0a3d57f12a9f71b64228919"
+    },
+    {
+      "id": "git-commit-61a23a72996000da5d708008c9162659f34eb894",
+      "at": "2026-12-23T03:17:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "61a23a72: feat(landing): página de equipos con solicitud de acceso",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/61a23a72996000da5d708008c9162659f34eb894"
+    },
+    {
+      "id": "git-commit-6b016c47d81c0be805ec900037cbb80e9c076f46",
+      "at": "2026-12-23T02:32:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6b016c47: feat(landing): disponibilidad de Presupuesto en JET 0.1.48",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/6b016c47d81c0be805ec900037cbb80e9c076f46"
+    },
+    {
+      "id": "git-commit-0201685e1bb6a8a1ec29d1c550ab913875309e33",
+      "at": "2026-12-23T02:16:13Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "0201685e: release: publicar JET 0.1.48 Linux y Windows con manifiesto firmado",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/0201685e1bb6a8a1ec29d1c550ab913875309e33"
+    },
+    {
+      "id": "git-commit-ebf7bdeb37da7d2d8432e9f7cebfe4f5c8be174e",
+      "at": "2026-12-23T02:03:44Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ebf7bdeb: fix(landing): centra la sección de límites de confianza",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ebf7bdeb37da7d2d8432e9f7cebfe4f5c8be174e"
+    },
+    {
+      "id": "git-commit-f0db0c7dc9d033618ed19ccd64f7d79ac4acf718",
+      "at": "2026-12-23T00:29:26Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f0db0c7d: feat(landing): confianza visible y sin puntos ni guiones",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/f0db0c7dc9d033618ed19ccd64f7d79ac4acf718"
+    },
+    {
+      "id": "git-commit-786e1bede6813f470370a7ff7e09997fccf5c23c",
+      "at": "2026-12-23T00:23:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "786e1bed: feat(landing): vuelve el azul y rediseño de la página de confianza",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/786e1bede6813f470370a7ff7e09997fccf5c23c"
+    },
+    {
+      "id": "git-commit-09b5837e0bbc8e1cb2c11d9d827eb984ea8c70b1",
+      "at": "2026-12-22T23:23:26Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "09b5837e: feat(landing): vídeo de cierre más visible y trust.html enlazada",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/09b5837e0bbc8e1cb2c11d9d827eb984ea8c70b1"
+    },
+    {
+      "id": "git-commit-5f609e741d352d84e03d402dc541f631394b3160",
+      "at": "2026-12-22T22:47:29Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "5f609e74: feat(landing): acento verde en lugar de azul",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/5f609e741d352d84e03d402dc541f631394b3160"
+    },
+    {
+      "id": "git-commit-87dc38b9b1587f31e62516b2067ad5cdab150493",
+      "at": "2026-12-22T22:28:44Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "87dc38b9: feat(landing): cerrar con preguntas que resuelven objeciones",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/87dc38b9b1587f31e62516b2067ad5cdab150493"
+    },
+    {
+      "id": "git-commit-2e46f7c4fa3cb408c789df4c0ed8ca01f607336d",
+      "at": "2026-12-22T21:36:13Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "2e46f7c4: fix(landing): texto mínimo de 12 px en pantallas diminutas",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/2e46f7c4fa3cb408c789df4c0ed8ca01f607336d"
+    },
+    {
+      "id": "git-commit-0750ffec34404f608ec8c62aa4678f796637a27a",
+      "at": "2026-12-22T21:20:59Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "0750ffec: feat(landing): solo Linux y Windows",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/0750ffec34404f608ec8c62aa4678f796637a27a"
+    },
+    {
+      "id": "git-commit-ca3c0aa4ab294e68de99cc8a7b9440dc8d5799e1",
+      "at": "2026-12-22T19:46:17Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ca3c0aa4: feat(landing): vídeo de cierre grabado de la app actual",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ca3c0aa4ab294e68de99cc8a7b9440dc8d5799e1"
+    },
+    {
+      "id": "git-commit-72d4c3ac46d37f086fc93297567c837c017bbd2d",
+      "at": "2026-12-22T16:54:06Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "72d4c3ac: release: publicar JET 0.1.46 Linux con navegador Chromium nativo y bienvenida sobria",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/72d4c3ac46d37f086fc93297567c837c017bbd2d"
+    },
+    {
+      "id": "git-commit-ccfc8f484217bb35077f34a5ba50abfd979dd12d",
+      "at": "2026-12-22T00:50:29Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ccfc8f48: release: publicar JET 0.1.45 Linux con cajas bwrap funcionales para agentes",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/ccfc8f484217bb35077f34a5ba50abfd979dd12d"
+    },
+    {
+      "id": "git-commit-afeb6c32a491979c3ae3f56c447800eb58f66c6a",
+      "at": "2026-12-21T20:27:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "afeb6c32: release: regenerar fuente 0.1.44 con el lint real de la landing",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/afeb6c32a491979c3ae3f56c447800eb58f66c6a"
+    },
+    {
+      "id": "git-commit-83cbe1b2ebdb25863f19cad5600294b000185b40",
+      "at": "2026-12-21T20:23:50Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "83cbe1b2: release: publicar JET 0.1.44 Linux con extensión Chrome, ratón del agente y canal Windows 0.1.43",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/83cbe1b2ebdb25863f19cad5600294b000185b40"
+    },
+    {
+      "id": "git-commit-17fc80306964a778ebaf681d8f48c00de5a483ee",
+      "at": "2026-12-21T16:24:06Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "17fc8030: release: regenerar fuente 0.1.43 con SBOM e instrucciones finales",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/17fc80306964a778ebaf681d8f48c00de5a483ee"
+    },
+    {
+      "id": "git-commit-a4090ed546c6393441401370e1f10d5849052cc6",
+      "at": "2026-12-21T16:18:26Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "a4090ed5: release: publicar JET 0.1.43 con código efímero, panel lateral, Presupuesto y cabecera pulidos",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/a4090ed546c6393441401370e1f10d5849052cc6"
+    },
+    {
+      "id": "git-commit-776cd9800c2d8650660dd02de43323eb99638fff",
+      "at": "2026-12-21T16:00:32Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "776cd980: style(landing): ceja neutra y producto más cerca en el hero",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/776cd9800c2d8650660dd02de43323eb99638fff"
+    },
+    {
+      "id": "git-commit-0bd6998baef29473ddbfbf8cd515acbf6a5531f8",
+      "at": "2026-12-21T15:33:21Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "0bd6998b: feat(landing): galería real en documentación",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/0bd6998baef29473ddbfbf8cd515acbf6a5531f8"
+    },
+    {
+      "id": "git-commit-31729c0f34c5e9122aeac6c9f5aafd78d044d164",
+      "at": "2026-12-21T07:50:02Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "31729c0f: release: publicar JET 0.1.42 con Presupuesto accesible, cacheado y borradores persistentes",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/31729c0f34c5e9122aeac6c9f5aafd78d044d164"
+    },
+    {
+      "id": "git-commit-3269d54850695b9117343eb4550c0583841440af",
+      "at": "2026-12-21T07:41:37Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "3269d548: feat(landing): captura real y actual de JET en el hero",
+      "url": "https://github.com/ekbfjefbfb/JETs/commit/3269d54850695b9117343eb4550c0583841440af"
+    },
     {
       "id": "git-commit-15380519c43e8f8be74aa1fda5985820b073bfe9",
       "at": "2026-12-21T02:14:50Z",
