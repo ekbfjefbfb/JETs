@@ -43,11 +43,14 @@ La suite cubre:
 - opciones avanzadas de descarga plegadas bajo demanda;
 - versión única: todos los enlaces de descarga coinciden con `data-version` (y los de Windows con `data-windows-version`, que avanza cuando se publique una build Windows);
 - `prefers-reduced-motion`, cambio en caliente sin recarga (scroll, foco y capítulo se conservan) y fallbacks sin JS, GSAP o imágenes;
-- hero estático de producto (captura real con `preload`, sin fondo animado ni parallax), franja de logos estática, scrollspy y ausencia de puntos decorativos;
-- tema claro editorial: blanco, tinta, azul de acción y metadatos `color-scheme`/`theme-color` coherentes en landing y documentación;
+- hero estático de producto (captura real con `preload`, sin fondo animado ni parallax), scrollspy y ausencia de puntos decorativos;
+- explicación de producto al escanear: categoría, titular, contraste `Sin JET / Con JET`, flujo en tres pasos, producto, Presupuesto de agentes y FAQ en ES/EN;
+- tema oscuro editorial: negro, grafito, tinta clara, azul de acción y metadatos `color-scheme`/`theme-color` coherentes en landing, documentación, equipos, confianza y State of Harness;
 - detección de idioma (español para `es-*`, inglés para el resto), cambio ES/EN sin recarga con el control anclado, persistencia y responsive en inglés;
 - documentación (`docs.html`): enlace real desde el hero, siete secciones con índice sticky y scrollspy (incluida Presupuesto de agentes), bilingüe, comandos reales copiables con etiqueta accesible propia y feedback local, límites conocidos, enlaces a State of Harness y a `docs/PRESUPUESTO.md`, axe sin violaciones y sin desbordes en 320, 390 y 1440;
-- State of Harness (`state-of-harness.html`): enlace desde el pie y las acciones rápidas de landing y documentación, ES/EN sin recarga con persistencia, Presupuesto de agentes disponible en JET 0.1.56 con mockup de cifras de ejemplo, sección de uso real (`jet connect`, `jet budget`, política, exportación), límites conocidos, fuentes públicas citadas, sin peticiones remotas, sin desbordes en 320/390/768/1024/1440/landscape, targets de 44 px, hover/focus de enlaces con contraste, `prefers-reduced-motion` y axe AA en ambos idiomas;
+- equipos (`teams.html`): producto y problema explicados en el hero, plan con asientos/licencias/SSO/facturación, formulario mailto, copia de correo, FAQ bilingüe, axe AA y sin desbordes;
+- confianza (`trust.html`): bilingüe ES/EN, contexto de producto en el hero, huella GPG y comandos copiables con feedback local, garantías, verificación, límites, reproducibilidad, targets de 44 px, sin desbordes en 320/390/1440 y axe AA;
+- State of Harness (`state-of-harness.html`): enlace desde el pie y las acciones rápidas de landing y documentación, ES/EN sin recarga con persistencia, definición de JET en el hero, Presupuesto de agentes disponible en JET 0.1.56 con mockup de cifras de ejemplo, sección de uso real (`jet connect`, `jet budget`, política, exportación), límites conocidos, fuentes públicas citadas, sin peticiones remotas, sin desbordes en 320/390/768/1024/1440/landscape, targets de 44 px, hover/focus de enlaces con contraste, `prefers-reduced-motion` y axe AA en ambos idiomas;
 - clics rápidos en capítulos, play/pausa y pestañas sin estados contradictorios;
 - elección de capítulo durante la carga de frames, fallo parcial/total de imágenes y transición capítulo → Play durante smooth scroll;
 - axe WCAG 2.1 AA, enlaces, headings, metadatos y targets de 44 px;
@@ -57,7 +60,7 @@ La suite cubre:
 
 | Ancho | Comportamiento |
 | --- | --- |
-| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con barra inferior (copy, progreso y play) y capítulos en rejilla 2×2; logos en rejilla |
+| 320–390 | Hero apilado, botones completos, navegación compacta, cinema con barra inferior (copy, progreso y play) y capítulos en rejilla 2×2 |
 | ≤760 | Hero de una columna, captura del hero a ancho completo con radios menores; descarga en una columna; capítulos de la demo en 2×2 |
 | 768 | Hero de una columna; descarga aún en una columna (corte en 900); cinema con barra bajo el marco |
 | 1024 | Hero centrado con captura de producto hasta 1040 px; cinema de escritorio |
@@ -68,15 +71,14 @@ La suite cubre:
 
 - El scroll controla el cinema con GSAP ScrollTrigger y `scrub: 0.15` sobre un recorrido de `+=60%`. El escenario es un marco redondeado con los fotogramas a sangre; el progreso asienta el encuadre (`1.015 → 1`) y mueve un barrido de luz. El título, el capítulo y la barra de progreso viven bajo el marco en `.cinema-bar`.
 - El frame final termina visible, sin pin ni scroll-jacking.
-- El hero es estático y producto primero: ceja azul, titular, entrada, dos CTAs, enlace discreto a documentación, línea de confianza y una captura real de la app (`screenshots/tasks-960.webp` con `srcset` 480/960/1440, `fetchpriority="high"` y `preload`). Solo un lavado estático azul/neutro muy sutil detrás; sin planeta, auroras, órbitas, estela, parallax de puntero ni `--hero-shift`.
+- El hero es estático y producto primero: categoría, titular que promete el resultado, definición breve, dos CTAs, línea de prueba (`Gratis en beta pública`, `Linux y Windows`, `Sin cuenta`) y una captura real de la app (`screenshots/tasks-2026-960.webp` con `srcset` 480/960/1440, `fetchpriority="high"` y `preload`). Solo un lavado estático azul/neutro muy sutil detrás; sin planeta, auroras, órbitas, estela, parallax de puntero ni `--hero-shift`.
 - La captura del hero se anima al entrar con opacidad y un desplazamiento corto (`hero-settle`); los reveals de sección son opacidad y un desplazamiento mínimo; nunca desplazan el layout.
-- La franja de herramientas es una lista estática (`ul.logo-strip`) con los seis logos, sin copia ni marquesina; los logos se reparten centrados y pasan a rejilla en móvil.
 - La navegación marca la sección visible con `aria-current="location"` y un subrayado que sigue al scroll.
 - El vídeo del cierre vive en una tarjeta junto al texto, con `preload="none"` y reproducción solo cuando entra en pantalla; con movimiento reducido se queda en su póster.
 - Los capítulos `01–04` son botones: llevan a su tramo del scrub; sin scrub (movimiento reducido) el salto es directo.
 - El demo es voluntario: `Ver demo` reproduce 01→04; el botón permite pausar, continuar y repetir.
 - Un scroll manual interrumpe el demo y reconstruye el scrub desde la posición real; los desplazamientos programáticos se cancelan al cambiar de capítulo o iniciar Play para que la última orden prevalezca.
-- `prefers-reduced-motion` desactiva demo, animaciones de entrada, reveals y transiciones; el hero y el resplandor quedan estáticos y la franja de logos sigue en rejilla. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
+- `prefers-reduced-motion` desactiva demo, animaciones de entrada, reveals y transiciones; el hero y el resplandor quedan estáticos. El cambio en caliente se aplica en la misma página: mata el scrub y la reproducción sin recargar, pausa el vídeo, conserva scroll y capítulo, y si el foco estaba en el botón de reproducción lo mueve al capítulo activo. Al reactivar motion, el scrub se reconstruye sin reiniciar la demo.
 - El cinema compone capas de imágenes; no impone un tope de 30 fps y responde al refresco real.
 - Los fotogramas no se descargan durante el primer paint: esperan un scroll real o la intención de abrir la demo/un capítulo. Se decodifican en tiempo libre para que el scroll nunca pague la decodificación.
 - El scroll no lee layout por frame: la altura del documento se mide al cambiar (ResizeObserver) y el cinema solo escribe `transform` y `opacity`.
@@ -85,8 +87,10 @@ La suite cubre:
 
 ## Páginas
 
-- `index.html`: la landing.
+- `index.html`: la landing. Explica qué es JET (escritorio nativo para equipos que trabajan con agentes de IA), qué problema resuelve (`#contraste`), cómo funciona (`#producto`), Presupuesto de agentes (`#presupuesto`), descarga e instalación Linux/Windows, preguntas frecuentes y cierre.
 - `docs.html`: documentación de producto (qué es, cómo funciona, presupuesto de agentes, integraciones, plataformas, privacidad y contacto), enlazada desde el hero y la cabecera. Comparte tokens oscuros, cabecera y pie con la landing (`--max` de 1200 px); `docs.css` define la retícula del artículo, el índice sticky de siete secciones con sección activa en azul y el lavado estático del hero (`docs-glow`). La sección `#presupuesto` explica qué mide, vigila, corta y comparte Presupuesto de agentes, con comandos reales copiables (`#docs-budget`, `.docs-command-head`), límites conocidos (`.docs-limits`) y enlaces a `state-of-harness.html` y `docs/PRESUPUESTO.md` (`.docs-budget-links`).
+- `teams.html`: plan para equipos con JET como producto base, asientos/licencias/SSO/facturación/soporte, formulario de solicitud por correo, contacto, FAQ y copia de correo; bilingüe y con `main.js` compartido.
+- `trust.html`: confianza verificable y código privado; contexto de producto en el hero, huella oficial GPG, garantías, verificación de binarios con comandos copiables, límites honestos, reproducibilidad y CTA final. Bilingüe con el sistema compartido.
 - `state-of-harness.html`: State of Harness, lectura editorial 2026 de JET sobre el coste y la observabilidad de agentes. Cita fuentes públicas con fecha de consulta y presenta «Presupuesto de agentes» como capacidad nativa disponible en JET 0.1.56, con un mockup DOM de cifras de ejemplo etiquetado como tal, una sección «En marcha» con comandos reales y límites conocidos, y la referencia enlazada a `docs/PRESUPUESTO.md`. Comparte tokens, cabecera, pie y cierre con la landing; `state-of-harness.css` define el hero, el mockup, los hallazgos, las seis tarjetas de capacidad, la puesta en marcha, los límites y las fuentes. Enlazada desde el pie de `index.html` y `docs.html`.
 
 ## Idioma
@@ -125,21 +129,20 @@ Medido con Chromium, 4G a 1,6 Mbps, latencia 50 ms y CPU 4×:
 
 ## Diseño
 
-Tema claro editorial inspirado en Apple HIG y apple.com: blanco `#ffffff` y gris `#f5f5f7` en
-bandas alternas, tinta `#1d1d1f`, grises secundarios `#6e6e73`/`#515154`, hairlines `#d2d2d7`,
-azul de acción `#0071e3` solo en píldoras primarias y azul de enlace `#0066cc` en enlaces y
-controles de texto; cierre en negro `#000000` con `#f5f5f7`/`#a1a1a6`. Contraste AA en texto
-normal (AAA en tinta sobre blanco) y objetivos táctiles de 44 px. Escala de radios
+Tema oscuro editorial inspirado en Apple HIG: negro `#000000`, grafito `#161617`/`#1d1d1f` en
+bandas alternas, tinta `#f5f5f7`, grises secundarios `#a1a1a6`/`#86868b`, hairlines sutiles,
+azul de acción `#0071e3` solo en píldoras primarias y azul de enlace `#2997ff` en enlaces y
+controles de texto. Contraste AA en texto normal y objetivos táctiles de 44 px. Escala de radios
 (10/14/22/28 px más píldora), Geist con fallback al sistema y movimiento ease-out sin rebotes.
-La cabecera es la única superficie translúcida (`rgba(255,255,255,.8)` con blur); los controles
-segmentados usan pista `#e8e8ed` y pulgar blanco.
+La cabecera es la única superficie translúcida (`rgba(0,0,0,.66)` con blur); las secciones
+alternan negro y grafito para separar bloques sin adornos.
 
 Reglas aplicadas:
 
 - **Producto primero.** El hero muestra la app real en un marco oscuro redondeado con sombra
   neutra difusa y una captura optimizada (`srcset` y `preload`), no un fondo decorativo. La ceja
-  del hero es texto azul sin cápsula; las secciones alternan blanco, gris y negro para separar
-  descarga, instalación y cierre sin adornos.
+  del hero es texto azul sin cápsula; las secciones alternan negro y grafito para separar
+  contraste, flujo, descarga, instalación y cierre sin adornos.
 - **Una acción por sección.** El hero lleva a descargar o ver la demo; Descargar entrega binarios;
   Instalar entrega comandos. Las opciones secundarias de cada plataforma viven en `Más opciones`.
 - **Divulgación progresiva.** La tarjeta recomendada muestra una sola acción primaria y una insignia

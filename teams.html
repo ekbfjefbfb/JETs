@@ -4,16 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>JET para equipos</title>
-  <meta name="description" content="JET para equipos: asientos, licencias, SSO, facturación y soporte prioritario. El portal administra el contrato, no tu código." />
+  <title>JET para equipos: agentes de IA bajo control</title>
+  <meta name="description" content="JET es el escritorio para equipos con agentes de IA: tareas, chat, GitHub y terminal en una ventana. Plan con asientos, SSO, facturación y soporte." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="JET para equipos" />
-  <meta property="og:description" content="Asientos, SSO, facturación y onboarding 1:1. Piloto privado para equipos." />
+  <meta property="og:title" content="JET para equipos: agentes de IA bajo control" />
+  <meta property="og:description" content="JET reúne tareas, chat, GitHub y agentes de IA en una ventana local-first. Plan de equipos con asientos, SSO, facturación y soporte." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jets-f5zj.onrender.com/teams.html" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JET para equipos: agentes de IA bajo control" />
+  <meta name="twitter:description" content="JET es el escritorio para equipos con agentes de IA: tareas, chat, GitHub y terminal en una ventana. Plan con asientos, SSO, facturación y soporte." />
   <link rel="canonical" href="https://jets-f5zj.onrender.com/teams.html" />
   <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -21,16 +23,49 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
-      var lang = null;
-      try { lang = window.localStorage.getItem("jet-lang"); } catch (_) {}
-      if (lang !== "es" && lang !== "en") {
-        var first = "";
-        try {
-          first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
-        } catch (_) {}
-        lang = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      var meta = {
+        es: {
+          title: "JET para equipos: agentes de IA bajo control",
+          description: "JET es el escritorio para equipos con agentes de IA: tareas, chat, GitHub y terminal en una ventana. Plan con asientos, SSO, facturación y soporte.",
+          ogTitle: "JET para equipos: agentes de IA bajo control",
+          ogDescription: "JET reúne tareas, chat, GitHub y agentes de IA en una ventana local-first. Plan de equipos con asientos, SSO, facturación y soporte.",
+          locale: "es_ES"
+        },
+        en: {
+          title: "JET for teams: AI agents under control",
+          description: "JET is the desktop for teams working with AI agents: tasks, chat, GitHub, and terminal in one window. Team plan with seats, SSO, billing, and support.",
+          ogTitle: "JET for teams: AI agents under control",
+          ogDescription: "JET brings tasks, chat, GitHub, and AI agents into one local-first window. Team plan with seats, SSO, billing, and support.",
+          locale: "en_US"
+        }
+      };
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node) { node.setAttribute("content", value); }
       }
-      document.documentElement.lang = lang;
+      function setLang(lang) {
+        lang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = lang;
+        window.__jetLang = lang;
+        var copy = meta[lang];
+        document.title = copy.title;
+        setMeta('meta[name="description"]', copy.description);
+        setMeta('meta[property="og:title"]', copy.ogTitle);
+        setMeta('meta[property="og:description"]', copy.ogDescription);
+        setMeta('meta[name="twitter:title"]', copy.ogTitle);
+        setMeta('meta[name="twitter:description"]', copy.description);
+        setMeta('meta[property="og:locale"]', copy.locale);
+        return lang;
+      }
+      var saved = null;
+      var detected = "es";
+      try { saved = window.localStorage.getItem("jet-lang"); } catch (_) {}
+      try {
+        var first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+        detected = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      } catch (_) {}
+      setLang(saved === "es" || saved === "en" ? saved : detected);
+      window.__jetSetLang = setLang;
     })();
   </script>
   <style>
@@ -390,6 +425,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
 
   <header class="site-head">
     <a class="brand" href="index.html" aria-label="JET, inicio" data-aria-es="JET, inicio" data-aria-en="JET, home">
@@ -416,15 +452,15 @@
           <p class="eyebrow hero-eyebrow"><span data-lang="es">JET para equipos</span><span data-lang="en">JET for teams</span></p>
           <h1 id="teams-title"><span data-lang="es">Tu equipo entero, con los agentes bajo control</span><span data-lang="en">Your whole team, with agents under control</span></h1>
           <p class="lede">
-            <span data-lang="es">Asientos, licencias, SSO, facturación y soporte en un solo contrato. El portal administra el contrato, no tu trabajo: el código y las tareas no salen de vuestras máquinas.</span>
-            <span data-lang="en">Seats, licenses, SSO, billing, and support in one contract. The portal manages the contract, not your work: code and tasks never leave your machines.</span>
+            <span data-lang="es">JET es el escritorio nativo que reúne tareas, chat, GitHub y agentes de IA en una ventana para que el equipo deje de perder contexto entre pestañas. El plan de equipos añade asientos, SSO, facturación y soporte; el código no sale de vuestras máquinas.</span>
+            <span data-lang="en">JET is the native desktop app that brings tasks, chat, GitHub, and AI agents into one window so your team stops losing context across tabs. The team plan adds seats, SSO, billing, and support; code never leaves your machines.</span>
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#solicitud"><span data-lang="es">Solicita acceso</span><span data-lang="en">Request access</span></a>
             <a class="btn btn-ghost" href="#incluye"><span data-lang="es">Ver lo que incluye</span><span data-lang="en">See what's included</span></a>
           </div>
         </div>
-        <aside class="teams-card" aria-label="Piloto privado">
+        <aside class="teams-card" aria-label="Piloto privado" data-aria-es="Piloto privado" data-aria-en="Private pilot">
           <p class="teams-card-kicker"><span data-lang="es">Piloto privado</span><span data-lang="en">Private pilot</span></p>
           <p class="teams-card-title"><span data-lang="es">Entramos contigo, no te mandamos un PDF</span><span data-lang="en">We join you, we don't send a PDF</span></p>
           <ul>
@@ -442,9 +478,17 @@
       <header class="section-head teams-head">
         <p class="teams-kicker"><span data-lang="es">Qué incluye</span><span data-lang="en">What's included</span></p>
         <h2 id="incluye-title"><span data-lang="es">Lo que un equipo necesita de verdad</span><span data-lang="en">What a team actually needs</span></h2>
-        <p class="section-lede"><span data-lang="es">Ni una consola más: el contrato y el soporte en un sitio</span><span data-lang="en">Not another console: the contract and support in one place</span></p>
+        <p class="section-lede"><span data-lang="es">JET reúne el trabajo del equipo y sus agentes en una sola ventana; el plan añade lo necesario para desplegarlo con calma.</span><span data-lang="en">JET brings your team's work and its agents into one window; the plan adds what you need to roll it out calmly.</span></p>
       </header>
       <ul class="teams-grid">
+        <li class="teams-item">
+          <h3><span data-lang="es">JET completo</span><span data-lang="en">Full JET</span></h3>
+          <p><span data-lang="es">Tablero de tareas, chat, GitHub, terminal PTY real y Presupuesto de agentes en una sola ventana local-first.</span><span data-lang="en">Task board, chat, GitHub, real PTY terminal, and Agent Budget in one local-first window.</span></p>
+        </li>
+        <li class="teams-item">
+          <h3><span data-lang="es">Control del gasto</span><span data-lang="en">Spend control</span></h3>
+          <p><span data-lang="es">Presupuesto de agentes avisa al 80&nbsp;% y corta al 100&nbsp;%, con límites por tarea, repositorio y agente.</span><span data-lang="en">Agent Budget warns at 80% and cuts off at 100%, with limits per task, repository, and agent.</span></p>
+        </li>
         <li class="teams-item">
           <h3><span data-lang="es">Asientos y licencias</span><span data-lang="en">Seats and licenses</span></h3>
           <p><span data-lang="es">Una licencia por persona, actualizaciones incluidas y descarga firmada de cada versión.</span><span data-lang="en">One license per person, updates included, and a signed download for every release.</span></p>
@@ -507,6 +551,14 @@
       </header>
       <div class="teams-faq">
         <details>
+          <summary><span data-lang="es">¿Qué es JET exactamente?</span><span data-lang="en">What exactly is JET?</span></summary>
+          <p><span data-lang="es">Es el escritorio nativo para equipos que trabajan con agentes de IA: reúne tareas, chat, GitHub, terminal y Presupuesto de agentes en una ventana local-first, sin servidor ni telemetría.</span><span data-lang="en">It is the native desktop app for teams working with AI agents: it brings tasks, chat, GitHub, a terminal, and Agent Budget into one local-first window, with no server or telemetry.</span></p>
+        </details>
+        <details>
+          <summary><span data-lang="es">¿Qué problema resuelve?</span><span data-lang="en">What problem does it solve?</span></summary>
+          <p><span data-lang="es">El trabajo disperso en pestañas, los agentes aislados en sus terminales y ramas, y el gasto de IA sin control. JET comparte estado, asigna rama y agente por tarea y pone límites claros al gasto.</span><span data-lang="en">Work scattered across tabs, agents isolated in their own terminals and branches, and AI spend without control. JET shares state, assigns a branch and agent per task, and puts clear limits on spend.</span></p>
+        </details>
+        <details>
           <summary><span data-lang="es">¿Cuánto cuesta?</span><span data-lang="en">How much does it cost?</span></summary>
           <p><span data-lang="es">Depende de asientos y soporte. Te pasamos el precio por escrito después del piloto: por asiento, con factura anual. Sin tarjeta ni contador de cuenta atrás.</span><span data-lang="en">It depends on seats and support. You get the price in writing after the pilot: per seat, with an annual invoice. No card, no countdown.</span></p>
         </details>
@@ -546,7 +598,7 @@
         <label class="teams-field"><span data-lang="es">Correo</span><span data-lang="en">Email</span>
           <input name="email" type="email" autocomplete="email" required />
         </label>
-        <label class="teams-field"><span data-lang="es">Developers</span><span data-lang="en">Developers</span>
+        <label class="teams-field"><span data-lang="es">Desarrolladores</span><span data-lang="en">Developers</span>
           <select name="size">
             <option value="1-5">1 a 5 / 1 to 5</option>
             <option value="6-20">6 a 20 / 6 to 20</option>
@@ -583,7 +635,7 @@
   <footer class="site-foot">
     <div class="foot-brand">
       <img src="assets/jet.svg" width="22" height="22" alt="" />
-      <span><span data-lang="es">JET equipo y terminal</span><span data-lang="en">JET team and terminal</span></span>
+      <span><span data-lang="es">JET equipo y agentes</span><span data-lang="en">JET team and agents</span></span>
     </div>
     <nav class="foot-nav" aria-label="Pie" data-aria-es="Pie" data-aria-en="Footer">
       <a href="mailto:proyectosdenuevos@gmail.com"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
@@ -596,18 +648,9 @@
     </nav>
   </footer>
 
+  <script src="main.js"></script>
   <script>
     (function () {
-      var toggle = document.querySelector("[data-lang-toggle]");
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          var next = document.documentElement.lang === "es" ? "en" : "es";
-          document.documentElement.lang = next;
-          try { window.localStorage.setItem("jet-lang", next); } catch (_) {}
-          toggle.setAttribute("aria-label", next === "es" ? "Cambiar idioma a inglés" : "Switch language to Spanish");
-        });
-      }
-
       function buildTeamsMailto(data) {
         var value = function (name) { return String(data.get(name) || "").trim(); };
         var subject = "JET equipos: " + (value("company") || value("name"));

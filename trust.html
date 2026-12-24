@@ -1,24 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>Why trust JET</title>
-  <meta name="description" content="JET can be verified: proprietary software with private source, GPG-signed releases, SHA-256 sums, SBOMs, no server or telemetry. What we guarantee and what we don't." />
+  <title>JET: confianza y verificación de releases</title>
+  <meta name="description" content="JET es el escritorio nativo para equipos con agentes de IA. Código privado, sin servidor ni telemetría: releases firmadas con GPG, SHA-256 y SBOM." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Why trust JET" />
-  <meta property="og:description" content="Trust is not requested: it is checked. Signatures, sums and declared limits." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="JET: confianza y verificación de releases" />
+  <meta property="og:description" content="No pedimos confianza: se comprueba. Firma GPG, sumas SHA-256, SBOM y límites declarados en cada release." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jets-f5zj.onrender.com/trust.html" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JET: confianza y verificación de releases" />
+  <meta name="twitter:description" content="JET es el escritorio nativo para equipos con agentes de IA. Código privado, sin servidor ni telemetría: releases firmadas con GPG, SHA-256 y SBOM." />
   <link rel="canonical" href="https://jets-f5zj.onrender.com/trust.html" />
   <link rel="icon" href="assets/jet.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/GeistSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/GeistSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>[data-reveal],[data-reveal] > *{opacity:1 !important;transform:none !important}.copy-btn,.lang-toggle{display:none !important}</style></noscript>
+  <script>
+    (function () {
+      var meta = {
+        es: {
+          title: "JET: confianza y verificación de releases",
+          description: "JET es el escritorio nativo para equipos con agentes de IA. Código privado, sin servidor ni telemetría: releases firmadas con GPG, SHA-256 y SBOM.",
+          ogTitle: "JET: confianza y verificación de releases",
+          ogDescription: "No pedimos confianza: se comprueba. Firma GPG, sumas SHA-256, SBOM y límites declarados en cada release.",
+          locale: "es_ES"
+        },
+        en: {
+          title: "JET: trust and release verification",
+          description: "JET is the native desktop app for teams working with AI agents. Closed source, no server or telemetry: GPG-signed releases, SHA-256 sums, and SBOMs.",
+          ogTitle: "JET: trust and release verification",
+          ogDescription: "Trust is not requested: it is checked. GPG signature, SHA-256 sums, SBOM, and declared limits on every release.",
+          locale: "en_US"
+        }
+      };
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node) { node.setAttribute("content", value); }
+      }
+      function setLang(lang) {
+        lang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = lang;
+        window.__jetLang = lang;
+        var copy = meta[lang];
+        document.title = copy.title;
+        setMeta('meta[name="description"]', copy.description);
+        setMeta('meta[property="og:title"]', copy.ogTitle);
+        setMeta('meta[property="og:description"]', copy.ogDescription);
+        setMeta('meta[name="twitter:title"]', copy.ogTitle);
+        setMeta('meta[name="twitter:description"]', copy.description);
+        setMeta('meta[property="og:locale"]', copy.locale);
+        return lang;
+      }
+      var saved = null;
+      var detected = "es";
+      try { saved = window.localStorage.getItem("jet-lang"); } catch (_) {}
+      try {
+        var first = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+        detected = /^es(?:-|$)/i.test(first) ? "es" : "en";
+      } catch (_) {}
+      setLang(saved === "es" || saved === "en" ? saved : detected);
+      window.__jetSetLang = setLang;
+    })();
+  </script>
   <style>
     /* Trust page: dark like the rest of the site, one blue accent, no hairlines. */
 
@@ -389,7 +439,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(41, 151, 255, 0.12);
-      color: var(--link);
+      color: #8ac8ff;
       font-family: "Geist Mono", monospace;
       font-size: 12px;
     }
@@ -418,6 +468,7 @@
       .site-nav .nav-wide { display: none; }
     }
     @media (max-width: 640px) {
+      .trust-terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
       .trust-grid { grid-template-columns: 1fr; }
       .trust-item { padding: 22px; }
       .trust-item h3 { font-size: 17px; }
@@ -430,20 +481,22 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main"><span data-lang="es">Saltar al contenido</span><span data-lang="en">Skip to content</span></a>
 
-  <header class="site-head">
-    <a class="brand" href="index.html" aria-label="JET, home">
+  <header class="site-head" data-reveal>
+    <span class="scroll-progress" aria-hidden="true"></span>
+    <a class="brand" href="index.html" aria-label="JET, inicio" data-aria-es="JET, inicio" data-aria-en="JET, home">
       <img src="assets/jet.svg" width="28" height="28" alt="" />
       <span>JET</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a class="nav-wide" href="index.html#producto">How it works</a>
-      <a class="nav-wide" href="index.html#instalar">Install</a>
-      <a href="docs.html">Documentation</a>
-      <a href="trust.html" aria-current="page">Trust</a>
-      <a class="nav-optional" href="teams.html">Teams</a>
+    <nav class="site-nav" aria-label="Principal" data-aria-es="Principal" data-aria-en="Main">
+      <a class="nav-wide" href="index.html#producto"><span data-lang="es">Cómo funciona</span><span data-lang="en">How it works</span></a>
+      <a class="nav-wide" href="index.html#instalar"><span data-lang="es">Instalar</span><span data-lang="en">Install</span></a>
+      <a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+      <a href="trust.html" aria-current="page"><span data-lang="es">Confianza</span><span data-lang="en">Trust</span></a>
+      <a class="nav-optional" href="teams.html"><span data-lang="es">Equipos</span><span data-lang="en">Teams</span></a>
       <a class="nav-optional" href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
-      <a class="head-cta" href="index.html#descargar">Download</a>
+      <a class="head-cta" href="index.html#descargar"><span data-lang="es">Descargar</span><span data-lang="en">Download</span></a>
     </nav>
   </header>
 
@@ -454,76 +507,74 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="trust-hero-grid">
         <div class="hero-copy trust-copy">
-          <p class="eyebrow hero-eyebrow">Verifiable trust, closed source</p>
-          <h1 id="trust-title">Don't trust us:<br />verify us</h1>
+          <p class="eyebrow hero-eyebrow"><span data-lang="es">Confianza verificable, código privado</span><span data-lang="en">Verifiable trust, closed source</span></p>
+          <h1 id="trust-title"><span data-lang="es">No confíes en nosotros: compruébalo.</span><span data-lang="en">Don't trust us: verify us.</span></h1>
           <p class="lede">
-            Every binary can be checked against its SHA-256 sum and its GPG signature.
-            The source is private; what ships is signed and verifiable. There is no JET
-            server and no telemetry that can see you: your data stays on your disk and in
-            your Git repository.
+            <span data-lang="es">JET es el escritorio nativo para equipos que trabajan con agentes de IA, con los datos en tu máquina y tu repositorio. El código es privado; lo que se publica va firmado con GPG y se puede comprobar con su SHA-256 y su SBOM. Sin servidor de JET ni telemetría que te vea.</span>
+            <span data-lang="en">JET is the native desktop app for teams working with AI agents, with your data on your machine and in your repository. The source is private; what ships is GPG-signed and can be checked against its SHA-256 and SBOM. No JET server and no telemetry that can see you.</span>
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
-            <a class="btn btn-ghost" href="#verify">See how to verify</a>
+            <a class="btn btn-primary" href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+            <a class="btn btn-ghost" href="#verify"><span data-lang="es">Ver cómo verificar</span><span data-lang="en">See how to verify</span></a>
           </div>
         </div>
-        <aside class="trust-card" aria-label="Release verification">
+        <aside class="trust-card" aria-label="Verificación de release" data-aria-es="Verificación de release" data-aria-en="Release verification">
           <div class="trust-card-head">
-            <p class="trust-card-kicker">Official signing key</p>
+            <p class="trust-card-kicker"><span data-lang="es">Clave oficial de firma</span><span data-lang="en">Official signing key</span></p>
             <span class="trust-card-badge">GPG</span>
           </div>
           <code class="trust-fingerprint">6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC</code>
           <div class="trust-card-row">
-            <span>Compare it through a second channel</span>
-            <code>README, SECURITY.md or this page</code>
+            <span><span data-lang="es">Compárala por un segundo canal</span><span data-lang="en">Compare it through a second channel</span></span>
+            <code><span data-lang="es">README, SECURITY.md o esta página</span><span data-lang="en">README, SECURITY.md or this page</span></code>
           </div>
           <div class="trust-card-row">
-            <span>Then check the signature and the sums</span>
+            <span><span data-lang="es">Después comprueba la firma y las sumas</span><span data-lang="en">Then check the signature and the sums</span></span>
             <code>gpg --verify, sha256sum -c</code>
           </div>
-          <a class="trust-card-link" href="#verify">Full verification steps</a>
+          <a class="trust-card-link" href="#verify"><span data-lang="es">Pasos completos de verificación</span><span data-lang="en">Full verification steps</span></a>
         </aside>
       </div>
     </section>
 
-    <nav class="trust-jump" aria-label="On this page">
-      <a href="#guarantees">Guarantees</a>
-      <a href="#verify">Verify a binary</a>
-      <a href="#limits">Limits</a>
-      <a href="#reproducibility">Reproducibility</a>
+    <nav class="trust-jump" aria-label="En esta página" data-aria-es="En esta página" data-aria-en="On this page">
+      <a href="#guarantees"><span data-lang="es">Garantías</span><span data-lang="en">Guarantees</span></a>
+      <a href="#verify"><span data-lang="es">Verificar un binario</span><span data-lang="en">Verify a binary</span></a>
+      <a href="#limits"><span data-lang="es">Límites</span><span data-lang="en">Limits</span></a>
+      <a href="#reproducibility"><span data-lang="es">Reproducibilidad</span><span data-lang="en">Reproducibility</span></a>
     </nav>
 
     <!-- ─────────────────────── GUARANTEES ─────────────────────── -->
     <section class="product trust-section" id="guarantees" aria-labelledby="guarantees-title">
       <header class="section-head trust-head">
-        <p class="trust-kicker">What holds</p>
-        <h2 id="guarantees-title">What JET guarantees</h2>
-        <p class="section-lede">Concrete commitments you can check against every release</p>
+        <p class="trust-kicker"><span data-lang="es">Lo que se sostiene</span><span data-lang="en">What holds</span></p>
+        <h2 id="guarantees-title"><span data-lang="es">Lo que JET garantiza</span><span data-lang="en">What JET guarantees</span></h2>
+        <p class="section-lede"><span data-lang="es">Compromisos concretos que puedes comprobar en cada release</span><span data-lang="en">Concrete commitments you can check against every release</span></p>
       </header>
       <ul class="trust-grid">
         <li class="trust-item">
-          <h3>Local-first</h3>
-          <p>No JET server and no telemetry. The app talks to your disk and your Git repository; GitHub only comes into play if you connect your account.</p>
+          <h3><span data-lang="es">Local-first</span><span data-lang="en">Local-first</span></h3>
+          <p><span data-lang="es">Sin servidor de JET y sin telemetría. La app habla con tu disco y tu repositorio Git; GitHub solo entra si conectas tu cuenta.</span><span data-lang="en">No JET server and no telemetry. The app talks to your disk and your Git repository; GitHub only comes into play if you connect your account.</span></p>
         </li>
         <li class="trust-item">
-          <h3>Private source</h3>
-          <p>JET is proprietary software: the source is not published, so tampered builds cannot circulate under its name. Every release publishes its SBOM so you can see exactly which components go into the binary you run.</p>
+          <h3><span data-lang="es">Código privado</span><span data-lang="en">Private source</span></h3>
+          <p><span data-lang="es">JET es software propietario: el código no se publica, así que no circulan builds manipuladas con su nombre. Cada release publica su SBOM para que veas exactamente qué componentes entran en el binario que ejecutas.</span><span data-lang="en">JET is proprietary software: the source is not published, so tampered builds cannot circulate under its name. Every release publishes its SBOM so you can see exactly which components go into the binary you run.</span></p>
         </li>
         <li class="trust-item">
-          <h3>Signed releases</h3>
-          <p>Checksums are signed with GPG. Compare the official fingerprint through a second channel, not just against the downloaded file.</p>
+          <h3><span data-lang="es">Releases firmadas</span><span data-lang="en">Signed releases</span></h3>
+          <p><span data-lang="es">Las sumas de comprobación se firman con GPG. Compara la huella oficial por un segundo canal, no solo contra el archivo descargado.</span><span data-lang="en">Checksums are signed with GPG. Compare the official fingerprint through a second channel, not just against the downloaded file.</span></p>
         </li>
         <li class="trust-item">
-          <h3>Fail-closed installers</h3>
-          <p>If the signature doesn't validate, the installer installs nothing. An artifact without a verified checksum never gets in.</p>
+          <h3><span data-lang="es">Instaladores fail-closed</span><span data-lang="en">Fail-closed installers</span></h3>
+          <p><span data-lang="es">Si la firma no valida, el instalador no instala nada. Un artefacto sin suma verificada nunca entra.</span><span data-lang="en">If the signature doesn't validate, the installer installs nothing. An artifact without a verified checksum never gets in.</span></p>
         </li>
         <li class="trust-item">
-          <h3>Tokens contained</h3>
-          <p>Credentials go to the keyring or to a file with 0600 permissions. The Git helper only answers to <code>https://github.com</code>.</p>
+          <h3><span data-lang="es">Tokens contenidos</span><span data-lang="en">Tokens contained</span></h3>
+          <p><span data-lang="es">Las credenciales van al llavero o a un archivo con permisos 0600. El helper de Git solo responde a <code>https://github.com</code>.</span><span data-lang="en">Credentials go to the keyring or to a file with 0600 permissions. The Git helper only answers to <code>https://github.com</code>.</span></p>
         </li>
         <li class="trust-item">
-          <h3>Humans decide</h3>
-          <p>JET never auto-merges or auto-pushes: the agent prepares, the person decides.</p>
+          <h3><span data-lang="es">Deciden personas</span><span data-lang="en">Humans decide</span></h3>
+          <p><span data-lang="es">JET nunca hace merge ni push automáticos: el agente prepara, la persona decide.</span><span data-lang="en">JET never auto-merges or auto-pushes: the agent prepares, the person decides.</span></p>
         </li>
       </ul>
     </section>
@@ -531,57 +582,60 @@
     <!-- ─────────────────────── VERIFICATION ─────────────────────── -->
     <section class="trust-section" id="verify" aria-labelledby="verify-title">
       <header class="section-head trust-head">
-        <p class="trust-kicker">Before you run it</p>
-        <h2 id="verify-title">Check a binary</h2>
-        <p class="section-lede">The same procedure we use ourselves, with no shortcuts</p>
+        <p class="trust-kicker"><span data-lang="es">Antes de ejecutarlo</span><span data-lang="en">Before you run it</span></p>
+        <h2 id="verify-title"><span data-lang="es">Comprueba un binario</span><span data-lang="en">Check a binary</span></h2>
+        <p class="section-lede"><span data-lang="es">El mismo procedimiento que usamos nosotros, sin atajos</span><span data-lang="en">The same procedure we use ourselves, with no shortcuts</span></p>
       </header>
       <div class="trust-verify">
         <ol class="trust-steps">
           <li>
             <span class="trust-step-num" aria-hidden="true">1</span>
             <div>
-              <h3>Get the files from the official channel</h3>
-              <p>Download <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> and <code>jet-signing-key.asc</code>.</p>
+              <h3><span data-lang="es">Descarga los archivos del canal oficial</span><span data-lang="en">Get the files from the official channel</span></h3>
+              <p><span data-lang="es">Baja <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> y <code>jet-signing-key.asc</code>.</span><span data-lang="en">Download <code>SHA256SUMS</code>, <code>SHA256SUMS.asc</code> and <code>jet-signing-key.asc</code>.</span></p>
             </div>
           </li>
           <li>
             <span class="trust-step-num" aria-hidden="true">2</span>
             <div>
-              <h3>Compare the fingerprint</h3>
-              <p>It must match the one published in the README, <code>SECURITY.md</code> or this page: 6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC.</p>
+              <h3><span data-lang="es">Compara la huella</span><span data-lang="en">Compare the fingerprint</span></h3>
+              <p><span data-lang="es">Debe coincidir con la publicada en el README, <code>SECURITY.md</code> o esta página: 6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC.</span><span data-lang="en">It must match the one published in the README, <code>SECURITY.md</code> or this page: 6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC.</span></p>
             </div>
           </li>
           <li>
             <span class="trust-step-num" aria-hidden="true">3</span>
             <div>
-              <h3>Verify the signature</h3>
-              <p>The signed sums must validate against the imported key.</p>
+              <h3><span data-lang="es">Verifica la firma</span><span data-lang="en">Verify the signature</span></h3>
+              <p><span data-lang="es">Las sumas firmadas deben validar contra la clave importada.</span><span data-lang="en">The signed sums must validate against the imported key.</span></p>
             </div>
           </li>
           <li>
             <span class="trust-step-num" aria-hidden="true">4</span>
             <div>
-              <h3>Check the sums</h3>
-              <p>Every downloaded artifact must match its line in <code>SHA256SUMS</code>.</p>
+              <h3><span data-lang="es">Comprueba las sumas</span><span data-lang="en">Check the sums</span></h3>
+              <p><span data-lang="es">Cada artefacto descargado debe coincidir con su línea en <code>SHA256SUMS</code>.</span><span data-lang="en">Every downloaded artifact must match its line in <code>SHA256SUMS</code>.</span></p>
             </div>
           </li>
           <li>
             <span class="trust-step-num" aria-hidden="true">5</span>
             <div>
-              <h3>Review the SBOM and the CHANGELOG</h3>
-              <p>Know what is inside the version you are about to run.</p>
+              <h3><span data-lang="es">Revisa el SBOM y el CHANGELOG</span><span data-lang="en">Review the SBOM and the CHANGELOG</span></h3>
+              <p><span data-lang="es">Conoce qué hay dentro de la versión que estás a punto de ejecutar.</span><span data-lang="en">Know what is inside the version you are about to run.</span></p>
             </div>
           </li>
         </ol>
-        <aside class="trust-terminal" aria-label="Verification commands">
+        <aside class="trust-terminal" aria-label="Comandos de verificación" data-aria-es="Comandos de verificación" data-aria-en="Verification commands">
           <div class="trust-terminal-head">
-            <span>Terminal</span>
-            <button class="trust-copy-btn" type="button" data-copy="trust-commands">Copy</button>
+            <span><span data-lang="es">Terminal</span><span data-lang="en">Terminal</span></span>
+            <button class="copy-btn trust-copy-btn" type="button" data-copy-target="trust-commands" aria-label="Copiar comandos de verificación de firma">
+              <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
+            </button>
           </div>
-          <pre id="trust-commands"><span class="cmd">gpg --import</span> jet-signing-key.asc
+          <pre id="trust-commands" role="region" aria-label="Comandos de verificación" data-aria-es="Comandos de verificación" data-aria-en="Verification commands" tabindex="0"><span class="cmd">gpg --import</span> jet-signing-key.asc
 <span class="cmd">gpg --verify</span> SHA256SUMS.asc SHA256SUMS
 <span class="cmd">sha256sum -c</span> SHA256SUMS</pre>
-          <p class="trust-terminal-note">If either check fails, don't run the file: it may be corrupted or tampered with. The warning is the check doing its job.</p>
+          <p class="copy-feedback" role="status" data-copy-feedback></p>
+          <p class="trust-terminal-note"><span data-lang="es">Si alguna comprobación falla, no ejecutes el archivo: puede estar corrupto o manipulado. El aviso es la comprobación haciendo su trabajo.</span><span data-lang="en">If either check fails, don't run the file: it may be corrupted or tampered with. The warning is the check doing its job.</span></p>
         </aside>
       </div>
     </section>
@@ -589,30 +643,30 @@
     <!-- ─────────────────────── LIMITS ─────────────────────── -->
     <section class="product trust-section" id="limits" aria-labelledby="limits-title">
       <header class="section-head trust-head">
-        <p class="trust-kicker">Where it stops</p>
-        <h2 id="limits-title">What we don't guarantee</h2>
-        <p class="section-lede">Saying it out loud is part of trust</p>
+        <p class="trust-kicker"><span data-lang="es">Dónde se detiene</span><span data-lang="en">Where it stops</span></p>
+        <h2 id="limits-title"><span data-lang="es">Lo que no garantizamos</span><span data-lang="en">What we don't guarantee</span></h2>
+        <p class="section-lede"><span data-lang="es">Decirlo en voz alta es parte de la confianza</span><span data-lang="en">Saying it out loud is part of trust</span></p>
       </header>
       <div class="trust-limits">
         <details>
-          <summary>That an AI agent won't do something harmful with full autonomy</summary>
-          <p>JET constrains what it can prove (locks, evidence, scopes and closing gates), but responsibility for the irreversible stays human.</p>
+          <summary><span data-lang="es">Que un agente de IA no haga algo dañino con autonomía total</span><span data-lang="en">That an AI agent won't do something harmful with full autonomy</span></summary>
+          <p><span data-lang="es">JET acota lo que puede probar (bloqueos, evidencia, permisos y puertas de cierre), pero la responsabilidad de lo irreversible sigue siendo humana.</span><span data-lang="en">JET constrains what it can prove (locks, evidence, scopes and closing gates), but responsibility for the irreversible stays human.</span></p>
         </details>
         <details>
-          <summary>That an external repository or dependency isn't compromised</summary>
-          <p>We run dependency audits, license checks, and secret scanning, but we don't control the outside world.</p>
+          <summary><span data-lang="es">Que un repositorio o dependencia externa no esté comprometido</span><span data-lang="en">That an external repository or dependency isn't compromised</span></summary>
+          <p><span data-lang="es">Ejecutamos auditorías de dependencias, comprobaciones de licencias y escaneo de secretos, pero no controlamos el mundo exterior.</span><span data-lang="en">We run dependency audits, license checks, and secret scanning, but we don't control the outside world.</span></p>
         </details>
         <details>
-          <summary>That an old version keeps receiving patches</summary>
-          <p>Only the current version is supported.</p>
+          <summary><span data-lang="es">Que una versión antigua siga recibiendo parches</span><span data-lang="en">That an old version keeps receiving patches</span></summary>
+          <p><span data-lang="es">Solo la versión actual tiene soporte.</span><span data-lang="en">Only the current version is supported.</span></p>
         </details>
         <details>
-          <summary>That a valid signature is the official key</summary>
-          <p>It is only if you compare the fingerprint through a second channel. A valid signature from the wrong key protects nothing.</p>
+          <summary><span data-lang="es">Que una firma válida sea la clave oficial</span><span data-lang="en">That a valid signature is the official key</span></summary>
+          <p><span data-lang="es">Solo lo es si comparas la huella por un segundo canal. Una firma válida de la clave equivocada no protege nada.</span><span data-lang="en">It is only if you compare the fingerprint through a second channel. A valid signature from the wrong key protects nothing.</span></p>
         </details>
         <details>
-          <summary>That Windows SmartScreen won't warn</summary>
-          <p>The binaries are not yet Authenticode-signed, so "unknown publisher" may appear even though the file is ours. Verify the SHA-256 and the GPG signature: if they match, the warning is expected (More info → Run anyway).</p>
+          <summary><span data-lang="es">Que Windows SmartScreen no avise</span><span data-lang="en">That Windows SmartScreen won't warn</span></summary>
+          <p><span data-lang="es">Los binarios aún no están firmados con Authenticode, así que puede aparecer «editor desconocido» aunque el archivo sea nuestro. Verifica el SHA-256 y la firma GPG: si coinciden, el aviso es esperado (Más información → Ejecutar de todas formas).</span><span data-lang="en">The binaries are not yet Authenticode-signed, so "unknown publisher" may appear even though the file is ours. Verify the SHA-256 and the GPG signature: if they match, the warning is expected (More info → Run anyway).</span></p>
         </details>
       </div>
     </section>
@@ -620,25 +674,25 @@
     <!-- ─────────────────────── REPRODUCIBILITY ─────────────────────── -->
     <section class="trust-section" id="reproducibility" aria-labelledby="repro-title">
       <header class="section-head trust-head">
-        <p class="trust-kicker">The honest state</p>
-        <h2 id="repro-title">Auditing and build integrity</h2>
-        <p class="section-lede">What is already done and what is still on the roadmap</p>
+        <p class="trust-kicker"><span data-lang="es">El estado honesto</span><span data-lang="en">The honest state</span></p>
+        <h2 id="repro-title"><span data-lang="es">Auditoría e integridad del build</span><span data-lang="en">Auditing and build integrity</span></h2>
+        <p class="section-lede"><span data-lang="es">Lo que ya está hecho y lo que sigue en la hoja de ruta</span><span data-lang="en">What is already done and what is still on the roadmap</span></p>
       </header>
       <div class="trust-repro">
         <article>
-          <h3>Today</h3>
+          <h3><span data-lang="es">Hoy</span><span data-lang="en">Today</span></h3>
           <ul>
-            <li>Every change runs dependency audits, license checks, and secret scanning, with Dependabot for dependencies.</li>
-            <li>Vulnerabilities are reported privately through GitHub Security Advisories.</li>
-            <li>Internal builds still include paths and environment metadata.</li>
+            <li><span data-lang="es">Cada cambio ejecuta auditorías de dependencias, comprobaciones de licencias y escaneo de secretos, con Dependabot para dependencias.</span><span data-lang="en">Every change runs dependency audits, license checks, and secret scanning, with Dependabot for dependencies.</span></li>
+            <li><span data-lang="es">Las vulnerabilidades se reportan en privado mediante GitHub Security Advisories.</span><span data-lang="en">Vulnerabilities are reported privately through GitHub Security Advisories.</span></li>
+            <li><span data-lang="es">Los builds internos aún incluyen rutas y metadatos del entorno.</span><span data-lang="en">Internal builds still include paths and environment metadata.</span></li>
           </ul>
-          <div class="trust-chips" aria-label="Tools">
-            <span>Dependency audit</span><span>Secret scanning</span><span>License checks</span><span>Dependabot</span>
+          <div class="trust-chips" aria-label="Herramientas" data-aria-es="Herramientas" data-aria-en="Tools">
+            <span><span data-lang="es">Auditoría de dependencias</span><span data-lang="en">Dependency audit</span></span><span><span data-lang="es">Escaneo de secretos</span><span data-lang="en">Secret scanning</span></span><span><span data-lang="es">Comprobación de licencias</span><span data-lang="en">License checks</span></span><span>Dependabot</span>
           </div>
         </article>
         <article>
-          <h3>Roadmap</h3>
-          <p>Bit-for-bit reproducibility with pinned dependencies, locked toolchains, and controlled build environments. We don't claim it is perfect yet: today two internal builds can differ.</p>
+          <h3><span data-lang="es">Hoja de ruta</span><span data-lang="en">Roadmap</span></h3>
+          <p><span data-lang="es">Reproducibilidad bit a bit con dependencias fijadas, toolchains bloqueadas y entornos de build controlados. No decimos que ya sea perfecto: hoy dos builds internos pueden diferir.</span><span data-lang="en">Bit-for-bit reproducibility with pinned dependencies, locked toolchains, and controlled build environments. We don't claim it is perfect yet: today two internal builds can differ.</span></p>
         </article>
       </div>
     </section>
@@ -646,45 +700,37 @@
     <!-- ─────────────────────── FINAL CTA ─────────────────────── -->
     <section class="final-cta trust-final" aria-labelledby="final-title">
       <div class="final-cta-copy">
-        <h2 id="final-title">Trust is checked, not requested</h2>
-        <p class="section-lede">Download JET, verify the binary, and open your first project.</p>
+        <h2 id="final-title"><span data-lang="es">La confianza se comprueba, no se pide</span><span data-lang="en">Trust is checked, not requested</span></h2>
+        <p class="section-lede"><span data-lang="es">Descarga JET, verifica el binario y abre tu primer proyecto.</span><span data-lang="en">Download JET, verify the binary, and open your first project.</span></p>
         <div class="final-cta-actions">
-          <a class="btn btn-primary" href="index.html#descargar">Download JET</a>
-          <a class="btn btn-ghost" href="docs.html">Read the documentation</a>
+          <a class="btn btn-primary" href="index.html#descargar"><span data-lang="es">Descargar JET</span><span data-lang="en">Download JET</span></a>
+          <a class="btn btn-ghost" href="docs.html"><span data-lang="es">Leer la documentación</span><span data-lang="en">Read the documentation</span></a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-foot">
+  <footer class="site-foot" data-reveal>
     <div class="foot-brand">
       <img src="assets/jet.svg" width="22" height="22" alt="" />
-      <span>JET team and terminal</span>
+      <span><span data-lang="es">JET equipo y agentes</span><span data-lang="en">JET team and agents</span></span>
     </div>
-    <nav class="foot-nav" aria-label="Footer">
-      <a href="mailto:proyectosdenuevos@gmail.com">Contact</a>
+    <p class="foot-note"><span data-lang="es">Sin servidor ni telemetría</span><span data-lang="en">No server or telemetry</span></p>
+    <nav class="foot-nav" aria-label="Pie" data-aria-es="Pie" data-aria-en="Footer">
+      <a href="index.html"><span data-lang="es">Inicio</span><span data-lang="en">Home</span></a>
+      <a href="docs.html"><span data-lang="es">Documentación</span><span data-lang="en">Documentation</span></a>
+      <a href="state-of-harness.html">State of Harness</a>
+      <a href="trust.html" aria-current="page"><span data-lang="es">Confianza</span><span data-lang="en">Trust</span></a>
+      <a href="teams.html"><span data-lang="es">Equipos</span><span data-lang="en">Teams</span></a>
       <a href="https://github.com/ekbfjefbfb/JETs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/ekbfjefbfb/JETs/blob/main/README.md" target="_blank" rel="noopener">README</a>
-      <a href="state-of-harness.html">State of Harness</a>
-      <a href="trust.html" aria-current="page">Trust</a>
-      <a href="teams.html">Teams</a>
-      <a href="trust.html#guarantees">Closed source</a>
+      <a href="mailto:proyectosdenuevos@gmail.com"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+      <a href="trust.html#guarantees"><span data-lang="es">Código privado</span><span data-lang="en">Closed source</span></a>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar idioma a inglés"><span data-lang="es">English</span><span data-lang="en">Español</span></button>
     </nav>
   </footer>
 
-  <script>
-    document.querySelectorAll('[data-copy]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var target = document.getElementById(button.getAttribute('data-copy'));
-        if (!target || !navigator.clipboard) { return; }
-        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
-          button.textContent = 'Copied';
-          setTimeout(function () { button.textContent = 'Copy'; }, 1600);
-        }).catch(function () {});
-      });
-    });
-  </script>
-
+  <script src="main.js"></script>
 </body>
 </html>

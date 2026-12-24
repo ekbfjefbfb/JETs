@@ -88,7 +88,7 @@ test('responsive, assets, navegación y targets de 44 px', async ({ page }, test
         const rect = element.getBoundingClientRect();
         return { text: element.textContent.trim(), width: rect.width, height: rect.height, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
       });
-      const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .download-more summary, .verify-guide summary, .cinema-chapter, .site-nav a, .foot-nav a')]
+      const targets = [...document.querySelectorAll('.btn, .head-cta, .copy-btn, .install-tab, .download-card-link, .download-more summary, .verify-guide summary, .cinema-chapter, .text-link, .site-nav a, .foot-nav a')]
         .filter((element) => element.getClientRects().length)
         .map((element) => Math.round(element.getBoundingClientRect().height));
       return {
@@ -206,6 +206,142 @@ test('hero estático de producto, logos sin marquesina y movimiento reducido con
   await page.close();
 });
 
+test('la landing explica qué es JET al escanear: contraste, pasos, producto y presupuesto', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  const es = await page.evaluate(() => {
+    const firstFaq = document.querySelector('.faq-list details:first-child');
+    if (firstFaq) firstFaq.open = true;
+    const text = (selector) => document.querySelector(selector)?.innerText.replace(/\s+/g, ' ').trim() || '';
+    const budgetImage = document.querySelector('#presupuesto .budget-shot img');
+    return {
+      category: text('.hero-eyebrow'),
+      h1: text('#hero-title'),
+      lede: text('.hero .lede'),
+      proof: [...document.querySelectorAll('.hero-proof > span')].map((item) => item.innerText.trim()),
+      contrastTitle: text('#contrast-title'),
+      beforeSub: text('.contrast-before .contrast-sub'),
+      afterSub: text('.contrast-after .contrast-sub'),
+      beforeItems: document.querySelectorAll('.contrast-before .contrast-list li').length,
+      afterItems: document.querySelectorAll('.contrast-after .contrast-list li').length,
+      productTitle: text('#product-title'),
+      steps: [...document.querySelectorAll('.flow-step h3')].map((heading) => heading.innerText.trim()),
+      demoTitle: text('#demo-title'),
+      features: [...document.querySelectorAll('.feature-card')].map((card) => ({
+        label: card.querySelector('.feature-kicker').innerText.trim(),
+        title: card.querySelector('h3').innerText.trim(),
+      })),
+      budgetTitle: text('#budget-title'),
+      budgetPoints: document.querySelectorAll('.budget-points li').length,
+      budgetHref: document.querySelector('#presupuesto .text-link')?.getAttribute('href'),
+      budgetImage: budgetImage ? {
+        src: budgetImage.getAttribute('src'),
+        loading: budgetImage.getAttribute('loading'),
+        alt: budgetImage.getAttribute('alt'),
+      } : null,
+      faqFirst: text('.faq-list details:first-child'),
+      finalTitle: text('#final-title'),
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      dots: /[·•]/.test(document.body.innerText),
+      forbidden: /\bRust\b|c[óo]digo abierto|\bmacOS\b|\bopen source\b|\bMPL(?:\s*2|\s+license|-2)\b/i.test(document.body.innerText),
+    };
+  });
+  expect(es.category).toBe('JET es el escritorio para equipos que trabajan con agentes de IA');
+  expect(es.h1).toBe('Tu equipo y sus agentes de IA. En una sola ventana.');
+  expect(es.lede).toContain('comparten estado en tiempo real');
+  expect(es.proof).toEqual(['Gratis en beta pública', 'Linux y Windows', 'Sin cuenta']);
+  expect(es.contrastTitle).toBe('De diez pestañas a una sola ventana');
+  expect(es.beforeSub).toBe('El coste invisible de trabajar en pestañas');
+  expect(es.afterSub).toBe('Una ventana, un solo estado compartido');
+  expect(es.beforeItems).toBe(4);
+  expect(es.afterItems).toBe(4);
+  expect(es.productTitle).toBe('Tres pasos. Una sola ventana.');
+  expect(es.steps).toEqual(['Abre tu repositorio', 'Asigna y lanza', 'Revisa y cierra']);
+  expect(es.demoTitle).toBe('Así se ve por dentro');
+  expect(es.features).toEqual([
+    { label: 'Tablero', title: 'Cada tarea, con su rama y su agente.' },
+    { label: 'Chat', title: 'El contexto vive junto al trabajo.' },
+    { label: 'Agentes', title: 'Tu agente favorito, en una terminal real.' },
+    { label: 'GitHub', title: 'Issues y cuenta, dentro del flujo.' },
+  ]);
+  expect(es.budgetTitle).toBe('Tus agentes gastan. Tú decides cuánto.');
+  expect(es.budgetPoints).toBe(3);
+  expect(es.budgetHref).toBe('docs.html#presupuesto');
+  expect(es.budgetImage).toEqual({
+    src: 'screenshots/budget-2026-960.webp',
+    loading: 'lazy',
+    alt: 'Panel de Presupuesto de agentes en JET con consumo por agente y modelo',
+  });
+  expect(es.faqFirst).toContain('¿Qué es JET, en una frase?');
+  expect(es.faqFirst).toContain('escritorio nativo para equipos que trabajan con agentes de IA');
+  expect(es.finalTitle).toBe('Tu próxima tarea empieza en una sola ventana.');
+  expect(es.overflowX).toBe(false);
+  expect(es.dots).toBe(false);
+  expect(es.forbidden).toBe(false);
+
+  await page.locator('#presupuesto').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#presupuesto .budget-shot img');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  const budgetLoaded = await page.locator('#presupuesto .budget-shot img').evaluate((img) => ({
+    naturalWidth: img.naturalWidth,
+    naturalHeight: img.naturalHeight,
+  }));
+  expect(budgetLoaded).toEqual({ naturalWidth: 960, naturalHeight: 600 });
+
+  await page.locator('[data-lang-toggle]').click();
+  const en = await page.evaluate(() => {
+    const text = (selector) => document.querySelector(selector)?.innerText.replace(/\s+/g, ' ').trim() || '';
+    return {
+      lang: document.documentElement.lang,
+      category: text('.hero-eyebrow'),
+      h1: text('#hero-title'),
+      contrastTitle: text('#contrast-title'),
+      productTitle: text('#product-title'),
+      budgetTitle: text('#budget-title'),
+      faqFirst: text('.faq-list details:first-child'),
+      finalTitle: text('#final-title'),
+      budgetAlt: document.querySelector('#presupuesto .budget-shot img').getAttribute('alt'),
+      budgetCaption: text('.budget-shot figcaption'),
+      budgetPoints: [...document.querySelectorAll('.budget-points strong')].map((item) => item.innerText.trim()),
+      features: [...document.querySelectorAll('.feature-card')].map((card) => ({
+        label: card.querySelector('.feature-kicker').innerText.trim(),
+        title: card.querySelector('h3').innerText.trim(),
+      })),
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      dots: /[·•]/.test(document.body.innerText),
+      spanishVisible: [...document.querySelectorAll('[data-lang="es"]')].some((el) => getComputedStyle(el).display !== 'none'),
+    };
+  });
+  expect(en.lang).toBe('en');
+  expect(en.category).toBe('JET is the desktop for teams working with AI agents');
+  expect(en.h1).toBe('Your team and its AI agents. In one window.');
+  expect(en.contrastTitle).toBe('From ten tabs to one window');
+  expect(en.productTitle).toBe('Three steps. One window.');
+  expect(en.budgetTitle).toBe('Your agents spend. You decide how much.');
+  expect(en.faqFirst).toContain('What is JET, in one sentence?');
+  expect(en.faqFirst).toContain('native desktop app for teams working with AI agents');
+  expect(en.finalTitle).toBe('Your next task starts in a single window.');
+  expect(en.budgetAlt).toBe('Agent Budget panel in JET with usage by agent and model');
+  expect(en.budgetCaption).toBe('Agent Budget in JET 0.1.56');
+  expect(en.budgetPoints).toEqual(['Real cost by task and agent', 'Warn at 80%. Cut off at 100%.', 'Your data, no account']);
+  expect(en.features).toEqual([
+    { label: 'Board', title: 'Each task, with its branch and agent.' },
+    { label: 'Chat', title: 'Context lives next to the work.' },
+    { label: 'Agents', title: 'Your favorite agent, in a real terminal.' },
+    { label: 'GitHub', title: 'Issues and account, inside the flow.' },
+  ]);
+  expect(en.overflowX).toBe(false);
+  expect(en.dots).toBe(false);
+  expect(en.spanishVisible).toBe(false);
+
+  await testInfo.attach('landing-explicativa', {
+    body: JSON.stringify({ es, en }, null, 2),
+    contentType: 'application/json',
+  });
+});
+
 test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coherentes', async ({ page }) => {
   await openLanding(page);
   const landing = await page.evaluate(() => {
@@ -285,10 +421,10 @@ test('inglés detectado por locale, cambio sin recarga y sin desbordes', async (
     spanishVisible: [...document.querySelectorAll('[data-lang="es"]')].some((el) => getComputedStyle(el).display !== 'none'),
   }));
   expect(en.lang).toBe('en');
-  expect(en.title).toBe('JET team and terminal');
-  expect(en.h1).toBe('Your agents, your team, and your terminal in one window');
+  expect(en.title).toBe('JET: your team and AI agents in one window');
+  expect(en.h1).toBe('Your team and its AI agents. In one window.');
   expect(en.demo).toBe('Watch demo');
-  expect(en.description).toContain('Native desktop app');
+  expect(en.description).toContain('native desktop app');
   expect(en.description).not.toMatch(/Rust|MPL/i);
   expect(en.reco).toBe('Recommended for you');
   expect(en.copyAria).toBe('Copy Linux install commands');
@@ -325,9 +461,9 @@ test('inglés detectado por locale, cambio sin recarga y sin desbordes', async (
   }));
   expect(toggled.lang).toBe('es');
   expect(toggled.marker).toBe(true);
-  expect(toggled.h1).toBe('Tus agentes, tu equipo y tu terminal en una ventana');
+  expect(toggled.h1).toBe('Tu equipo y sus agentes de IA. En una sola ventana.');
   expect(toggled.toggle).toBe('Cambiar idioma a inglés');
-  expect(toggled.title).toBe('JET equipo y terminal');
+  expect(toggled.title).toBe('JET: tu equipo y sus agentes en una ventana');
   expect(toggled.copyText).toBe('Copiar');
   expect(toggled.cinemaTitle).toBe('GitHub');
   expect(toggled.cinemaCaption).toBe('Cuenta e incidencias');
@@ -413,8 +549,8 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     visibleEnglish: [...document.querySelectorAll('[data-lang="en"]')].filter((el) => getComputedStyle(el).display !== 'none').length,
   }));
   expect(es.lang).toBe('es');
-  expect(es.title).toBe('JET Documentación');
-  expect(es.h1).toBe('JET, de dentro a fuera');
+  expect(es.title).toBe('JET Documentación: qué es y cómo funciona');
+  expect(es.h1).toBe('JET: qué es y cómo funciona');
   expect(es.sections).toEqual(['que-es', 'como-funciona', 'presupuesto', 'integraciones', 'plataformas', 'privacidad', 'contacto']);
   expect(es.toc).toEqual(['#que-es', '#como-funciona', '#presupuesto', '#integraciones', '#plataformas', '#privacidad', '#contacto']);
   expect(es.missingToc).toEqual([]);
@@ -501,8 +637,8 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
   }));
   expect(en).toEqual({
     lang: 'en',
-    h1: 'JET, inside out',
-    title: 'JET Documentation',
+    h1: 'JET: what it is and how it works',
+    title: 'JET Docs: what it is and how it works',
     copyAria: 'Copy install commands',
     budgetTitle: '03 Agent Budget',
     budgetText: expect.stringContaining('Agent Budget is a native JET capability'),
@@ -547,7 +683,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     });
     expect(state, `${viewport.width}x${viewport.height}`).toEqual({
       lang: 'en',
-      h1: 'JET, inside out',
+      h1: 'JET: what it is and how it works',
       overflowX: false,
       navOut: false,
       navOverlap: false,
@@ -1258,10 +1394,143 @@ test('el vídeo de cierre muestra el póster hasta que reproduce y se disuelve s
   await context.close();
 });
 
+test('confianza: bilingüe, verificación GPG/SHA-256 y axe AA', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'El permiso de portapapeles es específico de Chromium');
+  test.setTimeout(120_000);
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-ES' });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(String(error)));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto(`${BASE}/trust.html`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+
+  await expect(page).toHaveTitle('JET: confianza y verificación de releases');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  expect(await page.locator('#trust-title').innerText()).toBe('No confíes en nosotros: compruébalo.');
+  const es = await page.evaluate(() => {
+    const text = (selector) => (document.querySelector(selector)?.innerText || '').replace(/\s+/g, ' ').trim();
+    return {
+      category: text('.hero-eyebrow'),
+      lede: text('.hero .lede'),
+      h2: [...document.querySelectorAll('main h2')].map((el) => el.innerText.replace(/\s+/g, ' ').trim()),
+      fingerprint: text('.trust-fingerprint'),
+      commands: document.getElementById('trust-commands').textContent,
+      copyLabel: text('.trust-copy-btn'),
+      copyAria: document.querySelector('[data-copy-target="trust-commands"]').getAttribute('aria-label'),
+      sections: [...document.querySelectorAll('main section[id], nav.trust-jump a')].map((el) => el.id || el.getAttribute('href')),
+      external: [...document.querySelectorAll('a[target="_blank"]')].map((a) => ({ rel: a.rel, label: a.getAttribute('aria-label') || '' })),
+      body: document.body.innerText,
+      description: document.querySelector('meta[name="description"]')?.content || '',
+      dots: /[·•]/.test(document.body.innerText),
+      forbidden: /\bRust\b|c[óo]digo abierto|\bmacOS\b|\bopen source\b|\bMPL(?:\s*2|\s+license|-2)\b/i.test(document.body.innerText),
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      wrongLanguage: [...document.querySelectorAll('[data-lang]')].filter((el) => el.getAttribute('data-lang') !== 'es' && el.getClientRects().length > 0).length,
+      targets: [...document.querySelectorAll('a, button')].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().height),
+    };
+  });
+  expect(es.category).toBe('Confianza verificable, código privado');
+  expect(es.lede).toContain('escritorio nativo para equipos que trabajan con agentes de IA');
+  expect(es.h2).toEqual(['Lo que JET garantiza', 'Comprueba un binario', 'Lo que no garantizamos', 'Auditoría e integridad del build', 'La confianza se comprueba, no se pide']);
+  expect(es.fingerprint).toBe('6692 5857 0178 97D5 D782 D037 9D43 5B04 C343 3AAC');
+  expect(es.commands).toContain('gpg --import jet-signing-key.asc');
+  expect(es.commands).toContain('gpg --verify SHA256SUMS.asc SHA256SUMS');
+  expect(es.commands).toContain('sha256sum -c SHA256SUMS');
+  expect(es.copyLabel.toLowerCase()).toBe('copiar');
+  expect(es.copyAria).toBe('Copiar comandos de verificación de firma');
+  expect(es.sections).toEqual(['#guarantees', '#verify', '#limits', '#reproducibility', 'guarantees', 'verify', 'limits', 'reproducibility']);
+  expect(es.external.every((link) => link.rel.includes('noopener') && link.label.includes('pestaña nueva'))).toBe(true);
+  for (const fragment of ['GPG', 'SHA-256', 'SBOM', 'fail-closed', 'no se publica', '0600', 'escritorio nativo para equipos que trabajan con agentes de IA']) {
+    expect(es.body).toContain(fragment);
+  }
+  expect(es.body.toLowerCase()).toContain('sin servidor');
+  expect(es.body.toLowerCase()).toContain('sin telemetría');
+  expect(es.description.length).toBeGreaterThanOrEqual(80);
+  expect(es.description.length).toBeLessThanOrEqual(160);
+  expect(es.description).toContain('escritorio nativo');
+  expect(es.dots).toBe(false);
+  expect(es.forbidden).toBe(false);
+  expect(es.overflowX).toBe(false);
+  expect(es.wrongLanguage).toBe(0);
+  expect(es.targets.every((height) => height >= 43.9)).toBe(true);
+
+  await page.locator('[data-copy-target="trust-commands"]').click();
+  await expect(page.locator('.trust-copy-btn')).toHaveClass(/is-copied/);
+  await expect(page.locator('.trust-terminal [data-copy-feedback]')).toHaveText('Comando copiado al portapapeles');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(es.commands);
+
+  await page.addScriptTag({ path: axePath });
+  const results = await page.evaluate(async () => await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+  }));
+  expect(results.violations.map((violation) => ({ id: violation.id, nodes: violation.nodes.map((node) => node.target) }))).toEqual([]);
+
+  await page.locator('[data-lang-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveTitle('JET: trust and release verification');
+  expect(await page.locator('#trust-title').innerText()).toBe("Don't trust us: verify us.");
+  const en = await page.evaluate(() => {
+    const text = (selector) => (document.querySelector(selector)?.innerText || '').replace(/\s+/g, ' ').trim();
+    return {
+      h2: [...document.querySelectorAll('main h2')].map((el) => el.innerText.replace(/\s+/g, ' ').trim()),
+      lede: text('.hero .lede'),
+      description: document.querySelector('meta[name="description"]')?.content || '',
+      locale: document.querySelector('meta[property="og:locale"]')?.content,
+      copyLabel: text('.trust-copy-btn'),
+      copyAria: document.querySelector('[data-copy-target="trust-commands"]').getAttribute('aria-label'),
+      external: [...document.querySelectorAll('a[target="_blank"]')].map((a) => a.getAttribute('aria-label') || ''),
+      forbidden: /\bRust\b|c[óo]digo abierto|\bmacOS\b|\bopen source\b|\bMPL(?:\s*2|\s+license|-2)\b/i.test(document.body.innerText),
+      wrongLanguage: [...document.querySelectorAll('[data-lang]')].filter((el) => el.getAttribute('data-lang') !== 'en' && el.getClientRects().length > 0).length,
+    };
+  });
+  expect(en.h2).toEqual(['What JET guarantees', 'Check a binary', "What we don't guarantee", 'Auditing and build integrity', 'Trust is checked, not requested']);
+  expect(en.lede).toContain('native desktop app for teams working with AI agents');
+  expect(en.description).toContain('native desktop app');
+  expect(en.locale).toBe('en_US');
+  expect(en.copyLabel.toLowerCase()).toBe('copy');
+  expect(en.copyAria).toBe('Copy signature verification commands');
+  expect(en.external.length).toBeGreaterThan(0);
+  expect(en.external.every((label) => /opens in a new tab$/.test(label))).toBe(true);
+  expect(en.forbidden).toBe(false);
+  expect(en.wrongLanguage).toBe(0);
+  expect(errors).toEqual([]);
+  await context.close();
+
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const ctx = await browser.newContext({ viewport, locale: 'es-ES' });
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/trust.html`, { waitUntil: 'networkidle' });
+    const state = await p.evaluate(() => ({
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      badBoxes: [...document.querySelectorAll('.trust-card, .trust-item, .trust-terminal, .trust-repro article, .trust-jump')]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => el.getBoundingClientRect())
+        .filter((rect) => rect.left < -1 || rect.right > window.innerWidth + 1).length,
+      preScroll: (() => {
+        const pre = document.querySelector('.trust-terminal pre');
+        return pre.scrollWidth > pre.clientWidth + 1;
+      })(),
+    }));
+    expect(state, `${viewport.width}x${viewport.height}`).toEqual({
+      overflowX: false,
+      badBoxes: 0,
+      preScroll: false,
+    });
+    await ctx.close();
+  }
+});
+
 test('equipos: bilingüe, formulario de solicitud y axe AA', async ({ page }) => {
   await page.goto('/teams.html', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  const esDots = await page.evaluate(() => /[·•]/.test(document.body.innerText));
+  expect(esDots).toBe(false);
+  await expect(page).toHaveTitle('JET para equipos: agentes de IA bajo control');
   await expect(page.locator('#teams-title')).toContainText('Tu equipo entero');
+  await expect(page.locator('.hero .lede')).toContainText('JET es el escritorio nativo');
   await expect(page.locator('#solicitud-title')).toContainText('Solicita acceso');
 
   await page.locator('input[name="company"]').fill('Acme');
@@ -1282,8 +1551,13 @@ test('equipos: bilingüe, formulario de solicitud y axe AA', async ({ page }) =>
 
   await page.locator('[data-lang-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveTitle('JET for teams: AI agents under control');
   await expect(page.locator('#teams-title')).toContainText('Your whole team');
-
+  await expect(page.locator('.hero .lede')).toContainText('JET is the native desktop app');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /JET is the desktop for teams working with AI agents/);
+  await expect(page.locator('.teams-faq details').first().locator('summary')).toContainText('What exactly is JET?');
+  expect(await page.evaluate(() => ([...document.querySelectorAll('[data-lang="es"]')]
+    .filter((el) => getComputedStyle(el).display !== 'none').length))).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 
   await page.addScriptTag({ path: axePath });
@@ -1391,6 +1665,11 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   const sourcesText = (await page.locator('#fuentes').innerText()).replace(/\s+/g, ' ');
   expect(sourcesText).toContain('no una encuesta propia');
   expect(sourcesText).toContain('20 de diciembre de 2026');
+  expect(sourcesText).toContain('Comparativa de observabilidad de agentes de código');
+  expect(sourcesText).not.toMatch(/open source|c[óo]digo abierto/i);
+  expect((await page.locator('.soh-lede').innerText()).replace(/\s+/g, ' ')).toContain('JET es el escritorio nativo para equipos que trabajan con agentes de IA');
+  expect((await page.locator('.soh-lede').innerText()).replace(/\s+/g, ' ')).toContain('Presupuesto de agentes es su respuesta local-first');
+  expect(await page.locator('.foot-brand').innerText()).toContain('JET equipo y agentes');
 
   const expectedSources = [
     'https://www.harness-hub.org/reports/state-of-harness-2026-10.pdf',
@@ -1462,6 +1741,9 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   expect(en.caption).toContain('mockup with sample figures');
   expect(en.caption).toContain('available in JET 0.1.56');
   expect(en.sources).toContain('December 20, 2026');
+  expect(en.sources).toContain('Coding agent observability compared');
+  expect(en.sources).not.toMatch(/open source|c[óo]digo abierto/i);
+  expect(en.externalLabels.every((label) => !/open source|c[óo]digo abierto/i.test(label))).toBe(true);
   for (const fragment of [
     'Agent Budget', 'Local metering', 'OpenCode', 'Claude Code', 'Codex', 'Cursor', 'SQLite',
     '80% warning', '100% cutoff', 'hard monthly cap', 'emergency switch', 'tokens', '“—”',

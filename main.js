@@ -26,6 +26,7 @@
         "docs-install": "Copiar comandos de instalación",
         "docs-budget": "Copiar comandos de Presupuesto de agentes",
         "soh-commands": "Copiar comandos de inicio de Presupuesto de agentes",
+        "trust-commands": "Copiar comandos de verificación de firma",
       },
       reco: {
         recommended: "Recomendado para ti",
@@ -57,6 +58,7 @@
         "docs-install": "Copy install commands",
         "docs-budget": "Copy Agent Budget commands",
         "soh-commands": "Copy Agent Budget quickstart commands",
+        "trust-commands": "Copy signature verification commands",
       },
       reco: {
         recommended: "Recommended for you",
@@ -426,7 +428,7 @@
     // El aviso vive junto al botón que lo provocó: con varios bloques
     // copiables en la página, un único aviso global mentiría de contexto.
     var copy = t();
-    var scope = (el && el.closest(".copy-field, .panel-command")) || document;
+    var scope = (el && el.closest(".copy-field, .panel-command, .trust-terminal")) || document;
     var feedback = scope.querySelector("[data-copy-feedback]");
     if (feedback) {
       feedback.textContent = ok ? copy.copiedFeedback : copy.failedFeedback;
@@ -499,7 +501,7 @@
     copyBtns.forEach(function (btn) {
       window.clearTimeout(btn._t);
       setCopyRest(btn);
-      var scope = btn.closest(".copy-field, .panel-command") || document;
+      var scope = btn.closest(".copy-field, .panel-command, .trust-terminal") || document;
       var feedback = scope.querySelector("[data-copy-feedback]");
       if (feedback) {
         window.clearTimeout(feedback._t);

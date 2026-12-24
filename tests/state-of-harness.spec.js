@@ -171,6 +171,9 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
     expect(es.start, `#empezar debe mencionar ${fragment}`).toContain(fragment);
   }
   expect(es.sources).toContain('no una encuesta propia');
+  expect(es.sources).toContain('Comparativa de observabilidad de agentes de código');
+  expect(es.sources).not.toMatch(/open source|c[óo]digo abierto/i);
+  expect(es.body).toContain('JET es el escritorio nativo para equipos que trabajan con agentes de IA');
   expect(es.sources).toContain('20 de diciembre de 2026');
   expect(es.sourceLinks.map((link) => link.href)).toEqual(SOURCES);
   for (const link of es.sourceLinks) {
@@ -228,6 +231,8 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   expect(en.ogLocale).toBe('en_US');
   expect(en.toggle).toBe('Switch language to Spanish');
   expect(en.sources).toContain('December 20, 2026');
+  expect(en.sources).toContain('Coding agent observability compared');
+  expect(en.sources).not.toMatch(/open source|c[óo]digo abierto/i);
   expect(en.start).toContain('Four commands, zero servers');
   expect(en.start).toContain('Known limits');
   for (const fragment of [
