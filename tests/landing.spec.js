@@ -324,7 +324,7 @@ test('la landing explica qué es JET al escanear: contraste, pasos, producto y p
   expect(en.faqFirst).toContain('native desktop app for teams working with AI agents');
   expect(en.finalTitle).toBe('Your next task starts in a single window.');
   expect(en.budgetAlt).toBe('Agent Budget panel in JET with usage by agent and model');
-  expect(en.budgetCaption).toBe('Agent Budget in JET 0.1.56');
+  expect(en.budgetCaption).toBe('Agent Budget in JET 0.1.57');
   expect(en.budgetPoints).toEqual(['Real cost by task and agent', 'Warn at 80%. Cut off at 100%.', 'Your data, no account']);
   expect(en.features).toEqual([
     { label: 'Board', title: 'Each task, with its branch and agent.' },
@@ -580,7 +580,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
       rel: 'noopener',
     },
   ]);
-  for (const fragment of ['JET 0.1.56', '.team/budget.db', '80 %', '100 %', 'team-sync', 'jet_budget', 'SQLite local']) {
+  for (const fragment of ['JET 0.1.57', '.team/budget.db', '80 %', '100 %', 'team-sync', 'jet_budget', 'SQLite local']) {
     expect(es.budget.text).toContain(fragment);
   }
   expect(es.budget.copyAria).toBe('Copiar comandos de Presupuesto de agentes');
@@ -652,7 +652,7 @@ test('documentación enlazada desde hero y header, bilingüe y accesible', async
     budgetCopyLabel: 'Copy',
     budgetVisibleSpanish: 0,
   });
-  for (const fragment of ['available in JET 0.1.56', '.team/budget.db', '80%', '100%', 'team-sync', 'jet_budget', 'local SQLite']) {
+  for (const fragment of ['available in JET 0.1.57', '.team/budget.db', '80%', '100%', 'team-sync', 'jet_budget', 'local SQLite']) {
     expect(en.budgetText).toContain(fragment);
   }
   await context.close();
@@ -1644,10 +1644,10 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   expect((await page.locator('meta[name="description"]').getAttribute('content')).length).toBeGreaterThan(80);
   await expect(page.locator('.soh-hero-meta')).toContainText('Presupuesto de agentes: disponible');
-  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['Disponible', 'Disponible en JET 0.1.56']);
+  expect(await page.locator('.soh-status-pill').allInnerTexts()).toEqual(['Disponible', 'Disponible en JET 0.1.57']);
   await expect(page.locator('.soh-preview-caption')).toContainText('Mockup de Presupuesto de agentes con cifras de ejemplo');
-  await expect(page.locator('.soh-preview-caption')).toContainText('disponible en JET 0.1.56');
-  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Disponible en JET 0.1.56');
+  await expect(page.locator('.soh-preview-caption')).toContainText('disponible en JET 0.1.57');
+  await expect(page.locator('.soh-feature-disclaimer')).toContainText('Disponible en JET 0.1.57');
   await expect(page.locator('.soh-feature-disclaimer')).toContainText('ya está en la versión pública de JET');
   expect((await page.locator('.soh-metrics dt').allInnerTexts()).map((text) => text.toLowerCase())).toEqual(['hoy', 'tarea actual', 'restante del límite']);
   expect(await page.locator('.soh-metric-value').allInnerTexts()).toEqual(['$4.82', '$1.20', '$18.40']);
@@ -1732,14 +1732,14 @@ test('State of Harness: enlazada, bilingüe, honesta y con fuentes citadas', asy
   expect(en.marker).toBe(true);
   expect(en.title).toBe('State of Harness | JET');
   expect(en.h1).toBe('State of Harness');
-  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.56']);
+  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.57']);
   expect(en.description).toContain('what agents spend');
   expect(en.ogLocale).toBe('en_US');
   expect(en.toggle).toBe('Switch language to Spanish');
-  expect(en.disclaimer).toContain('Available in JET 0.1.56');
+  expect(en.disclaimer).toContain('Available in JET 0.1.57');
   expect(en.disclaimer).toContain("in JET's public release");
   expect(en.caption).toContain('mockup with sample figures');
-  expect(en.caption).toContain('available in JET 0.1.56');
+  expect(en.caption).toContain('available in JET 0.1.57');
   expect(en.sources).toContain('December 20, 2026');
   expect(en.sources).toContain('Coding agent observability compared');
   expect(en.sources).not.toMatch(/open source|c[óo]digo abierto/i);

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.57 — 2026-12-24
+
+### UI de Extensiones pulida, divisorias y Chat como acción secundaria
+
+- **Panel de Extensiones pulido**: tarjetas con borde hairline sutil que se ilumina al hover, icono en tile con borde y contraste cuidado, divisoria interna antes de badges/acciones en tarjetas instaladas y de mercado, línea completa bajo el buscador, divisorias de sección con trazo hasta el borde, separador entre `Instaladas` y `Mercado en línea`, y línea en la vista `Comandos`; el resultado de comando gana borde semántico.
+- **Chat fuera de la cabecera**: `Chat` deja de ser botón primario de la barra superior y pasa a `Más → Chat` como acción secundaria; `Ctrl/Cmd+J` sigue abriendo/cerrando el chat y `Esc` lo cierra. La cabecera queda más limpia y se recalcula la reserva del buscador.
+- **Navegador sin parpadeo y con sesiones claras**: `Tu navegador` y `Agente · {título}` como pestañas explícitas; cambiar de vista aparca el Chromium saliente en caliente (XShape, sin matar ni recargar) y conserva página/scroll/historial; cerrar el panel ya no mata el navegador. Se corrige la adopción cruzada de ventanas cuando había varios Chromium (filtro estricto por `_NET_WM_PID`), se guarda la URL en cada navegación (clics/redirecciones) ignorando `chrome-error://`/`about:`, y se evita el flash blanco con fondo inicial oscuro. Bootstraps de diagnóstico reasegurados tras navegación.
+- **Pruebas y verificación**: test del menú `Más` (9 entradas con `Chat` y sin `Archivos`), tests UI de extensiones/atajos/pestañas `Tu navegador`/`Agente`, guard de URLs internas, app real Xvfb con capturas del panel con divisorias, menú `Más` abriendo el chat, navegador real con clic en enlace persistido al instante, cambio de pestaña conservando ambos procesos y cierre normal sin zombis; workspace completo, `team verify` y release 0.1.57.
+
 ## 0.1.56 — 2026-12-24
 
 ### Go sin PATH de escritorio, navegador sin cursor falso y UI en inglés
