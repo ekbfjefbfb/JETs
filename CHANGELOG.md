@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.1.54 — 2026-12-24
+
+### Extensiones: compatibilidad real, packs y rediseño del panel
+
+- **Golang y languageclient**: se añaden las clases/estructuras que faltaban en el shim (`CallHierarchyItem`, `CallHierarchyIncomingCall`/`OutgoingCall`, `TypeHierarchyItem`, `DocumentHighlight`, `LinkedEditingRanges`, `InlayHintLabelPart`, `ColorInformation`, `ColorPresentation`, `DiagnosticRelatedInformation`, `SnippetTextEdit`, `SemanticTokensEdit(s)`, etc.), todos los enums oficiales con sus valores reales y `TestController` completo (`createTestItem`, `createRunProfile`, `createTestRun`, colecciones). `golang.go` 0.60.0 activa con 74 comandos y ejecuta comandos reales (requiere el binario `go` en PATH). Un Proxy de último recurso devuelve una clase segura para símbolos PascalCase futuros y lo registra en logs `[compat]`.
+- **ESM real**: las extensiones `type: module`/`.mjs` cargan con `module.register` interceptando `import ... from "vscode"`; resolución de `main` sin extensión como Node (`./out/extension` → `.js`/`.json`/`.node`/`index.js`). Probado con `esbenp.prettier-vscode` (2 comandos) y `dbaeumer.vscode-eslint` (6 comandos).
+- **Packs de Open VSX sin romper la instalación**: `extensionPack` es best-effort; si un miembro no está publicado (p. ej. `ms-python.vscode-pylance`, propietario) se omite y queda como aviso visible (`1 omitido` en la tarjeta, `notes` en CLI/JSON), mientras `extensionDependencies` sigue fallando cerrado con mensaje claro. Probado instalando `ms-python.python` 2026.14.0 real y activándolo con 36 comandos.
+- **Navegador nativo robusto**: recuperación automática una vez ante un perfil de Chromium corrupto aunque el proceso llegue a crear ventana antes de caerse (aparta el perfil a `profile.recover-*` y relanza con uno limpio); la detección para incrustar prefiere un navegador con ventana y descarta `chrome-headless-shell`/`headless_shell` (si solo hay headless, se descarga Chrome for Testing automáticamente); el ancho máximo del panel derecho usa el ancho real medido del panel de extensiones. Probado en app real con perfil corrupto recuperado y página de Google cargada dentro del panel.
+- **Tarjetas de extensiones pulidas**: confirmación destructiva inline (`¿Quitar publisher/name? Se podarán sus integraciones MCP.` con `Cancelar`/`Confirmar quitar`), títulos largos truncados con tooltip, y estado del host persistente por tarjeta.
+- **Errores útiles**: si `activate()` rechaza sin motivo se usa el último mensaje de error del host en vez de `undefined`; stack y salida se conservan en JSON.
+- **UI/UX del panel de extensiones**: rediseño con ancho estable (388 px por defecto, 300–560), buscador con spinner/limpiar, aviso semántico descartable y acotado que trunca errores largos con tooltip sin desbordar el layout, tarjetas con icono por lenguaje, descripción acotada, pills de estado, estado del host por tarjeta (`Host · N`/`Host con error`), packs omitidos visibles, acciones alineadas, plegado a 3 instaladas con `Ver todas (N instaladas)`, mercado compacto con pills de fuentes y skeletons. Tests de UI para aviso largo, plegado, notas y host.
+- **Web**: el canal público JETs permaneció en **0.1.52** (`b95c120`) mientras se validaba esta corrección; **0.1.54** la publica y sustituye a la regresión 0.1.53.
+
+## 0.1.53 — 2026-12-23
+
+### Extension host real para VSIX
+
+- **Host Node incrustado** (`crates/jet-core/assets/vsix-host.js`): carga el `main` de una extensión VSIX instalada (CommonJS y respaldo ESM), intercepta `require("vscode")` con un shim de APIs habituales y la activa en un proceso aislado con timeout (25 s por `activate`/comando, 40 s total).
+- **Dependencias y exports reales**: activa `extensionDependencies` en orden con detección de ciclos, permite `vscode.extensions.getExtension(id).activate()` y expone en `.exports` el valor devuelto por `activate()` (contrato oficial de VS Code).
+- **Configuración real**: defaults de `contributes.configuration`, settings globales del host y `.vscode/settings.json` con `inspect()` (`defaultValue`/`globalValue`/`workspaceValue`) y `update()` persistente + evento `affectsConfiguration`.
+- **Workspace y documentos**: `workspace.fs` real (lectura/escritura/stat/listado/rename/copy con `FileSystemError`), `findFiles` con globs, `openTextDocument`, `showTextDocument`, edición en memoria con `TextEditorEdit`/`applyEdit`, `save()` a disco y eventos de documento; diagnósticos con `getDiagnostics`/`onDidChangeDiagnostics`; `languages.match` con puntuación oficial; `l10n.t` con bundle y argumentos posicionales/nombrados; `Uri`, ediciones, símbolos y stubs adicionales de APIs.
+- **Comandos de extensión**: `registerCommand` falla si se duplica el ID, `registerTextEditorCommand` pasa editor + edit builder, lista la unión de `contributes.commands` (extensión y dependencias activas) y comandos registrados, y ejecuta con argumentos JSON devolviendo resultado serializado seguro, mensajes, salida y logs; un comando no registrado falla cerrado con el listado de disponibles.
+- **Endurecimiento del host**: grupo de procesos propio en Unix con `SIGKILL` al grupo al agotar el tiempo, lectura de pipes por canales acotados (4 MB stdout / 256 KB stderr), drenaje limitado, límites de salida (256 KB/canal), logs/mensajes/webviews, serialización segura ante ciclos/BigInt, vaciado de stdout antes de salir y `deactivate()` + limpieza de `subscriptions` al terminar.
+- **UI**: botón `Activar host` en tarjetas VSIX instaladas que lanza la activación en segundo plano y muestra `Host OK · N comandos`; la descripción del mercado refleja el host incluido.
+- **CLI**: `team extensions activate|commands|exec <extensión> [--args JSON] [--workspace RUTA] [--json]` con `stack` en errores JSON.
+- **Pruebas reales**: `ms-python/vscode-python-envs` 1.46.0 (37 comandos, activado desde la app real con Xvfb + clic XTest y por CLI ejecutando `python-envs.viewLogs`) y `DeepEcon/stata-mcp` 0.5.3 (11 comandos, `showOutput`/`detectStataPath`); tests unitarios con VSIX sintético (dependencias, exports, config, l10n, fs, diagnósticos, webviews, timeouts síncrono/asíncrono).
+- **Límite honesto**: subconjunto de la API de VS Code, no el extension host completo; requiere Node 18+ (`PATH` o `JET_NODE_BIN`); APIs no implementadas fallan con el error real y `openExternal` no abre aplicaciones en el host headless.
+
 ## 0.1.52 — 2026-12-23
 
 ### Graphy, interacciones y microanimaciones
