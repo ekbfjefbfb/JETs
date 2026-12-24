@@ -1,4 +1,4 @@
-# JET 0.1.54 — guía para beta
+# JET 0.1.55 — guía para beta
 
 JET es una app de escritorio nativa para coordinar tareas, personas y agentes de IA sobre un repositorio Git. La interfaz vive arriba; abajo, una terminal PTY real donde se ejecutan OpenCode, Claude, Git o cualquier comando.
 
@@ -7,7 +7,7 @@ JET es una app de escritorio nativa para coordinar tareas, personas y agentes de
 ### Linux x86_64
 
 ```bash
-curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.54 -o jet-linux.sh
+curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.55 -o jet-linux.sh
 sh jet-linux.sh
 ```
 
@@ -15,11 +15,11 @@ El instalador descarga el binario, comprueba su SHA-256 y deja `jet` y `team` en
 
 ### Windows x86_64
 
-La versión 0.1.54 se publica para Linux x86_64 y Windows x86_64 (build Windows cross-compilada desde Linux; sin Authenticode). macOS no está soportado. `jet update` en Windows consulta el manifiesto firmado `downloads/latest.json` y `downloads/VERSION-windows` (0.1.54).
+La versión 0.1.55 se publica para Linux x86_64 y Windows x86_64 (build Windows cross-compilada desde Linux; sin Authenticode). macOS no está soportado. `jet update` en Windows consulta el manifiesto firmado `downloads/latest.json` y `downloads/VERSION-windows` (0.1.55).
 
 Descarga la **versión completa en un solo `.exe`**:
 
-https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.54.exe?v=0.1.54
+https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.55.exe?v=0.1.55
 
 El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Programs\JET`, crea el acceso directo en Inicio, añade la carpeta al PATH del usuario y abre la app. No pide administrador ni dependencias adicionales.
 
@@ -28,17 +28,17 @@ El instalador deja `jet.exe` (app) y `team.exe` (CLI/MCP) en `%LOCALAPPDATA%\Pro
 ```powershell
 $dir = "$env:USERPROFILE\Downloads\JET"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.54.exe?v=0.1.54" -OutFile "$dir\JET-Setup-0.1.54.exe"
-Unblock-File "$dir\JET-Setup-0.1.54.exe" -ErrorAction SilentlyContinue
-Start-Process "$dir\JET-Setup-0.1.54.exe"
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.55.exe?v=0.1.55" -OutFile "$dir\JET-Setup-0.1.55.exe"
+Unblock-File "$dir\JET-Setup-0.1.55.exe" -ErrorAction SilentlyContinue
+Start-Process "$dir\JET-Setup-0.1.55.exe"
 ```
 
 #### Descargar y abrir desde CMD
 
 ```cmd
 mkdir "%USERPROFILE%\Downloads\JET" 2>nul
-curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.54.exe?v=0.1.54" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.54.exe"
-start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.54.exe"
+curl.exe -L "https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.55.exe?v=0.1.55" -o "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.55.exe"
+start "" "%USERPROFILE%\Downloads\JET\JET-Setup-0.1.55.exe"
 ```
 
 Para abrir JET después de instalar:
@@ -61,9 +61,9 @@ cd $env:LOCALAPPDATA\Programs\JET
 
 Si prefieres no instalar, descarga los portables en la misma carpeta:
 
-- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.54-windows-x86_64.exe?v=0.1.54
-- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.54-windows-x86_64.exe?v=0.1.54
-- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.54-windows-x86_64.zip?v=0.1.54
+- `jet.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.55-windows-x86_64.exe?v=0.1.55
+- `team.exe`: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.55-windows-x86_64.exe?v=0.1.55
+- ZIP con ambos: https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.55-windows-x86_64.zip?v=0.1.55
 
 ```powershell
 cd $env:USERPROFILE\Downloads\JET

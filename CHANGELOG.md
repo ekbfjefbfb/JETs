@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.55 — 2026-12-24
+
+### Software propietario y canal sin código fuente
+
+- **Licencia propietaria**: el código de JET es privado y propietario (nueva licencia en `LICENSE`, `LICENSING.md`, `TRADEMARKS.md` y páginas públicas de confianza/landing); se retiran MPL-2.0 y las referencias a open source/Rust en la web pública.
+- **Canal sin código fuente ni macOS**: se dejan de publicar tarballs `*-source.tar.gz` y el fallback de compilación en `jet-windows.ps1`; macOS no está soportado. Solo se distribuyen binarios firmados Linux x86_64 y Windows x86_64, SBOM y manifiesto `latest.json` firmado. Documentación de descargas, beta y confianza alineada.
+
+### Extensiones: comandos desde la UI y atajos de flujo diario
+
+- **Vista de comandos inline**: botón `Comandos` en tarjetas VSIX que sustituye el mercado en el panel izquierdo por la lista de comandos de la extensión, reutiliza el buscador superior como filtro y activa el host en segundo plano.
+- **Ejecución real sin bloquear la UI**: `Ejecutar` lanza el comando en segundo plano y muestra resultado, mensajes, salida y error real, con `Copiar salida` y scroll automático al resultado; estado de host por tarjeta actualizado.
+- **Atajos y navegación**: `Ctrl/Cmd+Shift+E` alterna Extensiones; `Esc` o `Volver a extensiones` sale de la vista de comandos a la lista antes de cerrar el panel, y cerrar el panel limpia la vista de comandos.
+- **Pruebas**: tests UI de vista de comandos, filtro, resultado, error, copiar y atajos (`extension_shortcuts_toggle_panel_and_escape_unwinds_commands_first`, `extensions_installed_cards_show_notes_host_result_and_collapse`), workspace completo verde y prueba real bajo Xvfb ejecutando `go.environment.status` y `go.get.package` de `golang.go` con salida visible.
+
 ## 0.1.54 — 2026-12-24
 
 ### Extensiones: compatibilidad real, packs y rediseño del panel
