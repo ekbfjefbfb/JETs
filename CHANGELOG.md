@@ -1,20 +1,5 @@
 # Changelog
 
-## 0.1.53 — 2026-12-23
-
-### Extension host real para VSIX
-
-- **Host Node incrustado** (`crates/jet-core/assets/vsix-host.js`): carga el `main` de una extensión VSIX instalada (CommonJS y respaldo ESM), intercepta `require("vscode")` con un shim de APIs habituales y la activa en un proceso aislado con timeout (25 s por `activate`/comando, 40 s total).
-- **Dependencias y exports reales**: activa `extensionDependencies` en orden con detección de ciclos, permite `vscode.extensions.getExtension(id).activate()` y expone en `.exports` el valor devuelto por `activate()` (contrato oficial de VS Code).
-- **Configuración real**: defaults de `contributes.configuration`, settings globales del host y `.vscode/settings.json` con `inspect()` (`defaultValue`/`globalValue`/`workspaceValue`) y `update()` persistente + evento `affectsConfiguration`.
-- **Workspace y documentos**: `workspace.fs` real (lectura/escritura/stat/listado/rename/copy con `FileSystemError`), `findFiles` con globs, `openTextDocument`, `showTextDocument`, edición en memoria con `TextEditorEdit`/`applyEdit`, `save()` a disco y eventos de documento; diagnósticos con `getDiagnostics`/`onDidChangeDiagnostics`; `languages.match` con puntuación oficial; `l10n.t` con bundle y argumentos posicionales/nombrados; `Uri`, ediciones, símbolos y stubs adicionales de APIs.
-- **Comandos de extensión**: `registerCommand` falla si se duplica el ID, `registerTextEditorCommand` pasa editor + edit builder, lista la unión de `contributes.commands` (extensión y dependencias activas) y comandos registrados, y ejecuta con argumentos JSON devolviendo resultado serializado seguro, mensajes, salida y logs; un comando no registrado falla cerrado con el listado de disponibles.
-- **Endurecimiento del host**: grupo de procesos propio en Unix con `SIGKILL` al grupo al agotar el tiempo, lectura de pipes por canales acotados (4 MB stdout / 256 KB stderr), drenaje limitado, límites de salida (256 KB/canal), logs/mensajes/webviews, serialización segura ante ciclos/BigInt, vaciado de stdout antes de salir y `deactivate()` + limpieza de `subscriptions` al terminar.
-- **UI**: botón `Activar host` en tarjetas VSIX instaladas que lanza la activación en segundo plano y muestra `Host OK · N comandos`; la descripción del mercado refleja el host incluido.
-- **CLI**: `team extensions activate|commands|exec <extensión> [--args JSON] [--workspace RUTA] [--json]` con `stack` en errores JSON.
-- **Pruebas reales**: `ms-python/vscode-python-envs` 1.46.0 (37 comandos, activado desde la app real con Xvfb + clic XTest y por CLI ejecutando `python-envs.viewLogs`) y `DeepEcon/stata-mcp` 0.5.3 (11 comandos, `showOutput`/`detectStataPath`); tests unitarios con VSIX sintético (dependencias, exports, config, l10n, fs, diagnósticos, webviews, timeouts síncrono/asíncrono).
-- **Límite honesto**: subconjunto de la API de VS Code, no el extension host completo; requiere Node 18+ (`PATH` o `JET_NODE_BIN`); APIs no implementadas fallan con el error real y `openExternal` no abre aplicaciones en el host headless.
-
 ## 0.1.52 — 2026-12-23
 
 ### Graphy, interacciones y microanimaciones
