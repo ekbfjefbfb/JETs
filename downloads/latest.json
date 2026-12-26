@@ -2,21 +2,21 @@
   "artifacts": {
     "installer-linux-x86_64": {
       "name": "jet-linux.sh",
-      "sha256": "d154e32cc07a07f94dec142d7392e0089a5efdb622321f435d82806bf50f3877"
+      "sha256": "509ceca210538a1ba09c45a18784957fbdc44a82bb989651437b3a084e0145a3"
     },
     "installer-windows-x86_64": {
       "name": "jet-windows.ps1",
-      "sha256": "783c619869b6384f1642cde898234584bb7394ff3ccc56979d15c43253ad34b0"
+      "sha256": "8a7d343be67856c5b41aa2fce825ef300ba21f6aebedf3bb68b1b4c8b44ba36f"
     },
     "linux-x86_64": {
-      "name": "jet-0.1.58-linux-x86_64.tar.gz",
-      "sha256": "36c212a65992bc6b268eef51de2da913a1e52e0dafb94d72fd18171d6af84d4a"
+      "name": "jet-0.1.59-linux-x86_64.tar.gz",
+      "sha256": "c3a8dd10be83de008a15f00e8b94abdad720436b67bf0b96ec7246dfa4d55d11"
     },
     "windows-x86_64": {
-      "name": "jet-0.1.58-windows-x86_64.zip",
-      "sha256": "9230920cbb2bdf649d21ccddf486d2f0c0a0a3af4ae90767f9532cbf129a3405"
+      "name": "jet-0.1.59-windows-x86_64.zip",
+      "sha256": "2ab2ef0a3c8c5b411803958823b12339058be71810c10e82adef9c83a5e58d15"
     }
   },
   "schema": 1,
-  "version": "0.1.58"
+  "version": "0.1.59"
 }

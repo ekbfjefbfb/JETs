@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.59 — 2026-12-26
+
+### Flujo diario: paleta de comandos universal, Ahora y recientes persistentes
+
+- **Paleta de comandos universal** (`Ctrl/Cmd+K` fuera de la terminal, `Ctrl/Cmd+Shift+P` en cualquier parte —también con la terminal enfocada— y `Más → Paleta de comandos`): un campo para ejecutar las acciones reales de la app (Nueva tarea, Buscar archivo, vistas, Atención, Chat, Extensiones, Navegador, Revisión, agentes, GitHub, Presupuesto, Ajustes, cambiar de proyecto…), abrir tareas por ID/título/contexto y lanzar lo que toca **Ahora**.
+- **«Ahora» contextual**: atención pendiente, agente vivo, sincronización con error y última tarea en curso o seleccionada; solo datos reales del estado actual, sin gamificación ni rachas inventadas.
+- **Recientes persistentes** en `.team/local.json` (`recent_commands`, máximo 10): comandos y tareas usados; se guardan al ejecutar y sobreviven al reinicio, acotados al cargar.
+- **Búsqueda bilingüe y tolerante**: acciones y tareas a la vez, sin distinguir mayúsculas ni acentos, sinónimos ES/EN (`new task` → `Nueva tarea`) y subsecuencia aproximada; nunca abre vacía; sin coincidencias ofrece `Limpiar búsqueda` y pista de teclado. Atajos visibles por fila, categorías, iconos, contador real y lista desplazable con teclado completo (`↑/↓`, `Enter`, `Esc` limpia/cierra, `Tab` vuelve al campo); el hover no roba la selección inicial hasta mover el ratón. Accesible con `WidgetInfo` por fila.
+- **Reserva del navegador**: la paleta y el Quick Open de archivos entran en `browser_overlay_active` para que el Chromium nativo nunca tape overlays egui.
+- **Atajos documentados en Ajustes** y en README: `Ctrl/Cmd+K` reserva el kill-line de la terminal; `Ctrl/Cmd+Shift+P` es global.
+
+### Navegador: carga visible, CDP acotado y navegación fail-closed
+
+- **Barra de progreso visible de verdad**: se pinta en una franja fija de 2 px encima del viewport nativo (antes quedaba dentro del rectángulo que tapa la ventana X11 de Chromium y nunca se veía). Los eventos `Page.frameStartedLoading`/`Page.frameStoppedLoading` del frame principal sincronizan la carga tras clics, redirects y formularios.
+- **Arranque sin errores fatales**: pulsar Recargar/Detener/Navegar mientras CDP aún conecta ya no muestra «El navegador nativo aún se está iniciando» ni deja Chromium aparcado fuera de pantalla; las acciones esperan o se encolan (`pending_navigate`) y la barra deshabilita controles hasta que CDP responde.
+- **CDP sin bloquear el frame**: `CdpClient::try_connect` hace un solo intento con timeout estricto para la UI; `http_get` respeta el timeout (sin alargarlo a 800 ms) y el handshake WebSocket usa el timeout de conexión en lugar de 6 s; los comandos quedan acotados. Se elimina el sondeo `Page.getFrameTree` que congelaba la UI durante navegaciones lentas.
+- **Navegación fallida no envenena la URL guardada**: solo se persiste la URL cuando CDP acepta la navegación; `http://` inválido muestra el error real y conserva la última página válida en `session.json`.
+- **Reconexión y limpieza**: si el WebSocket CDP falla repetidamente se suelta y se reconecta; al cerrar el panel con una vista de agente activa, su navegador se apaga cuando la sesión efímera termina (antes podía quedar vivo hasta salir de JET). La captura de overlay se limita a un intento cada 300 ms.
+- **Fallback de ventana propio más estricto**: `find_own_window` solo acepta la clase exacta `jet` (no `JETBrowser`) si falta `_NET_WM_PID`.
+
+### Extensiones e i18n fail-closed
+
+- **Errores reales del registro**: `ExtensionRegistry::list()` distingue registro inexistente (lista vacía) de errores de lectura (propagados) y de manifiestos ilegibles/inválidos (error con ruta); `remove("publisher/name")` borra por clave directa sin depender de listar el resto. La UI muestra `No se pudieron leer las extensiones instaladas` en vez de un vacío falso.
+- **Mensajes traducibles**: errores y avisos del mercado/navegador/extensiones pasan por `tf!`/`tr_display` (incluidos `La búsqueda en línea terminó sin respuesta`, `El extension host terminó sin respuesta`, `{} no disponible`, `1 omitido`, `No se pudo preparar el navegador`, etc.) para que `JET_LANG=en` no deje restos en español; catálogo `i18n/en.tsv` ampliado y probado.
+
 ## 0.1.58 — 2026-12-26
 
 ### Auditoría de lógica del navegador: carga real, overlays fail-closed y pestañas
