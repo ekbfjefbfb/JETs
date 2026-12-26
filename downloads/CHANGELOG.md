@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.58 — 2026-12-26
+
+### Auditoría de lógica del navegador: carga real, overlays fail-closed y pestañas
+
+- **Carga visible en enlaces y redirects**: el cliente CDP ahora conserva eventos `Page.frameStartedLoading`/`Page.frameStoppedLoading` del frame principal (sin perderlos mientras espera respuestas) y el navegador sincroniza `loading` con ellos; la barra de progreso y el botón Detener aparecen también al pulsar enlaces, no solo al navegar desde la barra.
+- **Overlays fail-closed**: si al abrir un menú/popover no hay captura CDP disponible (página cargando o error), Chromium se oculta igualmente con XShape y el overlay egui queda visible y operable; nunca se deja la ventana hija tapando el menú.
+- **XShape con fallback cerrado**: si la petición de shape falla, se oculta desmapeando en vez de dejar el navegador encima; al restaurar se recupera el estado visible.
+- **Pestaña activa**: pulsar la pestaña ya activa (`Tu navegador`/`Agente`) ya no aparca/restaura ni provoca trabajo innecesario.
+- **Pruebas**: `cargo fmt`, `clippy -D warnings`, workspace completo, `team verify`, y verificación real Xvfb de navegación local, persistencia de URL en clic, cambio de pestañas, overlays y limpieza de procesos.
+
 ## 0.1.57 — 2026-12-24
 
 ### UI de Extensiones pulida, divisorias y Chat como acción secundaria
