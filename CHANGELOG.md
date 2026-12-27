@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.60 — 2026-12-27
+
+### JET Security: resiliencia cibernética autónoma («Connect once. Protect continuously.»)
+
+- **Nueva vista central Seguridad** (`Ctrl/Cmd+5`, rail izquierdo, `Más → Seguridad`, paleta `Abrir Seguridad`): identidad JET (obsidiana neutra, superficies grafito, hairlines, filas editoriales, 44 px), pestañas **Cobertura · Hallazgos · Inventario · Conexiones · Actividad**, estados vacíos/error/carga honestos, i18n ES/EN y teclado/foco completo. Los modales de conexión y respuesta entran en `browser_overlay_active`.
+- **Conectar en minutos con validación real**: conectores GitHub, Vercel, Render y Supabase + agente OTLP; la credencial se valida contra la API antes de guardar y un fallo no deja conexión ni vault. Tokens en vault local `0600` fuera del repositorio, nunca en `argv` (`curl --config -`), estado, eventos, auditoría ni logs; permisos amplios y symlinks rechazados.
+- **Descubrimiento e inventario normalizado**: repositorios, proyectos, despliegues, servicios, Postgres, proyectos Supabase y hosts/servicios de agente; relaciones **repo → deploy** con correlación (secreto en repo público o desplegado → crítico).
+- **Cobertura honesta**: cinco capacidades por proveedor (descubrimiento, supervisión, detección, respuesta, verificación) y huecos explícitos; `403/402/404/429` y truncamientos se reportan como huecos, no como éxito vacío.
+- **Detecciones deterministas**: branch protection ausente, secret scanning y Dependabot de GitHub, variables de sistema expuestas y despliegues en error de Vercel, Postgres de Render abierto a `0.0.0.0/0`/`::/0`, advisors de seguridad de Supabase, ráfagas OTLP (≥5 fallos de auth o ≥3 intentos de inyección/traversal por IP+activo en 5 min), con evidencia y remediación.
+- **Receptor OTLP/HTTP JSON propio** (`/v1/logs`, `/v1/metrics`, `/v1/traces`): allowlist de atributos, redacción de secretos/emails/PEM/JSON, límite 1 MiB, retención acotada (600 eventos/7 días), loopback por defecto y token obligatorio fuera de loopback; `jet security agent-config` genera la configuración de SDK/Collector (`encoding: json`).
+- **Respuesta defensiva real y controlada**: Vercel Firewall con preview dry-run, confirmación explícita (`--apply` o casilla + botón en UI), guardia de IPs (privadas/loopback/reservadas/multicast/IPv4-mapped/`/0` rechazadas), `ip.insert`/`ip.remove` con `hostname: "*"`, verificación read-back sobre `active.ips[]`, idempotencia y rollback `unblock-ip`; auditoría, recibos e informe exportable. Sin auto-respuesta silenciosa, sin hackback y sin prometer bloqueo si el plan/permiso no permite leer el firewall.
+- **Integración con el ciclo de desarrollo**: `Crear tarea` en la UI y `jet security task <ID>` convierten un hallazgo en tarea JET (prioridad por severidad, evidencia y remediación, sin duplicados). Mientras JET está abierto se escanea cada 5 minutos si hay proveedores conectados y el receptor OTLP loopback se inicia al abrir Seguridad (se puede detener; errores de puerto visibles).
+- **CLI**: `jet security status|connect|disconnect|scan|findings|assets|coverage|events|audit|preview-block|respond|finding|task|report|agent-config|otlp|watch`, con `--json` también en errores y tokens solo por stdin/vault/entorno/sesión existente.
+- **Corrección colateral de Extensiones**: las tarjetas con títulos/versiones o metadatos largos (red/entorno) ya no ensanchan el panel lateral; el texto se ajusta/trunca con tooltip y el ancho del panel queda estable.
+- **Pruebas y verificación**: tests core con mocks HTTP/OTLP (vault/permisos/symlink, fail-closed, cobertura, relaciones, detecciones, redacción, retención, OTLP servidor, bloqueo/rollback sobre `active.ips[]` oficial, estado corrupto y esquema desconocido), CLI E2E real contra mock local, tests UI y app real Xvfb; `shared headers` de GitHub (`Accept` oficial + versión de API 2022-11-28). Detalle en [docs/RESILIENCIA.md](docs/RESILIENCIA.md).
+
+
 ## 0.1.59 — 2026-12-26
 
 ### Flujo diario: paleta de comandos universal, Ahora y recientes persistentes
