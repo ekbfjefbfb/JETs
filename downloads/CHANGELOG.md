@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.62 — 2026-12-27
+
+### JET Security: contención verificable en Render, TTL auditado y ejecución crítica sin fricción
+
+- **Render como proveedor de respuesta real**: `POST /services/{id}/suspend` y `/resume` con preview dry-run, confirmación explícita, read-back (`GET /services/{id}`), idempotencia y rollback; `PATCH /postgres/{id}` para restringir `ipAllowList` eliminando rangos abiertos con `--allow <CIDR>` obligatorios (sin inventar allowlist), conservación de entradas seguras, lectura read-back y `restore-postgres` desde el último recibo verificado. API key Read & write requerida y 403 explícito sin mutar.
+- **CLI/UI Render**: `jet security respond suspend-service|resume-service|restrict-postgres|restore-postgres … [--apply]`; modal Render con recurso, allowlist, motivo, TTL, preview, confirmación y resultado; botones en Cobertura y en el hallazgo de Postgres abierto; preview dry-run automático al abrir desde un hallazgo.
+- **Paginación Render con cursor**: hasta 500 servicios y 500 Postgres por pasada (5×100) con topes declarados como huecos; hallazgos de Postgres abierto con `postgres_id` y `open_cidrs`.
+- **TTL auditado y rollback automático**: `--ttl-minutes N` (1…10080) en `block-ip`, `suspend-service` y `restrict-postgres`; recibos con `ttl_minutes`, `expires_at`, `reverted` y `previous_state`; al vencer se ejecuta `unblock_ip`/`resume_service`/`restore_postgres` con read-back y auditoría encadenada (`ttl_rollback`) antes de cada escaneo o con `jet security expire`; un rollback fallido queda `unverified` visible y se reintenta. Si JET está apagado, la reversión espera al siguiente arranque/escaneo (límite honesto).
+- **Política del propietario ampliada**: `protected_assets[]` en `policy.json` con `jet security policy protect-asset|unprotect-asset`; JET nunca suspende ni restringe activos protegidos; `resume-service`/`restore-postgres`/`unblock-ip` nunca se impiden. Contadores visibles en modales.
+- **Respuesta crítica**: la UI lanza preview dry-run solo-lectura al abrir contención desde un hallazgo y ejecuta la acción real tras confirmación explícita (`--apply`/botón); avisos de impacto de CIDR amplio, apertura/cierre de allowlist y TTL; el motor determinista de políticas y la confirmación humana siguen siendo el juez final frente a la IA.
+- **Pruebas/verificación**: fmt, clippy workspace -D warnings, tests workspace (core 490 incl. Render suspend/resume/allowlist/rollback/política/TTL/paginación; app 365; CLI/E2E), CLI E2E real con Render/TTL/expire y secretos ausentes, Xvfb real, `team verify`, artefactos Linux/Windows firmados, SBOM 0.1.62, raw/clean install/update y Playwright JET/JETs. Detalle en [docs/RESILIENCIA.md](docs/RESILIENCIA.md) y [docs/releases/0.1.62.md](docs/releases/0.1.62.md).
+
+
 ## 0.1.61 — 2026-12-27
 
 ### JET Security más implacable: Protobuf, auth logs Supabase, rutas de ataque, auditoría encadenada y política del propietario
