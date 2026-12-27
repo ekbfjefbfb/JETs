@@ -232,7 +232,7 @@ test('la landing explica qué es JET al escanear: contraste, pasos, producto y p
         title: card.querySelector('h3').innerText.trim(),
       })),
       budgetTitle: text('#budget-title'),
-      budgetPoints: document.querySelectorAll('.budget-points li').length,
+      budgetPoints: document.querySelectorAll('#presupuesto .budget-points li').length,
       budgetHref: document.querySelector('#presupuesto .text-link')?.getAttribute('href'),
       budgetImage: budgetImage ? {
         src: budgetImage.getAttribute('src'),
@@ -253,7 +253,7 @@ test('la landing explica qué es JET al escanear: contraste, pasos, producto y p
   expect(es.contrastTitle).toBe('De diez pestañas a una sola ventana');
   expect(es.beforeSub).toBe('El coste invisible de trabajar en pestañas');
   expect(es.afterSub).toBe('Una ventana, un solo estado compartido');
-  expect(es.beforeItems).toBe(4);
+  expect(es.beforeItems).toBe(5);
   expect(es.afterItems).toBe(5);
   expect(es.productTitle).toBe('Tres pasos. Una sola ventana.');
   expect(es.steps).toEqual(['Abre tu repositorio', 'Asigna y lanza', 'Revisa y cierra']);
@@ -304,7 +304,7 @@ test('la landing explica qué es JET al escanear: contraste, pasos, producto y p
       finalTitle: text('#final-title'),
       budgetAlt: document.querySelector('#presupuesto .budget-shot img').getAttribute('alt'),
       budgetCaption: text('.budget-shot figcaption'),
-      budgetPoints: [...document.querySelectorAll('.budget-points strong')].map((item) => item.innerText.trim()),
+      budgetPoints: [...document.querySelectorAll('#presupuesto .budget-points strong')].map((item) => item.innerText.trim()),
       features: [...document.querySelectorAll('.feature-card')].map((card) => ({
         label: card.querySelector('.feature-kicker').innerText.trim(),
         title: card.querySelector('h3').innerText.trim(),
@@ -340,6 +340,54 @@ test('la landing explica qué es JET al escanear: contraste, pasos, producto y p
     body: JSON.stringify({ es, en }, null, 2),
     contentType: 'application/json',
   });
+});
+
+test('JET Security tiene sección propia y el contraste es simétrico', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await openLanding(page);
+  const es = await page.evaluate(() => {
+    const text = (selector) => document.querySelector(selector)?.innerText.replace(/\s+/g, ' ').trim() || '';
+    return {
+      eyebrow: text('#seguridad .section-eyebrow'),
+      title: text('#security-title'),
+      lede: text('#seguridad .budget-lede'),
+      points: [...document.querySelectorAll('#seguridad .budget-points strong')].map((item) => item.innerText.trim()),
+      href: document.querySelector('#seguridad .text-link')?.getAttribute('href'),
+      panel: text('.security-panel'),
+      caption: text('#seguridad figcaption'),
+      before: document.querySelectorAll('.contrast-before .contrast-list li').length,
+      after: document.querySelectorAll('.contrast-after .contrast-list li').length,
+      overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    };
+  });
+  expect(es.eyebrow).toBe('JET Security');
+  expect(es.title).toBe('Conecta una vez. Protege continuamente.');
+  expect(es.lede).toContain('GitHub, Vercel, Render, Supabase');
+  expect(es.points).toEqual(['Detecta con evidencia', 'Responde solo con confirmación', 'Tokens fuera del repositorio']);
+  expect(es.href).toBe('trust.html#guarantees');
+  expect(es.panel).toContain('Cobertura honesta');
+  expect(es.panel).toContain('Crítica');
+  expect(es.caption).toContain('JET 0.1.60');
+  expect(es.before).toBe(5);
+  expect(es.after).toBe(5);
+  expect(es.overflowX).toBe(false);
+
+  await page.locator('[data-lang-toggle]').click();
+  const en = await page.evaluate(() => {
+    const text = (selector) => document.querySelector(selector)?.innerText.replace(/\s+/g, ' ').trim() || '';
+    return {
+      lang: document.documentElement.lang,
+      title: text('#security-title'),
+      points: [...document.querySelectorAll('#seguridad .budget-points strong')].map((item) => item.innerText.trim()),
+      panel: text('.security-panel'),
+      spanishVisible: [...document.querySelectorAll('[data-lang="es"]')].some((el) => getComputedStyle(el).display !== 'none'),
+    };
+  });
+  expect(en.lang).toBe('en');
+  expect(en.title).toBe('Connect once. Protect continuously.');
+  expect(en.points).toEqual(['Detects with evidence', 'Responds only with confirmation', 'Tokens stay out of the repository']);
+  expect(en.panel).toContain('Honest coverage');
+  expect(en.spanishVisible).toBe(false);
 });
 
 test('tema oscuro editorial: negro, tinta clara, azul de acción y metadatos coherentes', async ({ page }) => {
