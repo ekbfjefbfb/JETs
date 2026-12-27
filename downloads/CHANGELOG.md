@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.61 — 2026-12-27
+
+### JET Security más implacable: Protobuf, auth logs Supabase, rutas de ataque, auditoría encadenada y política del propietario
+
+- **OTLP/HTTP Protobuf + JSON**: receptor con decodificador Protobuf puro para logs/métricas/trazas (`application/x-protobuf`), límites de profundidad/mensajes/wire types, misma redacción/allowlist/detecciones y respuesta Protobuf válida; `agent-config` y UI pasan a `http/protobuf` (`encoding: proto`) manteniendo JSON.
+- **Supabase Auth Logs**: consulta fija y acotada a `GET /v1/projects/{ref}/analytics/endpoints/logs` (`source='auth_logs'`, HTTP 400–499, 10 min, 200 filas) con detección `supabase.auth_failure_burst` (≥5 fallos por IP, Alta) y huecos honestos para permisos/plan/errores/`remote_addr` ausente.
+- **Toma de cuenta y señal degradada**: `otlp.auth_success_after_failures` (≥5 fallos + éxito del mismo IP+activo en 10 min → Crítica), `otlp.telemetry_stale` (≥30 min sin eventos OTLP; ≥24 h Alta; se resuelve con señal fresca) y `resilience.provider_unavailable` (escaneo fallido; se resuelve con escaneo correcto). El escaneo del agente OTLP ya no exige token.
+- **Rutas de ataque (CTEM)**: nueva pestaña `Rutas`, `jet security paths` y `state.attack_paths`: secreto GitHub → despliegue `deploys_from` (verificado) → Postgres Render abierto (inferido por cuenta) y `leaked_service_key` + RLS Supabase (verificado), con pasos, evidencia y remediación.
+- **Sin techos ciegos**: paginación real GitHub hasta 500 repos/100 alertas por repo; Vercel con cursor `until` hasta 500 proyectos y análisis de 200; topes declarados como huecos; frescura y errores en cobertura.
+- **Auditoría tamper-evident**: cadena SHA-256 con `prev_hash`/`hash` en `AuditEntry`, verificación `jet security audit --verify` y estado en UI; entradas legacy reportadas sin reescribir; mutaciones fail-closed si la cadena está alterada. Informe con `integrity.payload_sha256` y cadena verificable (`jet security report --verify`).
+- **Política del propietario**: `.team/security/policy.json` con `protected_ips` IPv4/IPv6 (IP/CIDR normalizados, validación fail-closed), CLI `jet security policy show|protect|unprotect`; preview/apply rechazan solapes con rangos protegidos; desbloquear nunca se impide; aviso de impacto para CIDR amplios y conteo visible en modal.
+- **UI/CLI**: pestaña Rutas, cadena de auditoría en Actividad, nota de política en contención, textos Protobuf/JSON e i18n ES/EN; `status --json` ampliado. Docs `docs/RESILIENCIA.md` y `docs/releases/0.1.61.md` actualizadas con límites honestos y hoja de ruta 2027 (gRPC/TLS/mTLS, eBPF/GenAI/MCP, supply chain SLSA/secretos vivos, respuesta multi-proveedor/TTL, keyring/KMS/sin curl, SLA/firma de informes).
+
+
 ## 0.1.60 — 2026-12-27
 
 ### JET Security: resiliencia cibernética autónoma («Connect once. Protect continuously.»)
