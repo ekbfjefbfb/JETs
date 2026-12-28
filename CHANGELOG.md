@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.69 — 2026-12-28
+
+### Navegador embebido por CDP screencast (Chrome headless + textura egui)
+
+- **Fuera el reparent X11**: ya no se incrusta una ventana hija de Chromium con `override-redirect`, XShape, foco X11 ni adoptador por `CreateNotify`. Eso peleaba con mutter/XWayland y causaba parpadeos y saltos al abrir el panel y al pasar el ratón sobre menús y popovers. Se eliminan ~1.200 líneas de gestión de ventanas.
+- **Chrome de Google en headless**: JET lanza Chrome for Testing (`--headless=new` + `--remote-debugging-port` en loopback) y pinta la página en el panel como una textura egui normal. `Page.startScreencast` entrega fotogramas JPEG (con ack); la página se dibuja dentro del panel y los menús, popovers y modales de egui quedan encima sin trucos.
+- **Entrada real reenviada por CDP**: ratón (mover, clic simple/doble, arrastrar), rueda y teclado (`Input.dispatchMouseEvent`, `dispatchKeyEvent`, `insertText`) llegan a la página; las métricas de página se ajustan al viewport del panel con `Emulation.setDeviceMetricsOverride`.
+- **Mismo navegador para persona y agente**: `browser_pid` y `cdp_url` se registran en el manifiesto de la sesión, así que `jet ephemeral pointer/snapshot` sigue funcionando contra el mismo Chrome.
+- **Sin dependencia de Devin**: el binario lo aporta Chrome for Testing gestionado por JET (`jet browser install`); ya no se usa el Chromium prestado de cachés de terceros.
+- **Multiplataforma**: el mismo código sirve en Linux, Windows y macOS (no hay X11 ni Wayland en la ruta).
+
 ## 0.1.68 — 2026-12-28
 
 ### Seguridad minimalista con la bandeja de Tareas
