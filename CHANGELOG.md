@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.71 — 2026-12-28
+
+### Notificaciones de Seguridad pulidas
+
+- **Aviso flotante en píldora tonal** abajo a la derecha del tablero (pivote inferior derecho), con sombra suave, sin bordes ni líneas y sin tapar la cabecera.
+- **Sin punto**: iconos semánticos reales (`Check` éxito, `CircleAlert` error, `Lock` info); fuera el círculo punteado de información.
+- **Animación elite**: entrada/salida con cortina suave (`jet_animate_bool`, 180–200 ms y respeta `reduce_motion`), `X` de 44 px que anima el cierre y texto envuelto acotado al ancho del aviso.
+- **Auto-dismiss coherente**: éxito/info a los 8 s y error a los 18 s; el cierre manual marca salida animada y el aviso desaparece al terminar.
+- **Copy humano**: `1 proveedor con error` / `N proveedores con error` en el aviso de escaneo, en lugar de `proveedor(es)`.
+- **Verificación**: fmt, clippy `-D warnings`, tests `security_panel` 11/11 (con test nuevo de aviso, animación y auto-dismiss), catálogo i18n sin duplicados, Xvfb real 1440×900, artefactos 0.1.71 + SBOM + GPG, raw/clean install/update y Playwright JETs/landing. Detalle en [docs/releases/0.1.71.md](docs/releases/0.1.71.md).
+
 ## 0.1.70 — 2026-12-28
 
 ### Seguridad multicloud (AWS + Cloudflare), Extensiones elite e iconos reales, botones píldora
