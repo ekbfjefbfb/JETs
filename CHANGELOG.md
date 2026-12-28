@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.64 — 2026-12-28
+
+### UI de Seguridad inmersiva, paleta con iconos, navegador sin parpadeo/Google y siguiente ola real
+
+- **Seguridad inmersiva**: ancho fluido hasta 1560 px, cabecera con estado real, métricas reales con huecos, pestañas con iconos y línea funcional, filtros compactos, maestra-detalle de hallazgos con búsqueda, detalle enriquecido y acciones GitHub/Supabase; sin viñetas/puntos decorativos, sin relleno y sin bordes visibles al hover.
+- **Paleta de comandos**: teja de icono ProIcons por fila y por sección, selección tonal, hover tonal sin líneas.
+- **Navegador nativo**: inicio/búsqueda DuckDuckGo con migración del inicio Google guardado; flags `--disable-sync` y sin promociones de cuenta Google; frame congelado retenido durante la transición XShape para eliminar el destello al cerrar overlays, fondo X11 oscuro y placeholder «Buscar o escribe una URL».
+- **Contención GitHub/Supabase y PRs deterministas**: `disable-workflow`/`enable-workflow` con read-back, idempotencia, política y TTL; `open-pr --finding` para `permissions: write-all` (rama + contents + PR + read-back, nunca muta la base); `pause-supabase`/`restore-supabase` con estado read-back y TTL; modales UI para ambos y auditoría encadenada.
+- **TTL activo**: la app revierte TTL vencidos cada 10 s en hilo y persiste; `jet security daemon [--interval N] [--once]` mantiene TTL y aceptaciones caducadas sin escanear proveedores.
+- **Siguiente ola**: detecciones `otlp.genai_prompt_injection` y `otlp.mcp_tool_call_burst` sobre OTLP; `validity` de secret scanning (active/inactive) y push protection desactivada; impacto con avisos NAT/CDN/multi-activo/CIDR amplio; cliente HTTP nativo `ureq`+`rustls` sin `curl` y sin redirecciones.
+- **Pruebas/verificación**: fmt, clippy workspace -D warnings, tests workspace, `team verify`, Xvfb, artefactos Linux/Windows 0.1.64+SBOM, GPG, raw/clean install/update y Playwright JET/JETs. Detalle en [docs/RESILIENCIA.md](docs/RESILIENCIA.md) y [docs/releases/0.1.64.md](docs/releases/0.1.64.md).
+
+
 ## 0.1.63 — 2026-12-28
 
 ### JET Security: hardening de GitHub Actions, gobernanza con SLA/caducidad e impacto con telemetría OTLP real
