@@ -134,13 +134,13 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   });
 
   expect(es.heroMeta).toContain('Presupuesto de agentes: disponible');
-  expect(es.statuses).toEqual(['Disponible', 'Disponible en JET 0.1.65']);
+  expect(es.statuses).toEqual(['Disponible', 'Disponible en JET 0.1.66']);
   expect(es.caption).toContain('Mockup de Presupuesto de agentes con cifras de ejemplo');
-  expect(es.caption).toContain('disponible en JET 0.1.65');
-  expect(es.disclaimer).toContain('Disponible en JET 0.1.65');
+  expect(es.caption).toContain('disponible en JET 0.1.66');
+  expect(es.disclaimer).toContain('Disponible en JET 0.1.66');
   expect(es.disclaimer).toContain('ya está en la versión pública de JET');
   expect(es.body).not.toMatch(/En desarrollo|en desarrollo|In development|todavía no está en la versión pública|not in JET's public release yet/i);
-  expect(es.final).toContain('incluido en JET 0.1.65');
+  expect(es.final).toContain('incluido en JET 0.1.66');
   expect(es.duplicateIds).toEqual([]);
   expect(es.missingAnchors).toEqual([]);
   expect(es.duplicatePills).toBe(2);
@@ -173,7 +173,7 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   expect(es.sources).toContain('no una encuesta propia');
   expect(es.sources).toContain('Comparativa de observabilidad de agentes de código');
   expect(es.sources).not.toMatch(/open source|c[óo]digo abierto/i);
-  expect(es.body).toContain('JET es el escritorio nativo para equipos que trabajan con agentes de IA');
+  expect(es.body).toContain('JET es el harness para equipos que trabajan con agentes de IA');
   expect(es.sources).toContain('20 de diciembre de 2026');
   expect(es.sourceLinks.map((link) => link.href)).toEqual(SOURCES);
   for (const link of es.sourceLinks) {
@@ -219,11 +219,11 @@ test('State of Harness: bilingüe, honesta y con uso real', async ({ page }) => 
   expect(en.marker).toBe(true);
   expect(en.title).toBe('State of Harness | JET');
   expect(en.h1).toBe('State of Harness');
-  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.65']);
-  expect(en.caption).toContain('available in JET 0.1.65');
-  expect(en.disclaimer).toContain('Available in JET 0.1.65');
+  expect(en.statuses).toEqual(['Available', 'Available in JET 0.1.66']);
+  expect(en.caption).toContain('available in JET 0.1.66');
+  expect(en.disclaimer).toContain('Available in JET 0.1.66');
   expect(en.disclaimer).toContain("in JET's public release");
-  expect(en.final).toContain('included in JET 0.1.65');
+  expect(en.final).toContain('included in JET 0.1.66');
   expect(en.copyLabel).toBe('Copy');
   expect(en.description).toContain('what agents spend');
   expect(en.description.length).toBeGreaterThanOrEqual(80);

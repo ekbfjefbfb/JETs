@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" data-version="0.1.65" data-windows-version="0.1.65">
+<html lang="es" data-version="0.1.66" data-windows-version="0.1.66">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>JET: tu equipo y sus agentes en una ventana</title>
-  <meta name="description" content="JET es el escritorio nativo que reúne tareas, chat, GitHub y terminal con agentes de IA en una ventana. Sin servidor ni telemetría." />
+  <meta name="description" content="JET es el harness para equipos que trabajan con agentes de IA: tareas, chat, GitHub y terminal en una ventana. Sin servidor ni telemetría." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:site_name" content="JET" />
   <meta property="og:locale" content="es_ES" />
@@ -36,7 +36,7 @@
       "name": "JET",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux",
-      "description": "Escritorio nativo para equipos que trabajan con agentes de IA: tareas, chat, GitHub, terminal y presupuesto en una ventana.",
+      "description": "Harness para equipos que trabajan con agentes de IA: tareas, chat, GitHub, terminal y presupuesto en una ventana.",
       "url": "https://jets-f5zj.onrender.com"
     }
   </script>
@@ -46,7 +46,7 @@
       var meta = {
         es: {
           title: "JET: tu equipo y sus agentes en una ventana",
-          description: "JET es el escritorio nativo que reúne tareas, chat, GitHub y terminal con agentes de IA en una ventana. Sin servidor ni telemetría.",
+          description: "JET es el harness para equipos que trabajan con agentes de IA: tareas, chat, GitHub y terminal en una ventana. Sin servidor ni telemetría.",
           ogTitle: "JET: tu equipo y sus agentes en una ventana",
           ogDescription: "Tareas, chat, GitHub y una terminal real para agentes de IA. Todo en una ventana, sin servidor ni telemetría.",
           ogAlt: "JET: tu equipo y sus agentes de IA en una ventana",
@@ -54,7 +54,7 @@
         },
         en: {
           title: "JET: your team and AI agents in one window",
-          description: "JET is the native desktop app that brings tasks, chat, GitHub, and an AI agent terminal into one window, with no server or telemetry.",
+          description: "JET is the harness for teams working with AI agents: tasks, chat, GitHub, and a terminal in one window. No server or telemetry.",
           ogTitle: "JET: your team and AI agents in one window",
           ogDescription: "Tasks, chat, GitHub, and a real terminal for AI agents. All in one window, with no server or telemetry.",
           ogAlt: "JET: your team and AI agents in one window",
@@ -121,7 +121,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span data-lang="es">JET es el escritorio para equipos que trabajan con agentes de IA</span><span data-lang="en">JET is the desktop for teams working with AI agents</span></p>
+        <p class="eyebrow hero-eyebrow"><span data-lang="es">JET es el harness para equipos que trabajan con agentes de IA</span><span data-lang="en">JET is the harness for teams working with AI agents</span></p>
         <h1 id="hero-title"><span data-lang="es">Tu equipo y sus agentes de IA. En una sola ventana.</span><span data-lang="en">Your team and its AI agents. In one window.</span></h1>
         <p class="lede">
           <span data-lang="es">El tablero, el chat del equipo, GitHub y la terminal donde corren tus agentes comparten estado en tiempo real. Sin copiar y pegar, sin servidor ni telemetría.</span><span data-lang="en">The board, team chat, GitHub, and the terminal where your agents run share state in real time. No copy-paste, no server, no telemetry.</span>
@@ -290,51 +290,7 @@
           <div class="budget-shot-frame">
             <img src="screenshots/budget-2026-960.webp" alt="Panel de Presupuesto de agentes en JET con consumo por agente y modelo" data-alt-es="Panel de Presupuesto de agentes en JET con consumo por agente y modelo" data-alt-en="Agent Budget panel in JET with usage by agent and model" width="960" height="600" loading="lazy" decoding="async" />
           </div>
-          <figcaption><span data-lang="es">Presupuesto de agentes en JET 0.1.65</span><span data-lang="en">Agent Budget in JET 0.1.65</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ─────────────────────── SEGURIDAD ─────────────────────── -->
-    <section id="seguridad" class="budget" aria-labelledby="security-title">
-      <div class="budget-layout">
-        <div class="budget-copy" data-reveal data-stagger>
-          <p class="eyebrow section-eyebrow"><span data-lang="es">JET Security</span><span data-lang="en">JET Security</span></p>
-          <h2 id="security-title"><span data-lang="es">Conecta una vez. Protege continuamente.</span><span data-lang="en">Connect once. Protect continuously.</span></h2>
-          <p class="budget-lede"><span data-lang="es">JET Security convierte tu GitHub, Vercel, Render, Supabase y tus agentes OTel en un mapa vivo: qué está expuesto, qué puede ver y qué queda fuera, declarado sin fingir cobertura.</span><span data-lang="en">JET Security turns your GitHub, Vercel, Render, Supabase, and OTel agents into a live map: what is exposed, what it can see, and what stays out — declared without pretending coverage.</span></p>
-          <ul class="budget-points">
-            <li>
-              <strong><span data-lang="es">Detecta con evidencia</span><span data-lang="en">Detects with evidence</span></strong>
-              <span><span data-lang="es">Secretos expuestos, Dependabot, protección de rama ausente, Postgres abierto y ráfagas OTLP de autenticación e inyección.</span><span data-lang="en">Exposed secrets, Dependabot, missing branch protection, open Postgres, and OTLP auth and injection bursts.</span></span>
-            </li>
-            <li>
-              <strong><span data-lang="es">Responde solo con confirmación</span><span data-lang="en">Responds only with confirmation</span></strong>
-              <span><span data-lang="es">Bloquea una IP pública en el firewall de Vercel con vista previa, comprobación de vuelta y reversión. Nunca rangos privados ni acción silenciosa.</span><span data-lang="en">Blocks a public IP in the Vercel firewall with preview, read-back verification, and rollback. Never private ranges or silent action.</span></span>
-            </li>
-            <li>
-              <strong><span data-lang="es">Tokens fuera del repositorio</span><span data-lang="en">Tokens stay out of the repository</span></strong>
-              <span><span data-lang="es">Credenciales en un vault local 0600, redacción en informes y auditoría por cada acción. De un hallazgo a una tarea JET en un clic.</span><span data-lang="en">Credentials in a local 0600 vault, redacted reports, and an audit trail for every action. From finding to JET task in one click.</span></span>
-            </li>
-          </ul>
-          <a class="text-link" href="trust.html#guarantees"><span data-lang="es">Ver confianza y verificación</span><span data-lang="en">See trust and verification</span><span aria-hidden="true"> →</span></a>
-        </div>
-        <figure class="budget-shot" data-reveal>
-          <div class="budget-shot-frame">
-            <div class="security-panel" role="img" aria-label="Panel de ejemplo de JET Security: cobertura por proveedor y hallazgo crítico con evidencia" data-aria-es="Panel de ejemplo de JET Security: cobertura por proveedor y hallazgo crítico con evidencia" data-aria-en="Sample JET Security panel: coverage by provider and a critical finding with evidence">
-              <div class="security-panel-head">
-                <span class="security-panel-title">JET Security</span>
-                <span class="security-panel-badge"><span data-lang="es">Cobertura honesta</span><span data-lang="en">Honest coverage</span></span>
-              </div>
-              <ul class="security-panel-rows">
-                <li><span>GitHub</span><span><span data-lang="es">Detecta</span><span data-lang="en">Detects</span></span></li>
-                <li><span>Vercel</span><span><span data-lang="es">Responde</span><span data-lang="en">Responds</span></span></li>
-                <li><span>Render</span><span><span data-lang="es">Hueco: sin logs</span><span data-lang="en">Gap: no logs</span></span></li>
-              </ul>
-              <p class="security-panel-finding"><strong><span data-lang="es">Crítica</span><span data-lang="en">Critical</span></strong><span><span data-lang="es">Secreto en repo público desplegado</span><span data-lang="en">Secret in a deployed public repo</span></span></p>
-              <p class="security-panel-note"><span data-lang="es">Vista previa → confirmación → verificación → reversión</span><span data-lang="en">Preview → confirmation → verification → rollback</span></p>
-            </div>
-          </div>
-          <figcaption><span data-lang="es">JET Security en JET 0.1.65. Ejemplo ilustrativo con datos ficticios.</span><span data-lang="en">JET Security in JET 0.1.65. Illustrative example with fictional data.</span></figcaption>
+          <figcaption><span data-lang="es">Presupuesto de agentes en JET 0.1.66</span><span data-lang="en">Agent Budget in JET 0.1.66</span></figcaption>
         </figure>
       </div>
     </section>
@@ -367,34 +323,34 @@
             <span class="download-card-tag">.AppImage / .deb</span>
           </div>
           <p class="download-card-desc">AppImage, <code>.deb</code> <span data-lang="es">o</span><span data-lang="en">or</span> <code>.tar.gz</code><span data-lang="es">; binario precompilado</span><span data-lang="en">; prebuilt binary</span></p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.65-linux-x86_64.AppImage?v=0.1.65" download="jet-0.1.65-linux-x86_64.AppImage">
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.66-linux-x86_64.AppImage?v=0.1.66" download="jet-0.1.66-linux-x86_64.AppImage">
             <span data-lang="es">Descargar AppImage</span><span data-lang="en">Download AppImage</span>
           </a>
           <details class="download-more">
             <summary><span data-lang="es">Más opciones</span><span data-lang="en">More options</span></summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.65_amd64.deb?v=0.1.65" download="jet_0.1.65_amd64.deb"><span data-lang="es">Descargar .deb</span><span data-lang="en">Download .deb</span></a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.65-linux-x86_64.tar.gz?v=0.1.65" download="jet-0.1.65-linux-x86_64.tar.gz"><span data-lang="es">Descargar .tar.gz</span><span data-lang="en">Download .tar.gz</span></a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.65" download="jet-linux.sh"><span data-lang="es">Instalador .sh</span><span data-lang="en">.sh installer</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet_0.1.66_amd64.deb?v=0.1.66" download="jet_0.1.66_amd64.deb"><span data-lang="es">Descargar .deb</span><span data-lang="en">Download .deb</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.66-linux-x86_64.tar.gz?v=0.1.66" download="jet-0.1.66-linux-x86_64.tar.gz"><span data-lang="es">Descargar .tar.gz</span><span data-lang="en">Download .tar.gz</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.66" download="jet-linux.sh"><span data-lang="es">Instalador .sh</span><span data-lang="en">.sh installer</span></a>
           </details>
         </li>
         <li class="download-card" data-platform-card="windows">
           <div class="download-card-head">
             <h3 class="download-card-os">Windows</h3>
             <span class="download-card-badge" hidden><span data-lang="es">Recomendado</span><span data-lang="en">Recommended</span></span>
-            <span class="download-card-tag">Setup .exe (0.1.65)</span>
+            <span class="download-card-tag">Setup .exe (0.1.66)</span>
           </div>
-          <p class="download-card-desc"><span data-lang="es">Última versión publicada para Windows: 0.1.65. Un solo instalador con</span><span data-lang="en">Latest published Windows build: 0.1.65. One installer with</span> <code>jet.exe</code> <span data-lang="es">y</span><span data-lang="en">and</span> <code>team.exe</code><span data-lang="es">; también hay modo portable</span><span data-lang="en">; portable mode also available</span></p>
-          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.65.exe?v=0.1.65" download="JET-Setup-0.1.65.exe">
+          <p class="download-card-desc"><span data-lang="es">Última versión publicada para Windows: 0.1.66. Un solo instalador con</span><span data-lang="en">Latest published Windows build: 0.1.66. One installer with</span> <code>jet.exe</code> <span data-lang="es">y</span><span data-lang="en">and</span> <code>team.exe</code><span data-lang="es">; también hay modo portable</span><span data-lang="en">; portable mode also available</span></p>
+          <a class="download-card-link" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/JET-Setup-0.1.66.exe?v=0.1.66" download="JET-Setup-0.1.66.exe">
             <span data-lang="es">Descargar versión completa</span><span data-lang="en">Download full version</span>
           </a>
           <p class="download-card-caveat"><span data-lang="es">Windows puede avisar: build cross-compilada, sin Authenticode. Verifica el SHA-256 antes de ejecutarlo.</span><span data-lang="en">Windows may warn you: cross-compiled build, not Authenticode-signed. Verify its SHA-256 before running it.</span></p>
           <details class="download-more">
             <summary><span data-lang="es">Más opciones</span><span data-lang="en">More options</span></summary>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.65-windows-x86_64.exe?v=0.1.65" download="jet-0.1.65-windows-x86_64.exe"><span data-lang="es">jet.exe portable</span><span data-lang="en">portable jet.exe</span></a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.65-windows-x86_64.exe?v=0.1.65" download="team-0.1.65-windows-x86_64.exe">team.exe</a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.65-windows-x86_64.zip?v=0.1.65" download="jet-0.1.65-windows-x86_64.zip"><span data-lang="es">Paquete ZIP</span><span data-lang="en">ZIP package</span></a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.65" download="jet-windows.ps1"><span data-lang="es">Instalador .ps1</span><span data-lang="en">.ps1 installer</span></a>
-            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.65" download="jet-windows.bat"><span data-lang="es">Instalador .bat</span><span data-lang="en">.bat installer</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.66-windows-x86_64.exe?v=0.1.66" download="jet-0.1.66-windows-x86_64.exe"><span data-lang="es">jet.exe portable</span><span data-lang="en">portable jet.exe</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/team-0.1.66-windows-x86_64.exe?v=0.1.66" download="team-0.1.66-windows-x86_64.exe">team.exe</a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-0.1.66-windows-x86_64.zip?v=0.1.66" download="jet-0.1.66-windows-x86_64.zip"><span data-lang="es">Paquete ZIP</span><span data-lang="en">ZIP package</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.66" download="jet-windows.ps1"><span data-lang="es">Instalador .ps1</span><span data-lang="en">.ps1 installer</span></a>
+            <a class="download-card-alt" href="https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.bat?v=0.1.66" download="jet-windows.bat"><span data-lang="es">Instalador .bat</span><span data-lang="en">.bat installer</span></a>
           </details>
         </li>
       </ul>
@@ -438,7 +394,7 @@ sha256sum -c SHA256SUMS</code></pre>
         <div class="install-panel is-active" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" data-panel="linux">
           <p class="install-desc"><span data-lang="es">Binario precompilado x86_64; X11 o Wayland y OpenGL. Sin dependencias adicionales.</span><span data-lang="en">Prebuilt x86_64 binary; X11 or Wayland and OpenGL. No extra dependencies.</span></p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Linux" data-aria-es="Comandos de instalación en Linux" data-aria-en="Linux install commands" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.65 -o jet-linux.sh
+            <pre role="region" aria-label="Comandos de instalación en Linux" data-aria-es="Comandos de instalación en Linux" data-aria-en="Linux install commands" tabindex="0"><code id="install-linux">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-linux.sh?v=0.1.66 -o jet-linux.sh
 sh jet-linux.sh</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-linux" aria-label="Copiar comandos de instalación en Linux">
               <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
@@ -448,9 +404,9 @@ sh jet-linux.sh</code></pre>
           <p class="install-note"><span data-lang="es">Se instala en</span><span data-lang="en">Installs to</span> <code>~/.local/bin</code> <span data-lang="es">sin privilegios.</span><span data-lang="en">without root privileges.</span></p>
         </div>
         <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" data-panel="windows" hidden>
-          <p class="install-desc"><span data-lang="es">Binario precompilado para Windows 10/11 x86_64 (última build publicada: 0.1.65; cross-compilada en Linux, sin Authenticode). Sin dependencias adicionales.</span><span data-lang="en">Prebuilt x86_64 binary for Windows 10/11 (latest published build: 0.1.65; cross-compiled on Linux, not Authenticode-signed). No extra dependencies required.</span></p>
+          <p class="install-desc"><span data-lang="es">Binario precompilado para Windows 10/11 x86_64 (última build publicada: 0.1.66; cross-compilada en Linux, sin Authenticode). Sin dependencias adicionales.</span><span data-lang="en">Prebuilt x86_64 binary for Windows 10/11 (latest published build: 0.1.66; cross-compiled on Linux, not Authenticode-signed). No extra dependencies required.</span></p>
           <div class="panel-command">
-            <pre role="region" aria-label="Comandos de instalación en Windows" data-aria-es="Comandos de instalación en Windows" data-aria-en="Windows install commands" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.65 -o jet-windows.ps1
+            <pre role="region" aria-label="Comandos de instalación en Windows" data-aria-es="Comandos de instalación en Windows" data-aria-en="Windows install commands" tabindex="0"><code id="install-windows">curl -L https://raw.githubusercontent.com/ekbfjefbfb/JETs/main/downloads/jet-windows.ps1?v=0.1.66 -o jet-windows.ps1
 powershell -File jet-windows.ps1</code></pre>
             <button class="copy-btn" type="button" data-copy-target="install-windows" aria-label="Copiar comandos de instalación en Windows">
               <span class="copy-btn-text"><span data-lang="es">Copiar</span><span data-lang="en">Copy</span></span>
@@ -490,7 +446,7 @@ powershell -File jet-windows.ps1</code></pre>
       <div class="faq-list" data-reveal>
         <details>
           <summary><span data-lang="es">¿Qué es JET, en una frase?</span><span data-lang="en">What is JET, in one sentence?</span></summary>
-          <p><span data-lang="es">JET es un escritorio nativo para equipos que trabajan con agentes de IA: reúne tareas, chat, GitHub, terminal y presupuesto de agentes en una sola ventana, con los datos en tu equipo.</span><span data-lang="en">JET is a native desktop app for teams working with AI agents: it brings tasks, chat, GitHub, a terminal, and Agent Budget together in one window, with your data on your machine.</span></p>
+          <p><span data-lang="es">JET es un harness para equipos que trabajan con agentes de IA: reúne tareas, chat, GitHub, terminal y presupuesto de agentes en una sola ventana, con los datos en tu equipo. No sustituye a tu agente: lo sujeta.</span><span data-lang="en">JET is a harness for teams working with AI agents: it brings tasks, chat, GitHub, a terminal, and Agent Budget together in one window, with your data on your machine. It does not replace your agent: it holds it.</span></p>
         </details>
         <details>
           <summary><span data-lang="es">¿Sustituye a mi agente de IA?</span><span data-lang="en">Does it replace my AI agent?</span></summary>
