@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.67 — 2026-12-28
+
+### Seguridad de escritorio, limpia y sin fricción
+
+- **Navegación lateral a ancho máximo**: panel izquierdo con cabecera `Seguridad`, refresco y estado breve; contenido a todo el ancho disponible sin columnas centradas ni huecos laterales.
+- **Menos botones, más claridad**: acciones secundarias en mini menús de chevron por conexión y por hallazgo; `Conectar` como única acción en proveedores desconectados; filtros de Hallazgos y Actividad en un solo menú; sin botones de relleno.
+- **Detalle de hallazgo lateral**: la lista de Hallazgos abre un panel lateral desplegable con `X` y `Lanzar agente` como única acción primaria visible; sin pestañas ajenas ni detalle permanente.
+- **Conectar proveedor corregido**: el campo de token aparece primero, recibe foco real (se pide una sola vez sobre el widget) y se puede escribir/pegar; modal simplificado con `Conectar`, `Usar mi sesión de GitHub` y `Obtener token`. Escaneo en segundo plano ya no bloquea los botones.
+- **Lenguaje humano y sin líneas**: cobertura con `Cubre`/`Falta` en frases claras y pendientes por revisar; eliminadas líneas horizontales, metadatos técnicos ruidosos y la insignia de confianza.
+- **Lanzar agente**: `Crear tarea` desaparece de Seguridad; `Lanzar agente` prepara el borrador trazable y lanza el agente con su worktree/prompt.
+- **Verificación**: fmt, clippy -D warnings, tests, Xvfb, artefactos 0.1.67+SBOM+GPG, raw/clean install/update y Playwright JETs/landing.
+
 ## 0.1.66 — 2026-12-28
 
 ### Rediseño total de Seguridad, marcas reales y cero relleno
