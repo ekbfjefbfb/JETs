@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.63 — 2026-12-28
+
+### JET Security: hardening de GitHub Actions, gobernanza con SLA/caducidad e impacto con telemetría OTLP real
+
+- **GitHub Actions supply chain**: análisis de workflows (`/actions/workflows` + contents base64 puro) con reglas deterministas `github.actions_unpinned_action` (Media: tag/rama/sin ref frente a SHA de 40 hex; ignora locales y acciones fijadas), `github.actions_write_all` (Alta: `permissions: write-all`) y `github.actions_pull_request_target` (Media), con evidencia por workflow/línea, límite de 30 workflows/repo y huecos honestos.
+- **Gobernanza de hallazgos**: `FindingGovernance` con propietario, SLA por severidad (Crítica 24 h, Alta 72 h, Media 7 d, Baja 30 d), SLA personalizable (`--sla-hours`) y **aceptación temporal de riesgo** (`--accept-hours` 1..720 + motivo obligatorio). Al vencer, `scan`/`expire` reabren el hallazgo, limpian la aceptación y auditan `acceptance_expired`; sin aceptación eterna. CLI `finding <ID>` ampliado; UI muestra propietario/SLA/aceptación y añade modal `Gobernanza…`.
+- **Simulación de impacto OTLP local**: el preview de bloqueo Vercel (IP/CIDR) cuenta eventos OTLP de las últimas 24 h dentro del objetivo, devuelve `impact` estructurado y evidencia `impacto_otlp_24h=N_eventos/M_activos`, con advertencia honesta de tráfico no instrumentado/NAT/CDN; Render Postgres advierte que el impacto de tráfico no es medible con OTLP de aplicación.
+- **Pruebas/verificación**: fmt, clippy workspace -D warnings, tests workspace (core con workflows base64, gobernanza/caducidad e impacto; app con modal Gobernanza), CLI E2E real actualizado, Xvfb, `team verify`, artefactos Linux/Windows 0.1.63+SBOM, GPG, raw/clean install/update y Playwright JET/JETs. Detalle en [docs/RESILIENCIA.md](docs/RESILIENCIA.md) y [docs/releases/0.1.63.md](docs/releases/0.1.63.md).
+
+
 ## 0.1.62 — 2026-12-27
 
 ### JET Security: contención verificable en Render, TTL auditado y ejecución crítica sin fricción
