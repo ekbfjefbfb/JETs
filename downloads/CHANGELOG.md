@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.70 — 2026-12-28
+
+### Seguridad multicloud (AWS + Cloudflare), Extensiones elite e iconos reales, botones píldora
+
+- **AWS real**: conectar con Access Key ID + Secret Access Key + región (session token opcional) validando contra STS `GetCallerIdentity` con firma **SigV4 nativa** en Rust (sin SDK ni shell); escaneo de buckets S3 (`ListAllMyBuckets` + Public Access Block + PolicyStatus + ACL) y grupos de seguridad EC2 (`DescribeSecurityGroups`) con hallazgos honestos (`aws.s3_public_access_block_*`, `aws.s3_bucket_public_policy`, `aws.s3_bucket_public_acl`, `aws.security_group_open_ingress`) y huecos explícitos para IAM/CloudTrail/EBS/multi-región.
+- **Cloudflare real**: conectar con API Token validado en `/user/tokens/verify`; zonas paginadas + ajustes SSL/TLS (`ssl` off/flexible, `always_use_https` off, Development Mode, Security Level `essentially_off`, TLS 1.0) y comodines DNS sin proxy, con huecos por permisos del token y cobertura declarada.
+- **Modal Conectar proveedor**: AWS muestra campos propios (`Access Key ID`, `Secret Access Key`, `Región`, `Session token (opcional)`) con foco real y sin exponer secretos; Cloudflare usa el campo de token. Logos reales AWS/Cloudflare y `jet security connect aws --token-stdin` acepta JSON o `AccessKeyId:SecretAccessKey:Región[:SessionToken]`.
+- **Extensiones elite minimalista**: lateral izquierdo suave con **línea divisoria vertical fina** al abrirse, cabecera limpia a 16.5 px, búsqueda en píldora tonal sin spinner circular, secciones sin hairlines decorativas, tarjetas tonales sin borde ni línea interna y acciones secundarias (activar host/quitar) en mini menú chevron; solo `Comandos` queda visible como texto discreto.
+- **Iconos reales en Extensiones**: icono real del VSIX instalado extraído de su `package.json`, iconos publicados por Open VSX / registro MCP / avatar de GitHub y marcas reales de Simple Icons (Microsoft, Python, Go, Rust, ESLint, TypeScript, Playwright, PostgreSQL, Docker, Git, JavaScript, etc.) en lugar de placeholders genéricos.
+- **Botones píldora nativos**: todos los botones de texto del tema pasan a píldora (radio = altura/2, 32→16 px) manteniendo hit de 44 px; las CTA blancas dejan de ser cajas semi-cuadradas y no compiten con la interfaz.
+- **Verificación**: fmt, clippy workspace `-D warnings`, tests jet-core/jet-cli/jet-app, Xvfb real de Extensions y modal AWS/Cloudflare, artefactos 0.1.70 + SBOM + GPG, raw/clean install/update y Playwright JETs/landing. Detalle en [docs/releases/0.1.70.md](docs/releases/0.1.70.md).
+
 ## 0.1.69 — 2026-12-28
 
 ### Navegador embebido por CDP screencast (Chrome headless + textura egui)
