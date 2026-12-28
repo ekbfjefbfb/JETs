@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.66 — 2026-12-28
+
+### Rediseño total de Seguridad, marcas reales y cero relleno
+
+- **Cobertura tipo dashboard operativo**: tabla de proveedores con logos reales (GitHub, Vercel, Supabase, Render, OpenTelemetry), matriz compacta de 5 capacidades con check/cruz y detalle en tooltip, estado/activos/tiempo reales a la derecha y huecos agregados por categoría en una sola línea (sin volcar 146 líneas ni párrafos de relleno).
+- **Cabecera y acciones mínimas**: solo título y refresco icon-only siempre habilitado; fuera `Escanear ahora` de texto, línea de estado repetida y `Vigilancia continua…`; métricas grandes con etiquetas breves (proveedores, activos, abiertos, críticos/altos, rutas si >0, huecos).
+- **Conexiones compacta**: logos reales, estado textual, cuenta/método y acciones mínimas (Vercel IP, Render 4 acciones, Supabase pausar/restaurar, OTLP); sin párrafos de permisos/respondedor repetidos.
+- **Cero fricción visual**: paleta de comandos tonal sin barra blanca ni borde de foco; pestañas y filas seleccionadas solo con relleno tonal; estado vacío directo con filas de proveedores y acciones de texto; fallback humano (monograma) si un SVG de marca no carga.
+- **Verificación**: fmt, clippy -D warnings, tests workspace, E2E CLI, `team verify`, Xvfb, artefactos 0.1.66+SBOM+GPG, raw/clean install/update y Playwright JETs/landing. Detalle en `docs/releases/0.1.66.md`.
+
 ## 0.1.65 — 2026-12-28
 
 ### Pulido de Seguridad y menú
