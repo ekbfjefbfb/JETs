@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.65 — 2026-12-28
+
+### Pulido de Seguridad y menú
+
+- **Menú Más**: icono ProIcons para `Paleta de comandos` (Sparkles) y test de cobertura de iconos ampliado a `Chat` y `Paleta de comandos`.
+- **Seguridad**: eliminados los botones `Añadir infraestructura` y el bloque genérico del estado vacío; cabecera compacta con estado real y `Escanear ahora` solo con conexiones; filas directas de proveedores con `Conectar`/`Configurar agente`; modal `Conectar proveedor` sin texto de relleno; sin puntos ni líneas al hover.
+- **Cobertura GitHub**: respuesta declarada disponible (workflow disable/enable + PR determinista write-all) para que la matriz coincida con la respuesta real.
+- **Verificación**: fmt, clippy -D warnings, tests workspace, E2E CLI, `team verify`, Xvfb, artefactos 0.1.65+SBOM+GPG, raw/clean install/update y Playwright JETs/landing. Detalle en [docs/releases/0.1.65.md](docs/releases/0.1.65.md).
+
+
 ## 0.1.64 — 2026-12-28
 
 ### UI de Seguridad inmersiva, paleta con iconos, navegador sin parpadeo/Google y siguiente ola real
